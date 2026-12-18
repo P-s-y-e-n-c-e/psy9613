@@ -5015,8 +5015,11 @@
       if (ss !== null) soundEnabled = (ss === 'true');
     } catch (e) {}
 
-    let isRandomMode = false;
-    try { isRandomMode = (localStorage.getItem(RANDOM_KEY) === 'true'); } catch (e) {}
+    let isRandomMode = true;
+    try {
+      const sr = localStorage.getItem(RANDOM_KEY);
+      if (sr !== null) isRandomMode = (sr === 'true');
+    } catch (e) {}
 
     let activeFilter = 'all';
     try {
@@ -5824,6 +5827,7 @@
           localStorage.removeItem(INDEX_KEY);
           localStorage.removeItem(SHUFFLE_ORDER_KEY);
         } catch (e) {}
+        rebuildQuestionList(false);
       }
       if (scope === 'cards' || scope === 'all') {
         fcState = normalizeFcState({});
