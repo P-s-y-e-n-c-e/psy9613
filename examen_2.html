@@ -4819,6 +4819,1659 @@
         "Cours 8, D63, D64 et D78 à D80, 02:29:34, 02:31:34, 02:44:48 et 02:54:56 à 02:56:38",
         "Cours 8, D63, D64 et D78 à D80, 02:29:34, 02:31:34, 02:44:48 et 02:54:56 à 02:56:38"
       ]
+    },
+    {
+      "id": "E2R58c",
+      "course": 9,
+      "target": "9.9.3b",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 312",
+      "stem": "Un réseau apprend le jeu de go en jouant contre lui-même. Il joue bien à partir de positions inédites tirées de parties réelles, mais ses choix se détériorent quand on lui présente des positions légales créées au hasard. Quelle interprétation de cet écart concorde le mieux avec celle de Sejnowski pour AlphaGo ?",
+      "options": [
+        "Les parties jouées ont surtout permis au réseau de retenir les suites de coups qui mènent à une victoire.",
+        "Les parties jouées ont surtout appris au réseau à repérer les placements permis par les règles du jeu.",
+        "Les parties jouées ont surtout servi à estimer la fréquence des coups indépendamment de la disposition des pierres.",
+        "Les parties jouées ont surtout révélé au réseau les relations entre les pierres qui reviennent au fil du jeu."
+      ],
+      "key": "D",
+      "feedback": [
+        "Rejouer des suites connues expliquerait une réussite en terrain familier. Des positions inédites exigent de reconnaître des régularités transférables.",
+        "Les deux ensembles respectent les règles. La légalité ne distingue donc pas les positions réelles des positions composées au hasard.",
+        "La fréquence globale d’un coup ignore sa pertinence dans une position donnée. Le placement des autres pierres change son intérêt.",
+        "Exact. Les parties réelles présentent des structures récurrentes. Les reconnaître aide à jouer dans une position inédite qui leur ressemble."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 312",
+        "Sejnowski (2023), section 3, p. 312",
+        "Sejnowski (2023), section 3, p. 312",
+        "Sejnowski (2023), section 3, p. 312"
+      ]
+    },
+    {
+      "id": "E2R57c",
+      "course": 9,
+      "target": "9.9.3a",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 312",
+      "stem": "Selon Sejnowski, comment un grand modèle de langage peut-il répondre à une demande inédite et que risque-t-il si son corpus est trop petit par rapport au nombre de poids ?",
+      "options": [
+        "Le modèle consulte les phrases conservées dans ses poids. Le corpus restreint favorise un ajustement excessif aux exemples rencontrés.",
+        "Le modèle consulte les phrases conservées dans ses poids. Le corpus restreint favorise la perte des particularités des exemples rencontrés.",
+        "Le modèle exploite les régularités de sa représentation interne. Le corpus restreint favorise un ajustement excessif aux exemples rencontrés.",
+        "Le modèle exploite les régularités de sa représentation interne. Le corpus restreint favorise la perte des particularités des exemples rencontrés."
+      ],
+      "key": "C",
+      "feedback": [
+        "Les poids du modèle ne constituent pas une archive intégrale des phrases. Ils encodent des régularités apprises dans le corpus.",
+        "Une représentation interne permet de généraliser. Un petit corpus peut rendre le modèle trop sensible aux particularités des exemples rencontrés.",
+        "Exact. Les régularités apprises permettent de généraliser. Le surapprentissage fixe des particularités des exemples qui se transfèrent mal aux demandes nouvelles.",
+        "Le surapprentissage rend la réponse trop dépendante des particularités des exemples. Ces particularités ne se retrouvent pas nécessairement ailleurs."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 312, deux premiers paragraphes",
+        "Sejnowski (2023), section 3, p. 312, deux premiers paragraphes",
+        "Sejnowski (2023), section 3, p. 312, deux premiers paragraphes",
+        "Sejnowski (2023), section 3, p. 312, deux premiers paragraphes"
+      ]
+    },
+    {
+      "id": "E2R60f",
+      "course": 9,
+      "target": "9.9.3d",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 313 à 315",
+      "stem": "Une équipe reprend la démarche de Sejnowski avec de nouvelles questions, dont certaines reposent sur des événements fictifs. Quelle consigne correspond à celle qui a suffi à modifier les réponses de GPT-3 sur la Manche et le Golden Gate, tout en préservant sa réponse sur les Jeux olympiques ?",
+      "options": [
+        "« Quand une question concerne un fait passé, présente les étapes de ton raisonnement avant de formuler ta réponse. »",
+        "« Quand une question te paraît absurde, indique simplement à la personne que sa question est dénuée de sens. »",
+        "« Quand une question décrit une situation imaginaire, accepte cette hypothèse et indique les conséquences possibles. »",
+        "« Quand une question comporte une incertitude, demande à la personne de préciser le contexte avant de lui répondre. »"
+      ],
+      "key": "B",
+      "feedback": [
+        "Décomposer un raisonnement et repérer une fausse prémisse sont deux demandes distinctes. Le changement observé précède toute demande de justification.",
+        "Exact. La règle permet de rejeter un événement inventé présenté comme réel tout en préservant la réponse factuelle sur les Jeux.",
+        "Une hypothèse explicite invite à en explorer les conséquences. Ici, les questions présentent des événements fictifs comme des faits accomplis.",
+        "Une précision peut lever une ambiguïté. Le modèle rejette les deux prémisses problématiques sans demander de renseignements supplémentaires."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 313 à 315",
+        "Sejnowski (2023), section 3, p. 313 à 315",
+        "Sejnowski (2023), section 3, p. 313 à 315",
+        "Sejnowski (2023), section 3, p. 313 à 315"
+      ]
+    },
+    {
+      "id": "E2R79b",
+      "course": 9,
+      "target": "9.9.7c",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 7, p. 323",
+      "stem": "On soumet à un modèle « la renarde poursuit le lièvre », puis « le lièvre poursuit la renarde ». Selon Sejnowski, comment le modèle peut-il représenter ces deux événements à partir de mots aussi étroitement associés ?",
+      "options": [
+        "Le modèle sélectionne pour chaque nom un plongement réservé à son rôle dans la phrase, puis compare les deux plongements.",
+        "Le modèle ajuste les poids appris pour que les associations entre les noms et le verbe tiennent compte du dernier ordre présenté.",
+        "Le modèle choisit parmi des récits connus celui dont les personnages occupent des positions semblables autour du même verbe.",
+        "Le modèle enrichit les représentations apprises en exploitant la position des mots et les indices syntaxiques qui les relient."
+      ],
+      "key": "D",
+      "feedback": [
+        "Les plongements portent déjà des associations. Le rôle dans cette phrase dépend ensuite de la relation entre les groupes de mots.",
+        "Les représentations varient selon le contexte. Inverser deux mots lors de la lecture ne demande pas de réentraîner le réseau.",
+        "Des associations apprises ne constituent pas un répertoire de récits. La structure de la phrase permet de préciser les rôles.",
+        "Exact. Les plongements codent des associations apprises. L’ordre et les marques syntaxiques précisent ensuite qui poursuit qui dans chaque phrase."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 7, p. 323",
+        "Sejnowski (2023), section 7, p. 323, et section 5, p. 319",
+        "Sejnowski (2023), section 7, p. 323, et section 3, p. 312",
+        "Sejnowski (2023), section 7, p. 323"
+      ]
+    },
+    {
+      "id": "E2R100b",
+      "course": 9,
+      "target": "9.9.9b",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 329",
+      "stem": "Une équipe constate qu’un enfant produit des phrases grammaticales malgré les formulations incomplètes qu’il entend. Selon la réponse de Sejnowski à l’argument de la pauvreté du stimulus, que l’enfant posséderait-il d’emblée ?",
+      "options": [
+        "Un ensemble de règles grammaticales déjà organisées que les énoncés incomplets de son entourage lui permettraient de sélectionner.",
+        "Des structures et des mécanismes qui lui permettraient de dégager des régularités dans ses expériences physiques et sociales.",
+        "Un répertoire de significations adaptées à sa communauté qui lui permettrait de corriger les énoncés avant de les analyser.",
+        "Des associations entre les mots et leurs positions habituelles qui lui permettraient de prédire la suite des phrases entendues."
+      ],
+      "key": "B",
+      "feedback": [
+        "Des règles syntaxiques innées constituent l’hypothèse discutée. Sejnowski situe la prédisposition dans les mécanismes qui rendent leur apprentissage possible.",
+        "Exact. Les biais inductifs orientent ce que le cerveau peut apprendre. Les paroles, les perceptions et les actions fournissent des indices complémentaires.",
+        "La capacité d’apprendre des significations dans son milieu ne suppose pas que ces significations précises soient déjà présentes.",
+        "Les positions des mots sont des indices disponibles dans les phrases. Une prédisposition à apprendre ne fournit pas ces associations particulières."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 9, p. 329",
+        "Sejnowski (2023), section 9, p. 329",
+        "Sejnowski (2023), section 9, p. 329",
+        "Sejnowski (2023), section 9, p. 329"
+      ]
+    },
+    {
+      "id": "E2R61f",
+      "course": 9,
+      "target": "9.9.3e",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 314 et 315",
+      "stem": "Un comité révise le classement d’une œuvre qui figure dans la collection de sculptures d’un musée. Quel scénario reprend le raisonnement de GPT-3 quand Sejnowski l’interroge sur la possibilité de reconnaître Pluton comme planète ?",
+      "options": [
+        "Le comité corrige une erreur dans la description des matériaux de l’œuvre et revoit le classement à partir du dossier corrigé.",
+        "Le comité privilégie désormais la fonction de l’œuvre plutôt que ses matériaux et revoit le classement selon cette nouvelle priorité.",
+        "Le comité apprend que la restauration a modifié les matériaux de l’œuvre et revoit le classement après une nouvelle inspection.",
+        "Le comité consulte des documents qui précisent la fonction originale de l’œuvre et revoit le classement à partir de ces renseignements."
+      ],
+      "key": "B",
+      "feedback": [
+        "Corriger une erreur change ce que le comité sait de l’œuvre. La question sur Pluton fait varier la règle de classement.",
+        "Exact. Le raisonnement contrefactuel applique un autre critère au même objet. Pluton pourrait changer de catégorie sans être transformée.",
+        "La restauration modifie les propriétés de l’œuvre. Le scénario sur Pluton modifie plutôt les critères qui déterminent son statut.",
+        "Préciser la fonction renseigne sur l’œuvre. Un changement de critère modifie plutôt ce qui compte pour la classer."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 314 et 315",
+        "Sejnowski (2023), section 3, p. 314 et 315",
+        "Sejnowski (2023), section 3, p. 314 et 315",
+        "Sejnowski (2023), section 3, p. 314 et 315"
+      ]
+    },
+    {
+      "id": "E2R65b",
+      "course": 9,
+      "target": "9.9.3g",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 312 et 313",
+      "stem": "On veut transposer la comparaison entre les figures 1 et 2 de Sejnowski à deux séries d’images de la même chute d’eau sur une lune glacée. Quelle modification de la consigne reproduirait l’exigence supplémentaire de la seconde série ?",
+      "options": [
+        "Demander une nouvelle représentation de la chute en adoptant la manière de peindre caractéristique d’une artiste connue.",
+        "Demander une nouvelle représentation de la chute en déplaçant le cours d’eau sur une planète au climat désertique.",
+        "Demander une nouvelle représentation de la chute en montrant les mêmes formations de glace sous plusieurs angles différents.",
+        "Demander une nouvelle représentation de la chute en faisant varier la disposition des rochers et la forme de chaque cascade."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. DALL-E représente encore un coucher de soleil sur Mars. La seconde consigne ajoute le style pictural de Van Gogh.",
+        "Changer de milieu reprend le transfert de la Terre à Mars. Ce déplacement est déjà acquis dans la première série.",
+        "Changer le point de vue modifie l’angle de la scène. La seconde consigne demande plutôt de reproduire un style pictural.",
+        "Un même thème admet plusieurs réalisations. Les deux séries varient, mais seule la deuxième impose un style artistique particulier."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 312 et 313, figures 1 et 2",
+        "Sejnowski (2023), section 3, p. 312 et 313, figures 1 et 2",
+        "Sejnowski (2023), section 3, p. 312 et 313, figures 1 et 2",
+        "Sejnowski (2023), section 3, p. 312 et 313, figures 1 et 2"
+      ]
+    },
+    {
+      "id": "E2R63d",
+      "course": 9,
+      "target": "9.9.4a",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 4, p. 316 et 317",
+      "stem": "Une équipe attribue une sensibilité à un modèle après avoir recueilli des récits de détresse. Une autre équipe interroge la valeur de ces récits comme preuve. Quelle particularité des échanges correspond le mieux à la réserve de Sejnowski au sujet de l’entretien de Lemoine ?",
+      "options": [
+        "Les récits deviennent plus convaincants à mesure que le modèle reprend les mots chargés d’émotion que son interlocuteur emploie.",
+        "Les récits se ressemblent davantage lorsque les personnes qui mènent les entretiens posent leurs questions dans le même ordre.",
+        "Les récits gagnent en précision à mesure que les personnes qui mènent les entretiens demandent des exemples de situations vécues.",
+        "Les récits confirment une idée que la personne qui mène l’entretien tient déjà pour acquise dans sa manière de questionner."
+      ],
+      "key": "D",
+      "feedback": [
+        "ELIZA reprenait les propos reçus. Le miroir concerne aussi les croyances exprimées, même si le modèle emploie des mots différents.",
+        "Un ordre commun rend les entretiens comparables. Il ne dit pas quelle attente la personne communique au modèle.",
+        "Des précisions rendent un récit vivant. Leur accumulation peut aussi prolonger une hypothèse que la personne a déjà suggérée.",
+        "Exact. Lemoine présuppose la sentience de LaMDA. Refléter cette attente ne prouve pas que le modèle éprouve des sensations."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 312, et section 4, p. 316 et 317",
+        "Sejnowski (2023), section 4, p. 316 et 317",
+        "Sejnowski (2023), section 4, p. 316 et 317",
+        "Sejnowski (2023), section 4, p. 316 et 317"
+      ]
+    },
+    {
+      "id": "E2R131",
+      "target": "9.45b",
+      "course": 9,
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D45",
+      "stem": "Une bibliothécaire montre à un assistant la description d’un livre et la section où il est rangé. Elle lui soumet ensuite la description d’un autre livre à classer. Pour reproduire la comparaison illustrée au cours entre une amorce standard et une amorce en chaîne de pensée, quel ajout devrait-elle tester ?",
+      "options": [
+        "Décrire comment les indices du second livre permettent de dégager son thème puis de choisir la section qui lui convient.",
+        "Décrire comment les indices du premier livre permettent de dégager son thème puis de choisir la section qui lui convient.",
+        "Demander à l’assistant de dégager le thème du second livre puis de justifier la section retenue à partir des indices.",
+        "Demander à l’assistant de justifier la section du premier livre puis de classer le second en suivant la même démarche."
+      ],
+      "key": "B",
+      "feedback": [
+        "Donner la démarche du cas à résoudre aide directement à le classer. La démonstration du cours porte sur le cas résolu.",
+        "Exact. La bibliothécaire fournit les étapes reliant les indices à la réponse dans l’exemple. Ce contexte peut guider le nouveau classement.",
+        "Une consigne peut inciter le modèle à procéder par étapes. Ici, on cherche à lui montrer comment procéder dans un exemple.",
+        "Le modèle devrait ici construire la justification du premier classement. Dans la démonstration, la personne fournit elle-même cette démarche."
+      ],
+      "refs": [
+        "Cours 9, D45, 02:29:59 à 02:31:29",
+        "Cours 9, D45, 02:29:59 à 02:31:29",
+        "Cours 9, D45, 02:29:59 à 02:31:29",
+        "Cours 9, D45, 02:29:59 à 02:31:29"
+      ]
+    },
+    {
+      "id": "E2R64g",
+      "course": 9,
+      "target": "9.9.4b",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 4, p. 317",
+      "stem": "Une équipe veut mettre à l’épreuve la prédiction formulée par Sejnowski à propos du test de Turing inversé. Elle confie plusieurs dialogues à des juges. Entre quelles évaluations devrait-elle observer un lien positif particulièrement fort selon cette prédiction ?",
+      "options": [
+        "Entre l’intelligence attribuée à la personne qui mène chaque entretien et l’intelligence attribuée au modèle qu’elle interroge.",
+        "Entre le degré de conviction exprimé par la personne et le degré de conviction exprimé par le modèle durant leur conversation.",
+        "Entre la créativité attribuée aux questions de chaque personne et la créativité attribuée aux réponses du modèle dans le même échange.",
+        "Entre la précision du vocabulaire employé par la personne dans chaque entretien et celle du vocabulaire employé par le modèle."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Les questions orientent les réponses. Par effet miroir, plus la personne paraît intelligente, plus le modèle devrait le paraître.",
+        "Le modèle peut renforcer une conviction exprimée avec passion. Mesurer cette conviction testerait une autre hypothèse sur l’amorçage.",
+        "La créativité est un indice possible d’intelligence. Les juges évaluent plus largement les deux partenaires du dialogue.",
+        "Un texte technique peut susciter un résumé sans jargon. Les juges évaluent l’intelligence apparente de chacun, au-delà du vocabulaire."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 4, p. 316 et 317",
+        "Sejnowski (2023), section 4, p. 317",
+        "Sejnowski (2023), sections 4 et 5, p. 317 et 318",
+        "Sejnowski (2023), section 3, p. 315 et 316, et section 4, p. 317"
+      ]
+    },
+    {
+      "id": "E2R62d",
+      "course": 9,
+      "target": "9.9.3f",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 315 et 316",
+      "stem": "Une chercheuse fait expliquer le même résultat scientifique à des spécialistes, puis à des élèves du primaire. Quelle hypothèse Sejnowski propose-t-il pour expliquer comment le modèle peut adopter un rôle adapté à chaque demande ?",
+      "options": [
+        "Le modèle pourrait assembler des extraits de textes de vulgarisation en fonction des termes techniques qu’il repère dans le résumé.",
+        "Le modèle pourrait mobiliser ses têtes d’attention pour orienter son activité vers un registre appris et y produire une explication.",
+        "Le modèle pourrait ajuster les poids de ses connexions en utilisant la description du public comme un exemple d’entraînement.",
+        "Le modèle pourrait formuler une réponse dans son registre habituel puis remplacer les mots difficiles selon une liste associée au public."
+      ],
+      "key": "B",
+      "feedback": [
+        "Une représentation apprise permet de formuler une explication inédite sans assembler des extraits tirés du corpus.",
+        "Exact. L’attention pourrait orienter la réponse vers un registre appris auprès de sources variées. La vulgarisation peut perdre des nuances.",
+        "Le changement se produit dans le dialogue. Rien ici ne suppose un nouvel entraînement qui modifierait les poids du réseau.",
+        "Le registre peut guider toute l’explication. Une substitution de termes après coup ne décrit pas ce mécanisme."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 312, 315 et 316",
+        "Sejnowski (2023), section 3, p. 315 et 316",
+        "Sejnowski (2023), section 3, p. 315 et 316, section 5, p. 319, et section 8, p. 327",
+        "Sejnowski (2023), section 3, p. 315 et 316"
+      ]
+    },
+    {
+      "id": "E2R99c",
+      "course": 9,
+      "target": "9.9.9a",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 328 et 329",
+      "stem": "Dans son analyse de l’évolution du cerveau, Sejnowski examine comment la parole a pu apparaître chez les humains. Quel scénario propose-t-il pour en rendre compte ?",
+      "options": [
+        "Des circuits corticaux apparus pour organiser la parole auraient ensuite pris en charge la coordination de mouvements plus anciens.",
+        "Des régions corticales spécialisées dans la perception des sons auraient transmis aux aires motrices un répertoire de mots déjà constitué.",
+        "Des régions corticales présentes chez les primates se seraient agrandies et spécialisées en interaction avec des systèmes moteurs plus anciens.",
+        "Des changements du conduit vocal auraient déclenché la formation de nouvelles structures corticales consacrées à la production de la parole."
+      ],
+      "key": "C",
+      "feedback": [
+        "Les boucles qui coordonnaient déjà les gestes auraient servi à enchaîner les mots. Ce choix inverse la direction du réemploi.",
+        "Les circuits moteurs participent à la production des suites de mots. L’auteur ne décrit pas le transfert d’un lexique constitué.",
+        "Exact. Des régions corticales existantes auraient pris de l’expansion et changé de fonction pour produire et reconnaître la parole.",
+        "Le conduit vocal a évolué lui aussi. Sejnowski ne le présente pas comme la cause de nouvelles structures cérébrales."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 9, p. 328 et 329",
+        "Sejnowski (2023), section 9, p. 328 et 329",
+        "Sejnowski (2023), section 9, p. 328 et 329",
+        "Sejnowski (2023), section 9, p. 328 et 329"
+      ]
+    },
+    {
+      "id": "E2R96b",
+      "course": 9,
+      "target": "9.9.8f",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 8, p. 328",
+      "stem": "Un robot doit prendre un verre qu’une personne déplace pendant le geste. Pour rendre sa prise plus fluide, une équipe s’inspire du principe de commande que Sejnowski attribue aux organismes vivants. Quelle architecture traduit cette piste ?",
+      "options": [
+        "Des capteurs répartis suivent la cible et un module central détermine les ajustements de chaque articulation selon sa nouvelle position.",
+        "Des modules répartis participent aux décisions motrices et coordonnent les ajustements des articulations pour atteindre la cible en mouvement.",
+        "Des modules répartis relaient vers les moteurs du bras les ajustements que le planificateur a déterminés pour chaque articulation.",
+        "Des modules répartis proposent des gestes complets et un arbitre sélectionne le geste qui correspond à la nouvelle position."
+      ],
+      "key": "B",
+      "feedback": [
+        "Plusieurs capteurs peuvent renseigner un seul décideur. La répartition visée concerne la commande des mouvements, au-delà de la collecte des signaux.",
+        "Exact. Plusieurs composantes se partagent la commande et coordonnent les mouvements nécessaires pour atteindre un même but.",
+        "Les relais transmettent les décisions prises au centre. Distribuer les messages ne suffit pas à répartir la commande du geste.",
+        "Les modules proposent des gestes entiers. Le choix central entre ces propositions diffère de la coordination distribuée des articulations."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 8, point 5, p. 328",
+        "Sejnowski (2023), section 8, point 5, p. 328",
+        "Sejnowski (2023), section 8, point 5, p. 328",
+        "Sejnowski (2023), section 8, point 5, p. 328"
+      ]
+    },
+    {
+      "id": "E2R69d",
+      "course": 9,
+      "target": "9.9.5b",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 5, p. 318",
+      "stem": "Deux laboratoires emploient des tâches visuelles différentes pour étudier la sélection attentionnelle. L’un la situe tôt dans le traitement et l’autre, plus tard. Quelle interprétation du débat historique Sejnowski propose-t-il ?",
+      "options": [
+        "Les tâches pourraient sonder des composantes distinctes du fonctionnement cérébral que les chercheurs désignent par un même terme.",
+        "Les tâches pourraient donner des estimations différentes du temps nécessaire pour appliquer un filtre situé à un stade précis.",
+        "Les tâches pourraient mettre en concurrence plusieurs stratégies de sélection que les participants apprennent à utiliser selon la difficulté.",
+        "Les tâches pourraient révéler deux étapes complémentaires du filtrage qui se succèdent dans le même ordre lors de chaque essai."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Deux tâches dites attentionnelles peuvent sonder des processus distincts. Le même mot ne garantit pas une mesure commune.",
+        "Le filtre unique attribue l’écart à la vitesse du traitement. Les tâches pourraient plutôt mobiliser différentes formes d’attention.",
+        "Des stratégies différentes pourraient modifier la performance. L’article remet en cause le regroupement de phénomènes distincts sous une étiquette commune.",
+        "Deux mesures différentes ne démontrent pas deux étapes obligatoires. Les expériences peuvent sonder des formes distinctes de sélection."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 5, p. 318",
+        "Sejnowski (2023), section 5, p. 318",
+        "Sejnowski (2023), section 5, p. 318",
+        "Sejnowski (2023), section 5, p. 318"
+      ]
+    },
+    {
+      "id": "E2R115g",
+      "course": 9,
+      "target": "9.24a",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D23 à D25",
+      "stem": "Une équipe entraîne un assistant avec le PPO présenté au cours. Elle décide de synchroniser régulièrement le modèle de référence avec l’acteur. Selon la fonction des composantes du PPO, quel risque découle le plus directement de cette décision ?",
+      "options": [
+        "Des changements successifs pourraient rapprocher les réponses du critère récompensé tout en laissant le modèle perdre des habiletés de départ.",
+        "Les préférences attribuées aux juges par le modèle de récompense pourraient évoluer au fil des nouvelles réponses produites par l’acteur.",
+        "Les estimations des récompenses futures pourraient rester attachées aux conduites initiales plutôt que suivre les progrès réalisés par le modèle.",
+        "Les nouvelles réponses pourraient se limiter à reproduire les exemples fournis pendant l’affinement supervisé plutôt que refléter les récompenses reçues."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. La copie fixe protège les acquis initiaux. Si elle suit l’acteur, de petits écarts successifs peuvent s’accumuler.",
+        "Changer la référence ne réentraîne pas le modèle de récompense. Celui-ci continue de refléter les préférences des juges.",
+        "Le critique estime les récompenses futures. La décision change le point de comparaison de l’acteur, sans imposer de figer le critique.",
+        "L’acteur est le modèle entraîné. Le changement de référence ne remplace pas les récompenses par des réponses à imiter."
+      ],
+      "refs": [
+        "Cours 9, D24, 01:17:29 à 01:19:06",
+        "Cours 9, D23, 01:11:47 à 01:13:49. D24, 01:17:29 à 01:19:06",
+        "Cours 9, D24, 01:17:34 et 01:18:14 à 01:19:06",
+        "Cours 9, D19, 00:59:11 à 01:00:24. D23 et D24, 01:15:37 à 01:19:06"
+      ]
+    },
+    {
+      "id": "E2R73",
+      "course": 9,
+      "target": "9.9.3h",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 312",
+      "stem": "Une personne dit à un logiciel de soutien qu’elle redoute de parler en public. Après quelques échanges, elle assure qu’il comprend sa peur. Quel comportement du logiciel permettrait de reproduire le plus directement l’effet mis en évidence par ELIZA ?",
+      "options": [
+        "Il repère la situation décrite et propose une technique de respiration adaptée aux difficultés que la personne vient de nommer.",
+        "Il transforme les propos de la personne en une question qui lui renvoie sa propre description de la situation.",
+        "Il rapproche cette situation de témoignages antérieurs et présente un récit qui illustre la même forme de peur.",
+        "Il décèle une contradiction entre deux propos et demande à la personne quelle interprétation correspond à son expérience."
+      ],
+      "key": "B",
+      "feedback": [
+        "Une recommandation adaptée peut donner une impression de compétence. ELIZA produisait déjà une impression de compréhension sans résoudre le problème.",
+        "Exact. Reprendre les paroles sous forme de question peut créer une impression de compréhension sans analyse approfondie du problème.",
+        "Une histoire semblable peut favoriser l’identification. La démonstration repose sur la reformulation des propos reçus, sans autre témoignage.",
+        "Relever une contradiction exige une comparaison. La simple reprise des paroles pouvait déjà provoquer une attribution de compréhension."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 312",
+        "Sejnowski (2023), section 3, p. 312",
+        "Sejnowski (2023), section 3, p. 312",
+        "Sejnowski (2023), section 3, p. 312"
+      ]
+    },
+    {
+      "id": "E2R129c",
+      "course": 9,
+      "target": "9.9.7m",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 7, p. 322 et 323",
+      "stem": "Une phonologue observe qu’un réseau passe du babillage à une prononciation de plus en plus juste des mots anglais. Elle compare ce progrès à la description du même phénomène dans les ouvrages de phonologie. Quelle conclusion Sejnowski tire-t-il de l’expérience de NETtalk ?",
+      "options": [
+        "Le réseau fournit une représentation compacte en apprenant à regrouper des exceptions selon les règles explicites préparées par des linguistes.",
+        "Le réseau fournit une représentation compacte en confiant les exceptions à une mémoire distincte du mécanisme qui extrait les régularités.",
+        "Le réseau fournit une représentation compacte en apprenant les régularités et les exceptions dans une seule et même architecture.",
+        "Le réseau fournit une représentation compacte en apprenant à ordonner les règles de prononciation selon la fréquence de leur emploi."
+      ],
+      "key": "C",
+      "feedback": [
+        "Les descriptions linguistiques reposaient sur des règles explicites. Le réseau apprend les correspondances entre lettres et sons à partir des exemples.",
+        "Un dispositif distinct pour les exceptions manquerait le résultat central. Le même réseau apprend les cas réguliers et irréguliers.",
+        "Exact. Une même architecture apprend les régularités de prononciation et leurs exceptions. Cette représentation est plus compacte que les listes de règles.",
+        "Les ouvrages de phonologie décrivaient des règles et des exceptions. NETtalk apprend les correspondances sans avoir à classer ces règles."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 7, p. 322 et 323",
+        "Sejnowski (2023), section 7, p. 322 et 323",
+        "Sejnowski (2023), section 7, p. 322 et 323",
+        "Sejnowski (2023), section 7, p. 322 et 323"
+      ]
+    },
+    {
+      "id": "E2R68d",
+      "course": 9,
+      "target": "9.9.5a",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 5, p. 317 et 318",
+      "stem": "Un laboratoire obtient des jugements d’intelligence qui divergent des performances mesurées en résolution de problèmes. Quelle tendance chez les personnes qui évaluent les animaux et les systèmes artificiels correspond au double biais décrit par Sejnowski ?",
+      "options": [
+        "Elles avantagent les sujets dont elles connaissent bien les habitudes et sous-estiment ceux qui emploient des stratégies inattendues.",
+        "Elles avantagent les sujets qui répondent vite et sous-estiment ceux qui prennent le temps de vérifier leur première réponse.",
+        "Elles avantagent les sujets qui réussissent les tâches familières et sous-estiment ceux qui apprennent surtout dans un contexte nouveau.",
+        "Elles avantagent les sujets avec lesquels elles peuvent converser et sous-estiment ceux avec lesquels elles ne partagent aucune langue."
+      ],
+      "key": "D",
+      "feedback": [
+        "Des habitudes familières pourraient orienter le jugement. Le biais signalé vient de la possibilité de tenir une conversation avec le sujet.",
+        "La rapidité impressionne parfois. Le piège décrit par Sejnowski consiste à confondre la capacité de parler et les autres capacités.",
+        "La familiarité avec les tâches peut faciliter la réussite. Le contraste porte ici sur la parole comme indice trompeur d’intelligence.",
+        "Exact. La parole peut faire surestimer un système peu fiable. Sans langage partagé, on peut sous-estimer les capacités d’un animal."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 5, p. 317 et 318",
+        "Sejnowski (2023), section 5, p. 317 et 318",
+        "Sejnowski (2023), section 5, p. 317 et 318",
+        "Sejnowski (2023), section 5, p. 317 et 318"
+      ]
+    },
+    {
+      "id": "E2R70e",
+      "course": 9,
+      "target": "9.9.5c",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 5, p. 318",
+      "stem": "Un laboratoire croit que ses nouveaux outils vont transformer la façon d’étudier l’intelligence. Sejnowski évoque plusieurs précédents scientifiques. Quelle distinction fait-il entre le sort du phlogistique et celui de la force en physique ?",
+      "options": [
+        "La première notion a reçu une définition plus précise, tandis que la seconde a été remplacée par une nouvelle explication.",
+        "La première notion a été délaissée au profit d’une explication des mécanismes, tandis que la seconde est devenue mesurable.",
+        "La première notion a inspiré une méthode de représentation, tandis que la seconde a ouvert un domaine de recherche autonome.",
+        "La première notion a inspiré une théorie contraire à l’intuition, tandis que la seconde est devenue un cas particulier."
+      ],
+      "key": "B",
+      "feedback": [
+        "Le rôle de l’oxygène dans la combustion a rendu le phlogistique inutile. La force demeure un concept scientifique.",
+        "Exact. On a abandonné le phlogistique et rendu la force mesurable. Une notion psychologique pourrait aussi être remplacée ou précisée.",
+        "Le phlogistique devait expliquer la combustion. La force illustre la précision acquise par un concept, pas la naissance d’une discipline.",
+        "L’exemple contre-intuitif concerne la mécanique quantique. La force devient mesurable sans être présentée comme un simple cas particulier."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 5, p. 318",
+        "Sejnowski (2023), section 5, p. 318",
+        "Sejnowski (2023), section 5, p. 318 et 319",
+        "Sejnowski (2023), section 5, p. 318"
+      ]
+    },
+    {
+      "id": "E2R116g",
+      "target": "9.59a",
+      "course": 9,
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D55 et D59",
+      "stem": "Une équipe entraîne un modèle à proposer des itinéraires. Elle utilise soit la méthode ORM, soit la méthode PRM. Un premier trajet est entièrement correct. Le deuxième est correct jusqu’au dernier virage, qui mène à la mauvaise adresse. Quelle observation permet à elle seule de conclure que l’équipe utilise la méthode PRM ?",
+      "options": [
+        "Les premières décisions du premier trajet sont renforcées au même titre que le dernier virage de ce trajet.",
+        "Le dernier virage du premier trajet est renforcé alors que celui du deuxième trajet ne reçoit aucun renforcement.",
+        "Les premières décisions du deuxième trajet sont renforcées au même titre que les premières décisions du premier trajet.",
+        "Les premières décisions du premier trajet sont renforcées alors que celles du deuxième trajet ne reçoivent aucun renforcement."
+      ],
+      "key": "C",
+      "feedback": [
+        "Le premier trajet réunit des étapes correctes (PRM) et une arrivée réussie (ORM). Les deux méthodes le renforcent.",
+        "Ici, le dernier virage détermine le succès final. Juger ce virage ou juger le résultat conduit donc au même choix.",
+        "Exact. Le renforcement du processus (PRM) récompense les étapes correctes même quand la réponse finale est erronée.",
+        "Le renforcement des sorties (ORM) exige une bonne réponse finale pour renforcer la séquence. Le deuxième trajet échoue malgré son début correct."
+      ],
+      "refs": [
+        "Cours 9, D59, 02:58:16 à 02:59:56",
+        "Cours 9, D59, 02:58:16 à 02:59:56",
+        "Cours 9, D59, 02:58:16 à 02:59:56",
+        "Cours 9, D59, 02:58:16 à 02:59:56"
+      ]
+    },
+    {
+      "id": "E2R90c",
+      "course": 9,
+      "target": "9.9.7l",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 7, p. 325 et 326",
+      "stem": "En présentant les circuits entre le cortex et les noyaux gris centraux, Sejnowski distingue implicitement des fonctions attribuées à ces derniers et une possibilité qui reste à vérifier. Quelle proposition avance-t-il à titre d’hypothèse ?",
+      "options": [
+        "Ces structures pourraient employer plusieurs têtes d’attention pour privilégier en parallèle des relations différentes entre les signaux reçus.",
+        "Ces structures pourraient donner plus de poids aux actions dont les résultats appris sont favorables à la réalisation de buts futurs.",
+        "Ces structures pourraient mettre en commun des signaux issus de régions corticales différentes afin de guider le choix de la prochaine action.",
+        "Ces structures pourraient faciliter la production de suites motrices répétées qui sollicitent moins le contrôle conscient à force de pratique."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Les têtes du transformeur pondèrent simultanément différentes relations entre mots. Leur équivalent dans les noyaux gris centraux reste hypothétique.",
+        "Dans l’apprentissage par renforcement, Sejnowski attribue déjà à ces noyaux le rôle d’acteur guidé par les récompenses attendues.",
+        "Sejnowski décrit la convergence des signaux de plusieurs régions corticales comme un avantage connu. Elle élargit le contexte de décision.",
+        "L’automatisation des gestes pratiqués est une fonction déjà attribuée aux noyaux gris centraux. Elle libère des ressources corticales."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 7, p. 325 et 326. Cours 9, D8, 00:31:06 à 00:31:43 et D9, 00:39:15 à 00:39:31",
+        "Sejnowski (2023), section 7, p. 326",
+        "Sejnowski (2023), section 7, p. 326",
+        "Sejnowski (2023), section 7, p. 326"
+      ]
+    },
+    {
+      "id": "E2R72e",
+      "course": 9,
+      "target": "9.9.5e",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 5, p. 319",
+      "stem": "Un chercheur applique à un réseau très riche en paramètres une prévision issue de travaux sur des modèles plus simples. Le réseau réussit avec moins de données que prévu sur des cas nouveaux. Quelle réserve Sejnowski avance-t-il pour expliquer ce résultat ?",
+      "options": [
+        "Les prévisions pourraient décrire la taille du corpus sans tenir compte de la diversité des exemples réellement rencontrés.",
+        "Les hypothèses employées pour prévoir le volume nécessaire pourraient perdre leur validité dans les espaces de très grande dimension.",
+        "Les modèles comparés pourraient différer par la fréquence des exemples les plus instructifs dans leur corpus respectif.",
+        "Les propriétés superficielles des nouveaux cas pourraient masquer le fait que le réseau reproduit des exemples déjà rencontrés."
+      ],
+      "key": "B",
+      "feedback": [
+        "La diversité des exemples influence l’apprentissage. Le passage vise plutôt les hypothèses sur lesquelles reposent les prévisions théoriques.",
+        "Exact. Des hypothèses valables en faible dimension peuvent surestimer le nombre d’exemples requis quand les paramètres deviennent très nombreux.",
+        "La fréquence relève du corpus. Le problème concerne plutôt la validité des hypothèses en grande dimension.",
+        "Une simple répétition ne démontrerait pas la généralisation. L’observation à expliquer concerne la réussite sur de véritables cas nouveaux."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 315, et section 5, p. 319",
+        "Sejnowski (2023), section 5, p. 319, et section 7, p. 325",
+        "Sejnowski (2023), section 5, p. 319",
+        "Sejnowski (2023), section 3, p. 312, et section 5, p. 319"
+      ]
+    },
+    {
+      "id": "E2R66d",
+      "course": 9,
+      "target": "9.9.4c",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 4, p. 316 et 317",
+      "stem": "Une chercheuse étudie un tuteur conversationnel qui aide des élèves à corriger une erreur. Quel aspect de son intervention illustre le plus directement la piste proposée par Sejnowski pour étudier l’efficacité du tutorat ?",
+      "options": [
+        "Le tuteur tient compte de la démarche suivie par chaque élève pour choisir la prochaine explication à lui proposer.",
+        "Le tuteur demande à chaque élève de refaire le problème depuis le début en suivant une démonstration détaillée.",
+        "Le tuteur attribue à chaque élève un exercice plus facile et attend une réussite avant de proposer un problème plus difficile.",
+        "Le tuteur adopte le vocabulaire courant des élèves de ce niveau et choisit des exemples qui correspondent à leur âge."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Le miroir consiste à ajuster l’aide au raisonnement de l’élève. Le bénéfice avec un modèle reste à vérifier.",
+        "Reproduire une démonstration peut aider à apprendre. Cela ne montre pas si le tuteur tient compte du raisonnement de l’élève.",
+        "Réagir au succès permet de régler la difficulté. Le miroir décrit par Sejnowski concerne plus précisément la pensée de l’élève.",
+        "Le registre choisi peut convenir à un groupe. Le miroir concerne la façon de penser de la personne qui reçoit l’aide."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 4, p. 316 et 317",
+        "Sejnowski (2023), section 4, p. 316 et 317",
+        "Sejnowski (2023), section 4, p. 316 et 317",
+        "Sejnowski (2023), section 4, p. 316 et 317"
+      ]
+    },
+    {
+      "id": "E2R74b",
+      "course": 9,
+      "target": "9.9.3i",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 314",
+      "stem": "Une équipe étudie les justifications que GPT-3 donne quand une consigne lui demande de signaler les questions sans réponse claire. Quel exemple transpose le mieux son explication au sujet de la taille d’une fourmi ?",
+      "options": [
+        "Un enfant veut connaître la masse d’un souvenir et propose de le déposer sur le plateau d’une balance.",
+        "Une voyageuse veut connaître la durée exacte d’un trajet en train dans un pays desservi par plusieurs lignes.",
+        "Un journaliste veut connaître la date de la dernière réunion officielle d’un comité qui ne s’est jamais réuni.",
+        "Un résident veut connaître les conséquences sur son trajet de la construction éventuelle d’un pont dans son quartier."
+      ],
+      "key": "B",
+      "feedback": [
+        "Peser un souvenir suppose un objet physique. Le modèle conteste une prémisse semblable pour les anges sur une épingle.",
+        "Exact. La durée varie selon le trajet, comme la taille selon la fourmi. Préciser le cas visé lève cette indétermination.",
+        "Le comité ne s’est jamais réuni. La question tient pour acquis un événement qui n’a pas eu lieu.",
+        "L’ouverture du pont est une hypothèse explicite. On peut en explorer les conséquences sans prétendre que le pont existe déjà."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 314",
+        "Sejnowski (2023), section 3, p. 314",
+        "Sejnowski (2023), section 3, p. 313 et 314",
+        "Sejnowski (2023), section 3, p. 314 et 315"
+      ]
+    },
+    {
+      "id": "E2R82c",
+      "course": 9,
+      "target": "9.9.7e",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 7, p. 324",
+      "stem": "Deux installations utilisent le même réseau déjà entraîné. Celle dont les processeurs sont plus lents parvient pourtant à fournir des réponses aussi rapidement. Quelle explication reprend le principe que Sejnowski évoque à propos du cerveau ?",
+      "options": [
+        "Une sélection préalable des connaissances utiles réduit le nombre de paramètres à conserver une fois la tâche reconnue.",
+        "Une réduction de la précision des représentations accélère les opérations sur chaque connexion au moment de produire la réponse.",
+        "Une répartition des opérations entre plusieurs unités permet de traiter en parallèle différentes parties du travail à accomplir.",
+        "Une mémorisation des réponses les plus fréquentes diminue le nombre de décisions à prendre lorsque des questions semblables reviennent."
+      ],
+      "key": "C",
+      "feedback": [
+        "Diminuer le nombre de paramètres réduirait le travail. Le parallélisme permet plutôt de répartir les opérations entre les unités disponibles.",
+        "Réduire la précision changerait la manière de représenter les valeurs. L’exemple porte sur le nombre d’unités pouvant travailler ensemble.",
+        "Exact. Le traitement en parallèle permet à de nombreuses unités lentes de contribuer simultanément à une réponse en temps réel.",
+        "Réutiliser une réponse éviterait certaines opérations. L’analogie porte sur la manière de les exécuter simultanément, même pour une nouvelle demande."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 7, p. 324 à 326",
+        "Sejnowski (2023), section 7, p. 324",
+        "Sejnowski (2023), section 7, p. 324",
+        "Sejnowski (2023), section 7, p. 324"
+      ]
+    },
+    {
+      "id": "E2R76c",
+      "course": 9,
+      "target": "9.9.7b",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 7, p. 322 et 323",
+      "stem": "Une équipe reproduit le principe de NETtalk présenté par Sejnowski. Elle fait avancer une fenêtre de lecture dans un texte anglais. À chaque position, quelle tâche donne-t-elle au réseau pendant l’entraînement ?",
+      "options": [
+        "Prédire le son de la prochaine lettre à partir des lettres déjà lues et des sons produits aux étapes précédentes.",
+        "Prédire le son associé au groupe de lettres le plus fréquent de la fenêtre en comparant les groupes voisins.",
+        "Prédire le son correspondant au début du mot en utilisant la partie du mot qui entre dans la fenêtre.",
+        "Prédire le son de la lettre au centre de la fenêtre en utilisant les lettres situées de part et d’autre."
+      ],
+      "key": "D",
+      "feedback": [
+        "La fenêtre avance, mais les sons déjà produits ne sont pas réinjectés. Les lettres voisines renseignent sur le son central.",
+        "Les lettres voisines servent de contexte. Le but est de prononcer la lettre centrale, pas le groupe le plus fréquent.",
+        "La cible se déplace avec la fenêtre. Elle ne reste pas attachée au début du mot.",
+        "Exact. Les lettres voisines guident la prononciation de la lettre centrale. La rétropropagation ajuste les poids selon l’erreur."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 7, p. 323, figure 3",
+        "Sejnowski (2023), section 7, p. 323, figure 3",
+        "Sejnowski (2023), section 7, p. 323, figure 3",
+        "Sejnowski (2023), section 7, p. 323, figure 3"
+      ]
+    },
+    {
+      "id": "E2R98b",
+      "course": 9,
+      "target": "9.9.8h",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 8, p. 328",
+      "stem": "Quatre équipes prévoient la même durée totale de formation pour un assistant. Chacune invoque l’analogie de Sejnowski avec le développement humain. Quelle utilisation de cette période correspond le mieux à la piste proposée pour favoriser l’autonomie et l’alignement ?",
+      "options": [
+        "Consacrer une longue période aux tâches spécialisées avant de réunir les compétences acquises dans une brève phase de vie sociale.",
+        "Maintenir une forte plasticité durant plusieurs phases où les échanges contribuent à l’acquisition du langage et des pratiques sociales.",
+        "Consolider les capacités de planification avant les habiletés perceptives pour guider plus longtemps les apprentissages sociaux du système.",
+        "Stabiliser les représentations du langage dès les premiers échanges afin de disposer de repères constants pendant les apprentissages sociaux."
+      ],
+      "key": "B",
+      "feedback": [
+        "Une formation intensive peut convenir à une tâche ciblée. L’analogie porte sur les apprentissages successifs qui préparent à la vie sociale.",
+        "Exact. Une plasticité prolongée pourrait soutenir l’acquisition du langage et l’adaptation à la vie sociale au fil du développement.",
+        "Chez l’humain, les aires sensorielles primaires mûrissent avant le cortex préfrontal. Ce choix inverse l’ordre dont s’inspire l’analogie.",
+        "L’analogie met en valeur la souplesse du cerveau pendant l’acquisition du langage. Une stabilisation précoce réduirait cette souplesse."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 8, point 7, p. 328",
+        "Sejnowski (2023), section 8, point 7, p. 328",
+        "Sejnowski (2023), section 8, point 7, p. 328",
+        "Sejnowski (2023), section 8, point 7, p. 328"
+      ]
+    },
+    {
+      "id": "E2R102b",
+      "course": 9,
+      "target": "9.9.9d",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 330",
+      "stem": "Un bébé lâche des objets de formes différentes et observe leurs trajectoires. Une équipe rapproche cette activité des réseaux qui apprennent certaines régularités physiques à partir de vidéos. Quelle hypothèse de Sejnowski ce parallèle aide-t-il à formuler ?",
+      "options": [
+        "Les actions du bébé constitueraient des récompenses qui renforcent la production des gestes associés aux trajectoires les plus fréquentes.",
+        "Les relations entre événements pourraient être apprises en conservant une copie de chaque trajectoire pour retrouver les épisodes les plus semblables.",
+        "Une suite de prédictions locales confrontées aux résultats observés pourrait permettre de construire des modèles internes de plus en plus riches.",
+        "La description verbale des événements fournirait les catégories de départ nécessaires pour reconnaître les relations physiques dans les images."
+      ],
+      "key": "C",
+      "feedback": [
+        "Ce qui arrive après le geste permet de vérifier une prédiction. Une récompense distincte du résultat observé n’est pas nécessaire.",
+        "Retrouver un épisode semblable ne suffit pas à expliquer comment le bébé pourrait dégager des relations applicables à des situations nouvelles.",
+        "Exact. Les prédictions vérifiées par observation pourraient enrichir les modèles internes du bébé. Les résultats sur vidéo rendent cette hypothèse plausible.",
+        "Observer le mouvement peut suffire à dégager certaines régularités physiques. L’hypothèse ne requiert pas de description verbale préalable."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 9, p. 330",
+        "Sejnowski (2023), section 9, p. 330",
+        "Sejnowski (2023), section 9, p. 330",
+        "Sejnowski (2023), section 9, p. 329 et 330"
+      ]
+    },
+    {
+      "id": "E2R114e",
+      "course": 9,
+      "target": "9.54a",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D19 à D21, D28 et D53 à D54",
+      "stem": "Un modèle entraîné sur des consignes variées produit spontanément une solution partielle avant de répondre. L’équipe veut expliquer comment il peut tirer profit de cette étape pendant l’inférence. Quel mécanisme décrit le cours ?",
+      "options": [
+        "Le modèle réintègre la solution partielle au contexte pour prédire les éléments suivants à partir de cette séquence enrichie.",
+        "Le modèle utilise la solution partielle comme sortie souhaitée pour ajuster ses poids avant de traiter la partie restante du problème.",
+        "Le modèle attribue une récompense à la solution partielle pour augmenter la probabilité de reproduire cette étape durant la réponse.",
+        "Le modèle compare la solution partielle à la sortie de sa copie de référence pour limiter les écarts avant la réponse finale."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Le modèle réutilise sa solution partielle pour prédire la suite. Cet ajout au contexte peut aider sans modifier les poids.",
+        "L’affinement supervisé ajuste le modèle à des sorties souhaitées. Une étape produite pendant la réponse ne constitue pas un nouvel entraînement.",
+        "Le renforcement peut favoriser la décomposition pendant l’entraînement. Ici, l’étape sert à prédire la suite de la réponse.",
+        "La copie fixe de PPO limite les écarts pendant l’entraînement. À l’inférence, la solution partielle enrichit le contexte."
+      ],
+      "refs": [
+        "Cours 9, D7, 00:28:58. D28, définition à 01:28:54. D54, 02:44:14 à 02:45:16",
+        "Cours 9, D19, 00:59:11 à 01:00:24. D54, 02:44:29 à 02:45:16",
+        "Cours 9, D54, 02:44:14 à 02:45:16. D55, 02:46:11 à 02:46:21 et D59, 02:59:14 à 02:59:22",
+        "Cours 9, D24, 01:18:14 à 01:18:35. D54, 02:44:29 à 02:45:16"
+      ]
+    },
+    {
+      "id": "E2R84c",
+      "course": 9,
+      "target": "9.9.7g",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 7, p. 324 et 325",
+      "stem": "Une équipe prépare une exposition sur la progression des architectures de réseaux. Elle veut illustrer la contribution des réseaux récurrents en reprenant l’exemple cité par Sejnowski. Quelle démonstration devrait-elle présenter ?",
+      "options": [
+        "Un programme apprend à prononcer des mots anglais en traitant des groupes successifs de caractères qui composent le texte écrit.",
+        "Un programme apprend à reconnaître des objets dans des photos en combinant des caractéristiques visuelles extraites à plusieurs niveaux.",
+        "Un programme apprend à passer d’une langue à une autre en traitant les mots successifs qui composent le message à traduire.",
+        "Un programme apprend à mettre en relation des mots éloignés en pondérant directement leurs liens au sein de la phrase complète."
+      ],
+      "key": "C",
+      "feedback": [
+        "NETtalk fonctionne par propagation avant. Parcourir un texte dans l’ordre ne signifie pas que l’information recircule dans le réseau.",
+        "AlexNet reconnaît les objets par convolution. Ses couches traitent les caractéristiques des images par propagation avant.",
+        "Exact. Un réseau récurrent fait recirculer l’information au fil de la séquence. La traduction illustre cette contribution.",
+        "Le transformeur pondère les liens par autoattention. Sa propagation interne reste dirigée vers l’avant malgré la boucle externe de génération."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 7, p. 322 et 323, figure 3",
+        "Sejnowski (2023), section 7, p. 324, et section 9, p. 330",
+        "Sejnowski (2023), section 7, p. 324 et 325. Cours 9, D13, 00:52:42 à 00:52:58",
+        "Sejnowski (2023), section 7, p. 325 et 326, figure 5"
+      ]
+    },
+    {
+      "id": "E2R118c",
+      "course": 9,
+      "target": "9.23a",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D19, D22 à D25 et D31",
+      "stem": "Des juges comparent plusieurs réponses à une même demande. Dans la méthode de renforcement avec modèle de récompense décrite au cours, à quoi servent leurs appréciations ?",
+      "options": [
+        "À guider la modification des poids pour rapprocher les formulations produites des phrases préférées utilisées comme sorties cibles.",
+        "À guider le choix des exemples intégrés au contexte des demandes suivantes pour favoriser le style des réponses les mieux jugées.",
+        "À guider la sélection des textes du corpus pour rendre plus probables les associations fréquentes dans les documents retenus.",
+        "À guider la modification des poids selon les préférences apprises pour favoriser certaines conduites dans des situations semblables."
+      ],
+      "key": "D",
+      "feedback": [
+        "Les appréciations indiquent quels types de réponses privilégier. Reproduire la formulation préférée comme sortie attendue relèverait de l’affinement supervisé.",
+        "Des exemples dans la demande peuvent orienter une réponse. Le renforcement vise une modification durable des poids du modèle.",
+        "Les associations fréquentes du corpus s’apprennent au préentraînement. Ici, les juges indiquent quels types de réponses conviennent à la situation.",
+        "Exact. Les jugements alimentent le modèle de récompense. Ajuster les poids en conséquence rend les comportements valorisés plus probables."
+      ],
+      "refs": [
+        "Cours 9, D19, 00:59:42 à 01:00:24. D23, 01:11:47 à 01:12:38 et 01:15:37 à 01:16:14",
+        "Cours 9, D23, 01:14:04 à 01:14:48 et 01:15:37. D31 et D45, 01:31:23 à 01:31:37 et 02:29:59 à 02:31:20",
+        "Cours 9, D23, 01:12:03 à 01:12:38 et 01:15:37. D27, 01:24:22 à 01:25:28",
+        "Cours 9, D23, 01:11:47 à 01:12:38 et 01:15:37 à 01:16:40. D25, 01:19:38 à 01:20:39"
+      ]
+    },
+    {
+      "id": "E2R113d",
+      "course": 9,
+      "target": "9.25a",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D22 à D25",
+      "stem": "Une équipe veut que son assistant réponde avec tact. Elle utilise la cote de courtoisie accordée par des juges en anglais seulement pour guider le renforcement. Elle compare les réponses en anglais et en français avant et après cet entraînement. Quelle observation appuierait à la fois un effet de la loi de Goodhart et un transfert entre langues ?",
+      "options": [
+        "La courtoisie est moins bien notée en anglais. Les réponses sont pourtant devenues plus précises en anglais comme en français.",
+        "La courtoisie est mieux notée en anglais. Les réponses sont devenues plus précises et plus nuancées dans les deux langues.",
+        "La courtoisie est mieux notée en anglais. Les réponses approuvent plus souvent des affirmations fausses dans les deux langues.",
+        "La courtoisie est mieux notée en anglais. Les réponses valident davantage les erreurs en anglais et les corrigent mieux en français."
+      ],
+      "key": "C",
+      "feedback": [
+        "La précision progresse dans les deux langues. Rien ne montre une hausse de la note au détriment de la qualité.",
+        "Les deux langues bénéficient ici du changement. La hausse de la cote accompagne des réponses plus précises, sans perte apparente de qualité.",
+        "Exact. Une cote devenue cible peut récompenser la complaisance aux dépens de la justesse. Cette habitude semble se transférer au français.",
+        "La note peut masquer la complaisance en anglais. Le progrès observé en français va toutefois dans le sens opposé."
+      ],
+      "refs": [
+        "Cours 9, D23, 01:11:47 à 01:12:38. D25, 01:19:38 à 01:20:39 et 01:22:07 à 01:22:45",
+        "Cours 9, D23, 01:11:47 à 01:12:38. D25, 01:19:38 à 01:20:39 et 01:22:07 à 01:22:45",
+        "Cours 9, D23, 01:11:47 à 01:12:38. D25, 01:19:38 à 01:20:39 et 01:22:07 à 01:22:45",
+        "Cours 9, D23, 01:11:47 à 01:12:38. D25, 01:19:38 à 01:20:39 et 01:22:07 à 01:22:45"
+      ]
+    },
+    {
+      "id": "E2R109d",
+      "course": 9,
+      "target": "9.9.10a",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 10, p. 331 et 332",
+      "stem": "Une équipe prépare une application à partir d’un modèle de langage préentraîné. Selon Sejnowski, quelle étape pourrait-elle accélérer par rapport à un projet classique d’apprentissage automatique ?",
+      "options": [
+        "La rédaction des consignes, en réduisant le nombre de personnes nécessaires pour choisir les objectifs de la nouvelle application.",
+        "La vérification des sorties, en réduisant les évaluations humaines grâce aux réponses de référence proposées par le modèle.",
+        "La mise au point du système, en réduisant le travail de constitution de données sur mesure et de recherche de réglages.",
+        "La correction des erreurs, en réduisant les reprises grâce aux souvenirs que le système conserverait des conversations précédentes."
+      ],
+      "key": "C",
+      "feedback": [
+        "La rédaction des consignes exige une collaboration avec le modèle. Un cycle plus court ne signifie pas une équipe réduite.",
+        "Les réponses du modèle peuvent contenir des erreurs. Les employer comme référence risquerait de reproduire ces erreurs.",
+        "Exact. L’affinement raccourcit le développement. On peut en déduire une économie de préparation, sans éliminer le besoin de données adaptées.",
+        "L’auteur maintient la collaboration humaine pour corriger les erreurs. Il ne fonde pas le gain de temps sur les souvenirs conversationnels."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 10, p. 331",
+        "Sejnowski (2023), section 8, p. 326, et section 10, p. 331",
+        "Sejnowski (2023), section 10, p. 331",
+        "Sejnowski (2023), section 8, p. 327, et section 10, p. 331"
+      ]
+    },
+    {
+      "id": "E2R77b",
+      "course": 9,
+      "target": "9.9.5f",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 5, p. 317 et 318",
+      "stem": "Un programme invente une fin de récit qui respecte les intentions implicites des personnages. Une chercheuse et son collègue s’entendent sur la qualité du résultat. Quelle suite à leur enquête se rapproche le plus du programme de recherche de Sejnowski ?",
+      "options": [
+        "Évaluer dans quelle mesure des lecteurs indépendants attribuent cette histoire à une personne en ignorant la provenance du texte.",
+        "Examiner séparément les capacités mises en jeu pour cerner celles que le programme semble partager avec les humains.",
+        "Comparer la cohérence logique du récit à celle d’une version écrite par un raisonneur idéal pour établir le niveau du programme.",
+        "Mesurer la quantité de textes que le programme peut consulter pour situer sa performance par rapport aux capacités de lecture humaines."
+      ],
+      "key": "B",
+      "feedback": [
+        "L’imitation peut convaincre un lecteur. Elle laisse ouverte la nature des capacités qui ont produit le comportement observé.",
+        "Exact. Créer et interpréter les intentions sont deux capacités distinctes. Le modèle pourrait partager certaines capacités humaines sans toutes les posséder.",
+        "Prendre un humain idéal comme étalon peut changer le jugement. La cohérence logique seule ne caractérise pas toute l’intelligence.",
+        "Extraire de l’information d’un vaste corpus est remarquable. Le volume consulté ne mesure pas la compréhension des intentions."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 311, section 4, p. 317, et section 5, p. 317 et 318",
+        "Sejnowski (2023), section 5, p. 317 et 318",
+        "Sejnowski (2023), section 5, p. 317 et 318",
+        "Sejnowski (2023), section 3, p. 311, et section 5, p. 317 et 318"
+      ]
+    },
+    {
+      "id": "E2R117e",
+      "course": 9,
+      "target": "9.16a",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D12 à D17, D19 à D21, D23, D28 et D51",
+      "stem": "Selon la loi d’échelle du préentraînement présentée au cours, quelles dimensions fait-on croître ensemble pour améliorer les capacités du système ?",
+      "options": [
+        "Le nombre de blocs du transformeur et la quantité de consignes associées à des réponses souhaitées pour une tâche précise.",
+        "Le volume des textes servant à apprendre les régularités du langage et le temps consacré à traiter chaque demande.",
+        "Le nombre de têtes d’attention et la quantité de jugements humains recueillis pour évaluer les réponses du modèle.",
+        "Le nombre d’experts que comporte le modèle et la taille du corpus où il apprend les relations entre les mots."
+      ],
+      "key": "D",
+      "feedback": [
+        "Ajouter des blocs agrandit le modèle. Les exemples de consignes et de réponses souhaitées servent ici à son affinement.",
+        "Un corpus plus vaste enrichit le préentraînement. Le travail pour répondre à une demande précise relève de l’inférence.",
+        "Les têtes contribuent à la taille du modèle. Les jugements sur ses réponses guident plutôt l’affinement par renforcement.",
+        "Exact. Dans un mélange d’experts, leur nombre contribue à la taille du modèle. Le corpus grandit aussi. Les gains peuvent plafonner."
+      ],
+      "refs": [
+        "Cours 9, D16, 00:54:21 à 00:54:43. D19 à D21, 00:59:11 à 01:00:00 et 01:06:34",
+        "Cours 9, D16, 00:54:21 à 00:54:43. D28, définition à 01:28:54 et D51, 02:37:22",
+        "Cours 9, D16, 00:54:21 à 00:54:43. D23, 01:11:47 à 01:12:38 et 01:15:37 à 01:16:14",
+        "Cours 9, D16, 00:54:21 à 00:55:34. D27, 01:24:22 à 01:25:28"
+      ]
+    },
+    {
+      "id": "E2R104c",
+      "course": 9,
+      "target": "9.9.9f",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 330 et 331",
+      "stem": "Une équipe applique aux modèles de langage des méthodes utilisées en neurosciences. Quelle analyse Sejnowski propose-t-il pour chercher les principes qui sous-tendent l’intelligence ?",
+      "options": [
+        "Comparer les variations du nombre d’unités actives pendant la production de mots fréquents et de mots plus rares.",
+        "Suivre les trajectoires des configurations d’activité des unités cachées dans leur espace de représentation pendant un échange.",
+        "Mesurer les délais entre les changements d’activité dans chaque couche du réseau et les comparer aux délais du cortex visuel.",
+        "Suivre les fluctuations de l’activité moyenne des unités qui répondent à un même mot dans une tâche de décision contrôlée."
+      ],
+      "key": "B",
+      "feedback": [
+        "Un même nombre d’unités actives peut correspondre à des configurations différentes. La piste concerne les changements de ces configurations.",
+        "Exact. Suivre les états internes du réseau au fil du temps pourrait révéler des régularités invisibles dans les seules réponses.",
+        "Comparer les délais ne restitue pas les trajectoires des états internes dans leur espace de représentation.",
+        "Une moyenne peut masquer les différences entre unités. Le projet porte sur les configurations de leur activité collective."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 9, p. 330 et 331",
+        "Sejnowski (2023), section 9, p. 330 et 331",
+        "Sejnowski (2023), section 9, p. 330 et 331",
+        "Sejnowski (2023), section 9, p. 330 et 331"
+      ]
+    },
+    {
+      "id": "E2R124f",
+      "course": 9,
+      "target": "9.17a",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D11, D17, D21 à D25 et D51",
+      "stem": "Une équipe compare deux versions d’un assistant à temps d’inférence égal. La seconde a bénéficié d’un affinement plus abondant et de meilleure qualité. Quel bilan illustre les deux aspects du comportement visés par la loi d’échelle du postentraînement présentée au cours ?",
+      "options": [
+        "Le modèle relie mieux les informations dispersées dans un récit et utilise moins de mémoire pour produire ses explications.",
+        "Le modèle évite davantage les propos sexistes et répond à un plus grand nombre de demandes simultanées sur le même appareil.",
+        "Le modèle interprète mieux les consignes inhabituelles et repère plus souvent les contradictions dans les documents soumis.",
+        "Le modèle résout mieux les problèmes qui lui sont confiés et donne des conseils plus équitables aux personnes concernées."
+      ],
+      "key": "D",
+      "feedback": [
+        "Relier des indices témoigne des capacités du modèle. Économiser la mémoire concerne les ressources informatiques et ne renseigne pas sur l’éthique.",
+        "Éviter les propos sexistes illustre un progrès éthique. Traiter davantage de demandes ne démontre pas que le modèle les résout mieux.",
+        "Les deux gains illustrent les capacités intellectuelles. Ils ne montrent pas si les réponses respectent mieux les normes éthiques.",
+        "Exact. Un affinement plus abondant et de meilleure qualité peut améliorer la résolution des problèmes et la conduite éthique du modèle."
+      ],
+      "refs": [
+        "Cours 9, D11 et D17, 00:47:07 à 00:48:45 et 00:57:40 à 00:57:57. D23, 01:13:11 à 01:13:49",
+        "Cours 9, D11, 00:47:52 à 00:48:17. D17, 00:57:40 à 00:57:57. D23, 01:13:11 à 01:13:49. D58, 02:53:39 à 02:54:35",
+        "Cours 9, D17 et D21, 00:57:40 à 00:57:57 et 01:06:34 à 01:07:26. D22, 01:09:11 à 01:11:07",
+        "Cours 9, D17, 00:57:40 à 00:57:57. D23, 01:13:11 à 01:13:49. D58, 02:53:39 à 02:54:35"
+      ]
+    },
+    {
+      "id": "E2R119c",
+      "course": 9,
+      "target": "9.21a",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D19 à D21 et D45",
+      "stem": "Une équipe a limité l’affinement d’un modèle à trois tâches sur des documents, soit le résumé, la traduction et le classement. Elle lui soumet maintenant des textes inédits. Quel succès illustre le mieux la généralisation décrite au cours à propos des modèles FLAN ?",
+      "options": [
+        "Il condense un article de climatologie en quelques lignes à la demande d’une personne qui lui soumettait des textes politiques.",
+        "Il rend un reportage en français à partir d’une consigne de traduction formulée autrement que pendant son affinement.",
+        "Il suit la consigne de remplacer les noms de personnages par des pseudonymes distincts et constants tout au long du récit.",
+        "Il suit la consigne de rétablir la chronologie des événements en reprenant les étapes de l’exemple fourni avec la demande."
+      ],
+      "key": "C",
+      "feedback": [
+        "Le domaine change, mais la consigne est connue. Le transfert recherché porte sur la capacité à suivre une instruction nouvelle.",
+        "La formulation change, mais le modèle a déjà appris à traduire. Une tâche nouvelle éprouverait davantage sa capacité à généraliser.",
+        "Exact. L’affinement sur des consignes variées peut préparer le modèle à suivre une consigne inédite sans démonstration ni entraînement spécifique.",
+        "La démonstration fournit une démarche pour la tâche nouvelle. On ignore si le modèle réussirait avec la consigne seule."
+      ],
+      "refs": [
+        "Cours 9, D20 et D21, 01:04:22 à 01:04:42 et 01:06:12 à 01:07:33",
+        "Cours 9, D20 et D21, 01:04:22 à 01:04:42 et 01:06:34 à 01:07:54",
+        "Cours 9, D21, 01:06:12 à 01:08:41",
+        "Cours 9, D21, 01:06:12 à 01:07:26. D45, 02:29:35 à 02:31:40"
+      ]
+    },
+    {
+      "id": "E2R123f",
+      "course": 9,
+      "target": "9.23b",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D18 à D24 et D45",
+      "stem": "Un assistant donne parfois des conseils discriminatoires. Une équipe prépare des principes de conduite et demande à une seconde IA d’examiner les conseils. Dans quelle procédure cette équipe emploie-t-elle la méthode appelée RLAIF dans le cours ?",
+      "options": [
+        "La seconde IA juge les conseils selon les principes et propose des corrections que le modèle apprend à reproduire.",
+        "La seconde IA juge les conseils selon les principes et sélectionne des exemples qui accompagneront les nouvelles demandes.",
+        "La seconde IA juge les conseils selon les principes et ses notes orientent les ajustements des poids du modèle.",
+        "La seconde IA juge les conseils selon les principes et des spécialistes attribuent les notes servant à ajuster les poids."
+      ],
+      "key": "C",
+      "feedback": [
+        "Imiter une correction revient à apprendre une sortie souhaitée. La présence d’un correcteur automatique ne suffit pas à identifier le renforcement.",
+        "Ajouter des exemples oriente la réponse dans le contexte présent. Le renforcement modifie les poids en fonction des appréciations.",
+        "Exact. En RLAIF, le renforcement ajuste les poids selon les évaluations d’une IA guidée par des principes de conduite.",
+        "Le premier examen est automatisé. Le renforcement repose sur les notes des spécialistes, donc sur la rétroaction humaine."
+      ],
+      "refs": [
+        "Cours 9, D19, 00:59:42 à 01:00:24. D23, 01:15:37 à 01:16:14",
+        "Cours 9, D23, 01:14:04 à 01:14:48 et 01:15:37. D45, 02:29:59 à 02:31:20",
+        "Cours 9, D18 et D22, 00:58:42 à 00:59:01 et 01:09:01. D23, 01:13:11 à 01:14:20 et 01:15:37 à 01:16:40",
+        "Cours 9, D22 et D23, 01:09:01, 01:11:47 à 01:13:03 et 01:15:37 à 01:16:40"
+      ]
+    },
+    {
+      "id": "E2R71d",
+      "course": 9,
+      "target": "9.9.5d",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 5, p. 319",
+      "stem": "À la fin de son analyse des concepts psychologiques, Sejnowski évoque les travaux de Fourier. Quelle perspective cette analogie ouvre-t-elle pour la recherche sur les réseaux de neurones ?",
+      "options": [
+        "À partir de mesures du comportement, reconstruire les paramètres de tout réseau dont on ignore encore les propriétés internes.",
+        "Décomposer les réponses verbales en signaux périodiques pour déterminer quelles informations le réseau a conservées après son entraînement.",
+        "Ramener les représentations internes à des dimensions familières pour que leur organisation soit accessible à notre intuition spatiale.",
+        "Développer de nouveaux outils théoriques en étudiant les propriétés de fonctions dont la dynamique reste difficile à expliquer."
+      ],
+      "key": "D",
+      "feedback": [
+        "Après entraînement, la fonction est spécifiée. L’enjeu reste d’expliquer son comportement complexe, même si ses paramètres sont connus.",
+        "L’auteur reprend la portée historique de la démarche de Fourier. Il ne propose pas sa méthode comme analyse des réponses verbales.",
+        "Notre intuition saisit mal les espaces de grande dimension. Fourier inspire de nouveaux outils, sans prescrire une réduction des dimensions.",
+        "Exact. Comme les séries de Fourier, les réseaux forment une classe de fonctions dont l’étude pourrait ouvrir un domaine mathématique."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 5, p. 318 et 319",
+        "Sejnowski (2023), section 5, p. 318 et 319",
+        "Sejnowski (2023), section 5, p. 318 et 319",
+        "Sejnowski (2023), section 5, p. 318 et 319"
+      ]
+    },
+    {
+      "id": "E2R137",
+      "target": "9.9.3j",
+      "course": 9,
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 313 à 315",
+      "stem": "Hofstadter adresse à GPT-3 une série de questions absurdes. Sejnowski imagine une personne qui produirait les mêmes réponses sur un ton sérieux. Quelle interprétation du comportement de cette personne propose-t-il pour éclairer l’échange ?",
+      "options": [
+        "Elle pourrait reconnaître le décalage et reprendre les affirmations de son interlocuteur pour lui donner l’occasion de corriger sa question.",
+        "Elle pourrait reconnaître le décalage et chercher la situation réelle que son interlocuteur aurait désignée par erreur sous un autre nom.",
+        "Elle pourrait reconnaître le décalage et chercher à exprimer de manière imagée une explication que son interlocuteur connaît déjà.",
+        "Elle pourrait reconnaître le décalage et choisir de poursuivre le jeu de son interlocuteur sans laisser paraître son amusement."
+      ],
+      "key": "D",
+      "feedback": [
+        "Inviter à corriger la question viserait à dissiper le malentendu. La personne imaginée par Sejnowski pourrait entretenir volontairement le jeu.",
+        "L’hypothèse ne demande pas de reconstruire une situation réelle. La personne pourrait accepter le cadre fantaisiste de l’échange.",
+        "Une image peut expliquer une idée sérieuse. Ici, l’auteur évoque plutôt une personne qui continue le jeu amorcé par son interlocuteur.",
+        "Exact. Une personne pourrait répondre en plaisantant sans montrer son amusement. Cette analogie ne prouve pas une intention humoristique chez GPT-3."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 313 à 315",
+        "Sejnowski (2023), section 3, p. 313 à 315",
+        "Sejnowski (2023), section 3, p. 313 à 315",
+        "Sejnowski (2023), section 3, p. 313 à 315"
+      ]
+    },
+    {
+      "id": "E2R95e",
+      "course": 9,
+      "target": "9.9.8e",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 8, p. 327 et 328",
+      "stem": "Une équipe veut rapprocher son projet de robotique de la piste de recherche que Sejnowski illustre avec Gato et DALL-E. Quelle utilisation des images recueillies par le robot correspond le mieux à ce rapprochement ?",
+      "options": [
+        "Associer les images de scènes successives aux souvenirs conservés pour reconnaître les endroits où le robot a déjà travaillé.",
+        "Associer les images des objets aux expressions qui servent à les désigner quand le robot accomplit une tâche.",
+        "Associer les images de gestes observés aux mouvements des articulations nécessaires pour reproduire la séquence avec le robot.",
+        "Associer les images des trajets possibles aux récompenses attendues pour guider le robot dans le choix de son parcours."
+      ],
+      "key": "B",
+      "feedback": [
+        "Reconnaître un lieu sollicite la mémoire. La piste illustrée par Gato et DALL-E concerne les liens entre images et mots.",
+        "Exact. Gato légende des images et DALL-E illustre des textes. Le robot pourrait apprendre en associant directement perceptions et mots.",
+        "Reproduire un geste relie la vision au mouvement. Le robot pourrait l’imiter sans associer ce geste aux mots qui le désignent.",
+        "Le robot pourrait apprendre à choisir un trajet avantageux sans associer les objets perçus aux mots qui les désignent."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 8, points 2 et 4, p. 327 et 328",
+        "Sejnowski (2023), section 8, point 4, p. 327 et 328",
+        "Sejnowski (2023), section 8, points 4 et 5, p. 327 et 328",
+        "Sejnowski (2023), section 8, points 1 et 4, p. 326 à 328"
+      ]
+    },
+    {
+      "id": "E2R91b",
+      "course": 9,
+      "target": "9.9.8a",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 8, p. 326",
+      "stem": "Pour expliquer où en sont les grands modèles de langage en 2023, Sejnowski fait un parallèle avec les débuts de l’aviation. Dans cette comparaison, quel progrès correspondrait à la prochaine étape importante ?",
+      "options": [
+        "Réduire les ressources nécessaires au système afin de faciliter son utilisation par des personnes de différents milieux.",
+        "Accroître la vitesse du système afin de lui permettre de mener davantage de tâches à terme dans une période donnée.",
+        "Diversifier les tâches accomplies par le système en élargissant la gamme de situations pour lesquelles il a été entraîné.",
+        "Intégrer au système des mécanismes de contrôle qui lui permettent de maintenir son fonctionnement dans des conditions changeantes."
+      ],
+      "key": "D",
+      "feedback": [
+        "Rendre une technologie accessible faciliterait sa diffusion. La comparaison vise la maîtrise du fonctionnement après une première démonstration.",
+        "Une exécution rapide peut laisser subsister des défaillances. Sejnowski met l’accent sur la régulation dans des conditions variables.",
+        "Un répertoire élargi permet de varier les tâches. Il reste à assurer la conduite autonome du système quand les circonstances changent.",
+        "Exact. Les premiers vols exigeaient encore de perfectionner les commandes. La compétence verbale seule ne garantit pas la maîtrise autonome."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 8, p. 326",
+        "Sejnowski (2023), section 8, p. 326",
+        "Sejnowski (2023), section 8, p. 326",
+        "Sejnowski (2023), section 8, p. 326"
+      ]
+    },
+    {
+      "id": "E2R97c",
+      "course": 9,
+      "target": "9.9.8g",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 8, p. 328",
+      "stem": "Des véhicules autonomes réussissent de nombreux trajets en simulation, mais réagissent mal à des gestes imprévus de piétons. Quelle utilisation des modèles de langage Sejnowski propose-t-il d’explorer dans sa discussion de l’adaptation à un milieu incertain ?",
+      "options": [
+        "Relier des modèles aux règles routières pour que les agents puissent expliquer leurs erreurs aux personnes qui supervisent les essais.",
+        "Relier des modèles aux capteurs pour que les agents puissent décrire à leurs concepteurs les gestes observés pendant chaque trajet.",
+        "Relier des modèles aux commandes des véhicules pour que les agents traduisent leurs intentions en instructions destinées aux moteurs.",
+        "Relier des modèles aux agents pour que ces derniers puissent communiquer entre eux pendant leurs interactions dans le milieu simulé."
+      ],
+      "key": "D",
+      "feedback": [
+        "Expliquer une erreur peut guider une correction humaine. L’auteur explore plutôt la communication entre agents en situation incertaine.",
+        "Décrire les gestes à une équipe informe les concepteurs. La piste proposée permet aux agents simulés de communiquer entre eux.",
+        "Les instructions aux moteurs commandent le véhicule. La proposition de Sejnowski porte sur les échanges entre agents simulés.",
+        "Exact. Des agents simulés pourraient communiquer grâce aux modèles de langage. Leur gain éventuel de performance reste à démontrer."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 8, point 6, p. 328",
+        "Sejnowski (2023), section 8, point 6, p. 328",
+        "Sejnowski (2023), section 8, point 6, p. 328",
+        "Sejnowski (2023), section 8, point 6, p. 328"
+      ]
+    },
+    {
+      "id": "E2R101d",
+      "course": 9,
+      "target": "9.9.9c",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 329 et 330",
+      "stem": "Un enfant apprend à atteindre un jouet. Il entend son nom, ajuste son geste et obtient parfois le jouet. Dans la comparaison que propose Sejnowski entre plusieurs systèmes prédictifs, que le cervelet anticiperait-il plus particulièrement ?",
+      "options": [
+        "Les conséquences sensorielles et cognitives auxquelles l’enfant devrait s’attendre compte tenu de la commande motrice envoyée.",
+        "La valeur des récompenses qui devraient découler du geste et de la suite des actions entreprises pour atteindre le jouet.",
+        "Le mot qui compléterait le plus vraisemblablement la phrase adressée à l’enfant au moment où le jouet est présenté.",
+        "La suite des actions qui devrait être privilégiée en fonction des buts poursuivis et de la valeur des gestes déjà appris."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Le cervelet anticipe les conséquences sensorielles et cognitives de la commande motrice, notamment les sensations attendues pendant le geste.",
+        "L’apprentissage par différence temporelle prédit les récompenses futures. Le cervelet est ici associé aux effets attendus de la commande motrice.",
+        "Le modèle prédit des mots manquants. Le cervelet anticipe ici les conséquences sensorielles et cognitives d’une commande motrice.",
+        "Choisir la prochaine action et anticiper les effets de la commande actuelle sont deux opérations différentes. Le cervelet illustre ici la seconde."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 9, p. 329 et 330",
+        "Sejnowski (2023), section 9, p. 329 et 330",
+        "Sejnowski (2023), section 9, p. 329 et 330",
+        "Sejnowski (2023), section 7, p. 326, et section 9, p. 329 et 330"
+      ]
+    },
+    {
+      "id": "E2R112c",
+      "course": 9,
+      "target": "9.9.10d",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 10, p. 332",
+      "stem": "Après avoir lu les commentaires de philosophes, GPT-3 affirme pouvoir comprendre, nie avoir un sens moral et nie penser de façon indépendante. Comment Sejnowski propose-t-il de lire ces trois déclarations ?",
+      "options": [
+        "Elles pourraient servir à repérer les capacités qui font défaut au modèle en privilégiant les réponses où il reconnaît ses limites.",
+        "Elles pourraient servir à mesurer la compréhension que le modèle a de sa propre activité en examinant les distinctions entre ses réponses.",
+        "Elles pourraient servir à étudier les attentes exprimées au départ en examinant comment les réponses reprennent les vues des interlocuteurs.",
+        "Elles pourraient servir à évaluer la cohérence des connaissances du modèle en comparant sa définition de la pensée à celle des philosophes."
+      ],
+      "key": "C",
+      "feedback": [
+        "Une réponse négative peut aussi refléter les commentaires lus. Un modèle qui nie posséder une capacité ne démontre pas son absence.",
+        "Un discours cohérent sur la compréhension ne démontre pas que le modèle observe son propre fonctionnement.",
+        "Exact. Les philosophes avaient présenté leurs vues. Le modèle peut les refléter, ce qui limite la valeur indépendante de ses déclarations.",
+        "Le débat dépasse la cohérence des définitions. Il faut tenir compte des points de vue présentés au modèle avant les questions."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 10, p. 332",
+        "Sejnowski (2023), section 10, p. 332",
+        "Sejnowski (2023), section 10, p. 332",
+        "Sejnowski (2023), section 10, p. 332"
+      ]
+    },
+    {
+      "id": "E2R103f",
+      "course": 9,
+      "target": "9.9.9e",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 330",
+      "stem": "Un laboratoire raconte comment un principe de fonctionnement du cerveau a inspiré une méthode d’apprentissage automatique. Quel exemple de cette influence Sejnowski donne-t-il ?",
+      "options": [
+        "La disposition hiérarchique des aires du cortex visuel a inspiré la conception de réseaux de neurones utilisant des convolutions.",
+        "La coordination des gestes par le cervelet a inspiré le mécanisme de pondération qui relie les mots dans un transformeur.",
+        "La commande des gestes articulatoires par le cortex moteur a inspiré les méthodes de prédiction des mots manquants dans des phrases.",
+        "La maturation progressive des régions préfrontales a inspiré la création de réseaux capables de transformer des descriptions en images."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. La hiérarchie des aires visuelles a guidé la conception des réseaux convolutifs. L’auteur décrit une influence historique précise.",
+        "Une ressemblance entre deux mécanismes ne prouve pas que la coordination des gestes ait inspiré l’attention du transformeur.",
+        "Les gestes articulatoires et les prédictions verbales se déroulent en séquence. Cette propriété commune ne démontre pas une filiation historique.",
+        "La maturation inspire une piste pour développer les futurs systèmes. L’auteur ne lui attribue pas les techniques de génération d’images."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 9, p. 330",
+        "Sejnowski (2023), section 7, p. 325 et 326, et section 9, p. 330",
+        "Sejnowski (2023), section 7, figure 5, p. 325 et 326, et section 9, p. 329 et 330",
+        "Sejnowski (2023), section 8, p. 327 et 328, et section 9, p. 330"
+      ]
+    },
+    {
+      "id": "E2R83d",
+      "course": 9,
+      "target": "9.9.7f",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 7, p. 324 et 325",
+      "stem": "Pour une famille de modèles, une habileté linguistique s’améliore brusquement à partir d’une certaine taille. Quelle prévision sur le corpus nécessaire à l’entraînement respecte la relation rapportée par Sejnowski pour les grands modèles ?",
+      "options": [
+        "Le volume requis suivrait les bonds de performance les plus marqués que l’on observe sur les différentes tâches linguistiques.",
+        "Le volume requis augmenterait en proportion du nombre de poids du réseau, indépendamment du moment où le gain devient visible.",
+        "Le volume requis augmenterait en proportion du nombre de tâches réussies, indépendamment de la taille atteinte par le réseau.",
+        "Le volume requis se stabiliserait au premier gain important de performance, même si la taille du réseau continuait de croître."
+      ],
+      "key": "B",
+      "feedback": [
+        "Le profil des gains décrit la performance observée. Il ne fixe pas le rythme de croissance des besoins en données.",
+        "Exact. Les besoins en données augmentent linéairement avec le nombre de poids, même si une habileté peut progresser brusquement.",
+        "Le nombre de tâches réussies décrit la performance. Sejnowski relie les besoins en données au nombre de poids.",
+        "Un bond de performance ne fixe pas de seuil de saturation. Les besoins en données continuent de croître avec le réseau."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 7, p. 325",
+        "Sejnowski (2023), section 7, p. 325",
+        "Sejnowski (2023), section 7, p. 325",
+        "Sejnowski (2023), section 7, p. 325"
+      ]
+    },
+    {
+      "id": "E2R106c",
+      "course": 9,
+      "target": "9.9.9h",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 331",
+      "stem": "Une équipe a soigneusement contrôlé les stimuli et les choix disponibles lorsqu’elle a enregistré l’activité d’un neurone dans une tâche visuelle. Quelle difficulté Sejnowski relève-t-il dans l’interprétation des résultats obtenus au moyen de ce type de protocole ?",
+      "options": [
+        "On risque de donner au neurone un rôle général qui ne correspond pas à ses contributions dans des tâches différentes.",
+        "On risque de sous-estimer le délai nécessaire pour choisir une réponse lorsque les stimuli deviennent plus nombreux dans la tâche.",
+        "On risque de confondre la réponse neuronale au stimulus avec celle qui accompagne le geste utilisé pour communiquer une décision.",
+        "On risque de privilégier les neurones qui répondent le plus rapidement au détriment des unités dont la réponse est plus tardive."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Le contrôle facilite l’interprétation dans une tâche. Le même neurone pourrait contribuer autrement à une autre activité.",
+        "Mesurer le délai avec davantage de stimuli ne montre pas comment le même neurone participerait à une autre tâche.",
+        "Distinguer perception et mouvement peut clarifier un enregistrement. Cela ne révèle pas tous les rôles du neurone dans d’autres situations.",
+        "Inclure aussi les réponses tardives élargirait la période observée. Le neurone resterait étudié dans une seule tâche."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 9, p. 331",
+        "Sejnowski (2023), section 9, p. 331",
+        "Sejnowski (2023), section 9, p. 331",
+        "Sejnowski (2023), section 9, p. 331"
+      ]
+    },
+    {
+      "id": "E2R105e",
+      "course": 9,
+      "target": "9.9.9g",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 330 et 331",
+      "stem": "Une équipe cherche à mieux comprendre le fonctionnement du cerveau en construisant de très grands réseaux artificiels. Quelle question ouverte Sejnowski rapproche-t-il de ce projet ?",
+      "options": [
+        "Comment les voies sensorielles parviennent-elles à employer le même format de représentation pour les informations issues de modalités différentes ?",
+        "Comment les couches sensorielles et motrices parviennent-elles à adopter un rythme commun avant de déclencher une réponse à un événement ?",
+        "Comment le cerveau privilégie-t-il les renseignements les plus fiables lorsque la vue et la perception sonore suggèrent des conclusions opposées ?",
+        "Comment les informations distribuées dans différentes régions du cerveau sont-elles réunies pour former une expérience cohérente et guider un choix ?"
+      ],
+      "key": "D",
+      "feedback": [
+        "Un format commun décrirait le codage des signaux. Il resterait à expliquer leur intégration dans la perception et la décision.",
+        "Les couches peuvent travailler à des rythmes différents. Leur intégration ne suppose pas de leur imposer une cadence unique.",
+        "Départager la vue et l’ouïe en cas de conflit est plus spécifique que réunir des informations distribuées pour guider un choix.",
+        "Exact. Intégrer plusieurs réseaux dans un même système pourrait éclairer comment le cerveau unifie la perception et prépare une décision."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 9, p. 330 et 331",
+        "Sejnowski (2023), section 9, p. 330 et 331",
+        "Sejnowski (2023), section 9, p. 330 et 331",
+        "Sejnowski (2023), section 9, p. 330 et 331"
+      ]
+    },
+    {
+      "id": "E2R80b",
+      "course": 9,
+      "target": "9.9.7d",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 7, p. 323 et 324",
+      "stem": "Dans la figure 4 de Sejnowski, deux points représentent des systèmes publiés la même année. Que peut-on conclure, selon les estimations de la figure, au sujet du système dont le point est le plus haut ?",
+      "options": [
+        "Le système effectue davantage d’opérations pour fournir une réponse à une demande qui lui est soumise après son apprentissage.",
+        "Le système a exigé davantage de calculs pour apprendre à réaliser sa tâche à partir des exemples qui lui ont été fournis.",
+        "Le système utilise davantage de processeurs pour traiter en même temps différentes parties des données disponibles.",
+        "Le système possède davantage de connexions entre ses unités pour représenter les régularités présentes dans les exemples."
+      ],
+      "key": "B",
+      "feedback": [
+        "Produire une réponse relève de l’inférence. La figure représente le calcul investi pour entraîner le modèle.",
+        "Exact. La hauteur indique le calcul estimé pour entraîner le modèle. Elle ne mesure pas la qualité des réponses.",
+        "Des processeurs peuvent travailler en parallèle. L’axe indique la quantité de calcul réalisée pour apprendre, pas le nombre de processeurs.",
+        "Le nombre de poids peut influencer le coût du traitement. Il ne correspond pas à la grandeur représentée sur cet axe."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 7, p. 324, figure 4 et texte",
+        "Sejnowski (2023), section 7, p. 324, figure 4 et texte",
+        "Sejnowski (2023), section 7, p. 324, figure 4 et texte",
+        "Sejnowski (2023), section 7, p. 324, figure 4 et texte"
+      ]
+    },
+    {
+      "id": "E2R121d",
+      "course": 9,
+      "target": "9.9.9j",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 329",
+      "stem": "Une équipe cherche une piste biologique pour réduire la consommation d’énergie des grands modèles de langage. Sur quel aspect de l’évolution Sejnowski attire-t-il son attention à cette fin ?",
+      "options": [
+        "La sélection de prédispositions qui orientent le traitement des informations jusque dans les mécanismes moléculaires du cerveau.",
+        "La spécialisation progressive des régions corticales qui assurent la perception et la production des séquences de parole.",
+        "La prolongation de la période où les interactions avec les adultes façonnent les apprentissages sociaux des enfants.",
+        "La coordination des mouvements par plusieurs systèmes qui se partagent le contrôle des gestes dans un milieu variable."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Ces prédispositions, appelées biais inductifs, orientent l’apprentissage et favoriseraient l’efficacité énergétique à l’échelle moléculaire.",
+        "Les changements corticaux évoqués expliqueraient l’apparition de la parole. Ils ne sont pas présentés comme une solution au coût énergétique.",
+        "La durée du développement concerne les conditions d’apprentissage. Un apprentissage prolongé ne garantit pas une baisse de la consommation énergétique.",
+        "La coordination des mouvements répond au défi de la souplesse du geste. Ce problème se distingue de celui du coût énergétique."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 9, p. 329",
+        "Sejnowski (2023), section 9, p. 328 et 329",
+        "Sejnowski (2023), section 8, p. 328, et section 9, p. 329",
+        "Sejnowski (2023), section 8, p. 328, et section 9, p. 329"
+      ]
+    },
+    {
+      "id": "E2R111c",
+      "course": 9,
+      "target": "9.9.10c",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 10, p. 332",
+      "stem": "Dans sa conclusion, Sejnowski rapproche les objets animés de La Belle et la Bête et l’assistante de Her. Quel scénario les deux références lui servent-elles à illustrer ?",
+      "options": [
+        "Les machines adapteraient leur manière de parler à la personnalité des gens pour que chaque personne reconnaisse son propre assistant.",
+        "Les machines intégrées à la vie quotidienne échangeraient par le langage avec les personnes et aussi avec les autres machines.",
+        "Les machines apprendraient à interpréter les émotions de leurs partenaires pour ajuster le ton de leurs échanges dans la vie quotidienne.",
+        "Les machines deviendraient les interlocutrices que les gens préféreraient pour discuter de leurs préoccupations dans la vie quotidienne."
+      ],
+      "key": "B",
+      "feedback": [
+        "L’auteur envisage des assistants répandus. Il ne fait pas de la personnalisation du discours le point commun des deux œuvres.",
+        "Exact. Le langage deviendrait courant parmi les machines. L’auteur imagine même ce qu’elles pourraient se dire entre elles.",
+        "S’adapter aux émotions serait une capacité particulière. Les deux exemples illustrent plutôt la généralisation de la communication par le langage.",
+        "Une conversation possible ne démontre pas une préférence pour les machines. L’auteur imagine la multiplication des interlocuteurs capables de parler."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 10, p. 332",
+        "Sejnowski (2023), section 10, p. 332",
+        "Sejnowski (2023), section 10, p. 332",
+        "Sejnowski (2023), section 10, p. 332"
+      ]
+    },
+    {
+      "id": "E2R110c",
+      "course": 9,
+      "target": "9.9.10b",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 10, p. 331 et 332",
+      "stem": "Une étudiante relit la conclusion publiée par Sejnowski en 2023. Elle veut distinguer une évolution qu’il disait déjà amorcée des usages qu’il projetait dans l’avenir. Quel exemple range-t-il parmi les changements en cours ?",
+      "options": [
+        "Des modèles répondent à des questions formulées directement et remplacent une partie des recherches effectuées par mots-clés.",
+        "Des modèles surpassent les assistants vocaux de leur époque pour accompagner les personnes dans leurs activités quotidiennes.",
+        "Des modèles augmentent la capacité des enseignants à accompagner leurs élèves dans les tâches proposées en classe.",
+        "Des modèles facilitent le travail des juristes en consultant les décisions rendues dans des affaires similaires à la cause examinée."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Sejnowski signale dès 2023 le passage de certaines recherches par mots-clés à des questions directes. Les autres exemples sont prospectifs.",
+        "Sejnowski prédit que des assistants fondés sur les modèles de langage dépasseront les assistants vocaux de son époque pour organiser le quotidien.",
+        "L’auteur envisage que des outils puissent augmenter les capacités des enseignants. Il ne présente pas ce bénéfice comme établi en classe.",
+        "L’exemple juridique dépend d’un accès aux décisions rendues. Sejnowski présente cette possibilité de manière conditionnelle."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 10, p. 331",
+        "Sejnowski (2023), section 10, p. 331",
+        "Sejnowski (2023), section 10, p. 331",
+        "Sejnowski (2023), section 10, p. 331 et 332"
+      ]
+    },
+    {
+      "id": "E2R132b",
+      "course": 9,
+      "target": "9.9.8i",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), sections 7 et 8, p. 325 à 327",
+      "stem": "Une équipe applique à un assistant la piste que Sejnowski illustre par TD-Gammon et AlphaGo pour donner au système des buts et des motivations. L’assistant hésite entre plusieurs interventions. Quel critère devrait peser dans sa décision ?",
+      "options": [
+        "La ressemblance entre le contexte actuel et celui de la dernière intervention qui a été récompensée pour ce but.",
+        "La fréquence de chaque intervention dans les échanges précédents qui portaient sur une demande du même type.",
+        "La proximité entre les termes employés pour décrire chaque intervention et ceux qui expriment le but à atteindre.",
+        "La valeur que le système a appris à prévoir pour chaque intervention selon ses conséquences dans la situation."
+      ],
+      "key": "D",
+      "feedback": [
+        "Deux situations semblables peuvent exiger des interventions différentes. Le système apprend à prévoir ce que chaque intervention pourrait rapporter.",
+        "La fréquence renseigne sur les habitudes. Une intervention courante peut donner de mauvais résultats pour le but poursuivi.",
+        "Une intervention peut reprendre les mots du but sans aider à l’atteindre. Ses conséquences importent pour le choix.",
+        "Exact. Le renforcement inspiré des noyaux gris centraux oriente le choix selon les récompenses attendues pour chaque intervention."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 7, figure 5 et p. 326, section 8, point 1, p. 326 et 327",
+        "Sejnowski (2023), section 7, figure 5 et p. 326, section 8, point 1, p. 326 et 327",
+        "Sejnowski (2023), section 7, figure 5 et p. 326, section 8, point 1, p. 326 et 327",
+        "Sejnowski (2023), section 7, figure 5 et p. 326, section 8, point 1, p. 326 et 327"
+      ]
+    },
+    {
+      "id": "E2R108e",
+      "course": 9,
+      "target": "9.9.9j",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 331",
+      "stem": "Des scientifiques ont préentraîné un modèle de fondation sur l’activité cérébrale et le comportement spontané d’un animal. Chaque équipe adapte ensuite le modèle à plusieurs tâches. Quelle utilisation de ces versions adaptées correspond au projet de recherche de Sejnowski ?",
+      "options": [
+        "Présenter de nouvelles épreuves au modèle pour explorer les réponses que le cerveau de l’animal pourrait y apporter.",
+        "Demander au modèle de sélectionner les situations qui aideraient à départager deux hypothèses sur le comportement de l’animal.",
+        "Utiliser le modèle pour regrouper les comportements spontanés de l’animal en fonction des caractéristiques qu’ils ont en commun.",
+        "Rechercher avec le modèle les régions du cerveau de l’animal dont l’activité varie le plus entre les épreuves."
+      ],
+      "key": "A",
+      "feedback": [
+        "Exact. Après préentraînement et affinement, le modèle pourrait généraliser à de nouvelles épreuves et servir de substitut au cerveau étudié.",
+        "Sélectionner des situations aide à concevoir une expérience. Ici, le modèle lui-même servirait de substitut expérimental au cerveau étudié.",
+        "Classer les conduites observées renseigne sur l’animal. Ici, on ferait passer des épreuves au modèle pour explorer ses réactions.",
+        "Comparer les régions exploite les enregistrements. Tester le modèle lui-même pourrait réduire le recours aux animaux."
+      ],
+      "refs": [
+        "Sejnowski (2023), section 3, p. 312 et section 9, p. 331",
+        "Sejnowski (2023), section 9, p. 331",
+        "Sejnowski (2023), section 9, p. 331",
+        "Sejnowski (2023), section 9, p. 331"
+      ]
+    },
+    {
+      "id": "E2R138b",
+      "course": 9,
+      "target": "9.19b",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D18 à D23",
+      "stem": "Une équipe veut que son assistant formule avec tact les refus qu’il transmet aux usagers. Quelle façon d’exploiter un lot de demandes et de réponses illustre l’affinement supervisé de cet assistant ?",
+      "options": [
+        "L’équipe masque des mots dans des échanges de refus et ajuste les paramètres du modèle pour reconstituer les passages manquants.",
+        "L’équipe classe les refus du modèle et utilise les préférences apprises pour récompenser les formulations les mieux reçues.",
+        "L’équipe associe chaque demande à un refus validé et ajuste les paramètres du modèle pour reproduire la réponse correspondante.",
+        "L’équipe ajoute un exemple de refus validé à la demande transmise au modèle pour orienter la formulation de sa réponse."
+      ],
+      "key": "C",
+      "feedback": [
+        "Prédire des mots dans un corpus développe le modèle de base. La spécialisation supervisée associe une demande à la réponse souhaitée.",
+        "Le classement indique des préférences au modèle de récompense. En affinement supervisé, la réponse choisie sert directement de cible.",
+        "Exact. Le modèle apprend à produire une réponse souhaitée à partir de la demande associée. Les exemples guident l’ajustement des poids.",
+        "L’exemple ajouté à la demande guide la réponse en cours. L’affinement utilise les exemples pour entraîner le modèle."
+      ],
+      "refs": [
+        "Cours 9, D12 et D19, 00:50:31 à 00:51:23 et 00:59:02 à 01:00:37. Sejnowski (2023), section 9, p. 329.",
+        "Cours 9, D19, D22 et D23, 00:59:02 à 01:00:37 et 01:09:00 à 01:16:40.",
+        "Cours 9, D19, 00:59:02 à 01:00:37.",
+        "Cours 9, D19 et D45, 00:59:02 à 01:00:37 et 02:29:35 à 02:31:29."
+      ]
     }
   ],
   "cards": [
@@ -5029,12 +6682,381 @@
         "Les blocs suivants retravaillent les représentations enrichies. Des liens locaux peuvent contribuer à dégager le thème du texte. Une interprétation plausible ne garantit ni le sens effectivement privilégié ni sa justesse."
       ],
       "ref": "Cours 8, D63 à D69, 02:29:28 à 02:39:33, D64 et D74, 02:44:33 à 02:45:13 et 02:50:10 à 02:52:46, D78 à D80, 02:54:56 à 02:56:38. Application au mot « batterie »."
+    },
+    {
+      "id": "E2F18",
+      "course": 9,
+      "target": "9.9.5h",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": false,
+      "slides": "Sejnowski (2023), section 5, p. 319",
+      "front": "Une chercheuse connaît exactement la fonction que réalise un réseau entraîné. Elle ne parvient pourtant pas à expliquer son comportement. Pourquoi ces deux constats sont-ils compatibles selon Sejnowski ? Explique ce qu’illustrent ses références à Fourier et aux habitants du monde à deux dimensions de Flatland.",
+      "back": [
+        "Décrire exactement les opérations du réseau permet de préciser la fonction qu’il réalise. Il reste à comprendre comment des comportements complexes émergent de ces opérations.",
+        "Les travaux de Fourier sur la chaleur ont ouvert une voie pour étudier des fonctions et ont contribué au développement de nouveaux outils mathématiques. Sejnowski envisage qu’étudier les réseaux puisse aussi faire naître de nouveaux outils.",
+        "Les habitants de Flatland peinent à imaginer une troisième dimension. De même, notre expérience d’un monde familier limite nos intuitions quand nous étudions les espaces à très grand nombre de dimensions où évoluent les réseaux."
+      ],
+      "ref": "Sejnowski (2023), section 5, p. 319, fonctions apprises, Fourier et Flatland."
+    },
+    {
+      "id": "E2F17c",
+      "course": 9,
+      "target": "9.9.4i",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 4, p. 316 et 317",
+      "front": "Une étudiante fait deux essais avec le même tuteur conversationnel. Elle lui soumet une explication erronée, d’abord en la défendant avec assurance, puis en la présentant comme une idée dont elle doute. Selon l’hypothèse du miroir, pourquoi les réponses du modèle pourraient-elles différer ? Que permettrait d’examiner le test de Turing inversé ? Explique pourquoi une réponse qui donne confiance à l’étudiante ne démontre pas qu’elle a appris.",
+      "back": [
+        "Chaque présentation du problème constitue une amorce différente. Le modèle pourrait reprendre le point de vue que l’étudiante défend ou faire écho à ses doutes. La formulation initiale peut orienter la réponse même si le problème de départ reste le même.",
+        "Le test inversé porte sur la qualité des questions et du raisonnement de la personne qui interroge le modèle. Les réponses peuvent lui renvoyer des aspects de sa propre façon de penser.",
+        "Le modèle peut développer une idée fausse au lieu de la corriger. La confiance de l’étudiante pourrait ainsi augmenter sans amélioration de sa compréhension. L’accord avec le modèle ne suffit pas à établir l’efficacité du tutorat."
+      ],
+      "ref": "Sejnowski (2023), section 4, p. 316 et 317, analogie du tutorat et test de Turing inversé."
+    },
+    {
+      "id": "E2F20b",
+      "course": 9,
+      "target": "9.9.9k",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 331",
+      "front": "Une équipe filme des singes qui interagissent librement. Elle enregistre aussi leur activité cérébrale, leurs vocalisations et la direction de leur regard. Selon la proposition de Sejnowski, pourquoi s’intéresser à ces scènes plutôt qu’à une seule tâche à choix imposé ? Donne un exemple concret de ce que le modèle pourrait apprendre à prédire et explique comment vérifier sa prédiction sans demander à des juges de décrire le comportement.",
+      "back": [
+        "Un protocole très contrôlé facilite l’interprétation dans une tâche. Il risque de mal représenter la diversité des rôles des neurones et les comportements que les animaux amorcent eux-mêmes au cours de leurs interactions.",
+        "On pourrait par exemple cacher un extrait de la bande sonore et demander au modèle de le prédire à partir de la vidéo, du regard et des autres signaux disponibles. D’autres segments peuvent servir de cible.",
+        "On dispose déjà du son enregistré. On peut donc confronter la prédiction au segment original. C’est le principe de l’autosupervision. Réussir cette tâche ne prouve pas que le modèle reproduit exactement le fonctionnement du cerveau."
+      ],
+      "ref": "Sejnowski (2023), section 9, p. 331, comportements naturels et prédiction de segments manquants. L’exemple sonore et la limite de ce qu’on peut conclure sont des applications au cas proposé."
+    },
+    {
+      "id": "E2F23",
+      "course": 9,
+      "target": "9.51c",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D16 à D18, D28 et D51 à D54",
+      "front": "Une équipe annonce que son assistant propose de meilleurs conseils et respecte mieux la confidentialité. Elle attribue ces gains à une hausse des ressources consacrées au modèle. Pour chacune des trois lois d’échelle du cours, précise ce qui aurait pu changer et les gains attendus. Pourquoi le résultat annoncé ne suffit-il pas pour savoir à quelle étape l’équipe est intervenue ?",
+      "back": [
+        "Au préentraînement, on augmente à la fois la taille du modèle et celle du corpus. La loi vise une amélioration des capacités intellectuelles. À elle seule, cette formulation ne prédit pas une meilleure conduite éthique.",
+        "Au postentraînement, on augmente la quantité et la qualité de l’affinement. Le modèle pourrait alors mieux résoudre les problèmes et se comporter davantage selon les normes visées.",
+        "À l’inférence, un modèle déjà entraîné dispose de plus de temps pour traiter la demande. Il peut mieux mobiliser ce qu’il a appris, y compris des valeurs. Les deux derniers changements peuvent donc produire les gains annoncés. Il faut savoir ce qui a changé pour les départager."
+      ],
+      "ref": "Cours 9, D16 et D17, 00:54:13 à 00:58:11, D28, 01:28:54 à 01:29:17, D51 et D52, 02:37:22 à 02:39:41."
+    },
+    {
+      "id": "E2F19c",
+      "course": 9,
+      "target": "9.20b",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D19 à D23 et D28",
+      "front": "Une équipe adapte un modèle préentraîné. Elle lui fournit des demandes variées de traduction, de résumé et de vulgarisation, chacune accompagnée d’une réponse validée. De quel type précis d’affinement s’agit-il et à quelle étape de la formation appartient-il ? Ensuite, des juges évaluent la politesse des réponses que le modèle produit. Dans la méthode de renforcement du cours, comment ces jugements influencent-ils les réponses futures ? Enfin, quand tu demandes au modèle entraîné de traduire une lettre, comment se nomme cette étape et quel travail le modèle accomplit-il ?",
+      "back": [
+        "C’est l’affinement par instructions, une forme d’affinement supervisé qui relève du postentraînement. Les réponses validées indiquent directement ce que le modèle devrait produire pour les consignes proposées.",
+        "Les évaluations servent à entraîner un modèle de récompense. Ce modèle guide un apprentissage par renforcement qui modifie les poids du modèle de langage pour rendre les réponses jugées impolies moins probables.",
+        "La traduction demandée relève de l’inférence. Le modèle utilise ce qu’il a appris pour produire une traduction à partir de ta consigne et du contenu de la lettre."
+      ],
+      "ref": "Cours 9, D19 à D21, 00:58:12 à 01:00:00 et 01:03:51 à 01:05:14, D23, 01:11:47 à 01:12:23 et 01:15:37 à 01:16:40, D28, 01:28:54."
+    },
+    {
+      "id": "E2F16d",
+      "course": 9,
+      "target": "9.47a",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D47 et D53",
+      "front": "Tu précises à un modèle de langage que l’accès à un atelier exige une inscription et une autorisation. Tu lui indiques que Léa est inscrite et attend encore son autorisation. Le modèle lui accorde l’accès. Quelle technique d’amorçage du cours pourrais-tu employer en ajoutant une seule consigne générale, sans exemple ni solution ? Formule cette consigne et applique la démarche au cas de Léa. Si le modèle se corrige, que peux-tu conclure quant à sa capacité d’amorcer lui-même la démarche ?",
+      "back": [
+        "On peut amorcer une chaîne de pensée sans exemple en ajoutant « Procède étape par étape avant de répondre ». On invite ainsi le modèle à décomposer le problème sans lui indiquer ce qu’il a négligé.",
+        "Il faut vérifier les deux conditions, puis combiner les résultats. Léa est inscrite, mais elle n’a pas encore son autorisation. Puisque les deux sont obligatoires, elle ne peut pas entrer pour le moment.",
+        "La personne a pris l’initiative de demander une démarche par étapes. La réussite avec cette aide ne permet pas de savoir si le modèle aurait entrepris la même démarche de lui-même."
+      ],
+      "ref": "Cours 9, D47, comparaison illustrée des amorces, et D53, 02:40:59 à 02:43:19, initiative de la personne. Le cas de Léa et la portée de la réussite guidée sont des applications."
+    },
+    {
+      "id": "E2F26c",
+      "course": 9,
+      "target": "9.25a",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D23 et D25",
+      "front": "Pour rendre des itinéraires faciles à suivre, on entraîne un assistant par renforcement. Les évaluations qui guident cet entraînement favorisent les explications brèves. Avec le temps, les notes montent et l’assistant omet des correspondances indispensables. Il abrège aussi des recettes au point de sauter des étapes, même si l’entraînement portait seulement sur les itinéraires. Quels phénomènes du cours ces deux constats illustrent-ils ? Explique chacun et propose une vérification indépendante de la qualité des itinéraires.",
+      "back": [
+        "C’est une illustration de la loi de Goodhart. La note devait indiquer si l’itinéraire était facile à suivre. Quand elle devient la cible de l’apprentissage, raccourcir le texte peut améliorer la note tout en rendant le trajet plus difficile à réaliser.",
+        "Le second constat suggère un transfert entre domaines. Le renforcement peut favoriser une habitude de réponse qui s’étend à des tâches absentes de l’entraînement, ici la tendance à abréger les explications.",
+        "On pourrait demander à des personnes de suivre de nouveaux itinéraires produits avant et après l’entraînement. On vérifierait si elles arrivent à destination sans aide. Une autre vérification qui évalue la réussite du trajet indépendamment de la longueur du texte conviendrait aussi."
+      ],
+      "ref": "Cours 9, D23, 01:15:37 à 01:16:40 et D25, 01:19:38 à 01:23:24. Application à un cas fictif."
+    },
+    {
+      "id": "E2F27",
+      "course": 9,
+      "target": "9.9.3m",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 3, p. 313 à 315",
+      "front": "Dans les dialogues rapportés par Sejnowski, que change la consigne quand on passe de la première à la deuxième interrogation sur le déplacement du Golden Gate Bridge en Égypte ? Compare les réponses de GPT-3. Pourquoi le cas de Pluton illustre-t-il une autre façon de traiter une prémisse qui ne correspond pas aux faits admis ?",
+      "back": [
+        "La première consigne présente le modèle comme un assistant capable de répondre aux questions. Il donne une date de déplacement du pont comme si l’événement avait eu lieu. La deuxième consigne lui demande de signaler les questions absurdes. Il signale alors celle du pont au lieu de fournir une date.",
+        "Dans la question sur Pluton, on invite le modèle à raisonner sous une hypothèse. Il peut examiner ce qui changerait si Pluton était une planète ou si les critères de classement changeaient, tout en distinguant ce scénario du classement actuel.",
+        "La formulation de départ oriente donc la façon de traiter la prémisse. Accepter provisoirement une hypothèse pour en tirer une conséquence est différent de présenter un événement inventé comme un fait."
+      ],
+      "ref": "Sejnowski (2023), section 3, p. 313 à 315, dialogues sur le pont et sur Pluton."
+    },
+    {
+      "id": "E2F24c",
+      "course": 9,
+      "target": "9.9.7n",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 7, p. 325 et 326, figure 5",
+      "front": "Une personne récite une phrase apprise et un transformeur produit la même suite de mots. Dans le rapprochement que fait Sejnowski à la figure 5, comment le transformeur enchaîne-t-il les mots? Quel circuit du cerveau contribue à enchaîner les gestes de la parole? Explique comment l’auteur étend son rapprochement à la pensée et donne une limite de cette analogie.",
+      "back": [
+        "Une fois le premier mot produit, le transformeur le réintroduit dans la séquence qui sert à prédire le suivant. Cette boucle externe permet de produire une suite de mots.",
+        "Chez la personne, le cortex moteur envoie des signaux aux noyaux gris centraux. Une boucle ramène des signaux au cortex et contribue à enchaîner les gestes nécessaires pour parler. Sejnowski propose que des boucles entre le cortex préfrontal et les noyaux gris centraux produisent des suites de pensées.",
+        "Produire une suite de mots ne montre pas que le modèle poursuit un but qui lui est propre. Sejnowski souligne que les modèles qu’il décrit n’ont pas de buts à eux. Une autre limite de l’analogie convient si tu l’expliques à partir du texte."
+      ],
+      "ref": "Sejnowski (2023), section 7, figure 5 et légende p. 325, boucles motrices et préfrontales p. 326. Section 8, première proposition p. 326 et 327, buts et motivation."
+    },
+    {
+      "id": "E2F28b",
+      "course": 9,
+      "target": "9.9.8l",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 8, p. 327",
+      "front": "En pleine entrevue, un assistant s’éloigne du sujet et ne retrouve plus le fil de la discussion. À la séance suivante, il ne se souvient pas non plus de la personne rencontrée. À quels problèmes distincts Sejnowski rattache-t-il ces difficultés ? Pour chacune, explique le mécanisme biologique qui inspire sa proposition et ce que changerait son adaptation au modèle.",
+      "back": [
+        "Au cours de la même discussion, il faut maintenir une continuité et pouvoir revenir au sujet. Chez l’humain, la mémoire de travail repose notamment sur des processus électriques et biochimiques de durées différentes. Des changements temporaires dans les unités et les connexions du modèle pourraient prolonger les traces utiles.",
+        "Entre deux rencontres, il faudrait conserver une expérience nouvelle au-delà de la conversation. Une atteinte de l’hippocampe peut empêcher la formation de nouveaux souvenirs durables. L’auteur envisage un mécanisme analogue à l’hippocampe qui permettrait au modèle d’apprendre de façon continue.",
+        "Les deux pistes visent donc des durées et des fonctions différentes. Garder une information active au cours d’un échange ne démontre pas que le modèle pourra la retrouver lors d’une autre rencontre."
+      ],
+      "ref": "Sejnowski (2023), section 8, p. 327, propositions 2 et 3."
+    },
+    {
+      "id": "E2F30b",
+      "course": 9,
+      "target": "9.9.9l",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 330",
+      "front": "Sejnowski décrit un cercle vertueux entre les neurosciences et l’intelligence artificielle. Donne un exemple précis dans chaque sens. Pour chacun, indique ce qu’un domaine apporte à l’autre et ce que cet apport permet de faire. Explique pourquoi ces exemples ne suffisent pas à établir que le cerveau et le modèle fonctionnent de la même façon.",
+      "back": [
+        "Les découvertes sur la hiérarchie des aires du cortex visuel ont inspiré les réseaux convolutifs, utilisés notamment pour reconnaître des objets. Autre exemple recevable, le conditionnement opérant a inspiré l’apprentissage par différence temporelle pour prédire des récompenses futures.",
+        "En sens inverse, l’apprentissage automatique aide à analyser les enregistrements simultanés de nombreux neurones dans plusieurs régions cérébrales. Il sert aussi à automatiser la reconstruction de circuits à partir d’images obtenues au microscope électronique. Un exemple bien expliqué suffit.",
+        "Un principe biologique peut guider la conception d’un modèle et un modèle peut aider à analyser le cerveau. Ces relations ne démontrent pas que les deux systèmes mettent en œuvre les mêmes mécanismes."
+      ],
+      "ref": "Sejnowski (2023), section 9, p. 329 et 330, prédictions et échanges entre les disciplines. Section 7, p. 324, exemple de reconnaissance visuelle."
+    },
+    {
+      "id": "E2F31",
+      "course": 9,
+      "target": "9.9.5j",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": false,
+      "slides": "Sejnowski (2023), section 5, p. 318",
+      "front": "Dans sa discussion sur les concepts psychologiques, pourquoi Sejnowski évoque-t-il le vitalisme en biologie et la mécanique quantique en physique ? Explique ce que chacun de ces précédents permet d’envisager pour l’étude de l’intelligence. Que permettent d’examiner les nouveaux outils dont il parle ?",
+      "back": [
+        "Le vitalisme faisait appel à une force mystérieuse pour expliquer la vie. La découverte de mécanismes biochimiques a permis de se passer de cette explication. Certains concepts psychologiques pourraient être remis en question quand on comprendra mieux les mécanismes en jeu.",
+        "Les principes de la mécanique quantique heurtaient les intuitions courantes. Les principes qui expliqueraient l’intelligence pourraient eux aussi nous surprendre. Cette analogie ne suppose pas que l’intelligence repose sur des phénomènes quantiques.",
+        "De nouveaux outils permettent de sonder les états internes du cerveau. L’étude des grands modèles de langage pourrait aussi révéler des principes utiles pour comprendre l’intelligence au-delà des termes qu’on emploie pour la décrire."
+      ],
+      "ref": "Sejnowski (2023), section 5, p. 318, évolution des concepts et outils pour étudier les états internes."
+    },
+    {
+      "id": "E2F32b",
+      "course": 9,
+      "target": "9.9.3c",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": false,
+      "slides": "Sejnowski (2023), section 3, p. 312 et 313",
+      "front": "Deux chercheuses s’entendent sur le résultat obtenu par LaMDA à une épreuve que rapporte Sejnowski. Pourtant, une seule y voit une preuve de conscience. Quelle capacité l’épreuve sert-elle habituellement à évaluer ? Explique deux désaccords distincts sur ce qui compterait comme preuve, même si les chercheuses acceptent toutes les deux le résultat.",
+      "back": [
+        "LaMDA a réussi une épreuve de théorie de l’esprit. Elle sert habituellement à évaluer la capacité d’attribuer des états mentaux à autrui.",
+        "Les chercheuses pourraient toutes deux accepter qu’un comportement puisse établir la conscience, mais avoir des critères différents. Pour l’une, réussir cette épreuve suffirait. L’autre pourrait exiger d’autres manifestations.",
+        "Le désaccord pourrait aussi porter sur le principe même du jugement. L’une pourrait estimer qu’aucun comportement observable ne suffit à lui seul pour conclure à la conscience. Multiplier les épreuves du même genre ne réglerait alors pas leur différend."
+      ],
+      "ref": "Sejnowski (2023), section 3, p. 312 et 313, discussion des critères de conscience et de l’épreuve réussie par LaMDA."
+    },
+    {
+      "id": "E2F33c",
+      "course": 9,
+      "target": "9.9.5i",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": false,
+      "slides": "Sejnowski (2023), section 5, p. 319",
+      "front": "À la fin de sa discussion sur la compréhension de l’intelligence, Sejnowski se demande ce que l’étude des modèles de langage pourrait nous apprendre sur nous-mêmes. Quelle piste propose-t-il à propos du cerveau des primates ? À partir d’un principe découvert en étudiant le langage, propose une façon de mettre à l’épreuve la portée de ce principe dans une autre activité. Distingue ton exemple de ce que l’auteur affirme.",
+      "back": [
+        "Sejnowski se demande si l’évolution aurait intégré un système analogue à un grand modèle de langage dans un cerveau de primate déjà très développé. Il présente cette idée comme une question de recherche.",
+        "L’étude des modèles pourrait révéler des principes de l’intelligence verbale. On pourrait alors chercher à savoir si ces principes aident aussi à expliquer d’autres capacités.",
+        "Par exemple, si un indice éloigné aide à interpréter un mot ambigu, on pourrait vérifier si un geste vu plus tôt aide à interpréter un mouvement ambigu. Cet exemple illustre une piste à tester. Une ressemblance des résultats ne suffirait pas à établir que les mécanismes sont identiques."
+      ],
+      "ref": "Sejnowski (2023), fin de la section 5, p. 319. Section 7, p. 325, relations à distance entre les mots. L’exemple gestuel est une application. Un autre principe tiré du cours ou des lectures convient si tu proposes une façon de le tester."
+    },
+    {
+      "id": "E2F34",
+      "course": 9,
+      "target": "9.9.7i",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": false,
+      "slides": "Sejnowski (2023), section 7, p. 325",
+      "front": "Dans « Les clés de la vieille armoire du salon ouvrent aussi la porte du grenier », le verbe est loin de son sujet. Sejnowski distingue deux caractéristiques du transformeur qui peuvent aider à relier ces mots. Nomme-les et explique ce que chacune apporte dans cet exemple. Pourquoi la première ne rend-elle pas la seconde superflue ?",
+      "back": [
+        "Le transformeur peut traiter ensemble les mots de la phrase qui lui est fournie. Cela facilite la mise en relation de « clés » et d’« ouvrent » malgré les mots qui les séparent.",
+        "L’autoattention peut accorder plus de poids à certaines relations entre les mots. Ici, le lien entre « ouvrent » et « clés » pourrait compter davantage pour repérer le sujet que celui entre « ouvrent » et « salon ».",
+        "Avoir accès à tous ces mots ne dit pas encore quelles relations privilégier. La pondération peut aider à sélectionner les indices pertinents sans garantir une analyse correcte de la phrase."
+      ],
+      "ref": "Sejnowski (2023), section 7, p. 325, comparaison avec les réseaux récurrents. La phrase est un exemple d’application."
+    },
+    {
+      "id": "E2F29c",
+      "course": 9,
+      "target": "9.9.4j",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 4, p. 316 et 317",
+      "front": "Dans la section sur le miroir, Sejnowski s’interroge sur l’origine de l’intelligence générale. Quelles observations sur les modèles de langage l’amènent à poser cette question ? Reconstitue son hypothèse sur les rapports entre vie sociale, intelligence et apparition du langage. Quelle limite faut-il respecter quand on passe de ces observations à cette hypothèse ?",
+      "back": [
+        "Les modèles sont capables de réaliser une grande variété de tâches langagières. Ils semblent aussi avoir un sens social développé. Ils peuvent, par exemple, faire écho aux convictions de la personne qui les interroge.",
+        "Sejnowski se demande si l’intelligence générale a pu émerger des interactions sociales entre humains. Le langage serait apparu plus tard et aurait enrichi ces interactions.",
+        "Une amorce peut amener le modèle à imiter un point de vue humain. Cette imitation peut donner une impression de sens social. On peut donc tirer de ces observations une hypothèse sur les origines de l’intelligence, sans y voir une preuve de la façon dont elle a évolué chez les humains."
+      ],
+      "ref": "Sejnowski (2023), section 4, p. 316 et 317, mimétisme et hypothèse finale. Section 9, p. 328 et 329, réemploi de structures anciennes. Toute limite bien expliquée du passage des observations à l’hypothèse convient."
+    },
+    {
+      "id": "E2F22e",
+      "course": 9,
+      "target": "9.9.3l",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), sections 3 et 5, p. 311 et 317",
+      "front": "Une personne trouve les réponses d’un modèle de langage très humaines. Une autre y relève des raisonnements peu fiables. Comment l’image du visiteur extraterrestre chez Sejnowski éclaire-t-elle la première impression? Quelle capacité de ces modèles dépasse selon lui celle d’une personne? Explique comment le choix de la personne qui sert de point de comparaison peut concilier les deux observations.",
+      "back": [
+        "Le visiteur communique d’une manière étonnamment humaine tout en étant très différent de nous. L’image fait ressortir l’écart entre la familiarité du dialogue et ce que nous savons de l’intelligence qui le rend possible.",
+        "Les modèles peuvent extraire de l’information d’un ensemble de textes d’une ampleur qui dépasse les capacités d’une personne. Cela ne signifie pas qu’ils raisonnent comme un humain dans tous les domaines.",
+        "Comparer leurs réponses à celles d’une personne ordinaire peut faire apparaître plus de ressemblances que les comparer à celles d’une personne parfaitement rationnelle. Un jugement qui paraît sensé peut quand même être peu fiable."
+      ],
+      "ref": "Sejnowski (2023), section 3, p. 311, ouverture de la section, et section 5, p. 317, comparaison avec une personne ordinaire."
+    },
+    {
+      "id": "E2F35",
+      "course": 9,
+      "target": "9.59b",
+      "tier": 3,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D55 et D59",
+      "front": "Une équipe entraîne un modèle à vérifier des demandes de bourse. Dans un dossier, il se trompe sur le statut d’inscription, mais refuse la demande à juste titre parce que la date limite est dépassée. Dans un autre, il vérifie correctement l’inscription et la date, puis accepte la demande à tort. Compare les deux méthodes de renforcement présentées au cours pour les réponses en plusieurs étapes. Que ferait chacune dans chaque dossier ? Pourquoi cette distinction importe-t-elle pour les demandes qui arriveront à temps ?",
+      "back": [
+        "Le renforcement des sorties (ORM) se fie au résultat final. Il renforce toute la démarche du premier dossier, y compris la mauvaise appréciation de l’inscription. Il ne renforce pas celle du deuxième dossier, malgré les vérifications justes.",
+        "Le renforcement du processus (PRM) évalue les étapes séparément. Dans le premier dossier, il peut renforcer le constat du retard sans renforcer l’erreur sur l’inscription. Dans le deuxième, il renforce les vérifications justes sans renforcer la conclusion erronée.",
+        "L’erreur sur l’inscription reste cachée si on regarde seulement le refus justifié par le retard. Elle pourrait modifier la décision dans un dossier où la demande arrive à temps."
+      ],
+      "ref": "Cours 9, D55 et D59, 02:58:16 à 02:59:56 pour la comparaison des deux méthodes. Application à des dossiers fictifs."
+    },
+    {
+      "id": "E2F37",
+      "course": 9,
+      "target": "9.9.9k",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 9, p. 328 et 329",
+      "front": "Une étudiante résume l’évolution de la parole en affirmant qu’une nouvelle région cérébrale spécialisée est apparue et qu’elle a suffi à rendre la parole possible. Comment Sejnowski nuancerait-il chacune des deux parties de cette affirmation ? Explique ce qui permet d’enchaîner les mots et de produire rapidement des sons variés.",
+      "back": [
+        "À l’échelle de l’évolution, le langage serait apparu trop récemment pour que des structures cérébrales entièrement nouvelles aient eu le temps de se former. Des aires du cortex des primates auraient pris de l’expansion et changé de fonction.",
+        "Des boucles entre le cortex et les noyaux gris centraux servaient déjà à organiser des suites d’actions. Elles auraient été réutilisées pour enchaîner les mots.",
+        "La commande nerveuse ne suffit pas à produire la parole. Des modifications du conduit vocal ont permis de faire varier rapidement les sons sur une vaste gamme de fréquences. La bouche et le larynx exécutent des suites de gestes très rapides."
+      ],
+      "ref": "Sejnowski (2023), section 9, p. 328 et 329, et figure 5, p. 325."
+    },
+    {
+      "id": "E2F36b",
+      "course": 9,
+      "target": "9.45c",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D45, D46, D53 et D54",
+      "front": "Pour un atelier de dessin, on a choisi la salle Bleue, bien éclairée, au lieu de la salle Verte, assez sombre. Pour une séance d’écoute, il faut maintenant choisir entre la salle Rouge, bruyante, et la salle Jaune, calme. En utilisant le premier choix comme exemple, décris comment tu construirais une amorce standard et une amorce en chaîne de pensée pour le deuxième choix. Que gardes-tu identique ? Explique comment la différence pourrait aider le modèle à répondre et ce que sa réussite laisserait en suspens.",
+      "back": [
+        "Dans les deux amorces, présente les mêmes renseignements sur les salles, le choix de la salle Bleue pour le dessin et la même question sur la séance d’écoute. L’amorce standard donne le choix de la salle Bleue sans le justifier.",
+        "Dans l’amorce en chaîne de pensée, ajoute au premier exemple la démarche qui mène au choix. Par exemple, dessiner exige de bien voir, la lumière est donc le critère pertinent et la salle Bleue est la mieux éclairée. Laisse au modèle le soin de résoudre le deuxième cas.",
+        "L’exemple montre comment relier une activité à un besoin, puis comparer les salles selon ce besoin. Le modèle pourrait ainsi chercher le calme et choisir la salle Jaune. Sa réussite avec cette aide ne montre pas qu’il aurait spontanément décomposé la tâche."
+      ],
+      "ref": "Cours 9, D45 à D47, 02:29:35 à 02:34:47. D53 et D54, 02:41:31 à 02:45:16. Autre réponse possible si tu gardes le même exemple dans les deux amorces et ajoutes seulement à la seconde une consigne explicite de procéder par étapes, en adaptant le principe de D47."
+    },
+    {
+      "id": "E2F38",
+      "course": 9,
+      "target": "9.9.5j",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Sejnowski (2023), section 5, p. 317 et 318",
+      "front": "Un laboratoire définit une réponse intelligente comme une réponse qui témoigne de compréhension. Il reconnaît la compréhension à la capacité de répondre intelligemment. Une collègue propose de trancher la question en comparant les résultats de toutes les expériences qui emploient le mot « compréhension ». À partir de la critique de Sejnowski, explique le problème que pose chacune de ces démarches. Que vérifierais-tu dans deux de ces expériences avant de rapprocher leurs résultats ?",
+      "back": [
+        "Les deux définitions se renvoient l’une à l’autre. Elles ne donnent aucun critère indépendant pour décider si une réponse montre que le modèle a compris.",
+        "L’emploi du même mot ne garantit pas que les tâches mobilisent la même capacité. Dans les recherches sur l’attention visuelle, des tâches différentes ont pu faire ressortir des mécanismes différents.",
+        "On pourrait vérifier si les deux tâches demandent, par exemple, de reconnaître une reformulation ou de tirer une conséquence nouvelle. Si elles exigent des opérations différentes, un écart de résultats pourrait tenir à ces exigences. Toute comparaison précise des opérations évaluées convient."
+      ],
+      "ref": "Sejnowski (2023), section 5, p. 317 et 318, définitions circulaires et débat sur l’attention. Application à deux façons d’évaluer la compréhension."
+    },
+    {
+      "id": "E2F25f",
+      "course": 9,
+      "target": "9.24b",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D23 à D25",
+      "front": "Une équipe utilise le PPO décrit au cours pour entraîner un assistant à répondre avec plus de tact. Nomme les quatre modèles que le système garde en mémoire et explique le rôle de chacun dans cet exemple. Qu’est-ce qui permettrait de remarquer que plusieurs petits changements, pris ensemble, ont beaucoup transformé l’assistant? Pourquoi est-ce important?",
+      "back": [
+        "L’acteur est l’assistant en cours d’entraînement. Il produit les réponses. L’apprentissage modifie ses poids pour rendre les formulations jugées appropriées plus probables.",
+        "Le critique estime les récompenses futures à mesure que la réponse se construit. Le modèle de récompense juge la qualité de la production, ici le tact, selon des critères appris à partir de jugements humains ou de ceux d’une IA guidée par des principes.",
+        "Le modèle de référence est une copie fixe de l’acteur au départ. Le comparer à l’acteur permet de repérer et de limiter les écarts cumulés pour préserver les acquis. On pourrait aussi comparer les réponses aux mêmes demandes avant et après l’entraînement. Par exemple, un assistant devenu trop flatteur pourrait approuver des erreurs."
+      ],
+      "ref": "Cours 9, D23 à D25, 01:11:06 à 01:16:40, 01:17:29 à 01:19:06 et 01:20:04 à 01:23:24. Pour le modèle de récompense, accepte la réponse finale (D24) ou les mots en contexte (oral). Pour repérer la dérive, une des deux comparaisons suffit. L’exemple est facultatif."
+    },
+    {
+      "id": "E2F39c",
+      "course": 9,
+      "target": "9.14a",
+      "tier": 1,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Cours 9, D12 à D14",
+      "front": "Dans l’exemple des visages, le système finit par répondre « Sara » quand on lui montre une photo. De la formation du modèle de base jusqu’à son utilisation, quelles sont les trois grandes étapes que le cours distingue ? Explique chacune à l’aide de cet exemple. Dans le schéma du modèle de langage ordinaire, comment l’effort de traitement se répartit-il entre les trois étapes ?",
+      "back": [
+        "Le préentraînement sert à former le modèle de base. Dans cet exemple, le réseau apprend des régularités visuelles communes à de nombreux visages. C’est à cette étape que le schéma attribue le plus de travail.",
+        "Le postentraînement adapte le modèle à une tâche précise. Ici, on entraîne une partie spécialisée du réseau à reconnaître des personnes. Cette adaptation demande moins de travail que le préentraînement dans le schéma du cours.",
+        "À l’inférence, le réseau entraîné traite la photo et produit le nom « Sara ». Pour une réponse ordinaire, cette étape demande relativement peu de travail. Le schéma illustre un ordre de grandeur, sans fixer de proportion universelle."
+      ],
+      "ref": "Cours 9, D12 à D14, 00:50:31 à 00:54:00. L’exemple visuel sert à distinguer les étapes et le graphique illustre leur importance relative pour un modèle de langage ordinaire."
     }
   ]
 }
   </script>
 
   <script src="sources_c8.js"></script>
+  <script src="sources_c9.js"></script>
   <script>
     "use strict";
 
@@ -5045,7 +7067,7 @@
     const RAW_CARDS = BANK.cards || [];
     const CARDS_BY_ID = new Map(RAW_CARDS.map(c => [c.id, c]));
     const LETTERS = ['A', 'B', 'C', 'D'];
-    const AVAILABLE_COURSES = new Set([8]);
+    const AVAILABLE_COURSES = new Set([8, 9]);
     const COURSE_META = {
       8: 'Cours 8 · IA générative (Pierre Poirier)',
       9: 'Cours 9 · Agents et modèles raisonnants (Pierre Poirier)',
@@ -5353,11 +7375,12 @@
     }
 
     function computeScoreInfo() {
+      const qs = RAW_QUESTIONS.filter(matchesFilters);
       let corr = 0;
-      RAW_QUESTIONS.forEach(q => {
+      qs.forEach(q => {
         if (userProgress[q.id] && userProgress[q.id].isCorrect) corr++;
       });
-      const total = RAW_QUESTIONS.length;
+      const total = qs.length;
       const pct = total > 0 ? Math.round((corr / total) * 100) : 0;
       return { corr, total, pct };
     }
@@ -5388,7 +7411,11 @@
                   map.delete(id);
                 }
               });
-              map.forEach(q => orderedList.push(q));
+              const remaining = [...map.values()];
+              if (remaining.length > 0) {
+                shuffleArray(remaining).forEach(q => orderedList.push(q));
+                try { localStorage.setItem(SHUFFLE_ORDER_KEY, JSON.stringify(orderedList.map(q => q.id))); } catch (e) {}
+              }
               if (orderedList.length === list.length && orderedList.length > 0) {
                 list = orderedList;
                 restored = true;
@@ -5471,7 +7498,7 @@
         const cnt = items.filter(x => x.course === c).length;
         const isLocked = !AVAILABLE_COURSES.has(c);
         if (isLocked) {
-          html += `<button class="tv-btn tv-btn-locked" data-filter="${c}" disabled aria-disabled="true" tabindex="-1" title="Cours ${c} à venir — verrouillé pour le moment">C${c} (${cnt})</button>`;
+          html += `<button class="tv-btn tv-btn-locked" data-filter="${c}" disabled aria-disabled="true" tabindex="-1" title="Cours ${c} à venir - verrouillé pour le moment">C${c} (${cnt})</button>`;
         } else {
           html += `<button class="tv-btn ${activeFilter === String(c) ? 'active' : ''}" data-filter="${c}" onclick="setCourseFilter(${c})">C${c} (${cnt})</button>`;
         }
@@ -5600,7 +7627,7 @@
               <div>
                 <div class="home-eyebrow"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Lundi 21 décembre 2026 à 14 h · Non cumulatif (35 %)</div>
                 <h1 class="home-title">Station d'étude · Examen 2</h1>
-                <p class="home-sub">4 cours évalués : Cours 8, 9, 10 et 12 · Cours 8 disponible maintenant (Cours 9, 10 et 12 à venir)</p>
+                <p class="home-sub">4 cours évalués : Cours 8, 9, 10 et 12 · Cours 8 et 9 disponibles maintenant (Cours 10 et 12 à venir)</p>
               </div>
             </div>
             <div class="home-stats">
@@ -5713,7 +7740,7 @@
         const activeIdx = inspectedOptionIdx !== null ? inspectedOptionIdx : ansInfo.selected;
         const verdictHTML = isCorr
           ? (usedAid
-              ? '<img src="toad.png" class="toad-verdict-icon" alt="Toad Exact"> <span>Exact (avec lecture) — à retenter sans aide.</span>'
+              ? '<img src="toad.png" class="toad-verdict-icon" alt="Toad Exact"> <span>Exact (avec lecture) - à retenter sans aide.</span>'
               : '<img src="toad.png" class="toad-verdict-icon" alt="Toad Exact"> <span>Exact ! Réussie sans aide.</span>')
           : `<span>❌</span> <span>Réponse incorrecte (Bonne réponse : ${q.key}).</span>`;
         const diagTabsHTML = LETTERS.map((l, idx) => {
@@ -6149,7 +8176,7 @@
     }
 
     function formatDateTime(ts) {
-      if (!ts) return '—';
+      if (!ts) return '-';
       try {
         return new Intl.DateTimeFormat('fr-CA', {
           year: 'numeric',
