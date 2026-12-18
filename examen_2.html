@@ -1941,6 +1941,10 @@
       transition: width 0.25s ease;
     }
 
+    .home-bar-fill.cards-fill {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
     .home-modes {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -2399,6 +2403,12 @@
     }
 
 
+    .home-mode-meta > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .tv-btn.tv-btn-locked,
     .tv-filters .tv-btn:disabled {
       opacity: 0.36;
@@ -2517,6 +2527,447 @@
         font-size: 0.9rem;
       }
     }
+
+    /* -------------------------------------------------------------
+       8. STATISTIQUES, HISTORIQUE DATÉ & PERSISTANCE (EXAMEN 2)
+       ------------------------------------------------------------- */
+    .home-stats-actions {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .home-stats-btn {
+      flex: 1;
+      padding: clamp(6px, 0.7vh, 10px) clamp(10px, 0.9vw, 16px);
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: clamp(0.82rem, 0.92vw, 1.2rem);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    html[data-theme="light"] .home-stats-btn {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .home-stats-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .home-stats-btn.danger {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .home-stats-btn.danger:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .stats-modal-card {
+      max-width: 1180px;
+      max-height: 90vh;
+    }
+
+    .stats-body {
+      gap: 14px;
+      font-size: 1rem;
+    }
+
+    .stats-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    html[data-theme="light"] .stats-tab-btn {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .stats-tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .stats-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 14px var(--primary-glow);
+    }
+
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stats-kpi {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    html[data-theme="light"] .stats-kpi {
+      background: rgba(15, 23, 42, 0.03);
+    }
+
+    .stats-kpi-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stats-kpi-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .stats-kpi-val.good { color: var(--success); }
+    .stats-kpi-val.bad { color: var(--danger); }
+    .stats-kpi-val.warn { color: var(--warning); }
+    .stats-kpi-val.info { color: var(--accent); }
+
+    .stats-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stats-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stats-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #020617;
+      font-weight: 800;
+    }
+
+    .stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 44vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    html[data-theme="light"] .stats-row {
+      background: rgba(15, 23, 42, 0.025);
+    }
+
+    .stats-row.good {
+      border-left-color: var(--success);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .stats-row.bad {
+      border-left-color: var(--danger);
+      background: rgba(239, 68, 68, 0.09);
+    }
+
+    .stats-row.warn {
+      border-left-color: var(--warning);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .stats-row-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stats-row-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .stats-row-text {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .stats-row-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stats-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .stats-status-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+
+    .stats-status-pill.good {
+      color: var(--success);
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .stats-status-pill.bad {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .stats-status-pill.warn {
+      color: var(--warning);
+      border-color: var(--warning);
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    .stats-jump-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .stats-jump-btn:hover {
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .stats-day-header {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: capitalize;
+      padding: 6px 4px 2px;
+      border-bottom: 1px solid var(--border-color);
+      margin-top: 4px;
+    }
+
+    .stats-empty {
+      padding: 22px;
+      text-align: center;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-color);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .stats-confirm-banner {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1.5px solid var(--danger);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stats-confirm-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .stats-confirm-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .stats-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .stats-footer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-action-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    html[data-theme="light"] .stats-action-btn {
+      background: rgba(15, 23, 42, 0.05);
+    }
+
+    .stats-action-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .stats-action-btn.danger {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .stats-action-btn.danger:hover {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .stats-action-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .stats-persist-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    @media (orientation: portrait) and (max-width: 699px) {
+      .home-stats-actions {
+        gap: 6px;
+        margin-top: 3px;
+      }
+      .home-stats-btn {
+        font-size: 0.74rem;
+        padding: 5px 8px;
+      }
+      .stats-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .stats-kpi {
+        padding: 7px 10px;
+      }
+      .stats-kpi-val {
+        font-size: 1.05rem;
+      }
+      .stats-tab-btn {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+      .stats-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 8px 10px;
+      }
+      .stats-list {
+        max-height: none;
+        overflow-y: visible;
+        flex: 0 0 auto;
+        padding-right: 0;
+      }
+      .stats-row-right {
+        justify-content: space-between;
+      }
+      .stats-action-btn {
+        font-size: 0.78rem;
+        padding: 6px 9px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2536,6 +2987,18 @@
       </div>
     </div>
   </div>
+
+  <!-- Modale Statistiques, Historique Daté & Réinitialisation [H] -->
+  <div class="modal-overlay" id="statsModal" onclick="handleStatsBackdropClick(event)">
+    <div class="modal-card stats-modal-card">
+      <div class="modal-header">
+        <h3 id="statsModalTitle">📊 Statistiques & Historique · Examen 2</h3>
+        <button class="modal-close-btn" onclick="closeStatsModal()" title="Fermer [Échap]">✕</button>
+      </div>
+      <div class="modal-body stats-body" id="statsModalBody"></div>
+    </div>
+  </div>
+  <input type="file" id="statsImportInput" accept=".json,application/json" style="display:none" onchange="handleImportFile(event)">
 
   <script id="bank" type="application/json">
 {
@@ -4375,34 +4838,176 @@
       try { coinAudio = new Audio('mario_coin.mp3'); } catch (e2) {}
     }
 
-    // Clés de persistance isolées Examen 2 v2 (zéro collision avec examen2.html ni Examen 1)
+    // Clés de persistance isolées Examen 2 v2 (localStorage + miroir IndexedDB automatique)
     const STORAGE_KEY = 'psy9613_exam2_v2_progress';
     const THEME_KEY = 'psy9613_exam2_v2_theme';
     const INDEX_KEY = 'psy9613_exam2_v2_current_idx';
     const FILTER_KEY = 'psy9613_exam2_v2_filter';
-    const STAR_KEY = 'psy9613_exam2_v2_star_only';
     const RANDOM_KEY = 'psy9613_exam2_v2_random';
     const SHUFFLE_ORDER_KEY = 'psy9613_exam2_v2_shuffle_ids';
     const SOUND_KEY = 'psy9613_exam2_v2_sound';
     const FC_STATE_KEY = 'psy9613_exam2_v2_cards';
+    const HISTORY_KEY = 'psy9613_exam2_v2_history';
+    const IDB_NAME = 'psy9613_exam2_v2_db';
+    const IDB_STORE = 'state';
+    const IDB_KEY = 'snapshot';
+
+    const QUESTIONS_BY_ID = new Map(RAW_QUESTIONS.map(q => [q.id, q]));
+
+    function normalizeFcState(sf) {
+      const src = (sf && typeof sf === 'object') ? sf : {};
+      const uniq = a => [...new Set(Array.isArray(a) ? a : [])].filter(id => CARDS_BY_ID.has(id));
+      const known = uniq(src.known);
+      const again = uniq(src.again).filter(id => !known.includes(id));
+      const queue = uniq([...uniq(src.queue), ...CARDS_BY_ID.keys()]).filter(id => !known.includes(id));
+      const meta = {};
+      if (src.meta && typeof src.meta === 'object' && !Array.isArray(src.meta)) {
+        Object.keys(src.meta).forEach(id => {
+          if (CARDS_BY_ID.has(id) && src.meta[id] && typeof src.meta[id] === 'object') {
+            meta[id] = src.meta[id];
+          }
+        });
+      }
+      return { known, again, queue, meta };
+    }
+
+    function normalizeUserProgress(up) {
+      if (!up || typeof up !== 'object' || Array.isArray(up)) return {};
+      const out = {};
+      Object.keys(up).forEach(id => {
+        if (QUESTIONS_BY_ID.has(id) && up[id] && typeof up[id] === 'object') {
+          out[id] = up[id];
+        }
+      });
+      return out;
+    }
+
+    function normalizeHistory(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr
+        .filter(e => e && (e.mode === 'quiz' || e.mode === 'cards') && typeof e.id === 'string' && typeof e.timestamp === 'number')
+        .slice(0, 5000);
+    }
 
     let userProgress = {};
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) userProgress = JSON.parse(saved);
+      if (saved) userProgress = normalizeUserProgress(JSON.parse(saved));
     } catch (e) { userProgress = {}; }
-    if (!userProgress || typeof userProgress !== 'object' || Array.isArray(userProgress)) userProgress = {};
 
-    let fcState = { known: [], queue: [], again: [] };
+    let fcState = normalizeFcState({});
     try {
       const sf = JSON.parse(localStorage.getItem(FC_STATE_KEY) || '{}');
-      const uniq = a => [...new Set(Array.isArray(a) ? a : [])].filter(id => CARDS_BY_ID.has(id));
-      fcState.known = uniq(sf.known);
-      fcState.again = uniq(sf.again).filter(id => !fcState.known.includes(id));
-      fcState.queue = uniq([...uniq(sf.queue), ...CARDS_BY_ID.keys()]).filter(id => !fcState.known.includes(id));
+      fcState = normalizeFcState(sf);
     } catch (e) {
-      fcState = { known: [], again: [], queue: [...CARDS_BY_ID.keys()] };
+      fcState = normalizeFcState({});
     }
+
+    let activityLog = [];
+    try {
+      const sh = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      activityLog = normalizeHistory(sh);
+    } catch (e) {
+      activityLog = [];
+    }
+
+    function openStateDB() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') { reject(new Error('No IndexedDB')); return; }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function saveSnapshotToIDB(snapshot) {
+      openStateDB().then(db => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(snapshot, IDB_KEY);
+          tx.oncomplete = () => db.close();
+          tx.onerror = () => db.close();
+        } catch (e) {
+          try { db.close(); } catch (e2) {}
+        }
+      }).catch(() => {});
+    }
+
+    function loadSnapshotFromIDB() {
+      return openStateDB().then(db => new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+          req.onsuccess = () => { db.close(); resolve(req.result || null); };
+          req.onerror = () => { db.close(); resolve(null); };
+        } catch (e) {
+          try { db.close(); } catch (e2) {}
+          resolve(null);
+        }
+      })).catch(() => null);
+    }
+
+    function persistAllState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress)); } catch (e) {}
+      try { localStorage.setItem(FC_STATE_KEY, JSON.stringify(fcState)); } catch (e) {}
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(activityLog)); } catch (e) {}
+      saveSnapshotToIDB({
+        userProgress,
+        fcState,
+        activityLog,
+        savedAt: Date.now()
+      });
+    }
+
+    async function hydrateFromIndexedDB() {
+      try {
+        if (navigator.storage && typeof navigator.storage.persist === 'function') {
+          navigator.storage.persist().catch(() => {});
+        }
+      } catch (e) {}
+
+      const lsMissing =
+        localStorage.getItem(STORAGE_KEY) === null &&
+        localStorage.getItem(FC_STATE_KEY) === null &&
+        localStorage.getItem(HISTORY_KEY) === null;
+
+      const snap = await loadSnapshotFromIDB();
+      if (!snap || typeof snap !== 'object') {
+        if (!lsMissing) {
+          saveSnapshotToIDB({ userProgress, fcState, activityLog, savedAt: Date.now() });
+        }
+        return;
+      }
+
+      const idbProgress = normalizeUserProgress(snap.userProgress);
+      const idbFc = normalizeFcState(snap.fcState);
+      const idbHist = normalizeHistory(snap.activityLog);
+      const idbCount = Object.keys(idbProgress).length + idbFc.known.length + idbFc.again.length + Object.keys(idbFc.meta).length + idbHist.length;
+
+      if (lsMissing && idbCount > 0) {
+        userProgress = idbProgress;
+        fcState = idbFc;
+        activityLog = idbHist;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress)); } catch (e) {}
+        try { localStorage.setItem(FC_STATE_KEY, JSON.stringify(fcState)); } catch (e) {}
+        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(activityLog)); } catch (e) {}
+        render();
+        if (isStatsModalOpen()) renderStatsModal();
+      }
+    }
+
+    let statsModalTab = 'quiz';
+    let statsQuizFilter = 'all';
+    let statsCardsFilter = 'all';
+    let statsHistFilter = 'all';
+    let statsPendingReset = null;
+    let statsBannerMsg = '';
 
     let soundEnabled = true;
     try {
@@ -4420,9 +5025,6 @@
         activeFilter = sf;
       }
     } catch (e) {}
-
-    let starOnly = false;
-    try { starOnly = (localStorage.getItem(STAR_KEY) === 'true'); } catch (e) {}
 
     let screen = 'home';
     let filteredQuestions = [];
@@ -4479,7 +5081,7 @@
     }
 
     function saveFcState() {
-      try { localStorage.setItem(FC_STATE_KEY, JSON.stringify(fcState)); } catch (e) {}
+      persistAllState();
     }
 
     function shuffleArray(arr) {
@@ -4493,17 +5095,11 @@
 
     function matchesFilters(item) {
       if (activeFilter !== 'all' && item.course !== parseInt(activeFilter, 10)) return false;
-      if (starOnly && !item.exam_star) return false;
       return true;
     }
 
     function getFilteredCards() {
-      const courseCards = RAW_CARDS.filter(c => activeFilter === 'all' || c.course === parseInt(activeFilter, 10));
-      const hasStarredCards = courseCards.some(c => c.exam_star);
-      if (starOnly && hasStarredCards) {
-        return courseCards.filter(c => c.exam_star);
-      }
-      return courseCards;
+      return RAW_CARDS.filter(matchesFilters);
     }
 
     function getDueCardQueue() {
@@ -4513,15 +5109,12 @@
 
     function computeScoreInfo() {
       let corr = 0;
-      let starBaseline = 0;
       RAW_QUESTIONS.forEach(q => {
-        if (q.exam_star) starBaseline++;
         if (userProgress[q.id] && userProgress[q.id].isCorrect) corr++;
       });
-      const baseline = starBaseline > 0 ? starBaseline : RAW_QUESTIONS.length;
-      const pct = baseline > 0 ? Math.round((corr / baseline) * 100) : 0;
-      const maxPct = baseline > 0 ? Math.round((RAW_QUESTIONS.length / baseline) * 100) : 100;
-      return { corr, baseline, pct, maxPct, total: RAW_QUESTIONS.length };
+      const total = RAW_QUESTIONS.length;
+      const pct = total > 0 ? Math.round((corr / total) * 100) : 0;
+      return { corr, total, pct };
     }
 
     function rebuildQuestionList(keepExistingOrder = false) {
@@ -4583,16 +5176,6 @@
       render();
     }
 
-    function toggleStarFilter() {
-      starOnly = !starOnly;
-      try { localStorage.setItem(STAR_KEY, String(starOnly)); } catch (e) {}
-      currentIndex = 0;
-      saveCurrentIndex();
-      fcFlipped = false;
-      rebuildQuestionList(false);
-      render();
-    }
-
     function toggleRandomMode() {
       isRandomMode = !isRandomMode;
       try { localStorage.setItem(RANDOM_KEY, String(isRandomMode)); } catch (e) {}
@@ -4621,7 +5204,6 @@
     function buildFilterButtonsHTML(forCards) {
       const items = forCards ? RAW_CARDS : RAW_QUESTIONS;
       const courses = [8, 9, 10, 12];
-      const starCount = items.filter(x => (activeFilter === 'all' || x.course === parseInt(activeFilter, 10)) && x.exam_star).length;
       let html = `<button class="tv-btn ${activeFilter === 'all' ? 'active' : ''}" data-filter="all" onclick="setCourseFilter('all')">Tous (${items.length})</button>`;
       courses.forEach(c => {
         const cnt = items.filter(x => x.course === c).length;
@@ -4632,7 +5214,6 @@
           html += `<button class="tv-btn ${activeFilter === String(c) ? 'active' : ''}" data-filter="${c}" onclick="setCourseFilter(${c})">C${c} (${cnt})</button>`;
         }
       });
-      html += `<button class="tv-btn tv-btn-star ${starOnly ? 'active' : ''}" id="starFilterBtn" onclick="toggleStarFilter()" title="Filtrer les items étoilés prioritaires [E]"><img src="mario_star.png" class="tv-star-btn-icon" alt="Étoile Mario"> <span id="starFilterText">Étoilées (${starCount})</span></button>`;
       if (!forCards) {
         html += `<button class="tv-btn tv-btn-shuffle ${isRandomMode ? 'active' : ''}" id="shuffleToggleBtn" onclick="toggleRandomMode()" title="Basculer le mode aléatoire [R]"><span>🔀</span> <span id="shuffleText">${isRandomMode ? 'Mélangé' : 'Aléatoire'}</span></button>`;
       }
@@ -4647,13 +5228,16 @@
         const fs = getFilteredCards();
         const mastered = fs.filter(c => fcState.known.includes(c.id)).length;
         const pct = fs.length ? Math.round((mastered / fs.length) * 100) : 0;
-        badgeHTML = `<div class="score-badge" id="scoreBadge" title="${mastered} cartes maîtrisées sur ${fs.length}"><img src="mario_coin.png" class="tv-coin-icon" alt="Pièce Mario"> <span id="scoreText"><span class="score-corr">${mastered}</span><span class="score-denom"> / ${fs.length}</span> <span class="score-pct">(${pct}%)</span></span></div>`;
+        badgeHTML = `<div class="score-badge" id="scoreBadge" title="${mastered} cartes maîtrisées sur ${fs.length}"><img src="mario_coin.png" class="tv-coin-icon" alt="Score"> <span id="scoreText"><span class="score-corr">${mastered}</span><span class="score-denom"> / ${fs.length}</span> <span class="score-pct">(${pct}%)</span></span></div>`;
       } else {
-        badgeHTML = `<div class="score-badge" id="scoreBadge" title="${s.corr} réponses exactes • Base 100 % : ${s.baseline} questions étoilées (jusqu'à ${s.maxPct} % sur les ${s.total} questions)"><img src="mario_coin.png" class="tv-coin-icon" alt="Pièce Mario"> <span id="scoreText"><span class="score-corr">${s.corr}</span><span class="score-denom"> / ${s.baseline}</span> <span class="score-pct">(${s.pct}%)</span></span></div>`;
+        badgeHTML = `<div class="score-badge" id="scoreBadge" title="${s.corr} réponses exactes sur ${s.total} questions (${s.pct}%)"><img src="mario_coin.png" class="tv-coin-icon" alt="Score"> <span id="scoreText"><span class="score-corr">${s.corr}</span><span class="score-denom"> / ${s.total}</span> <span class="score-pct">(${s.pct}%)</span></span></div>`;
       }
 
       return `
         ${badgeHTML}
+        <button class="tv-btn" id="statsTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}')" title="Statistiques, historique daté et sauvegarde [H]">
+          <span>📊</span>
+        </button>
         <button class="tv-btn" id="soundToggleBtn" onclick="toggleSound()" title="${soundEnabled ? 'Couper le son [S]' : 'Activer le son [S]'}">
           <span id="soundIcon">${soundEnabled ? '🔊' : '🔇'}</span>
         </button>
@@ -4664,7 +5248,9 @@
         <button class="tv-btn" onclick="toggleFullscreen()" title="Plein écran [F]">
           <span id="fsIcon">⛶</span>
         </button>
-        ${mode !== 'home' ? `<button class="tv-btn" onclick="${mode === 'quiz' ? 'resetProgress()' : 'resetFlashcards()'}" title="Réinitialiser la progression" style="color: var(--danger); border-color: var(--danger);"><span>🔄</span></button>` : ''}
+        <button class="tv-btn" id="resetTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}', '${mode === 'home' ? 'all' : mode}')" title="Réinitialiser la progression" style="color: var(--danger); border-color: var(--danger);">
+          <span>🔄</span>
+        </button>
       `;
     }
 
@@ -4672,37 +5258,32 @@
       const qs = RAW_QUESTIONS.filter(matchesFilters);
       const fs = getFilteredCards();
       const qAnswered = qs.filter(q => Boolean(userProgress[q.id])).length;
-      const qStars = qs.filter(q => q.exam_star).length;
+      const qCorrect = qs.filter(q => userProgress[q.id] && userProgress[q.id].isCorrect).length;
+      const qPct = qs.length ? Math.round((qCorrect / qs.length) * 100) : 0;
       const fMastered = fs.filter(c => fcState.known.includes(c.id)).length;
       const fAgain = fs.filter(c => fcState.again.includes(c.id)).length;
-      const fStars = fs.filter(c => c.exam_star).length;
-      const s = computeScoreInfo();
-      const totalItems = qs.length + fs.length;
-      const doneItems = qAnswered + fMastered;
-      const totalPct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+      const fPct = fs.length ? Math.round((fMastered / fs.length) * 100) : 0;
 
-      const stageHTML = totalItems === 0
+      const stageHTML = (qs.length === 0 && fs.length === 0)
         ? `<div class="home-empty">
              <img src="toadette.png" alt="Toadette" class="home-hero-mascot">
              <h2>Aucun exercice pour ce filtre</h2>
-             <p>Modifie le filtre de cours ou désactive le filtre Étoilées pour reprendre.</p>
-             <button class="btn-advance" onclick="activeFilter='all'; starOnly=false; setCourseFilter('all');">Voir tous les cours</button>
+             <p>Sélectionne un cours disponible pour reprendre.</p>
+             <button class="btn-advance" onclick="setCourseFilter('all');">Voir tous les cours</button>
            </div>`
         : `<div class="home-modes">
              <button class="home-mode-card quiz-card" onclick="openMode('quiz')" ${qs.length ? '' : 'disabled'}>
                <div class="home-mode-top">
                  <div>
-                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt="Étoile Mario"> Mode TV / 4K / Mobile Plein Écran</div>
+                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Mode TV / 4K / Mobile Plein Écran</div>
                    <h2>Quiz QCM</h2>
-                   <p class="home-mode-desc">Interface plein écran intégrale avec Toad, étoiles Mario, son de pièce Mario, base 100 % sur les questions étoilées et diagnostics Toad complets sur A, B, C, D.</p>
+                   <p class="home-mode-desc">Questions à choix multiples plein écran avec rétroaction immédiate, suivi de progression sauvegardé et explications détaillées sur A, B, C et D.</p>
                  </div>
                  <img src="toad.png" alt="Toad" class="home-mode-sprite">
                </div>
                <div class="home-mode-footer">
                  <div class="home-mode-meta">
-                   <span>${qs.length} question${qs.length > 1 ? 's' : ''}</span>
-                   <span>•</span>
-                   <span><img src="mario_star.png" class="tv-star-btn-icon" alt="Étoile Mario"> ${qStars} étoilée${qStars > 1 ? 's' : ''}</span>
+                   <span><img src="mario_star.png" class="tv-star-btn-icon" alt=""> ${qs.length} question${qs.length > 1 ? 's' : ''}</span>
                    <span>•</span>
                    <span>${qAnswered} répondue${qAnswered > 1 ? 's' : ''}</span>
                  </div>
@@ -4713,7 +5294,7 @@
              <button class="home-mode-card cards-card" onclick="openMode('cards')" ${fs.length ? '' : 'disabled'}>
                <div class="home-mode-top">
                  <div>
-                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt="Étoile Mario"> Répétition espacée plein écran</div>
+                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Répétition espacée plein écran</div>
                    <h2>Flashcards Rappel Libre</h2>
                    <p class="home-mode-desc">Cartes indépendantes des QCM conçues pour les questions à réponse courte et développement. Auto-évaluation « Je sais » ou « À revoir » avec réinjection espacée.</p>
                  </div>
@@ -4721,9 +5302,7 @@
                </div>
                <div class="home-mode-footer">
                  <div class="home-mode-meta">
-                   <span>${fs.length} carte${fs.length > 1 ? 's' : ''}</span>
-                   <span>•</span>
-                   <span><img src="mario_star.png" class="tv-star-btn-icon" alt="Étoile Mario"> ${fStars} étoilée${fStars > 1 ? 's' : ''}</span>
+                   <span><img src="mario_star.png" class="tv-star-btn-icon" alt=""> ${fs.length} carte${fs.length > 1 ? 's' : ''}</span>
                    <span>•</span>
                    <span>${fMastered} validée${fMastered > 1 ? 's' : ''}${fAgain ? ' · ' + fAgain + ' à revoir' : ''}</span>
                  </div>
@@ -4743,31 +5322,31 @@
           <div class="tv-actions">${buildActionsHTML('home')}</div>
         </header>
 
-        <div class="progress-track">
-          <div class="progress-fill" style="width: ${totalPct}%"></div>
-        </div>
-
         <main class="home-stage">
           <section class="home-hero">
             <div class="home-hero-left">
               <img src="toad.png" alt="Toad" class="home-hero-mascot">
               <div>
-                <div class="home-eyebrow"><img src="mario_star.png" class="tv-star-btn-icon" alt="Étoile Mario"> Lundi 21 décembre 2026 · Non cumulatif (35 %)</div>
+                <div class="home-eyebrow"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Lundi 21 décembre 2026 · Non cumulatif (35 %)</div>
                 <h1 class="home-title">Station d'Étude · Examen 2</h1>
                 <p class="home-sub">4 cours évalués : Cours 8, 9, 10 et 12 · Cours 8 disponible maintenant (Cours 9, 10 et 12 à venir)</p>
               </div>
             </div>
             <div class="home-stats">
               <div class="home-stat-row">
-                <span>Score pièces Mario (base étoilées)</span>
-                <span style="color: var(--success);">${s.corr} / ${s.baseline} (${s.pct}%)</span>
+                <span>Quiz QCM · Score</span>
+                <span style="color: var(--success);">${qCorrect} / ${qs.length} (${qPct}%)</span>
               </div>
-              <div class="home-bar-track"><div class="home-bar-fill" style="width: ${Math.min(100, s.pct)}%"></div></div>
+              <div class="home-bar-track"><div class="home-bar-fill" style="width: ${qPct}%"></div></div>
               <div class="home-stat-row">
-                <span>Progression globale sélection</span>
-                <span>${doneItems} / ${totalItems} (${totalPct}%)</span>
+                <span>Flashcards · Maîtrisées</span>
+                <span style="color: var(--accent);">${fMastered} / ${fs.length} (${fPct}%)</span>
               </div>
-              <div class="home-bar-track"><div class="home-bar-fill" style="width: ${totalPct}%"></div></div>
+              <div class="home-bar-track"><div class="home-bar-fill cards-fill" style="width: ${fPct}%"></div></div>
+              <div class="home-stats-actions">
+                <button class="home-stats-btn" onclick="openStatsModal('quiz')">📊 Statistiques &amp; dates</button>
+                <button class="home-stats-btn danger" onclick="openStatsModal('quiz', 'all')">🔄 Réinitialiser</button>
+              </div>
             </div>
           </section>
           ${stageHTML}
@@ -4780,7 +5359,7 @@
             <a href="fullscreen.html" class="home-archive-link">Quiz Plein Écran Examen 1</a>
           </div>
           <div class="home-shortcuts-hint" style="font-size: clamp(0.85rem, 0.95vw, 1.3rem); color: var(--text-muted); font-weight: 600;">
-            Raccourcis : <span class="key-pill">S</span> Son · <span class="key-pill">M</span> Thème · <span class="key-pill">F</span> Plein écran
+            Raccourcis : <span class="key-pill">H</span> Statistiques · <span class="key-pill">S</span> Son · <span class="key-pill">M</span> Thème · <span class="key-pill">F</span> Plein écran
           </div>
         </footer>
       `;
@@ -4805,7 +5384,7 @@
               <img src="toadette.png" alt="Toadette" class="home-hero-mascot">
               <h2>Aucune question pour ce filtre</h2>
               <p>Choisis un autre cours ou affiche toutes les questions.</p>
-              <button class="btn-advance" onclick="activeFilter='all'; starOnly=false; setCourseFilter('all');">Afficher toutes les questions</button>
+              <button class="btn-advance" onclick="setCourseFilter('all');">Afficher toutes les questions</button>
             </div>
           </main>
           <footer class="tv-bottombar">
@@ -4872,7 +5451,7 @@
         const diagText = (q.feedback && q.feedback[activeIdx]) ? q.feedback[activeIdx] : '';
         const diagRef = (q.refs && q.refs[activeIdx]) ? q.refs[activeIdx] : q.slides;
         const advanceBtnHTML = isLast
-          ? `<button class="btn-advance" id="nextAutoBtn" disabled><span><img src="mario_coin.png" class="tv-coin-icon" alt="Pièce Mario" style="height: 1.1em; vertical-align: middle; margin-right: 6px;"> Série terminée !</span></button>`
+          ? `<button class="btn-advance" id="nextAutoBtn" disabled><span><img src="mario_coin.png" class="tv-coin-icon" alt="Score" style="height: 1.1em; vertical-align: middle; margin-right: 6px;"> Série terminée !</span></button>`
           : `<button class="btn-advance" id="nextAutoBtn" onclick="nextQuestion()" title="Question suivante [→]"><span>▶</span> <span class="key-pill" style="color: #fff; background: rgba(0,0,0,0.25);">[→]</span></button>`;
 
         feedbackHTML = `
@@ -4923,8 +5502,8 @@
                 <span>•</span>
                 <span id="courseFullTitle">${esc(COURSE_META[q.course] || ('Cours ' + q.course))} · ${esc(q.slides)}</span>
               </div>
-              <span class="tv-exam-priority-badge" id="tvExamPriorityBadge" style="display: ${q.exam_star ? 'inline-flex' : 'none'};" title="Matière prioritaire pour l'examen">
-                <img src="mario_star.png" class="mario-star-icon" alt="Matière prioritaire pour l'examen">
+              <span class="tv-exam-priority-badge" id="tvExamPriorityBadge" style="display: inline-flex;" title="Examen 2 · PSY9613">
+                <img src="mario_star.png" class="mario-star-icon" alt="">
               </span>
             </div>
             <h1 class="tv-question-text" id="questionText">${esc(q.stem)}</h1>
@@ -4950,8 +5529,6 @@
             <div class="legend-item"><span class="key-pill">1, 2, 3, 4</span><span class="legend-label">Choix / Toad</span></div>
             <span class="legend-sep">•</span>
             <div class="legend-item"><span class="key-pill">T</span><span class="legend-label">Source</span></div>
-            <span class="legend-sep">•</span>
-            <div class="legend-item"><span class="key-pill">E</span><span class="legend-label">Étoilées</span></div>
             <span class="legend-sep">•</span>
             <div class="legend-item"><span class="key-pill">R</span><span class="legend-label">Aléatoire</span></div>
             <span class="legend-sep">•</span>
@@ -4989,7 +5566,7 @@
               <img src="toadette.png" alt="Toadette" class="home-hero-mascot">
               <h2>Aucune flashcard pour ce filtre</h2>
               <p>Sélectionne un autre cours ou affiche toutes les cartes.</p>
-              <button class="btn-advance" onclick="activeFilter='all'; starOnly=false; setCourseFilter('all');">Afficher toutes les cartes</button>
+              <button class="btn-advance" onclick="setCourseFilter('all');">Afficher toutes les cartes</button>
             </div>
           </main>
           <footer class="tv-bottombar">
@@ -5041,8 +5618,8 @@
                  <span>${esc(COURSE_META[c.course] || ('Cours ' + c.course))} · ${esc(c.slides)}</span>
                  ${isAgain ? '<span style="color: var(--warning);">• À revoir</span>' : ''}
                </div>
-               <span class="tv-exam-priority-badge" style="display: ${c.exam_star ? 'inline-flex' : 'none'};" title="Matière prioritaire pour l'examen">
-                 <img src="mario_star.png" class="mario-star-icon" alt="Matière prioritaire pour l'examen">
+               <span class="tv-exam-priority-badge" style="display: inline-flex;" title="Examen 2 · PSY9613">
+                 <img src="mario_star.png" class="mario-star-icon" alt="">
                </span>
              </div>
              <div class="fc-prompt-text">${esc(c.front)}</div>
@@ -5055,8 +5632,8 @@
                  <span>•</span>
                  <span>${esc(COURSE_META[c.course] || ('Cours ' + c.course))}</span>
                </div>
-               <span class="tv-exam-priority-badge" style="display: ${c.exam_star ? 'inline-flex' : 'none'};" title="Matière prioritaire pour l'examen">
-                 <img src="mario_star.png" class="mario-star-icon" alt="Matière prioritaire pour l'examen">
+               <span class="tv-exam-priority-badge" style="display: inline-flex;" title="Examen 2 · PSY9613">
+                 <img src="mario_star.png" class="mario-star-icon" alt="">
                </span>
              </div>
              <div class="fc-back-title">${esc(c.front)}</div>
@@ -5096,8 +5673,6 @@
             <span class="legend-sep">•</span>
             <div class="legend-item"><span class="key-pill">2 / →</span><span class="legend-label">Je sais</span></div>
             <span class="legend-sep">•</span>
-            <div class="legend-item"><span class="key-pill">E</span><span class="legend-label">Étoilées</span></div>
-            <span class="legend-sep">•</span>
             <div class="legend-item"><span class="key-pill">S</span><span class="legend-label">Son</span></div>
           </div>
           <button class="nav-arrow-btn" onclick="flipCard()">${fcFlipped ? 'Voir recto' : 'Retourner'} ↻</button>
@@ -5132,14 +5707,26 @@
       if (!q || userProgress[q.id]) return;
       const correctIndex = LETTERS.indexOf(q.key);
       const isCorr = idx === correctIndex;
+      const now = Date.now();
       userProgress[q.id] = {
         selected: idx,
         isCorrect: isCorr,
-        timestamp: Date.now()
+        timestamp: now
       };
+      activityLog.unshift({
+        mode: 'quiz',
+        id: q.id,
+        course: q.course,
+        target: q.target,
+        ok: isCorr,
+        selected: LETTERS[idx],
+        key: q.key,
+        timestamp: now
+      });
+      if (activityLog.length > 5000) activityLog.length = 5000;
       inspectedOptionIdx = idx;
       if (isCorr) playCoinSound();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress)); } catch (e) {}
+      persistAllState();
       render();
       setTimeout(() => {
         const btn = document.getElementById('nextAutoBtn');
@@ -5191,8 +5778,18 @@
       const due = getDueCardQueue();
       if (!due.length) return;
       const id = due[0];
+      const card = CARDS_BY_ID.get(id);
+      const now = Date.now();
       fcState.queue = fcState.queue.filter(x => x !== id);
       fcState.again = fcState.again.filter(x => x !== id);
+      const prevMeta = (fcState.meta && fcState.meta[id]) ? fcState.meta[id] : {};
+      fcState.meta[id] = {
+        status: pass ? 'known' : 'again',
+        lastReviewedAt: now,
+        reviews: (prevMeta.reviews || 0) + 1,
+        knownCount: (prevMeta.knownCount || 0) + (pass ? 1 : 0),
+        againCount: (prevMeta.againCount || 0) + (pass ? 0 : 1)
+      };
       if (pass) {
         fcState.known.push(id);
         playCoinSound();
@@ -5202,36 +5799,544 @@
         fcState.queue.splice(later ? fcState.queue.indexOf(later) + 1 : fcState.queue.length, 0, id);
         fcState.again.push(id);
       }
+      activityLog.unshift({
+        mode: 'cards',
+        id,
+        course: card ? card.course : 8,
+        target: card ? card.target : '',
+        ok: pass,
+        timestamp: now
+      });
+      if (activityLog.length > 5000) activityLog.length = 5000;
       fcFlipped = false;
       saveFcState();
       render();
     }
 
-    function resetProgress() {
-      if (confirm('Voulez-vous réinitialiser votre progression et vos pièces Mario pour le Quiz Examen 2 ?')) {
+    function executeClearScope(scope) {
+      if (scope === 'quiz' || scope === 'all') {
         userProgress = {};
         currentIndex = 0;
         inspectedOptionIdx = null;
         showAllOptions = false;
+        activityLog = activityLog.filter(e => e.mode !== 'quiz');
         try {
-          localStorage.removeItem(STORAGE_KEY);
           localStorage.removeItem(INDEX_KEY);
           localStorage.removeItem(SHUFFLE_ORDER_KEY);
         } catch (e) {}
-        render();
       }
+      if (scope === 'cards' || scope === 'all') {
+        fcState = normalizeFcState({});
+        fcFlipped = false;
+        activityLog = activityLog.filter(e => e.mode !== 'cards');
+      }
+      if (scope === 'all') {
+        activityLog = [];
+      }
+      statsPendingReset = null;
+      statsBannerMsg = scope === 'quiz'
+        ? 'Progression Quiz QCM effacée (les Flashcards ont été conservées).'
+        : scope === 'cards'
+          ? 'Progression Flashcards effacée (le Quiz QCM a été conservé).'
+          : 'Toutes les statistiques (Quiz QCM, Flashcards et historique) ont été effacées.';
+      persistAllState();
+      render();
+      if (isStatsModalOpen()) renderStatsModal();
+    }
+
+    function resetProgress() {
+      openStatsModal('quiz', 'quiz');
     }
 
     function resetFlashcards(skipConfirm = false) {
-      if (skipConfirm || confirm('Voulez-vous réinitialiser les flashcards pour la sélection active ?')) {
-        const ids = getFilteredCards().map(c => c.id);
-        fcState.known = fcState.known.filter(id => !ids.includes(id));
-        fcState.again = fcState.again.filter(id => !ids.includes(id));
-        ids.forEach(id => { if (!fcState.queue.includes(id)) fcState.queue.push(id); });
-        fcFlipped = false;
-        saveFcState();
-        render();
+      if (skipConfirm) {
+        executeClearScope('cards');
+        return;
       }
+      openStatsModal('cards', 'cards');
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return '—';
+      try {
+        return new Intl.DateTimeFormat('fr-CA', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(new Date(ts));
+      } catch (e) {
+        return new Date(ts).toLocaleString();
+      }
+    }
+
+    function formatDayHeader(ts) {
+      try {
+        return new Intl.DateTimeFormat('fr-CA', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        }).format(new Date(ts));
+      } catch (e) {
+        return new Date(ts).toDateString();
+      }
+    }
+
+    function formatTimeOnly(ts) {
+      try {
+        return new Intl.DateTimeFormat('fr-CA', {
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(new Date(ts));
+      } catch (e) {
+        return new Date(ts).toLocaleTimeString();
+      }
+    }
+
+    function isStatsModalOpen() {
+      const m = document.getElementById('statsModal');
+      return Boolean(m && m.style.display === 'flex');
+    }
+
+    function openStatsModal(tab = 'quiz', pendingReset = null) {
+      closeSourceModal();
+      statsModalTab = tab || 'quiz';
+      statsPendingReset = pendingReset;
+      statsBannerMsg = '';
+      renderStatsModal();
+      document.getElementById('statsModal').style.display = 'flex';
+    }
+
+    function closeStatsModal() {
+      const m = document.getElementById('statsModal');
+      if (m) m.style.display = 'none';
+      statsPendingReset = null;
+      statsBannerMsg = '';
+    }
+
+    function handleStatsBackdropClick(e) {
+      if (e.target.id === 'statsModal') closeStatsModal();
+    }
+
+    function setStatsTab(tab) {
+      statsModalTab = tab;
+      statsBannerMsg = '';
+      renderStatsModal();
+    }
+
+    function setStatsQuizFilter(f) {
+      statsQuizFilter = f;
+      renderStatsModal();
+    }
+
+    function setStatsCardsFilter(f) {
+      statsCardsFilter = f;
+      renderStatsModal();
+    }
+
+    function setStatsHistFilter(f) {
+      statsHistFilter = f;
+      renderStatsModal();
+    }
+
+    function requestClearScope(scope) {
+      statsPendingReset = scope;
+      statsBannerMsg = '';
+      renderStatsModal();
+    }
+
+    function cancelClearScope() {
+      statsPendingReset = null;
+      renderStatsModal();
+    }
+
+    function jumpToQuestion(qId) {
+      closeStatsModal();
+      const targetQ = QUESTIONS_BY_ID.get(qId);
+      if (!targetQ) return;
+      if (activeFilter !== 'all' && parseInt(activeFilter, 10) !== targetQ.course) {
+        activeFilter = 'all';
+        try { localStorage.setItem(FILTER_KEY, 'all'); } catch (e) {}
+      }
+      screen = 'quiz';
+      rebuildQuestionList(true);
+      const idx = filteredQuestions.findIndex(x => x.id === qId);
+      if (idx >= 0) {
+        currentIndex = idx;
+        saveCurrentIndex();
+      }
+      inspectedOptionIdx = null;
+      showAllOptions = false;
+      render();
+    }
+
+    function exportStatsJSON() {
+      const missedQuiz = RAW_QUESTIONS
+        .filter(q => userProgress[q.id] && !userProgress[q.id].isCorrect)
+        .map(q => {
+          const p = userProgress[q.id];
+          const corrIdx = LETTERS.indexOf(q.key);
+          return {
+            id: q.id,
+            course: q.course,
+            target: q.target,
+            tier: q.tier,
+            slides: q.slides,
+            stem: q.stem,
+            chosen_letter: LETTERS[p.selected] || null,
+            chosen_option: q.options[p.selected] || null,
+            correct_letter: q.key,
+            correct_option: q.options[corrIdx] || null,
+            toad_diagnostic_chosen: q.feedback[p.selected] || null,
+            toad_diagnostic_correct: q.feedback[corrIdx] || null,
+            date: p.timestamp ? new Date(p.timestamp).toISOString() : null
+          };
+        });
+
+      const cardsToReview = RAW_CARDS
+        .filter(c => fcState.again.includes(c.id) || (fcState.meta[c.id] && fcState.meta[c.id].againCount > 0))
+        .map(c => {
+          const m = fcState.meta[c.id] || {};
+          return {
+            id: c.id,
+            course: c.course,
+            target: c.target,
+            tier: c.tier,
+            slides: c.slides,
+            front: c.front,
+            back: c.back,
+            ref: c.ref,
+            status: fcState.known.includes(c.id) ? 'known' : (fcState.again.includes(c.id) ? 'again' : 'unseen'),
+            reviews: m.reviews || 0,
+            again_count: m.againCount || 0,
+            last_reviewed: m.lastReviewedAt ? new Date(m.lastReviewedAt).toISOString() : null
+          };
+        });
+
+      const payload = {
+        schema: 'psy9613_exam2_v2_stats',
+        exported_at: new Date().toISOString(),
+        summary: {
+          quiz: {
+            total: RAW_QUESTIONS.length,
+            answered: Object.keys(userProgress).length,
+            correct: Object.values(userProgress).filter(x => x && x.isCorrect).length,
+            incorrect: Object.values(userProgress).filter(x => x && !x.isCorrect).length
+          },
+          flashcards: {
+            total: RAW_CARDS.length,
+            known: fcState.known.length,
+            again: fcState.again.length,
+            unseen: RAW_CARDS.length - Object.keys(fcState.meta || {}).length
+          }
+        },
+        difficulties_for_study_sheet: {
+          missed_quiz: missedQuiz,
+          cards_to_review: cardsToReview
+        },
+        raw_state: {
+          userProgress,
+          fcState,
+          activityLog
+        }
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const day = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `psy9613_examen2_stats_${day}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      statsBannerMsg = `Sauvegarde exportée (psy9613_examen2_stats_${day}.json).`;
+      renderStatsModal();
+    }
+
+    function triggerImportStats() {
+      const inp = document.getElementById('statsImportInput');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const src = parsed.raw_state || parsed;
+          if (!src || (typeof src.userProgress !== 'object' && typeof src.fcState !== 'object')) {
+            throw new Error('Format JSON non reconnu');
+          }
+          if (src.userProgress) userProgress = normalizeUserProgress(src.userProgress);
+          if (src.fcState) fcState = normalizeFcState(src.fcState);
+          if (Array.isArray(src.activityLog)) activityLog = normalizeHistory(src.activityLog);
+          persistAllState();
+          render();
+          statsBannerMsg = 'Sauvegarde importée et restaurée dans la mémoire du navigateur.';
+          if (isStatsModalOpen()) renderStatsModal();
+        } catch (err) {
+          statsBannerMsg = 'Erreur d\'importation : fichier JSON invalide.';
+          if (isStatsModalOpen()) renderStatsModal();
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function renderStatsModal() {
+      const body = document.getElementById('statsModalBody');
+      if (!body) return;
+
+      const qTotal = RAW_QUESTIONS.length;
+      const qCorrectList = RAW_QUESTIONS.filter(q => userProgress[q.id] && userProgress[q.id].isCorrect);
+      const qWrongList = RAW_QUESTIONS.filter(q => userProgress[q.id] && !userProgress[q.id].isCorrect);
+      const qAnsweredCount = qCorrectList.length + qWrongList.length;
+      const qRemaining = qTotal - qAnsweredCount;
+      const qAccuracy = qAnsweredCount > 0 ? Math.round((qCorrectList.length / qAnsweredCount) * 100) : 0;
+
+      const fTotal = RAW_CARDS.length;
+      const fKnownCount = fcState.known.length;
+      const fAgainCount = fcState.again.length;
+      const fReviewedIds = new Set([...fcState.known, ...fcState.again, ...Object.keys(fcState.meta || {})]);
+      const fUnseenCount = Math.max(0, fTotal - fReviewedIds.size);
+      const fTotalReviews = Object.values(fcState.meta || {}).reduce((acc, m) => acc + (m.reviews || 0), 0);
+
+      let confirmHTML = '';
+      if (statsPendingReset) {
+        const labelMap = {
+          quiz: 'les réponses et l\'historique du Quiz QCM uniquement',
+          cards: 'la progression et l\'historique des Flashcards uniquement',
+          all: 'TOUTES les statistiques (Quiz QCM, Flashcards et historique daté)'
+        };
+        confirmHTML = `
+          <div class="stats-confirm-banner">
+            <div>
+              <div class="stats-confirm-text">⚠️ Confirmer l'effacement : ${labelMap[statsPendingReset] || ''} ?</div>
+              <div class="stats-confirm-sub">Conseil : clique sur « ⬇️ Exporter JSON » avant d'effacer si tu veux conserver tes erreurs pour tes feuilles de notes.</div>
+            </div>
+            <div class="stats-footer-group">
+              <button class="stats-action-btn" onclick="cancelClearScope()">Annuler</button>
+              <button class="stats-action-btn danger" onclick="executeClearScope('${statsPendingReset}')">Oui, effacer</button>
+            </div>
+          </div>
+        `;
+      } else if (statsBannerMsg) {
+        confirmHTML = `<div class="source-meta-box" style="margin:0;">${esc(statsBannerMsg)}</div>`;
+      }
+
+      let contentHTML = '';
+      if (statsModalTab === 'quiz') {
+        const filteredQ = RAW_QUESTIONS.filter(q => {
+          const p = userProgress[q.id];
+          if (statsQuizFilter === 'wrong') return Boolean(p && !p.isCorrect);
+          if (statsQuizFilter === 'correct') return Boolean(p && p.isCorrect);
+          if (statsQuizFilter === 'unanswered') return !p;
+          return true;
+        });
+
+        const rowsHTML = filteredQ.length === 0
+          ? '<div class="stats-empty">Aucune question dans cette catégorie pour le moment.</div>'
+          : filteredQ.map(q => {
+              const p = userProgress[q.id];
+              let rowCls = '';
+              let pillCls = '';
+              let pillText = '⏳ Non répondue';
+              let dateText = 'Pas encore répondue';
+              if (p) {
+                if (p.isCorrect) {
+                  rowCls = 'good';
+                  pillCls = 'good';
+                  pillText = `✅ Réussie (${q.key})`;
+                } else {
+                  rowCls = 'bad';
+                  pillCls = 'bad';
+                  pillText = `❌ Manquée (choisi ${LETTERS[p.selected] || '?'} · bonne ${q.key})`;
+                }
+                dateText = `Répondue le ${formatDateTime(p.timestamp)}`;
+              }
+              return `
+                <div class="stats-row ${rowCls}">
+                  <div class="stats-row-main">
+                    <div class="stats-row-head">
+                      <span>${esc(q.id)}</span>
+                      <span style="color: var(--accent);">Cours ${q.course} · Palier ${q.tier}</span>
+                      <span style="color: var(--text-muted); font-weight: 600;">${esc(q.slides)}</span>
+                    </div>
+                    <div class="stats-row-text">${esc(q.stem)}</div>
+                    <div class="stats-row-date">${esc(dateText)}</div>
+                  </div>
+                  <div class="stats-row-right">
+                    <span class="stats-status-pill ${pillCls}">${esc(pillText)}</span>
+                    <button class="stats-jump-btn" onclick="jumpToQuestion('${esc(q.id)}')">Ouvrir →</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        contentHTML = `
+          <div class="stats-kpi-grid">
+            <div class="stats-kpi"><span class="stats-kpi-label">Réussies</span><span class="stats-kpi-val good">${qCorrectList.length} / ${qTotal}</span></div>
+            <div class="stats-kpi"><span class="stats-kpi-label">Manquées</span><span class="stats-kpi-val bad">${qWrongList.length}</span></div>
+            <div class="stats-kpi"><span class="stats-kpi-label">Restantes</span><span class="stats-kpi-val">${qRemaining}</span></div>
+            <div class="stats-kpi"><span class="stats-kpi-label">Précision (répondues)</span><span class="stats-kpi-val info">${qAccuracy}%</span></div>
+          </div>
+          <div class="stats-filter-row">
+            <div class="stats-pills">
+              <button class="stats-pill ${statsQuizFilter === 'all' ? 'active' : ''}" onclick="setStatsQuizFilter('all')">Toutes (${qTotal})</button>
+              <button class="stats-pill ${statsQuizFilter === 'wrong' ? 'active' : ''}" onclick="setStatsQuizFilter('wrong')">❌ Manquées (${qWrongList.length})</button>
+              <button class="stats-pill ${statsQuizFilter === 'correct' ? 'active' : ''}" onclick="setStatsQuizFilter('correct')">✅ Réussies (${qCorrectList.length})</button>
+              <button class="stats-pill ${statsQuizFilter === 'unanswered' ? 'active' : ''}" onclick="setStatsQuizFilter('unanswered')">⏳ Non répondues (${qRemaining})</button>
+            </div>
+          </div>
+          <div class="stats-list">${rowsHTML}</div>
+        `;
+      } else if (statsModalTab === 'cards') {
+        const filteredC = RAW_CARDS.filter(c => {
+          const isKnown = fcState.known.includes(c.id);
+          const isAgain = fcState.again.includes(c.id);
+          const isSeen = fReviewedIds.has(c.id);
+          if (statsCardsFilter === 'again') return isAgain;
+          if (statsCardsFilter === 'known') return isKnown;
+          if (statsCardsFilter === 'unseen') return !isSeen;
+          return true;
+        });
+
+        const rowsHTML = filteredC.length === 0
+          ? '<div class="stats-empty">Aucune flashcard dans cette catégorie pour le moment.</div>'
+          : filteredC.map(c => {
+              const isKnown = fcState.known.includes(c.id);
+              const isAgain = fcState.again.includes(c.id);
+              const m = (fcState.meta && fcState.meta[c.id]) ? fcState.meta[c.id] : null;
+              let rowCls = '';
+              let pillCls = '';
+              let pillText = '⏳ Non vue';
+              if (isKnown) {
+                rowCls = 'good';
+                pillCls = 'good';
+                pillText = '✅ Maîtrisée';
+              } else if (isAgain) {
+                rowCls = 'warn';
+                pillCls = 'warn';
+                pillText = '🔄 À revoir';
+              }
+              const metaLine = m
+                ? `Dernière révision : ${formatDateTime(m.lastReviewedAt)} · ${m.reviews} révision${m.reviews > 1 ? 's' : ''}${m.againCount ? ` (${m.againCount} fois à revoir)` : ''}`
+                : 'Pas encore évaluée';
+              return `
+                <div class="stats-row ${rowCls}">
+                  <div class="stats-row-main">
+                    <div class="stats-row-head">
+                      <span>${esc(c.id)}</span>
+                      <span style="color: var(--accent);">Cours ${c.course} · Palier ${c.tier}</span>
+                      <span style="color: var(--text-muted); font-weight: 600;">${esc(c.slides)}</span>
+                    </div>
+                    <div class="stats-row-text">${esc(c.front)}</div>
+                    <div class="stats-row-date">${esc(metaLine)}</div>
+                  </div>
+                  <div class="stats-row-right">
+                    <span class="stats-status-pill ${pillCls}">${esc(pillText)}</span>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        contentHTML = `
+          <div class="stats-kpi-grid">
+            <div class="stats-kpi"><span class="stats-kpi-label">Maîtrisées</span><span class="stats-kpi-val good">${fKnownCount} / ${fTotal}</span></div>
+            <div class="stats-kpi"><span class="stats-kpi-label">À revoir</span><span class="stats-kpi-val warn">${fAgainCount}</span></div>
+            <div class="stats-kpi"><span class="stats-kpi-label">Non vues</span><span class="stats-kpi-val">${fUnseenCount}</span></div>
+            <div class="stats-kpi"><span class="stats-kpi-label">Révisions totales</span><span class="stats-kpi-val info">${fTotalReviews}</span></div>
+          </div>
+          <div class="stats-filter-row">
+            <div class="stats-pills">
+              <button class="stats-pill ${statsCardsFilter === 'all' ? 'active' : ''}" onclick="setStatsCardsFilter('all')">Toutes (${fTotal})</button>
+              <button class="stats-pill ${statsCardsFilter === 'again' ? 'active' : ''}" onclick="setStatsCardsFilter('again')">🔄 À revoir (${fAgainCount})</button>
+              <button class="stats-pill ${statsCardsFilter === 'known' ? 'active' : ''}" onclick="setStatsCardsFilter('known')">✅ Maîtrisées (${fKnownCount})</button>
+              <button class="stats-pill ${statsCardsFilter === 'unseen' ? 'active' : ''}" onclick="setStatsCardsFilter('unseen')">⏳ Non vues (${fUnseenCount})</button>
+            </div>
+          </div>
+          <div class="stats-list">${rowsHTML}</div>
+        `;
+      } else {
+        const filteredH = activityLog.filter(e => statsHistFilter === 'all' || e.mode === statsHistFilter);
+        let listHTML = '';
+        if (filteredH.length === 0) {
+          listHTML = '<div class="stats-empty">Aucune activité enregistrée pour le moment. Tes réponses et révisions apparaîtront ici avec leur date exacte.</div>';
+        } else {
+          let currentDay = '';
+          filteredH.forEach(entry => {
+            const dayStr = formatDayHeader(entry.timestamp);
+            if (dayStr !== currentDay) {
+              currentDay = dayStr;
+              listHTML += `<div class="stats-day-header">📅 ${esc(dayStr)}</div>`;
+            }
+            const isQ = entry.mode === 'quiz';
+            const itemObj = isQ ? QUESTIONS_BY_ID.get(entry.id) : CARDS_BY_ID.get(entry.id);
+            const excerpt = itemObj ? (isQ ? itemObj.stem : itemObj.front) : '';
+            const rowCls = entry.ok ? 'good' : (isQ ? 'bad' : 'warn');
+            const pillCls = rowCls;
+            const pillText = isQ
+              ? (entry.ok ? `✅ Réussie (${entry.key})` : `❌ Manquée (${entry.selected} · bonne ${entry.key})`)
+              : (entry.ok ? '✅ Je sais' : '🔄 À revoir');
+            listHTML += `
+              <div class="stats-row ${rowCls}">
+                <div class="stats-row-main">
+                  <div class="stats-row-head">
+                    <span>${esc(formatTimeOnly(entry.timestamp))}</span>
+                    <span style="color: var(--accent);">${isQ ? 'Quiz QCM' : 'Flashcard'} · ${esc(entry.id)} · C${entry.course}</span>
+                  </div>
+                  <div class="stats-row-text">${esc(excerpt)}</div>
+                </div>
+                <div class="stats-row-right">
+                  <span class="stats-status-pill ${pillCls}">${esc(pillText)}</span>
+                  ${isQ ? `<button class="stats-jump-btn" onclick="jumpToQuestion('${esc(entry.id)}')">Ouvrir →</button>` : ''}
+                </div>
+              </div>
+            `;
+          });
+        }
+
+        contentHTML = `
+          <div class="stats-filter-row">
+            <div class="stats-pills">
+              <button class="stats-pill ${statsHistFilter === 'all' ? 'active' : ''}" onclick="setStatsHistFilter('all')">Tout (${activityLog.length})</button>
+              <button class="stats-pill ${statsHistFilter === 'quiz' ? 'active' : ''}" onclick="setStatsHistFilter('quiz')">Quiz QCM (${activityLog.filter(e => e.mode === 'quiz').length})</button>
+              <button class="stats-pill ${statsHistFilter === 'cards' ? 'active' : ''}" onclick="setStatsHistFilter('cards')">Flashcards (${activityLog.filter(e => e.mode === 'cards').length})</button>
+            </div>
+          </div>
+          <div class="stats-list">${listHTML}</div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="stats-tabs">
+          <button class="stats-tab-btn ${statsModalTab === 'quiz' ? 'active' : ''}" onclick="setStatsTab('quiz')">Quiz QCM (${qAnsweredCount}/${qTotal})</button>
+          <button class="stats-tab-btn ${statsModalTab === 'cards' ? 'active' : ''}" onclick="setStatsTab('cards')">Flashcards (${fKnownCount}/${fTotal})</button>
+          <button class="stats-tab-btn ${statsModalTab === 'history' ? 'active' : ''}" onclick="setStatsTab('history')">📅 Historique daté (${activityLog.length})</button>
+        </div>
+        ${confirmHTML}
+        ${contentHTML}
+        <div class="stats-footer">
+          <div class="stats-footer-group">
+            <button class="stats-action-btn primary" onclick="exportStatsJSON()" title="Exporter toutes les réponses, erreurs et dates pour tes feuilles de notes">⬇️ Exporter JSON</button>
+            <button class="stats-action-btn" onclick="triggerImportStats()" title="Importer une sauvegarde JSON">⬆️ Importer JSON</button>
+          </div>
+          <div class="stats-footer-group">
+            <button class="stats-action-btn danger" onclick="requestClearScope('quiz')">🔄 Effacer QCM</button>
+            <button class="stats-action-btn danger" onclick="requestClearScope('cards')">🔄 Effacer Flashcards</button>
+            <button class="stats-action-btn danger" onclick="requestClearScope('all')">🗑️ Tout effacer</button>
+          </div>
+        </div>
+        <div class="stats-persist-note">💾 Sauvegarde automatique locale active (localStorage + miroir IndexedDB) : tes scores, erreurs et dates sont conservés après fermeture du navigateur.</div>
+      `;
     }
 
     // Ajustement dynamique de la taille du texte en mode portrait (moniteur 9:16 ou mobile S24)
@@ -5301,7 +6406,7 @@
       document.getElementById('modalTitle').textContent = `📖 Source officielle & Diagnostics Toad • Cours ${q.course} (${q.id})`;
       document.getElementById('modalMeta').innerHTML = `
         <strong>Cours :</strong> ${esc(COURSE_META[q.course] || ('Cours ' + q.course))}<br>
-        <strong>Diapositives :</strong> ${esc(q.slides)} • <strong>Palier :</strong> ${q.tier} • <strong>Cible :</strong> ${esc(q.target)} ${q.exam_star ? '• ⭐ Prioritaire Examen 2' : ''}
+        <strong>Diapositives :</strong> ${esc(q.slides)} • <strong>Palier :</strong> ${q.tier} • <strong>Cible :</strong> ${esc(q.target)}
       `;
       const diagsHTML = q.options.map((opt, idx) => {
         const isGood = idx === correctIndex;
@@ -5333,15 +6438,22 @@
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const modal = document.getElementById('sourceModal');
       const modalOpen = modal && modal.style.display === 'flex';
+      const statsOpen = isStatsModalOpen();
 
       if (e.key === 'Escape') {
+        if (statsOpen) { closeStatsModal(); return; }
         if (modalOpen) { closeSourceModal(); return; }
         if (!document.fullscreenElement && screen !== 'home') { goHome(); return; }
       }
+      if (['h', 'H'].includes(e.key)) {
+        if (statsOpen) closeStatsModal();
+        else openStatsModal(screen === 'cards' ? 'cards' : 'quiz');
+        return;
+      }
+      if (statsOpen) return;
       if (['s', 'S'].includes(e.key)) { toggleSound(); return; }
       if (['m', 'M'].includes(e.key)) { toggleTheme(); return; }
       if (['f', 'F'].includes(e.key)) { toggleFullscreen(); return; }
-      if (['e', 'E'].includes(e.key)) { toggleStarFilter(); return; }
 
       if (screen === 'quiz') {
         if (['t', 'T'].includes(e.key)) { toggleSourceModal(); return; }
@@ -5411,6 +6523,7 @@
       if (params.get('mode') === 'quiz') screen = 'quiz';
       else if (params.get('mode') === 'cards') screen = 'cards';
       render();
+      hydrateFromIndexedDB();
     });
   </script>
 </body>
