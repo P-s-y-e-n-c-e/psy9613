@@ -9014,6 +9014,35 @@
         "Steyvers et Kumar (2024), p. 724 à 726 et 728. Cours 12, Passalacqua, D59 à D62, 01:47:19 à 01:54:09.",
         "Steyvers et Kumar (2024), p. 724 à 726 et 728. Cours 12, Passalacqua, D59 à D62, 01:47:19 à 01:54:09."
       ]
+    },
+    {
+      "id": "E2R210",
+      "course": 12,
+      "target": "12.210",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "Steyvers et Kumar (2024), p. 726 ; Cours 12, Passalacqua, D61 et D62, 01:51:50 à 01:54:09",
+      "stem": "Une équipe veut étudier comment ses réviseurs ajustent leur recours à une IA avant de recevoir les corrections officielles. Chacun fournit une première réponse et son degré de confiance avant de voir la suggestion. Quelle démarche illustre le mécanisme décrit par Steyvers et Kumar pour apprendre à juger l’outil durant cette période ?",
+      "options": [
+        "Repérer les cas où le système se dit très sûr et utiliser ses prédictions comme référence pour évaluer la personne.",
+        "Repérer les cas où la personne se fie fortement à son propre jugement et le confronter aux avis reçus.",
+        "Repérer les cas où la personne a changé d’avis et utiliser ses décisions finales pour estimer la justesse de l’IA.",
+        "Repérer les cas où les deux manquent d’assurance et estimer la compétence de l’IA selon la fréquence de consultation."
+      ],
+      "key": "B",
+      "feedback": [
+        "La confiance affichée par l’IA peut orienter le recours au moment de trancher, mais elle ne fournit pas le repère personnel indépendant utilisé pour évaluer la justesse de l’outil en l’absence de corrigé.",
+        "Exact. En l’absence de rétroaction officielle sur l’exactitude, les cas où la personne a une forte confiance dans son propre jugement lui servent de repère provisoire pour évaluer l’IA, même si une assurance mal placée peut biaiser cette estimation.",
+        "La décision finale après consultation peut simplement reprendre le conseil de l’IA ; elle ne constitue donc pas un point de comparaison indépendant pour estimer sa justesse.",
+        "La fréquence de consultation décrit un comportement d’usage, mais lorsque les deux partenaires manquent d’assurance, elle ne fournit aucun repère fiable sur la compétence réelle de l’IA."
+      ],
+      "refs": [
+        "Steyvers et Kumar (2024), p. 726. Cours 12, Passalacqua, D61 et D62, 01:51:50 à 01:54:09.",
+        "Steyvers et Kumar (2024), p. 726. Cours 12, Passalacqua, D61 et D62, 01:51:50 à 01:54:09.",
+        "Steyvers et Kumar (2024), p. 726. Cours 12, Passalacqua, D61 et D62, 01:51:50 à 01:54:09.",
+        "Steyvers et Kumar (2024), p. 726. Cours 12, Passalacqua, D61 et D62, 01:51:50 à 01:54:09."
+      ]
     }
   ],
   "cards": [
@@ -9224,6 +9253,22 @@
         "Les blocs suivants retravaillent les représentations enrichies. Des liens locaux peuvent contribuer à dégager le thème du texte. Une interprétation plausible ne garantit ni le sens effectivement privilégié ni sa justesse."
       ],
       "ref": "Cours 8, D63 à D69, 02:29:28 à 02:39:33, D64 et D74, 02:44:33 à 02:45:13 et 02:50:10 à 02:52:46, D78 à D80, 02:54:56 à 02:56:38. Application au mot « batterie »."
+    },
+    {
+      "id": "E2F62",
+      "course": 8,
+      "target": "8.28f",
+      "tier": 2,
+      "priority_tier": "haute",
+      "exam_star": true,
+      "slides": "McClelland et Rogers (2003), p. 315",
+      "front": "Deux réseaux connexionnistes apprennent de nouvelles connaissances au même rythme rapide, sans pouvoir réviser ni entrelacer les anciens exemples déjà acquis. Quelle propriété structurelle des représentations internes permettrait malgré tout à l’un des deux réseaux de subir moins d’interférence catastrophique que l’autre, et par quel mécanisme sur les poids ? Compare ensuite cette voie à la seconde protection décrite par McClelland et Rogers.",
+      "back": [
+        "Réduire le chevauchement entre les représentations internes (représentations plus distinctes d’un concept à l’autre) diminue le risque d’interférence catastrophique à vitesse et ordre d’apprentissage égaux.",
+        "Lorsque les nouvelles représentations chevauchent moins les anciennes, l’ajustement des connexions sollicite moins les mêmes poids partagés, ce qui préserve davantage les configurations acquises auparavant, sans nécessairement ramener le risque à zéro.",
+        "Dans les réseaux où les représentations demeurent distribuées et chevauchantes pour soutenir la généralisation, la seconde protection consiste à apprendre très graduellement en entrelaçant les nouveaux exemples avec une exposition continue aux connaissances déjà acquises."
+      ],
+      "ref": "McClelland et Rogers (2003), p. 315, glossaire (Catastrophic interference) et texte sur les systèmes d’apprentissage complémentaires."
     },
     {
       "id": "E2F18",
@@ -11064,9 +11109,15 @@
       }
 
       const c = CARDS_BY_ID.get(due[0]);
+      const cAudio = getAudioEntry(c.id);
       const isAgain = fcState.again.includes(c.id);
+      const fcAudioControls = (cAudio && cAudio.q) ? `
+                  <div class="tts-controls-group" onclick="event.stopPropagation()">
+                    <button type="button" class="tts-btn" id="stemAudioBtn" data-qid="${esc(c.id)}" onclick="event.stopPropagation(); toggleStemAudio('${esc(c.id)}')" title="Écouter l'énoncé de la flashcard"><span>▶</span><span>Écouter</span></button>
+                    ${buildRateSelectHTML()}
+                  </div>` : '';
       const cardBody = !fcFlipped
-        ? `<button class="fc-card-shell front-btn" onclick="flipCard()">
+        ? `<div class="fc-card-shell front-btn" role="button" tabindex="0" onclick="flipCard()">
              <div class="tv-question-meta">
                <div class="tv-question-meta-left">
                  <span>${esc(c.id)} · Palier ${c.tier}</span>
@@ -11074,13 +11125,16 @@
                  <span>${esc(COURSE_META[c.course] || ('Cours ' + c.course))} · ${esc(c.slides)}</span>
                  ${isAgain ? '<span style="color: var(--warning);">• À revoir</span>' : ''}
                </div>
-               <span class="tv-exam-priority-badge" style="display: inline-flex;" title="Examen 2 · PSY9613">
-                 <img src="mario_star.png" class="mario-star-icon" alt="">
-               </span>
+               <div class="tv-question-meta-right" onclick="event.stopPropagation()">
+                 ${fcAudioControls}
+                 <span class="tv-exam-priority-badge" style="display: inline-flex;" title="Examen 2 · PSY9613">
+                   <img src="mario_star.png" class="mario-star-icon" alt="">
+                 </span>
+               </div>
              </div>
              <div class="fc-prompt-text">${esc(c.front)}</div>
              <div class="fc-flip-cue">↻ Cliquer ou appuyer sur <span class="key-pill">Espace</span> pour retourner la carte (${due.length} à valider)</div>
-           </button>`
+           </div>`
         : `<div class="fc-card-shell">
              <div class="tv-question-meta">
                <div class="tv-question-meta-left">
@@ -11088,9 +11142,12 @@
                  <span>•</span>
                  <span>${esc(COURSE_META[c.course] || ('Cours ' + c.course))}</span>
                </div>
-               <span class="tv-exam-priority-badge" style="display: inline-flex;" title="Examen 2 · PSY9613">
-                 <img src="mario_star.png" class="mario-star-icon" alt="">
-               </span>
+               <div class="tv-question-meta-right">
+                 ${fcAudioControls}
+                 <span class="tv-exam-priority-badge" style="display: inline-flex;" title="Examen 2 · PSY9613">
+                   <img src="mario_star.png" class="mario-star-icon" alt="">
+                 </span>
+               </div>
              </div>
              <div class="fc-back-title">${esc(c.front)}</div>
              <ol class="fc-points">${c.back.map((pt, i) => `<li><span class="fc-num">${i + 1}</span><span>${esc(pt)}</span></li>`).join('')}</ol>
@@ -11152,6 +11209,7 @@
         if (curQ) maybeAutoPlayStem(curQ.id, Boolean(userProgress[curQ.id]));
       } else {
         root.innerHTML = renderFlashcards();
+        updateAudioButtonsUI();
       }
     }
 
@@ -11281,6 +11339,7 @@
         timestamp: now
       });
       if (activityLog.length > 5000) activityLog.length = 5000;
+      stopTtsAudio(true);
       fcFlipped = false;
       saveFcState();
       render();
@@ -12126,7 +12185,7 @@
     const REPORT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyf6vGuPYElgmFh3SixeolJ2UXqTolnMPCsZBeCZ02k-65TGtWhpPL0EK3mCPwUFBh0/exec';
     const REPORT_TOKEN = 'psy9613-e2-fb-2026';
     const REPORT_AUTHOR_KEY = 'psy9613_exam2_v2_reporter_name';
-    const REPORT_PAGE_VERSION = '2026-12-18-c12-complet';
+    const REPORT_PAGE_VERSION = '2026-12-18-cloture-238';
     const REPORT_MAX_SEC = 90;
 
     let reportContext = null;
@@ -12655,7 +12714,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (['t', 'T'].includes(e.key)) { toggleSourceModal(); return; }
         if (modalOpen) return;
         if (e.key === ' ' || e.key === 'Enter') {
-          if (!e.target.closest('button') || e.target.closest('.front-btn')) {
+          if ((!e.target.closest('button, select') || e.target.closest('.front-btn')) && !e.target.closest('.tts-controls-group')) {
             e.preventDefault();
             flipCard();
           }
