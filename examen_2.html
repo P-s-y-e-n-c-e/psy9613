@@ -3350,6 +3350,277 @@
         padding: 8px 10px;
       }
     }
+
+    /* Pastille ID cliquable (discrete) + Modale commentaire ecrit/vocal */
+    button.tv-badge.tv-badge-clickable {
+      font-family: inherit;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    button.tv-badge.tv-badge-clickable:hover,
+    button.tv-badge.tv-badge-clickable:focus-visible {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.18);
+      outline: none;
+    }
+    button.tv-badge.tv-badge-clickable:active {
+      transform: scale(0.97);
+    }
+    .report-modal-card {
+      max-width: 520px;
+      width: min(94vw, 520px);
+      max-height: 90dvh;
+    }
+    .report-modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 18px 18px;
+      overflow-y: auto;
+    }
+    .report-context-pill {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+    .report-context-head {
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .report-context-excerpt {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .report-field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .report-textarea,
+    .report-input {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .report-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+    .report-textarea:focus,
+    .report-input:focus {
+      border-color: var(--accent);
+    }
+    .report-voice-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-color);
+      background: rgba(148, 163, 184, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .report-voice-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .report-rec-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .report-rec-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .report-rec-btn.recording {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+    }
+    [data-theme="light"] .report-rec-btn.recording {
+      color: #b91c1c;
+    }
+    .report-rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+      display: inline-block;
+      animation: reportPulse 1s infinite ease-in-out;
+    }
+    @keyframes reportPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    .report-voice-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .report-audio-preview {
+      width: 100%;
+      height: 40px;
+    }
+    .report-del-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--danger);
+      background: transparent;
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .report-status-box {
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      display: none;
+    }
+    .report-status-box.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--danger);
+      color: var(--text-primary);
+    }
+    .report-status-box.info {
+      display: block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+    }
+    .report-fallback-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .report-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .report-cancel-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .report-send-btn {
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #0b1120;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .report-send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .psy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(24px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 4000;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .psy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (orientation: portrait) and (max-width: 699px) {
+      button.tv-badge.tv-badge-clickable {
+        min-height: 32px;
+        padding: 4px 10px;
+      }
+      .report-modal-card {
+        width: 96vw;
+        max-height: 92dvh;
+      }
+      .report-modal-body {
+        padding: 12px 13px 15px;
+        gap: 10px;
+      }
+      .report-actions {
+        justify-content: stretch;
+      }
+      .report-actions > button {
+        flex: 1 1 120px;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3387,6 +3658,52 @@
     </div>
   </div>
   <input type="file" id="statsImportInput" accept=".json,application/json" style="display:none" onchange="handleImportFile(event)">
+
+  <!-- Modale discrète de commentaire écrit / vocal (déclenchée en cliquant sur le code ID de la question) -->
+  <div class="modal-overlay" id="reportModal" onclick="handleReportBackdropClick(event)">
+    <div class="modal-card report-modal-card" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="modal-header">
+        <h3 id="reportModalTitle">💬 Commentaire</h3>
+        <button type="button" class="modal-close-btn" onclick="closeReportModal()" title="Fermer [Échap]">✕</button>
+      </div>
+      <div class="report-modal-body">
+        <div class="report-context-pill" id="reportContextPill"></div>
+
+        <div>
+          <label class="report-field-label" for="reportCommentText">Remarque écrite (optionnelle si tu laisses un message vocal)</label>
+          <textarea id="reportCommentText" class="report-textarea" placeholder="Explique ce qui te semble flou, ambigu ou erroné sur cette question..." oninput="updateReportSubmitState()"></textarea>
+        </div>
+
+        <div class="report-voice-box">
+          <div class="report-voice-row">
+            <button type="button" class="report-rec-btn" id="reportRecBtn" onclick="toggleReportRecording()">🎙️ Enregistrer sa voix (optionnel)</button>
+            <span class="report-voice-meta" id="reportVoiceMeta">Max 1 min 30</span>
+          </div>
+          <div id="reportAudioPreviewWrap" style="display:none; flex-direction:column; gap:8px;">
+            <audio id="reportAudioPreview" class="report-audio-preview" controls preload="metadata"></audio>
+            <div class="report-voice-row">
+              <span class="report-voice-meta" id="reportAudioSize"></span>
+              <button type="button" class="report-del-btn" onclick="clearReportAudio()">🗑️ Effacer l'audio</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="report-field-label" for="reportAuthorInput">Prénom ou initiales (optionnel)</label>
+          <input type="text" id="reportAuthorInput" class="report-input" placeholder="Ex. Josquin (ou laisser vide)" autocomplete="name">
+        </div>
+
+        <div class="report-status-box" id="reportStatusBox"></div>
+
+        <div class="report-actions">
+          <button type="button" class="report-cancel-btn" onclick="closeReportModal()">Annuler</button>
+          <button type="button" class="report-send-btn" id="reportSendBtn" onclick="submitReportModal()" disabled>📤 Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="psy-toast" id="psyToast" role="status" aria-live="polite"></div>
 
   <script id="bank" type="application/json">
 {
@@ -9924,7 +10241,7 @@
               <img src="toadette.png" alt="Retour accueil Examen 2" class="tv-mascot-img">
             </button>
             <span class="tv-badge" id="courseBadge">Cours ${q.course}</span>
-            <span class="tv-badge secondary" id="qNumBadge">${esc(q.id)} · Palier ${q.tier}</span>
+            <button type="button" class="tv-badge secondary tv-badge-clickable" id="qNumBadge" onclick="openReportModal('quiz')" title="Signaler une remarque écrite ou vocale sur ${esc(q.id)}" aria-label="Signaler une remarque sur ${esc(q.id)}">${esc(q.id)} · Palier ${q.tier}</button>
           </div>
           <div class="tv-filters">${buildFilterButtonsHTML(false)}</div>
           <div class="tv-actions">${buildActionsHTML('quiz')}</div>
@@ -10104,7 +10421,7 @@
               <img src="toadette.png" alt="Retour accueil" class="tv-mascot-img">
             </button>
             <span class="tv-badge">Cours ${c.course}</span>
-            <span class="tv-badge secondary">${esc(c.id)} · ${due.length} restante${due.length > 1 ? 's' : ''}</span>
+            <button type="button" class="tv-badge secondary tv-badge-clickable" id="fcNumBadge" onclick="openReportModal('cards')" title="Signaler une remarque écrite ou vocale sur ${esc(c.id)}" aria-label="Signaler une remarque sur ${esc(c.id)}">${esc(c.id)} · ${due.length} restante${due.length > 1 ? 's' : ''}</button>
           </div>
           <div class="tv-filters">${buildFilterButtonsHTML(true)}</div>
           <div class="tv-actions">${buildActionsHTML('cards')}</div>
@@ -11116,18 +11433,478 @@
       if (e.target.id === 'sourceModal') closeSourceModal();
     }
 
+    // =========================================================================
+    // Pop-up discret de commentaire écrit / vocal (déclenché depuis la pastille ID)
+    // =========================================================================
+    const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/mercier.michel.4@courrier.uqam.ca';
+    const REPORT_AUTHOR_KEY = 'psy9613_exam2_v2_reporter_name';
+    const REPORT_PAGE_VERSION = '2026-12-18-c10-report';
+    const REPORT_MAX_SEC = 90;
+
+    let reportContext = null;
+    let reportRecorder = null;
+    let reportStream = null;
+    let reportChunks = [];
+    let reportRecTimer = null;
+    let reportRecStartedAt = 0;
+    let reportAudioBlob = null;
+    let reportAudioFilename = '';
+    let reportAudioDurationSec = 0;
+    let reportAudioObjectUrl = null;
+    let reportSending = false;
+    let psyToastTimer = null;
+
+    function showPsyToast(msg) {
+      const el = document.getElementById('psyToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      if (psyToastTimer) clearTimeout(psyToastTimer);
+      psyToastTimer = setTimeout(() => { el.classList.remove('show'); }, 3600);
+    }
+
+    function isReportModalOpen() {
+      const m = document.getElementById('reportModal');
+      return Boolean(m && m.style.display === 'flex');
+    }
+
+    function handleReportBackdropClick(e) {
+      if (e.target.id === 'reportModal') closeReportModal();
+    }
+
+    function stopReportMicTracks() {
+      if (reportRecTimer) {
+        clearInterval(reportRecTimer);
+        reportRecTimer = null;
+      }
+      if (reportStream) {
+        try { reportStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        reportStream = null;
+      }
+    }
+
+    function clearReportAudio() {
+      if (reportRecorder && reportRecorder.state === 'recording') {
+        try { reportRecorder.stop(); } catch (e) {}
+      }
+      stopReportMicTracks();
+      reportRecorder = null;
+      reportChunks = [];
+      reportAudioBlob = null;
+      reportAudioFilename = '';
+      reportAudioDurationSec = 0;
+      if (reportAudioObjectUrl) {
+        try { URL.revokeObjectURL(reportAudioObjectUrl); } catch (e) {}
+        reportAudioObjectUrl = null;
+      }
+      const wrap = document.getElementById('reportAudioPreviewWrap');
+      const audioEl = document.getElementById('reportAudioPreview');
+      const recBtn = document.getElementById('reportRecBtn');
+      const metaEl = document.getElementById('reportVoiceMeta');
+      if (audioEl) { audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load(); }
+      if (wrap) wrap.style.display = 'none';
+      if (recBtn) {
+        recBtn.classList.remove('recording');
+        recBtn.disabled = false;
+        recBtn.innerHTML = '🎙️ Enregistrer sa voix (optionnel)';
+      }
+      if (metaEl) metaEl.textContent = 'Max 1 min 30';
+      updateReportSubmitState();
+    }
+
+    function setReportStatus(kind, htmlContent) {
+      const box = document.getElementById('reportStatusBox');
+      if (!box) return;
+      if (!kind) {
+        box.className = 'report-status-box';
+        box.innerHTML = '';
+        return;
+      }
+      box.className = `report-status-box ${kind}`;
+      box.innerHTML = htmlContent;
+    }
+
+    function updateReportSubmitState() {
+      const txtEl = document.getElementById('reportCommentText');
+      const sendBtn = document.getElementById('reportSendBtn');
+      if (!sendBtn) return;
+      const hasText = Boolean(txtEl && txtEl.value.trim().length > 0);
+      const hasAudio = Boolean(reportAudioBlob);
+      const isRec = Boolean(reportRecorder && reportRecorder.state === 'recording');
+      sendBtn.disabled = reportSending || isRec || (!hasText && !hasAudio);
+    }
+
+    function openReportModal(mode) {
+      let item = null;
+      let kind = mode;
+      if (mode === 'cards') {
+        const due = getDueCardQueue();
+        if (due.length > 0) item = CARDS_BY_ID.get(due[0]);
+      } else {
+        item = filteredQuestions[currentIndex] || null;
+        kind = 'quiz';
+      }
+      if (!item) return;
+
+      stopTtsAudio(false);
+      clearReportAudio();
+      setReportStatus(null, '');
+
+      const ansInfo = kind === 'quiz' ? userProgress[item.id] : null;
+      const posLabel = kind === 'quiz'
+        ? `Question ${currentIndex + 1} sur ${filteredQuestions.length} (filtre: ${activeFilter}, mode: ${isRandomMode ? 'Mélangé' : 'Ordre fixe'})`
+        : `Flashcard (${getDueCardQueue().length} restante(s), filtre: ${activeFilter})`;
+
+      reportContext = {
+        kind,
+        id: item.id,
+        course: item.course,
+        tier: item.tier,
+        target: item.target || '',
+        slides: item.slides || '',
+        text: kind === 'quiz' ? item.stem : item.front,
+        options: kind === 'quiz' ? (item.options || []) : [],
+        key: kind === 'quiz' ? (item.key || '') : '',
+        selectedOpt: (ansInfo && typeof ansInfo.selected === 'number') ? LETTERS[ansInfo.selected] : 'Pas encore répondu',
+        posLabel,
+      };
+
+      const titleEl = document.getElementById('reportModalTitle');
+      const pillEl = document.getElementById('reportContextPill');
+      const txtEl = document.getElementById('reportCommentText');
+      const authorEl = document.getElementById('reportAuthorInput');
+      if (titleEl) titleEl.textContent = `💬 Commentaire · ${item.id}`;
+      if (pillEl) {
+        const typeLbl = kind === 'quiz' ? 'QCM' : 'Flashcard';
+        pillEl.innerHTML = `<div class="report-context-head">Cours ${esc(item.course)} · ${typeLbl} ${esc(item.id)} (Palier ${esc(item.tier)})</div><div class="report-context-excerpt">${esc(reportContext.text)}</div>`;
+      }
+      if (txtEl) txtEl.value = '';
+      if (authorEl) {
+        try { authorEl.value = localStorage.getItem(REPORT_AUTHOR_KEY) || ''; } catch (e) { authorEl.value = ''; }
+      }
+      const sendBtn = document.getElementById('reportSendBtn');
+      if (sendBtn) sendBtn.innerHTML = '📤 Envoyer';
+
+      const modal = document.getElementById('reportModal');
+      if (modal) modal.style.display = 'flex';
+      updateReportSubmitState();
+    }
+
+    function closeReportModal() {
+      clearReportAudio();
+      const modal = document.getElementById('reportModal');
+      if (modal) modal.style.display = 'none';
+      reportContext = null;
+      reportSending = false;
+    }
+
+    function pickBestRecorderMime() {
+      if (typeof MediaRecorder === 'undefined') return '';
+      const candidates = [
+        'audio/mp4',
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/ogg;codecs=opus',
+      ];
+      for (const mime of candidates) {
+        try {
+          if (MediaRecorder.isTypeSupported(mime)) return mime;
+        } catch (e) {}
+      }
+      return '';
+    }
+
+    function encodeMonoWav16k(floatSamples, sampleRate) {
+      const numSamples = floatSamples.length;
+      const buf = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buf);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+      let offset = 44;
+      for (let i = 0; i < numSamples; i++) {
+        const s = Math.max(-1, Math.min(1, floatSamples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        offset += 2;
+      }
+      return new Blob([buf], { type: 'audio/wav' });
+    }
+
+    async function convertBlobToCompactWav(rawBlob) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!AudioCtx || !OfflineCtx) return null;
+      const arrBuf = await rawBlob.arrayBuffer();
+      const ctx = new AudioCtx();
+      try {
+        const decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+        const targetRate = 16000;
+        const frameCount = Math.max(1, Math.ceil(decoded.duration * targetRate));
+        const offline = new OfflineCtx(1, frameCount, targetRate);
+        const src = offline.createBufferSource();
+        src.buffer = decoded;
+        src.connect(offline.destination);
+        src.start(0);
+        const rendered = await offline.startRendering();
+        return encodeMonoWav16k(rendered.getChannelData(0), targetRate);
+      } finally {
+        try { await ctx.close(); } catch (e) {}
+      }
+    }
+
+    function makeReportAudioFilename(ext) {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+      const qid = (reportContext && reportContext.id) ? reportContext.id.replace(/[^A-Za-z0-9_-]/g, '') : 'item';
+      return `commentaire_${qid}_${stamp}.${ext}`;
+    }
+
+    async function toggleReportRecording() {
+      if (reportRecorder && reportRecorder.state === 'recording') {
+        try { reportRecorder.stop(); } catch (e) {}
+        return;
+      }
+      setReportStatus(null, '');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        setReportStatus('error', 'Enregistrement micro non disponible dans ce navigateur (ou page non sécurisée). Tu peux laisser un commentaire écrit ci-dessus.');
+        return;
+      }
+      clearReportAudio();
+      const recBtn = document.getElementById('reportRecBtn');
+      const metaEl = document.getElementById('reportVoiceMeta');
+      try {
+        reportStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mime = pickBestRecorderMime();
+        reportChunks = [];
+        reportRecorder = mime ? new MediaRecorder(reportStream, { mimeType: mime }) : new MediaRecorder(reportStream);
+        reportRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) reportChunks.push(ev.data);
+        };
+        reportRecorder.onstop = async () => {
+          const elapsed = Math.max(1, Math.round((Date.now() - reportRecStartedAt) / 1000));
+          stopReportMicTracks();
+          if (recBtn) {
+            recBtn.classList.remove('recording');
+            recBtn.disabled = true;
+            recBtn.innerHTML = '⏳ Préparation audio...';
+          }
+          const rawMime = (reportRecorder && reportRecorder.mimeType) || mime || 'audio/webm';
+          const rawBlob = new Blob(reportChunks, { type: rawMime });
+          let finalBlob = rawBlob;
+          let ext = rawMime.includes('mp4') ? 'm4a' : (rawMime.includes('ogg') ? 'ogg' : 'webm');
+          try {
+            const wavBlob = await convertBlobToCompactWav(rawBlob);
+            if (wavBlob && wavBlob.size > 44 && wavBlob.size <= 4500000) {
+              finalBlob = wavBlob;
+              ext = 'wav';
+            }
+          } catch (e) {
+            // Repli transparent vers le format natif enregistré
+          }
+          reportAudioBlob = finalBlob;
+          reportAudioFilename = makeReportAudioFilename(ext);
+          reportAudioDurationSec = elapsed;
+          if (reportAudioObjectUrl) {
+            try { URL.revokeObjectURL(reportAudioObjectUrl); } catch (e) {}
+          }
+          reportAudioObjectUrl = URL.createObjectURL(finalBlob);
+
+          const wrap = document.getElementById('reportAudioPreviewWrap');
+          const audioEl = document.getElementById('reportAudioPreview');
+          const sizeEl = document.getElementById('reportAudioSize');
+          if (audioEl) {
+            audioEl.src = reportAudioObjectUrl;
+            audioEl.load();
+          }
+          if (sizeEl) {
+            const kb = Math.max(1, Math.round(finalBlob.size / 1024));
+            sizeEl.textContent = `${formatMMSS(elapsed)} · ${kb} Ko (.${ext})`;
+          }
+          if (wrap) wrap.style.display = 'flex';
+          if (recBtn) {
+            recBtn.disabled = false;
+            recBtn.innerHTML = '🎙️ Réenregistrer';
+          }
+          if (metaEl) metaEl.textContent = 'Prêt à envoyer';
+          updateReportSubmitState();
+        };
+
+        reportRecStartedAt = Date.now();
+        reportRecorder.start(250);
+        if (recBtn) {
+          recBtn.classList.add('recording');
+          recBtn.innerHTML = '<span class="report-rec-dot"></span><span>⏹ Arrêter</span>';
+        }
+        if (metaEl) metaEl.textContent = `0:00 / ${formatMMSS(REPORT_MAX_SEC)}`;
+        reportRecTimer = setInterval(() => {
+          const sec = Math.floor((Date.now() - reportRecStartedAt) / 1000);
+          if (metaEl) metaEl.textContent = `${formatMMSS(sec)} / ${formatMMSS(REPORT_MAX_SEC)}`;
+          if (sec >= REPORT_MAX_SEC && reportRecorder && reportRecorder.state === 'recording') {
+            try { reportRecorder.stop(); } catch (e) {}
+          }
+        }, 250);
+        updateReportSubmitState();
+      } catch (err) {
+        stopReportMicTracks();
+        setReportStatus('error', 'Accès au micro refusé ou indisponible. Tu peux quand même écrire ton commentaire ci-dessus.');
+        updateReportSubmitState();
+      }
+    }
+
+    function downloadReportAudioLocal() {
+      if (!reportAudioBlob || !reportAudioObjectUrl) return;
+      const a = document.createElement('a');
+      a.href = reportAudioObjectUrl;
+      a.download = reportAudioFilename || 'commentaire_psy9613.wav';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function openReportMailtoFallback() {
+      const ctx = reportContext || {};
+      const txtEl = document.getElementById('reportCommentText');
+      const authorEl = document.getElementById('reportAuthorInput');
+      const comment = txtEl ? txtEl.value.trim() : '';
+      const author = authorEl ? authorEl.value.trim() : '';
+      const subject = encodeURIComponent(`[PSY9613 Examen 2] Commentaire ${ctx.id || ''} (Cours ${ctx.course || '?'})`);
+      const body = encodeURIComponent(
+        `Question / Carte : ${ctx.id || ''} (Cours ${ctx.course || '?'}, Palier ${ctx.tier || '?'})
+` +
+        `Position : ${ctx.posLabel || ''}
+` +
+        `Énoncé : ${ctx.text || ''}
+` +
+        `Auteur : ${author || 'Anonyme'}
+
+` +
+        `Commentaire :
+${comment || '(Joindre le fichier audio téléchargé)'}
+`
+      );
+      window.location.href = `mailto:mercier.michel.4@courrier.uqam.ca?subject=${subject}&body=${body}`;
+    }
+
+    async function submitReportModal() {
+      if (reportSending || !reportContext) return;
+      const txtEl = document.getElementById('reportCommentText');
+      const authorEl = document.getElementById('reportAuthorInput');
+      const sendBtn = document.getElementById('reportSendBtn');
+      const comment = txtEl ? txtEl.value.trim() : '';
+      const author = authorEl ? authorEl.value.trim() : '';
+      if (!comment && !reportAudioBlob) return;
+
+      if (author) {
+        try { localStorage.setItem(REPORT_AUTHOR_KEY, author); } catch (e) {}
+      }
+
+      reportSending = true;
+      setReportStatus('info', 'Envoi en cours...');
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '⏳ Envoi...';
+      }
+
+      const ctx = reportContext;
+      const hasAudio = Boolean(reportAudioBlob);
+      const montrealNow = new Date().toLocaleString('fr-CA', { timeZone: 'America/Toronto' });
+      const optsSummary = ctx.options.length
+        ? ctx.options.map((o, i) => `${LETTERS[i]}) ${o}`).join(' | ')
+        : '(Flashcard)';
+
+      const fields = {
+        _subject: `[PSY9613 Examen 2] Commentaire ${ctx.id} (Cours ${ctx.course})${hasAudio ? ' [AUDIO]' : ''}`,
+        _template: 'table',
+        _captcha: 'false',
+        'Identifiant': ctx.id,
+        'Type': ctx.kind === 'quiz' ? 'QCM' : 'Flashcard',
+        'Cours': `Cours ${ctx.course}`,
+        'Palier': `Palier ${ctx.tier}`,
+        'Cible': ctx.target,
+        'Repère source': ctx.slides,
+        'Position affichée': ctx.posLabel,
+        'Option choisie': ctx.selectedOpt,
+        'Énoncé': ctx.text,
+        'Choix': optsSummary,
+        'Commentaire écrit': comment || '(Aucun texte - écouter le fichier audio joint)',
+        'Audio joint': hasAudio ? `Oui (${reportAudioFilename}, ${formatMMSS(reportAudioDurationSec)}, ${Math.max(1, Math.round(reportAudioBlob.size / 1024))} Ko)` : 'Non',
+        'Auteur': author || 'Anonyme',
+        'Version': `${REPORT_PAGE_VERSION} · ${window.innerWidth}x${window.innerHeight}`,
+        'Date (Montréal)': montrealNow,
+      };
+
+      try {
+        let resp;
+        if (hasAudio) {
+          const fd = new FormData();
+          Object.entries(fields).forEach(([k, v]) => fd.append(k, String(v)));
+          fd.append('attachment', reportAudioBlob, reportAudioFilename || 'commentaire.wav');
+          resp = await fetch(REPORT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: fd,
+          });
+        } else {
+          resp = await fetch(REPORT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(fields),
+          });
+        }
+
+        let respJson = null;
+        try { respJson = await resp.json(); } catch (e) {}
+        const okFlag = resp.ok && (!respJson || respJson.success !== 'false' && respJson.success !== false);
+        if (!okFlag) {
+          throw new Error((respJson && respJson.message) ? respJson.message : `HTTP ${resp.status}`);
+        }
+
+        const sentId = ctx.id;
+        closeReportModal();
+        showPsyToast(`✅ Commentaire envoyé pour ${sentId} ! Merci.`);
+      } catch (err) {
+        reportSending = false;
+        if (sendBtn) sendBtn.innerHTML = '📤 Réessayer';
+        const dlBtn = hasAudio
+          ? `<button type="button" class="report-cancel-btn" style="min-height:36px;padding:5px 10px;font-size:0.82rem;" onclick="downloadReportAudioLocal()">⬇️ Télécharger l'audio</button>`
+          : '';
+        setReportStatus(
+          'error',
+          `L'envoi automatique a échoué (${esc(err && err.message ? err.message : 'réseau')}). Ton commentaire n'est pas perdu :<div class="report-fallback-row">${dlBtn}<button type="button" class="report-cancel-btn" style="min-height:36px;padding:5px 10px;font-size:0.82rem;" onclick="openReportMailtoFallback()">✉️ Envoyer par courriel</button></div>`
+        );
+        updateReportSubmitState();
+      }
+    }
+
     // Navigation Clavier & Air Mouse D-Pad
     window.addEventListener('keydown', (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const modal = document.getElementById('sourceModal');
       const modalOpen = modal && modal.style.display === 'flex';
       const statsOpen = isStatsModalOpen();
+      const reportOpen = isReportModalOpen();
 
       if (e.key === 'Escape') {
+        if (reportOpen) { closeReportModal(); return; }
         if (statsOpen) { closeStatsModal(); return; }
         if (modalOpen) { closeSourceModal(); return; }
         if (!document.fullscreenElement && screen !== 'home') { goHome(); return; }
       }
+      if (reportOpen) return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
       if (['h', 'H'].includes(e.key)) {
         if (statsOpen) closeStatsModal();
         else openStatsModal(screen === 'cards' ? 'cards' : 'quiz');
