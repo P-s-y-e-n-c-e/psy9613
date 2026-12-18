@@ -11436,9 +11436,10 @@
     // =========================================================================
     // Pop-up discret de commentaire écrit / vocal (déclenché depuis la pastille ID)
     // =========================================================================
-    const REPORT_ENDPOINT = 'https://formsubmit.co/ajax/mercier.michel.4@courrier.uqam.ca';
+    const REPORT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyf6vGuPYElgmFh3SixeolJ2UXqTolnMPCsZBeCZ02k-65TGtWhpPL0EK3mCPwUFBh0/exec';
+    const REPORT_TOKEN = 'psy9613-e2-fb-2026';
     const REPORT_AUTHOR_KEY = 'psy9613_exam2_v2_reporter_name';
-    const REPORT_PAGE_VERSION = '2026-12-18-c10-report';
+    const REPORT_PAGE_VERSION = '2026-12-18-c10-drive';
     const REPORT_MAX_SEC = 90;
 
     let reportContext = null;
@@ -11797,6 +11798,19 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       window.location.href = `mailto:mercier.michel.4@courrier.uqam.ca?subject=${subject}&body=${body}`;
     }
 
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || '');
+          const idx = res.indexOf(',');
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = () => reject(new Error('Lecture audio impossible'));
+        reader.readAsDataURL(blob);
+      });
+    }
+
     async function submitReportModal() {
       if (reportSending || !reportContext) return;
       const txtEl = document.getElementById('reportCommentText');
@@ -11819,61 +11833,54 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
 
       const ctx = reportContext;
       const hasAudio = Boolean(reportAudioBlob);
-      const montrealNow = new Date().toLocaleString('fr-CA', { timeZone: 'America/Toronto' });
-      const optsSummary = ctx.options.length
-        ? ctx.options.map((o, i) => `${LETTERS[i]}) ${o}`).join(' | ')
-        : '(Flashcard)';
-
-      const fields = {
-        _subject: `[PSY9613 Examen 2] Commentaire ${ctx.id} (Cours ${ctx.course})${hasAudio ? ' [AUDIO]' : ''}`,
-        _template: 'table',
-        _captcha: 'false',
-        'Identifiant': ctx.id,
-        'Type': ctx.kind === 'quiz' ? 'QCM' : 'Flashcard',
-        'Cours': `Cours ${ctx.course}`,
-        'Palier': `Palier ${ctx.tier}`,
-        'Cible': ctx.target,
-        'Repère source': ctx.slides,
-        'Position affichée': ctx.posLabel,
-        'Option choisie': ctx.selectedOpt,
-        'Énoncé': ctx.text,
-        'Choix': optsSummary,
-        'Commentaire écrit': comment || '(Aucun texte - écouter le fichier audio joint)',
-        'Audio joint': hasAudio ? `Oui (${reportAudioFilename}, ${formatMMSS(reportAudioDurationSec)}, ${Math.max(1, Math.round(reportAudioBlob.size / 1024))} Ko)` : 'Non',
-        'Auteur': author || 'Anonyme',
-        'Version': `${REPORT_PAGE_VERSION} · ${window.innerWidth}x${window.innerHeight}`,
-        'Date (Montréal)': montrealNow,
-      };
+      let audioBase64 = '';
+      let audioExt = 'wav';
 
       try {
-        let resp;
         if (hasAudio) {
-          const fd = new FormData();
-          Object.entries(fields).forEach(([k, v]) => fd.append(k, String(v)));
-          fd.append('attachment', reportAudioBlob, reportAudioFilename || 'commentaire.wav');
-          resp = await fetch(REPORT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json' },
-            body: fd,
-          });
-        } else {
-          resp = await fetch(REPORT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(fields),
-          });
+          audioBase64 = await blobToBase64(reportAudioBlob);
+          const mExt = (reportAudioFilename || '').match(/\.([a-z0-9]+)$/i);
+          if (mExt) audioExt = mExt[1].toLowerCase();
         }
+
+        const payload = {
+          token: REPORT_TOKEN,
+          id: ctx.id,
+          type: ctx.kind === 'quiz' ? 'QCM' : 'Flashcard',
+          course: `Cours ${ctx.course}`,
+          tier: `Palier ${ctx.tier}`,
+          target: ctx.target,
+          slides: ctx.slides,
+          position: ctx.posLabel,
+          selected_option: ctx.selectedOpt,
+          stem: ctx.text,
+          options: ctx.options || [],
+          comment: comment,
+          author: author || 'Anonyme',
+          audio_base64: audioBase64,
+          audio_ext: audioExt,
+          audio_duration_sec: hasAudio ? reportAudioDurationSec : 0,
+          page_version: REPORT_PAGE_VERSION,
+          viewport: `${window.innerWidth}x${window.innerHeight}`,
+        };
+
+        const resp = await fetch(REPORT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify(payload),
+        });
 
         let respJson = null;
         try { respJson = await resp.json(); } catch (e) {}
-        const okFlag = resp.ok && (!respJson || respJson.success !== 'false' && respJson.success !== false);
+        const okFlag = resp.ok && respJson && respJson.ok === true;
         if (!okFlag) {
-          throw new Error((respJson && respJson.message) ? respJson.message : `HTTP ${resp.status}`);
+          throw new Error((respJson && respJson.error) ? respJson.error : `HTTP ${resp.status}`);
         }
 
         const sentId = ctx.id;
         closeReportModal();
-        showPsyToast(`✅ Commentaire envoyé pour ${sentId} ! Merci.`);
+        showPsyToast(`✅ Commentaire enregistré pour ${sentId} ! Merci.`);
       } catch (err) {
         reportSending = false;
         if (sendBtn) sendBtn.innerHTML = '📤 Réessayer';
