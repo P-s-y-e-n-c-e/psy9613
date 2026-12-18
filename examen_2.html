@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>PSY9613 - Station Examen 2 (Mode Plein Écran)</title>
+  <title>PSY9613 - Station Examen 2</title>
   <link rel="icon" type="image/png" href="toad.png">
   <link rel="apple-touch-icon" href="toad.png">
   <style>
@@ -2968,22 +2968,244 @@
         padding: 6px 9px;
       }
     }
+
+    /* -------------------------------------------------------------
+       9. LECTEUR DE SOURCE CONTEXTUALISÉ & SUIVI AVEC/SANS LECTURE
+       ------------------------------------------------------------- */
+    .tv-question-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(8px, 0.8vw, 14px);
+      flex-shrink: 0;
+    }
+
+    .source-reader-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: clamp(4px, 0.45vh, 8px) clamp(10px, 0.9vw, 16px);
+      border-radius: 9px;
+      border: 1.5px solid var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: clamp(0.84rem, 0.92vw, 1.3rem);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .source-reader-btn:hover,
+    .source-reader-btn:focus-visible {
+      background: var(--accent);
+      color: #020617;
+      box-shadow: 0 0 16px var(--accent-glow);
+      outline: none;
+    }
+
+    .source-reader-btn.consulted {
+      border-color: var(--warning);
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+    }
+
+    .source-aid-notice {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .source-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid var(--primary);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .source-section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .source-context-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: clamp(0.98rem, 1.1vw, 1.32rem);
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    html[data-theme="light"] .source-context-box,
+    html[data-theme="light"] .source-passage-box,
+    html[data-theme="light"] .source-explain-details {
+      background: rgba(15, 23, 42, 0.03);
+    }
+
+    .source-passage-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: clamp(1.02rem, 1.15vw, 1.42rem);
+      line-height: 1.62;
+      color: var(--text-main);
+    }
+
+    .source-passage-box p {
+      margin: 0;
+    }
+
+    .source-explain-details {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+
+    .source-explain-details summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--warning);
+      font-size: clamp(0.95rem, 1.05vw, 1.28rem);
+      user-select: none;
+    }
+
+    .source-explain-body {
+      margin-top: 10px;
+      font-size: clamp(0.98rem, 1.08vw, 1.32rem);
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .source-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .retry-focus-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: clamp(4px, 0.45vh, 7px) clamp(8px, 0.7vw, 14px);
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1.5px solid var(--warning);
+      color: var(--warning);
+      font-size: clamp(0.8rem, 0.88vw, 1.18rem);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .retry-focus-chip:hover {
+      background: var(--warning);
+      color: #020617;
+    }
+
+    .stats-row.aid {
+      border-left-color: var(--accent);
+      background: rgba(56, 189, 248, 0.09);
+    }
+
+    .stats-status-pill.aid {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .stats-retry-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--warning);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--warning);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .stats-retry-btn:hover {
+      background: var(--warning);
+      color: #020617;
+    }
+
+    .home-stat-sub {
+      width: 100%;
+      font-size: clamp(0.76rem, 0.85vw, 1.08rem);
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: -2px;
+    }
+
+    @media (orientation: portrait) and (max-width: 699px) {
+      .source-reader-btn {
+        font-size: 0.72rem;
+        padding: 3px 8px;
+        border-radius: 7px;
+      }
+      .source-passage-box,
+      .source-context-box,
+      .source-explain-body {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        padding: 10px 12px;
+      }
+      .source-aid-notice {
+        font-size: 0.8rem;
+        padding: 7px 10px;
+      }
+      .home-stat-sub {
+        font-size: 0.7rem;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="tv-wrapper" id="appRoot"></div>
 
-  <!-- Modale Source & Diagnostics Toad [T] -->
+  <!-- Modale Source Contextualisée & Diagnostics [T] -->
   <div class="modal-overlay" id="sourceModal" onclick="handleModalBackdropClick(event)">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modalTitle">📖 Source officielle & Diagnostics Toad</h3>
-        <button class="modal-close-btn" onclick="toggleSourceModal()" title="Fermer [Échap]">✕</button>
+        <h3 id="modalTitle">📖 Source & Explications</h3>
+        <button class="modal-close-btn" onclick="closeSourceModal()" title="Fermer [Échap]">✕</button>
       </div>
       <div class="modal-body">
+        <div id="modalAidNotice" class="source-aid-notice" style="display:none;"></div>
         <div class="source-meta-box" id="modalMeta">...</div>
+        <div id="modalReadingSection"></div>
         <div class="modal-diag-list" id="modalDiags"></div>
         <div class="source-tip-box" id="modalTip">...</div>
+        <div class="source-modal-footer">
+          <button class="btn-advance" onclick="closeSourceModal()" id="modalReturnBtn">← Revenir à la question</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4812,11 +5034,13 @@
 }
   </script>
 
+  <script src="sources_c8.js"></script>
   <script>
     "use strict";
 
     // Données Examen 2 chargées depuis le bloc JSON dédié (préservé entre vagues)
     const BANK = JSON.parse(document.getElementById('bank').textContent);
+    const SOURCES_BY_ID = (window.PSY9613_SOURCES && typeof window.PSY9613_SOURCES === 'object') ? window.PSY9613_SOURCES : {};
     const RAW_QUESTIONS = BANK.quiz || [];
     const RAW_CARDS = BANK.cards || [];
     const CARDS_BY_ID = new Map(RAW_CARDS.map(c => [c.id, c]));
@@ -4848,6 +5072,7 @@
     const SOUND_KEY = 'psy9613_exam2_v2_sound';
     const FC_STATE_KEY = 'psy9613_exam2_v2_cards';
     const HISTORY_KEY = 'psy9613_exam2_v2_history';
+    const CONSULTED_KEY = 'psy9613_exam2_v2_consulted_draft';
     const IDB_NAME = 'psy9613_exam2_v2_db';
     const IDB_STORE = 'state';
     const IDB_KEY = 'snapshot';
@@ -4911,6 +5136,18 @@
       activityLog = [];
     }
 
+    let consultedDraft = {};
+    try {
+      const sc = JSON.parse(localStorage.getItem(CONSULTED_KEY) || '{}');
+      if (sc && typeof sc === 'object' && !Array.isArray(sc)) {
+        Object.keys(sc).forEach(id => { if (sc[id]) consultedDraft[id] = true; });
+      }
+    } catch (e) {
+      consultedDraft = {};
+    }
+
+    let retryFocusIds = null;
+
     function openStateDB() {
       return new Promise((resolve, reject) => {
         if (typeof indexedDB === 'undefined') { reject(new Error('No IndexedDB')); return; }
@@ -4957,10 +5194,12 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress)); } catch (e) {}
       try { localStorage.setItem(FC_STATE_KEY, JSON.stringify(fcState)); } catch (e) {}
       try { localStorage.setItem(HISTORY_KEY, JSON.stringify(activityLog)); } catch (e) {}
+      try { localStorage.setItem(CONSULTED_KEY, JSON.stringify(consultedDraft)); } catch (e) {}
       saveSnapshotToIDB({
         userProgress,
         fcState,
         activityLog,
+        consultedDraft,
         savedAt: Date.now()
       });
     }
@@ -4980,7 +5219,7 @@
       const snap = await loadSnapshotFromIDB();
       if (!snap || typeof snap !== 'object') {
         if (!lsMissing) {
-          saveSnapshotToIDB({ userProgress, fcState, activityLog, savedAt: Date.now() });
+          saveSnapshotToIDB({ userProgress, fcState, activityLog, consultedDraft, savedAt: Date.now() });
         }
         return;
       }
@@ -4988,15 +5227,18 @@
       const idbProgress = normalizeUserProgress(snap.userProgress);
       const idbFc = normalizeFcState(snap.fcState);
       const idbHist = normalizeHistory(snap.activityLog);
+      const idbConsulted = (snap.consultedDraft && typeof snap.consultedDraft === 'object') ? snap.consultedDraft : {};
       const idbCount = Object.keys(idbProgress).length + idbFc.known.length + idbFc.again.length + Object.keys(idbFc.meta).length + idbHist.length;
 
       if (lsMissing && idbCount > 0) {
         userProgress = idbProgress;
         fcState = idbFc;
         activityLog = idbHist;
+        consultedDraft = idbConsulted;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress)); } catch (e) {}
         try { localStorage.setItem(FC_STATE_KEY, JSON.stringify(fcState)); } catch (e) {}
         try { localStorage.setItem(HISTORY_KEY, JSON.stringify(activityLog)); } catch (e) {}
+        try { localStorage.setItem(CONSULTED_KEY, JSON.stringify(consultedDraft)); } catch (e) {}
         render();
         if (isStatsModalOpen()) renderStatsModal();
       }
@@ -5122,6 +5364,14 @@
 
     function rebuildQuestionList(keepExistingOrder = false) {
       let list = RAW_QUESTIONS.filter(matchesFilters);
+      if (retryFocusIds && retryFocusIds.size > 0) {
+        const subset = list.filter(q => retryFocusIds.has(q.id));
+        if (subset.length > 0) {
+          list = subset;
+        } else {
+          retryFocusIds = null;
+        }
+      }
 
       if (isRandomMode) {
         let restored = false;
@@ -5171,11 +5421,20 @@
       const next = String(f);
       if (next !== 'all' && !AVAILABLE_COURSES.has(parseInt(next, 10))) return;
       activeFilter = next;
+      retryFocusIds = null;
       try { localStorage.setItem(FILTER_KEY, activeFilter); } catch (e) {}
       currentIndex = 0;
       saveCurrentIndex();
       fcFlipped = false;
       rebuildQuestionList(false);
+      render();
+    }
+
+    function exitRetryFocus() {
+      retryFocusIds = null;
+      currentIndex = 0;
+      saveCurrentIndex();
+      rebuildQuestionList(true);
       render();
     }
 
@@ -5219,6 +5478,9 @@
       });
       if (!forCards) {
         html += `<button class="tv-btn tv-btn-shuffle ${isRandomMode ? 'active' : ''}" id="shuffleToggleBtn" onclick="toggleRandomMode()" title="Basculer le mode aléatoire [R]"><span>🔀</span> <span id="shuffleText">${isRandomMode ? 'Mélangé' : 'Aléatoire'}</span></button>`;
+        if (retryFocusIds && retryFocusIds.size > 0) {
+          html += `<button class="retry-focus-chip" onclick="exitRetryFocus()" title="Quitter la série ciblée sans aide">🎯 À maîtriser (${retryFocusIds.size}) ✕</button>`;
+        }
       }
       return html;
     }
@@ -5244,7 +5506,7 @@
         <button class="tv-btn" id="soundToggleBtn" onclick="toggleSound()" title="${soundEnabled ? 'Couper le son [S]' : 'Activer le son [S]'}">
           <span id="soundIcon">${soundEnabled ? '🔊' : '🔇'}</span>
         </button>
-        ${mode === 'quiz' ? `<button class="tv-btn" id="sourceTopBtn" onclick="toggleSourceModal()" title="Voir la source et tous les diagnostics Toad [T]"><span>📖</span></button>` : ''}
+        ${mode !== 'home' ? `<button class="tv-btn" id="sourceTopBtn" onclick="toggleSourceModal()" title="Lire la source contextualisée [T]"><span>📖</span></button>` : ''}
         <button class="tv-btn" onclick="toggleTheme()" title="Basculer le thème clair / sombre [M]">
           <span id="themeIcon">${isLight ? '☀️' : '🌙'}</span>
         </button>
@@ -5261,8 +5523,14 @@
       const qs = RAW_QUESTIONS.filter(matchesFilters);
       const fs = getFilteredCards();
       const qAnswered = qs.filter(q => Boolean(userProgress[q.id])).length;
-      const qCorrect = qs.filter(q => userProgress[q.id] && userProgress[q.id].isCorrect).length;
+      const qSolo = qs.filter(q => userProgress[q.id] && userProgress[q.id].isCorrect && !userProgress[q.id].consultedSource).length;
+      const qWithAid = qs.filter(q => userProgress[q.id] && userProgress[q.id].isCorrect && userProgress[q.id].consultedSource).length;
+      const qWrong = qs.filter(q => userProgress[q.id] && !userProgress[q.id].isCorrect).length;
+      const qCorrect = qSolo + qWithAid;
       const qPct = qs.length ? Math.round((qCorrect / qs.length) * 100) : 0;
+      const qBreakdown = qAnswered > 0
+        ? `<div class="home-stat-sub">${qSolo} sans aide · ${qWithAid} avec lecture · ${qWrong} manquée${qWrong > 1 ? 's' : ''}</div>`
+        : '';
       const fMastered = fs.filter(c => fcState.known.includes(c.id)).length;
       const fAgain = fs.filter(c => fcState.again.includes(c.id)).length;
       const fPct = fs.length ? Math.round((fMastered / fs.length) * 100) : 0;
@@ -5278,9 +5546,9 @@
              <button class="home-mode-card quiz-card" onclick="openMode('quiz')" ${qs.length ? '' : 'disabled'}>
                <div class="home-mode-top">
                  <div>
-                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Mode TV / 4K / Mobile Plein Écran</div>
+                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Questions à choix multiples</div>
                    <h2>Quiz QCM</h2>
-                   <p class="home-mode-desc">Questions à choix multiples plein écran avec rétroaction immédiate, suivi de progression sauvegardé et explications détaillées sur A, B, C et D.</p>
+                   <p class="home-mode-desc">Rétroaction immédiate, lecture des sources à la demande, suivi sauvegardé et explications détaillées sur A, B, C et D.</p>
                  </div>
                  <img src="toad.png" alt="Toad" class="home-mode-sprite">
                </div>
@@ -5297,7 +5565,7 @@
              <button class="home-mode-card cards-card" onclick="openMode('cards')" ${fs.length ? '' : 'disabled'}>
                <div class="home-mode-top">
                  <div>
-                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Répétition espacée plein écran</div>
+                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Répétition espacée</div>
                    <h2>Flashcards Rappel Libre</h2>
                    <p class="home-mode-desc">Cartes indépendantes des QCM conçues pour les questions à réponse courte et développement. Auto-évaluation « Je sais » ou « À revoir » avec réinjection espacée.</p>
                  </div>
@@ -5330,8 +5598,8 @@
             <div class="home-hero-left">
               <img src="toad.png" alt="Toad" class="home-hero-mascot">
               <div>
-                <div class="home-eyebrow"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Lundi 21 décembre 2026 · Non cumulatif (35 %)</div>
-                <h1 class="home-title">Station d'Étude · Examen 2</h1>
+                <div class="home-eyebrow"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Lundi 21 décembre 2026 à 14 h · Non cumulatif (35 %)</div>
+                <h1 class="home-title">Station d'étude · Examen 2</h1>
                 <p class="home-sub">4 cours évalués : Cours 8, 9, 10 et 12 · Cours 8 disponible maintenant (Cours 9, 10 et 12 à venir)</p>
               </div>
             </div>
@@ -5341,6 +5609,7 @@
                 <span style="color: var(--success);">${qCorrect} / ${qs.length} (${qPct}%)</span>
               </div>
               <div class="home-bar-track"><div class="home-bar-fill" style="width: ${qPct}%"></div></div>
+              ${qBreakdown}
               <div class="home-stat-row">
                 <span>Flashcards · Maîtrisées</span>
                 <span style="color: var(--accent);">${fMastered} / ${fs.length} (${fPct}%)</span>
@@ -5359,7 +5628,7 @@
           <div class="home-bottom-links">
             <span style="font-weight: 700; color: var(--text-muted);">Archives Examen 1 :</span>
             <a href="index.html" class="home-archive-link">Station Examen 1 (Cours 1 à 5)</a>
-            <a href="fullscreen.html" class="home-archive-link">Quiz Plein Écran Examen 1</a>
+            <a href="fullscreen.html" class="home-archive-link">Quiz Examen 1</a>
           </div>
           <div class="home-shortcuts-hint" style="font-size: clamp(0.85rem, 0.95vw, 1.3rem); color: var(--text-muted); font-weight: 600;">
             Raccourcis : <span class="key-pill">H</span> Statistiques · <span class="key-pill">S</span> Son · <span class="key-pill">M</span> Thème · <span class="key-pill">F</span> Plein écran
@@ -5440,9 +5709,12 @@
       let feedbackHTML = '';
       if (hasAnswered) {
         const isCorr = ansInfo.isCorrect;
+        const usedAid = Boolean(ansInfo.consultedSource);
         const activeIdx = inspectedOptionIdx !== null ? inspectedOptionIdx : ansInfo.selected;
         const verdictHTML = isCorr
-          ? '<img src="toad.png" class="toad-verdict-icon" alt="Toad Exact"> <span>Exact ! Excellente réponse.</span>'
+          ? (usedAid
+              ? '<img src="toad.png" class="toad-verdict-icon" alt="Toad Exact"> <span>Exact (avec lecture) — à retenter sans aide.</span>'
+              : '<img src="toad.png" class="toad-verdict-icon" alt="Toad Exact"> <span>Exact ! Réussie sans aide.</span>')
           : `<span>❌</span> <span>Réponse incorrecte (Bonne réponse : ${q.key}).</span>`;
         const diagTabsHTML = LETTERS.map((l, idx) => {
           let tCls = 'diag-tab';
@@ -5505,9 +5777,14 @@
                 <span>•</span>
                 <span id="courseFullTitle">${esc(COURSE_META[q.course] || ('Cours ' + q.course))} · ${esc(q.slides)}</span>
               </div>
-              <span class="tv-exam-priority-badge" id="tvExamPriorityBadge" style="display: inline-flex;" title="Examen 2 · PSY9613">
-                <img src="mario_star.png" class="mario-star-icon" alt="">
-              </span>
+              <div class="tv-question-meta-right">
+                <button class="source-reader-btn ${(!hasAnswered && consultedDraft[q.id]) || (hasAnswered && ansInfo.consultedSource) ? 'consulted' : ''}" id="readSourceInlineBtn" onclick="openSourceModal()" title="Lire l'extrait pertinent de l'article ou du cours [T]">
+                  <span>📖</span> <span>${hasAnswered ? 'Source [T]' : (consultedDraft[q.id] ? 'Relire source [T]' : 'Lire la source [T]')}</span>
+                </button>
+                <span class="tv-exam-priority-badge" id="tvExamPriorityBadge" style="display: inline-flex;" title="Examen 2 · PSY9613">
+                  <img src="mario_star.png" class="mario-star-icon" alt="">
+                </span>
+              </div>
             </div>
             <h1 class="tv-question-text" id="questionText">${esc(q.stem)}</h1>
           </div>
@@ -5676,9 +5953,14 @@
             <span class="legend-sep">•</span>
             <div class="legend-item"><span class="key-pill">2 / →</span><span class="legend-label">Je sais</span></div>
             <span class="legend-sep">•</span>
+            <div class="legend-item"><span class="key-pill">T</span><span class="legend-label">Source</span></div>
+            <span class="legend-sep">•</span>
             <div class="legend-item"><span class="key-pill">S</span><span class="legend-label">Son</span></div>
           </div>
-          <button class="nav-arrow-btn" onclick="flipCard()">${fcFlipped ? 'Voir recto' : 'Retourner'} ↻</button>
+          <div style="display: inline-flex; align-items: center; gap: 8px;">
+            <button class="nav-arrow-btn" onclick="openSourceModal()" title="Lire l'extrait pertinent de la source [T]">📖 Source</button>
+            <button class="nav-arrow-btn" onclick="flipCard()">${fcFlipped ? 'Voir recto' : 'Retourner'} ↻</button>
+          </div>
         </footer>
       `;
     }
@@ -5710,10 +5992,13 @@
       if (!q || userProgress[q.id]) return;
       const correctIndex = LETTERS.indexOf(q.key);
       const isCorr = idx === correctIndex;
+      const usedSource = Boolean(consultedDraft[q.id]);
+      delete consultedDraft[q.id];
       const now = Date.now();
       userProgress[q.id] = {
         selected: idx,
         isCorrect: isCorr,
+        consultedSource: usedSource,
         timestamp: now
       };
       activityLog.unshift({
@@ -5722,6 +6007,7 @@
         course: q.course,
         target: q.target,
         ok: isCorr,
+        consultedSource: usedSource,
         selected: LETTERS[idx],
         key: q.key,
         timestamp: now
@@ -5819,6 +6105,8 @@
     function executeClearScope(scope) {
       if (scope === 'quiz' || scope === 'all') {
         userProgress = {};
+        consultedDraft = {};
+        retryFocusIds = null;
         currentIndex = 0;
         inspectedOptionIdx = null;
         showAllOptions = false;
@@ -5960,6 +6248,7 @@
       closeStatsModal();
       const targetQ = QUESTIONS_BY_ID.get(qId);
       if (!targetQ) return;
+      retryFocusIds = null;
       if (activeFilter !== 'all' && parseInt(activeFilter, 10) !== targetQ.course) {
         activeFilter = 'all';
         try { localStorage.setItem(FILTER_KEY, 'all'); } catch (e) {}
@@ -5976,26 +6265,96 @@
       render();
     }
 
+    function retrySingleQuestion(qId) {
+      if (!QUESTIONS_BY_ID.has(qId)) return;
+      delete userProgress[qId];
+      delete consultedDraft[qId];
+      persistAllState();
+      jumpToQuestion(qId);
+    }
+
+    function retryNeedsPractice() {
+      const targetIds = RAW_QUESTIONS
+        .filter(q => {
+          const p = userProgress[q.id];
+          return p && (!p.isCorrect || p.consultedSource);
+        })
+        .map(q => q.id);
+      if (!targetIds.length) return;
+      targetIds.forEach(id => {
+        delete userProgress[id];
+        delete consultedDraft[id];
+      });
+      retryFocusIds = new Set(targetIds);
+      persistAllState();
+      closeStatsModal();
+      activeFilter = 'all';
+      screen = 'quiz';
+      currentIndex = 0;
+      rebuildQuestionList(false);
+      render();
+    }
+
     function exportStatsJSON() {
+      const formatQuizItem = (q, p) => {
+        const corrIdx = LETTERS.indexOf(q.key);
+        const src = SOURCES_BY_ID[q.id] || null;
+        return {
+          id: q.id,
+          course: q.course,
+          target: q.target,
+          tier: q.tier,
+          slides: q.slides,
+          source_title: src ? src.title : null,
+          stem: q.stem,
+          chosen_letter: p ? (LETTERS[p.selected] || null) : null,
+          chosen_option: p ? (q.options[p.selected] || null) : null,
+          correct_letter: q.key,
+          correct_option: q.options[corrIdx] || null,
+          consulted_source: p ? Boolean(p.consultedSource) : false,
+          diagnostic_chosen: p ? (q.feedback[p.selected] || null) : null,
+          diagnostic_correct: q.feedback[corrIdx] || null,
+          date: (p && p.timestamp) ? new Date(p.timestamp).toISOString() : null
+        };
+      };
+
       const missedQuiz = RAW_QUESTIONS
         .filter(q => userProgress[q.id] && !userProgress[q.id].isCorrect)
+        .map(q => formatQuizItem(q, userProgress[q.id]));
+
+      const withAidQuiz = RAW_QUESTIONS
+        .filter(q => userProgress[q.id] && userProgress[q.id].isCorrect && userProgress[q.id].consultedSource)
+        .map(q => formatQuizItem(q, userProgress[q.id]));
+
+      const histStats = new Map();
+      activityLog.filter(e => e.mode === 'quiz').forEach(e => {
+        const cur = histStats.get(e.id) || { attempts: 0, misses: 0, source_reads: 0, last_date: null };
+        cur.attempts++;
+        if (!e.ok) cur.misses++;
+        if (e.consultedSource) cur.source_reads++;
+        if (!cur.last_date || e.timestamp > cur.last_date) cur.last_date = e.timestamp;
+        histStats.set(e.id, cur);
+      });
+
+      const historicalStrugglesQuiz = RAW_QUESTIONS
+        .filter(q => {
+          const h = histStats.get(q.id);
+          return h && (h.misses > 0 || h.source_reads > 0);
+        })
         .map(q => {
+          const h = histStats.get(q.id);
           const p = userProgress[q.id];
-          const corrIdx = LETTERS.indexOf(q.key);
           return {
             id: q.id,
             course: q.course,
             target: q.target,
-            tier: q.tier,
             slides: q.slides,
             stem: q.stem,
-            chosen_letter: LETTERS[p.selected] || null,
-            chosen_option: q.options[p.selected] || null,
-            correct_letter: q.key,
-            correct_option: q.options[corrIdx] || null,
-            toad_diagnostic_chosen: q.feedback[p.selected] || null,
-            toad_diagnostic_correct: q.feedback[corrIdx] || null,
-            date: p.timestamp ? new Date(p.timestamp).toISOString() : null
+            attempts: h.attempts,
+            misses: h.misses,
+            source_reads: h.source_reads,
+            current_status: !p ? 'unlocked_for_retry' : (p.isCorrect ? (p.consultedSource ? 'correct_with_source' : 'mastered_solo') : 'missed'),
+            last_date: h.last_date ? new Date(h.last_date).toISOString() : null
           };
         });
 
@@ -6026,7 +6385,8 @@
           quiz: {
             total: RAW_QUESTIONS.length,
             answered: Object.keys(userProgress).length,
-            correct: Object.values(userProgress).filter(x => x && x.isCorrect).length,
+            mastered_solo: Object.values(userProgress).filter(x => x && x.isCorrect && !x.consultedSource).length,
+            correct_with_source: Object.values(userProgress).filter(x => x && x.isCorrect && x.consultedSource).length,
             incorrect: Object.values(userProgress).filter(x => x && !x.isCorrect).length
           },
           flashcards: {
@@ -6038,12 +6398,15 @@
         },
         difficulties_for_study_sheet: {
           missed_quiz: missedQuiz,
+          answered_with_source_reading: withAidQuiz,
+          historical_struggles_quiz: historicalStrugglesQuiz,
           cards_to_review: cardsToReview
         },
         raw_state: {
           userProgress,
           fcState,
-          activityLog
+          activityLog,
+          consultedDraft
         }
       };
 
@@ -6083,6 +6446,7 @@
           if (src.userProgress) userProgress = normalizeUserProgress(src.userProgress);
           if (src.fcState) fcState = normalizeFcState(src.fcState);
           if (Array.isArray(src.activityLog)) activityLog = normalizeHistory(src.activityLog);
+          if (src.consultedDraft && typeof src.consultedDraft === 'object') consultedDraft = src.consultedDraft;
           persistAllState();
           render();
           statsBannerMsg = 'Sauvegarde importée et restaurée dans la mémoire du navigateur.';
@@ -6100,11 +6464,12 @@
       if (!body) return;
 
       const qTotal = RAW_QUESTIONS.length;
-      const qCorrectList = RAW_QUESTIONS.filter(q => userProgress[q.id] && userProgress[q.id].isCorrect);
+      const qSoloList = RAW_QUESTIONS.filter(q => userProgress[q.id] && userProgress[q.id].isCorrect && !userProgress[q.id].consultedSource);
+      const qAidList = RAW_QUESTIONS.filter(q => userProgress[q.id] && userProgress[q.id].isCorrect && userProgress[q.id].consultedSource);
       const qWrongList = RAW_QUESTIONS.filter(q => userProgress[q.id] && !userProgress[q.id].isCorrect);
-      const qAnsweredCount = qCorrectList.length + qWrongList.length;
+      const qAnsweredCount = qSoloList.length + qAidList.length + qWrongList.length;
       const qRemaining = qTotal - qAnsweredCount;
-      const qAccuracy = qAnsweredCount > 0 ? Math.round((qCorrectList.length / qAnsweredCount) * 100) : 0;
+      const qPracticeCount = qWrongList.length + qAidList.length;
 
       const fTotal = RAW_CARDS.length;
       const fKnownCount = fcState.known.length;
@@ -6141,7 +6506,8 @@
         const filteredQ = RAW_QUESTIONS.filter(q => {
           const p = userProgress[q.id];
           if (statsQuizFilter === 'wrong') return Boolean(p && !p.isCorrect);
-          if (statsQuizFilter === 'correct') return Boolean(p && p.isCorrect);
+          if (statsQuizFilter === 'aid') return Boolean(p && p.isCorrect && p.consultedSource);
+          if (statsQuizFilter === 'solo') return Boolean(p && p.isCorrect && !p.consultedSource);
           if (statsQuizFilter === 'unanswered') return !p;
           return true;
         });
@@ -6154,15 +6520,22 @@
               let pillCls = '';
               let pillText = '⏳ Non répondue';
               let dateText = 'Pas encore répondue';
+              let canRetry = false;
               if (p) {
-                if (p.isCorrect) {
+                if (p.isCorrect && !p.consultedSource) {
                   rowCls = 'good';
                   pillCls = 'good';
-                  pillText = `✅ Réussie (${q.key})`;
+                  pillText = `✅ Sans aide (${q.key})`;
+                } else if (p.isCorrect && p.consultedSource) {
+                  rowCls = 'aid';
+                  pillCls = 'aid';
+                  pillText = `📖 Avec lecture (${q.key})`;
+                  canRetry = true;
                 } else {
                   rowCls = 'bad';
                   pillCls = 'bad';
-                  pillText = `❌ Manquée (choisi ${LETTERS[p.selected] || '?'} · bonne ${q.key})`;
+                  pillText = `❌ Manquée (choisi ${LETTERS[p.selected] || '?'} · bonne ${q.key})${p.consultedSource ? ' · 📖' : ''}`;
+                  canRetry = true;
                 }
                 dateText = `Répondue le ${formatDateTime(p.timestamp)}`;
               }
@@ -6179,6 +6552,7 @@
                   </div>
                   <div class="stats-row-right">
                     <span class="stats-status-pill ${pillCls}">${esc(pillText)}</span>
+                    ${canRetry ? `<button class="stats-retry-btn" onclick="retrySingleQuestion('${esc(q.id)}')" title="Retenter cette question sans aide (l'historique daté est conservé)">🎯 Retenter</button>` : ''}
                     <button class="stats-jump-btn" onclick="jumpToQuestion('${esc(q.id)}')">Ouvrir →</button>
                   </div>
                 </div>
@@ -6187,18 +6561,20 @@
 
         contentHTML = `
           <div class="stats-kpi-grid">
-            <div class="stats-kpi"><span class="stats-kpi-label">Réussies</span><span class="stats-kpi-val good">${qCorrectList.length} / ${qTotal}</span></div>
+            <div class="stats-kpi"><span class="stats-kpi-label">Sans aide</span><span class="stats-kpi-val good">${qSoloList.length} / ${qTotal}</span></div>
+            <div class="stats-kpi"><span class="stats-kpi-label">Avec lecture</span><span class="stats-kpi-val info">${qAidList.length}</span></div>
             <div class="stats-kpi"><span class="stats-kpi-label">Manquées</span><span class="stats-kpi-val bad">${qWrongList.length}</span></div>
             <div class="stats-kpi"><span class="stats-kpi-label">Restantes</span><span class="stats-kpi-val">${qRemaining}</span></div>
-            <div class="stats-kpi"><span class="stats-kpi-label">Précision (répondues)</span><span class="stats-kpi-val info">${qAccuracy}%</span></div>
           </div>
           <div class="stats-filter-row">
             <div class="stats-pills">
               <button class="stats-pill ${statsQuizFilter === 'all' ? 'active' : ''}" onclick="setStatsQuizFilter('all')">Toutes (${qTotal})</button>
               <button class="stats-pill ${statsQuizFilter === 'wrong' ? 'active' : ''}" onclick="setStatsQuizFilter('wrong')">❌ Manquées (${qWrongList.length})</button>
-              <button class="stats-pill ${statsQuizFilter === 'correct' ? 'active' : ''}" onclick="setStatsQuizFilter('correct')">✅ Réussies (${qCorrectList.length})</button>
+              <button class="stats-pill ${statsQuizFilter === 'aid' ? 'active' : ''}" onclick="setStatsQuizFilter('aid')">📖 Avec lecture (${qAidList.length})</button>
+              <button class="stats-pill ${statsQuizFilter === 'solo' ? 'active' : ''}" onclick="setStatsQuizFilter('solo')">✅ Sans aide (${qSoloList.length})</button>
               <button class="stats-pill ${statsQuizFilter === 'unanswered' ? 'active' : ''}" onclick="setStatsQuizFilter('unanswered')">⏳ Non répondues (${qRemaining})</button>
             </div>
+            ${qPracticeCount > 0 ? `<button class="stats-retry-btn" onclick="retryNeedsPractice()" title="Retenter uniquement les questions manquées ou réussies avec lecture (l'historique daté est conservé)">🎯 Retenter sans aide (${qPracticeCount})</button>` : ''}
           </div>
           <div class="stats-list">${rowsHTML}</div>
         `;
@@ -6285,10 +6661,12 @@
             const isQ = entry.mode === 'quiz';
             const itemObj = isQ ? QUESTIONS_BY_ID.get(entry.id) : CARDS_BY_ID.get(entry.id);
             const excerpt = itemObj ? (isQ ? itemObj.stem : itemObj.front) : '';
-            const rowCls = entry.ok ? 'good' : (isQ ? 'bad' : 'warn');
+            const rowCls = entry.ok ? (isQ && entry.consultedSource ? 'aid' : 'good') : (isQ ? 'bad' : 'warn');
             const pillCls = rowCls;
             const pillText = isQ
-              ? (entry.ok ? `✅ Réussie (${entry.key})` : `❌ Manquée (${entry.selected} · bonne ${entry.key})`)
+              ? (entry.ok
+                  ? (entry.consultedSource ? `📖 Avec lecture (${entry.key})` : `✅ Sans aide (${entry.key})`)
+                  : `❌ Manquée (${entry.selected} · bonne ${entry.key})${entry.consultedSource ? ' · 📖' : ''}`)
               : (entry.ok ? '✅ Je sais' : '🔄 À revoir');
             listHTML += `
               <div class="stats-row ${rowCls}">
@@ -6393,43 +6771,112 @@
     }
 
     function toggleSourceModal() {
-      if (screen !== 'quiz' || !filteredQuestions[currentIndex]) return;
+      if (screen !== 'quiz' && screen !== 'cards') return;
       const modal = document.getElementById('sourceModal');
       if (modal.style.display === 'flex') {
-        modal.style.display = 'none';
+        closeSourceModal();
       } else {
         openSourceModal();
       }
     }
 
-    function openSourceModal() {
-      const q = filteredQuestions[currentIndex];
-      if (!q) return;
-      const ansInfo = userProgress[q.id];
-      const correctIndex = LETTERS.indexOf(q.key);
-      document.getElementById('modalTitle').textContent = `📖 Source officielle & Diagnostics Toad • Cours ${q.course} (${q.id})`;
-      document.getElementById('modalMeta').innerHTML = `
-        <strong>Cours :</strong> ${esc(COURSE_META[q.course] || ('Cours ' + q.course))}<br>
-        <strong>Diapositives :</strong> ${esc(q.slides)} • <strong>Palier :</strong> ${q.tier} • <strong>Cible :</strong> ${esc(q.target)}
+    function buildSourceReadingHTML(item) {
+      const src = SOURCES_BY_ID[item.id];
+      if (!src) {
+        return `<div class="source-context-box">Aucun extrait détaillé n'est encore associé à ${esc(item.id)} (${esc(item.slides)}).</div>`;
+      }
+      const paragraphs = Array.isArray(src.passage)
+        ? src.passage.map(p => `<p>${esc(p)}</p>`).join('')
+        : `<p>${esc(src.passage || '')}</p>`;
+      return `
+        <div>
+          <div class="source-section-label">Mise en contexte</div>
+          <div class="source-context-box">${esc(src.context || '')}</div>
+        </div>
+        <div>
+          <div class="source-section-label">Extrait fidèle en français · ${esc(src.location || item.slides)}</div>
+          <div class="source-passage-box">${paragraphs}</div>
+        </div>
+        ${src.explanation ? `
+          <details class="source-explain-details">
+            <summary>💡 Voir l'explication en clair (optionnel)</summary>
+            <div class="source-explain-body">${esc(src.explanation)}</div>
+          </details>
+        ` : ''}
       `;
-      const diagsHTML = q.options.map((opt, idx) => {
-        const isGood = idx === correctIndex;
-        const isChosen = ansInfo && ansInfo.selected === idx;
-        const cls = ansInfo ? (isGood ? 'good' : isChosen ? 'bad' : '') : '';
-        const badge = ansInfo
-          ? (isGood ? '✅ Bonne réponse' : isChosen ? '❌ Ton choix' : 'Distracteur')
-          : 'Option';
-        return `
-          <div class="modal-diag-item ${cls}">
-            <div class="modal-diag-head"><span>Option ${LETTERS[idx]}</span><span>${badge}</span></div>
-            <div class="modal-diag-opt">${esc(opt)}</div>
-            <div>${ansInfo ? esc(q.feedback[idx]) : "Réponds d'abord à la question pour afficher le diagnostic clinique de Toad."}</div>
-            ${ansInfo ? `<div class="modal-diag-ref">Ancre : ${esc(q.refs[idx])}</div>` : ''}
-          </div>
-        `;
-      }).join('');
-      document.getElementById('modalDiags').innerHTML = diagsHTML;
-      document.getElementById('modalTip').textContent = `Repère Examen 2 · Cours ${q.course} (${q.slides}) · Cible ${q.target}`;
+    }
+
+    function openSourceModal() {
+      let item = null;
+      let isQuiz = false;
+      if (screen === 'quiz') {
+        item = filteredQuestions[currentIndex];
+        isQuiz = true;
+      } else if (screen === 'cards') {
+        const due = getDueCardQueue();
+        if (due.length) item = CARDS_BY_ID.get(due[0]);
+      }
+      if (!item) return;
+
+      const src = SOURCES_BY_ID[item.id] || null;
+      const ansInfo = isQuiz ? userProgress[item.id] : null;
+      const noticeEl = document.getElementById('modalAidNotice');
+
+      if (isQuiz && !ansInfo) {
+        if (!consultedDraft[item.id]) {
+          consultedDraft[item.id] = true;
+          persistAllState();
+          const inlineBtn = document.getElementById('readSourceInlineBtn');
+          if (inlineBtn) {
+            inlineBtn.classList.add('consulted');
+            inlineBtn.innerHTML = '<span>📖</span> <span>Relire source [T]</span>';
+          }
+        }
+        noticeEl.style.display = 'block';
+        noticeEl.textContent = '📖 Lecture avant réponse activée : cette tentative sera notée « avec lecture » pour que tu puisses la retenter sans aide plus tard.';
+      } else {
+        noticeEl.style.display = 'none';
+      }
+
+      document.getElementById('modalTitle').textContent = src
+        ? `📖 ${src.title} (${item.id})`
+        : `📖 Source officielle • Cours ${item.course} (${item.id})`;
+
+      document.getElementById('modalMeta').innerHTML = `
+        ${src && src.source_type ? `<div class="source-type-pill">${esc(src.source_type)}</div><br>` : ''}
+        <strong>Cours :</strong> ${esc(COURSE_META[item.course] || ('Cours ' + item.course))}<br>
+        <strong>Repère :</strong> ${esc((src && src.location) || item.slides)} • <strong>Palier :</strong> ${item.tier} • <strong>Cible :</strong> ${esc(item.target)}
+      `;
+
+      document.getElementById('modalReadingSection').innerHTML = buildSourceReadingHTML(item);
+
+      const diagsEl = document.getElementById('modalDiags');
+      if (isQuiz) {
+        if (ansInfo) {
+          const correctIndex = LETTERS.indexOf(item.key);
+          diagsEl.innerHTML = `<div class="source-section-label" style="margin-top:4px;">Diagnostics sur les 4 options (A, B, C, D)</div>` + item.options.map((opt, idx) => {
+            const isGood = idx === correctIndex;
+            const isChosen = ansInfo.selected === idx;
+            const cls = isGood ? 'good' : (isChosen ? 'bad' : '');
+            const badge = isGood ? '✅ Bonne réponse' : (isChosen ? '❌ Ton choix' : 'Distracteur');
+            return `
+              <div class="modal-diag-item ${cls}">
+                <div class="modal-diag-head"><span>Option ${LETTERS[idx]}</span><span>${badge}</span></div>
+                <div class="modal-diag-opt">${esc(opt)}</div>
+                <div>${esc(item.feedback[idx])}</div>
+                <div class="modal-diag-ref">Ancre : ${esc(item.refs[idx])}</div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          diagsEl.innerHTML = '<div class="source-context-box" style="border-left-color: var(--border-color); color: var(--text-muted);">Les diagnostics détaillés sur A, B, C et D restent masqués jusqu\'à ta réponse pour ne pas gâcher l\'exercice.</div>';
+        }
+      } else {
+        diagsEl.innerHTML = '';
+      }
+
+      document.getElementById('modalTip').textContent = `Repère Examen 2 · Cours ${item.course} (${item.slides}) · Cible ${item.target}`;
+      document.getElementById('modalReturnBtn').textContent = isQuiz ? '← Revenir à la question [Échap]' : '← Revenir à la carte [Échap]';
       document.getElementById('sourceModal').style.display = 'flex';
     }
 
@@ -6502,6 +6949,8 @@
           return;
         }
       } else if (screen === 'cards') {
+        if (['t', 'T'].includes(e.key)) { toggleSourceModal(); return; }
+        if (modalOpen) return;
         if (e.key === ' ' || e.key === 'Enter') {
           if (!e.target.closest('button') || e.target.closest('.front-btn')) {
             e.preventDefault();
