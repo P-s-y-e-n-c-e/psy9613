@@ -2534,6 +2534,7 @@
     .home-stats-actions {
       width: 100%;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
       margin-top: 4px;
@@ -3621,6 +3622,156 @@
         justify-content: center;
       }
     }
+    .tv-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2px 5px;
+      color: var(--text-main);
+      cursor: pointer;
+      min-width: 46px;
+      min-height: 44px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tv-home-btn:hover,
+    .tv-home-btn:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      box-shadow: 0 0 14px var(--accent-glow);
+      outline: none;
+    }
+
+    .tv-home-mascot-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: clamp(36px, 4.1vh, 48px);
+      height: clamp(36px, 4.1vh, 48px);
+      flex-shrink: 0;
+    }
+
+    .tv-home-roof {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: var(--accent);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tv-home-toadette {
+      position: relative;
+      z-index: 2;
+      width: 70%;
+      height: 70%;
+      margin-bottom: 3px;
+      border-radius: 50%;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    }
+
+    .tv-home-label {
+      font-size: clamp(0.78rem, 0.9vw, 1rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .guide-modal-card {
+      max-width: 820px;
+      width: min(94vw, 820px);
+    }
+
+    .guide-intro-box {
+      background: rgba(16, 185, 129, 0.11);
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .guide-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .guide-section h4 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-section p,
+    .guide-section li {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .guide-section ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .guide-shortcuts-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .guide-footnote {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+      .tv-home-btn {
+        padding: 2px 6px 2px 4px;
+        gap: 4px;
+      }
+      .tv-home-label {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3698,6 +3849,84 @@
         <div class="report-actions">
           <button type="button" class="report-cancel-btn" onclick="closeReportModal()">Annuler</button>
           <button type="button" class="report-send-btn" id="reportSendBtn" onclick="submitReportModal()" disabled>📤 Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Guide d'utilisation (100 % optionnel, jamais ouvert automatiquement) -->
+  <div class="modal-overlay" id="guideModal" onclick="handleGuideBackdropClick(event)">
+    <div class="modal-card guide-modal-card" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+      <div class="modal-header">
+        <h3 id="guideModalTitle">❓ Guide d'utilisation · Station Examen 2</h3>
+        <button type="button" class="modal-close-btn" onclick="closeGuideModal()" title="Fermer [Échap]">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-intro-box">
+          <strong>Zéro pression et libre choix :</strong> tu n'as absolument pas besoin de faire les 238 exercices ni d'utiliser toutes les options. Filtre un seul cours à la fois, utilise seulement ce qui t'aide vraiment, et ferme quand tu veux : ton avancement reste sauvegardé localement dans ton navigateur.
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-section">
+            <h4>🎯 1. Réviser à ton rythme</h4>
+            <ul>
+              <li><strong>Filtres en haut :</strong> choisis un seul cours (<code>C8</code>, <code>C9</code>, <code>C10</code>, <code>C12</code>) ou <code>Tous</code>.</li>
+              <li><strong>Quiz QCM (184) :</strong> vérifie la compréhension fine sans piège artificiel.</li>
+              <li><strong>Flashcards (54) :</strong> pratiquent le rappel libre pour les questions à développement (« À revoir » remet la carte plus loin, « Je sais » la classe comme maîtrisée).</li>
+              <li><strong>Ordre ou mélangé (<code>[R]</code>) :</strong> garde <code>🔢 En ordre</code> pour suivre le cours, ou passe en <code>🔀 Mélangé</code> pour simuler l'examen.</li>
+            </ul>
+          </div>
+
+          <div class="guide-section">
+            <h4>📖 2. Comprendre (pas juste la lettre)</h4>
+            <ul>
+              <li><strong>Diagnostics sur A, B, C et D :</strong> après avoir répondu à un QCM, clique sur les 3 autres choix (ou appuie sur <code>V</code>) pour voir pourquoi chaque distracteur est faux ou incomplet.</li>
+              <li><strong>Source contextualisée (<code>[T]</code>) :</strong> disponible sur 100 % des exercices. Affiche l'extrait pertinent de l'article obligatoire ou du cours, avec explication.</li>
+              <li><strong>Lire avant de répondre :</strong> permis librement ; le site note simplement la question « avec lecture » pour que tu puisses la retenter sans aide plus tard.</li>
+            </ul>
+          </div>
+
+          <div class="guide-section">
+            <h4>🎧 3. Écoute audio (100 % optionnelle)</h4>
+            <ul>
+              <li><strong>Zéro bruit par surprise :</strong> par défaut, aucun audio ne démarre sans ton clic.</li>
+              <li><strong>Énoncés et flashcards :</strong> clique sur <code>▶ Écouter</code> quand le bouton apparaît (<code>Auto : ON</code> lit l'énoncé seul si tu l'actives).</li>
+              <li><strong>Choix A, B, C, D :</strong> un discret bouton <code>▶</code> à droite de chaque choix permet d'en écouter un seul à la fois sans le sélectionner (jamais enchaînés automatiquement).</li>
+              <li><strong>Dans Source :</strong> surlignage synchronisé phrase par phrase ; clique sur n'importe quelle phrase pour démarrer à cet endroit, et ajuste la vitesse (<code>0,9×</code> à <code>1,5×</code>) sans déformer la voix.</li>
+            </ul>
+          </div>
+
+          <div class="guide-section">
+            <h4>📊 4. Suivi privé, retours et retour accueil</h4>
+            <ul>
+              <li><strong>100 % privé :</strong> tes scores, erreurs et dates restent stockés uniquement dans ton navigateur (zéro compte). Utilise <strong>📊 Statistiques (<code>[H]</code>)</strong> pour retenter tes erreurs ou <strong>Exporter / Importer JSON</strong>.</li>
+              <li><strong>Signaler une question ambiguë :</strong> clique sur le <strong>badge d'identifiant</strong> en haut à gauche (ex. <code>E2R97c</code>, à côté de <code>Cours X</code>) pour laisser une remarque écrite ou une courte note vocale (optionnelle, jusqu'à 1 min 30), même sur téléphone.</li>
+              <li><strong>Retour à l'accueil :</strong> clique sur <strong>Toadette dans sa maison</strong> en haut à gauche (ou appuie sur <code>Échap</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h4>⌨️ Raccourcis utiles (clavier)</h4>
+          <div class="guide-shortcuts-list">
+            <span><span class="key-pill">1 à 4</span> / <span class="key-pill">A à D</span> Choisir ou inspecter</span>
+            <span><span class="key-pill">← / →</span> Précédente / Suivante</span>
+            <span><span class="key-pill">T</span> Source</span>
+            <span><span class="key-pill">V</span> Tous les diagnostics</span>
+            <span><span class="key-pill">R</span> Ordre / Mélangé</span>
+            <span><span class="key-pill">Espace</span> Retourner carte</span>
+            <span><span class="key-pill">H</span> Statistiques</span>
+            <span><span class="key-pill">S</span> Effets sonores</span>
+            <span><span class="key-pill">M</span> Thème</span>
+            <span><span class="key-pill">?</span> Ce guide</span>
+            <span><span class="key-pill">Échap</span> Fermer / Accueil</span>
+          </div>
+        </div>
+
+        <p class="guide-footnote">Outil d'étude communautaire libre préparé pour la révision de l'Examen 2 (PSY9613). Complément volontaire qui ne remplace ni le plan de cours ni les consignes officielles des enseignants.</p>
+
+        <div class="source-modal-footer">
+          <button type="button" class="btn-advance" onclick="closeGuideModal()">Compris, fermer</button>
         </div>
       </div>
     </div>
@@ -10814,7 +11043,7 @@
       if (!audioAutoStem || hasAnswered || screen !== 'quiz') return;
       const modal = document.getElementById('sourceModal');
       if (modal && modal.style.display === 'flex') return;
-      if (isStatsModalOpen()) return;
+      if (isStatsModalOpen() || isGuideModalOpen()) return;
       const entry = getAudioEntry(qid);
       if (!entry || !entry.q) return;
       const key = `${currentIndex}:${qid}`;
@@ -11070,6 +11299,20 @@
       return html;
     }
 
+    function buildHomeMascotBtnHTML() {
+      return `
+        <button type="button" class="tv-mascot-btn tv-home-btn" onclick="goHome()" title="Retour à la page d'accueil [Échap]" aria-label="Retour à l'accueil">
+          <span class="tv-home-mascot-wrap">
+            <svg class="tv-home-roof" viewBox="0 0 64 58" aria-hidden="true">
+              <path d="M5 27 L32 6 L59 27" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 24 V52 H52 V24" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+            </svg>
+            <img src="toadette.png" alt="" class="tv-mascot-img tv-home-toadette">
+          </span>
+        </button>
+      `;
+    }
+
     function buildActionsHTML(mode) {
       const s = computeScoreInfo();
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
@@ -11085,6 +11328,9 @@
 
       return `
         ${badgeHTML}
+        <button class="tv-btn" id="guideTopBtn" onclick="openGuideModal()" title="Guide d'utilisation (optionnel) [?]" aria-label="Guide d'utilisation">
+          <span>❓</span>
+        </button>
         <button class="tv-btn" id="statsTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}')" title="Statistiques, historique daté et sauvegarde [H]">
           <span>📊</span>
         </button>
@@ -11202,6 +11448,7 @@
               <div class="home-bar-track"><div class="home-bar-fill cards-fill" style="width: ${fPct}%"></div></div>
               <div class="home-stats-actions">
                 <button class="home-stats-btn" onclick="openStatsModal('quiz')">📊 Statistiques &amp; dates</button>
+                <button class="home-stats-btn" id="homeGuideBtn" onclick="openGuideModal()">❓ Guide</button>
                 <button class="home-stats-btn danger" onclick="openStatsModal('quiz', 'all')">🔄 Réinitialiser</button>
               </div>
             </div>
@@ -11226,9 +11473,7 @@
         return `
           <header class="tv-topbar">
             <div class="tv-brand">
-              <button class="tv-mascot-btn" onclick="goHome()" title="Retour à l'accueil Examen 2">
-                <img src="toadette.png" alt="Retour accueil" class="tv-mascot-img">
-              </button>
+              ${buildHomeMascotBtnHTML()}
               <span class="tv-badge">Quiz QCM</span>
             </div>
             <div class="tv-filters">${buildFilterButtonsHTML(false)}</div>
@@ -11344,9 +11589,7 @@
       return `
         <header class="tv-topbar">
           <div class="tv-brand">
-            <button class="tv-mascot-btn" onclick="goHome()" title="Retour à l'accueil Examen 2">
-              <img src="toadette.png" alt="Retour accueil Examen 2" class="tv-mascot-img">
-            </button>
+            ${buildHomeMascotBtnHTML()}
             <span class="tv-badge" id="courseBadge">Cours ${q.course}</span>
             <button type="button" class="tv-badge secondary tv-badge-clickable" id="qNumBadge" onclick="openReportModal('quiz')" title="Signaler une remarque écrite ou vocale sur ${esc(q.id)}" aria-label="Signaler une remarque sur ${esc(q.id)}">${esc(q.id)} · Palier ${q.tier}</button>
           </div>
@@ -11428,9 +11671,7 @@
         return `
           <header class="tv-topbar">
             <div class="tv-brand">
-              <button class="tv-mascot-btn" onclick="goHome()" title="Retour à l'accueil Examen 2">
-                <img src="toadette.png" alt="Retour accueil" class="tv-mascot-img">
-              </button>
+              ${buildHomeMascotBtnHTML()}
               <span class="tv-badge">Flashcards</span>
             </div>
             <div class="tv-filters">${buildFilterButtonsHTML(true)}</div>
@@ -11456,9 +11697,7 @@
         return `
           <header class="tv-topbar">
             <div class="tv-brand">
-              <button class="tv-mascot-btn" onclick="goHome()" title="Retour à l'accueil Examen 2">
-                <img src="toadette.png" alt="Retour accueil" class="tv-mascot-img">
-              </button>
+              ${buildHomeMascotBtnHTML()}
               <span class="tv-badge">Flashcards</span>
             </div>
             <div class="tv-filters">${buildFilterButtonsHTML(true)}</div>
@@ -11536,9 +11775,7 @@
       return `
         <header class="tv-topbar">
           <div class="tv-brand">
-            <button class="tv-mascot-btn" onclick="goHome()" title="Retour à l'accueil Examen 2">
-              <img src="toadette.png" alt="Retour accueil" class="tv-mascot-img">
-            </button>
+            ${buildHomeMascotBtnHTML()}
             <span class="tv-badge">Cours ${c.course}</span>
             <button type="button" class="tv-badge secondary tv-badge-clickable" id="fcNumBadge" onclick="openReportModal('cards')" title="Signaler une remarque écrite ou vocale sur ${esc(c.id)}" aria-label="Signaler une remarque sur ${esc(c.id)}">${esc(c.id)} · ${due.length} restante${due.length > 1 ? 's' : ''}</button>
           </div>
@@ -11809,6 +12046,28 @@
       } catch (e) {
         return new Date(ts).toLocaleTimeString();
       }
+    }
+
+    function isGuideModalOpen() {
+      const m = document.getElementById('guideModal');
+      return Boolean(m && m.style.display === 'flex');
+    }
+
+    function openGuideModal() {
+      stopTtsAudio(true);
+      closeSourceModal();
+      closeStatsModal();
+      const m = document.getElementById('guideModal');
+      if (m) m.style.display = 'flex';
+    }
+
+    function closeGuideModal() {
+      const m = document.getElementById('guideModal');
+      if (m) m.style.display = 'none';
+    }
+
+    function handleGuideBackdropClick(e) {
+      if (e.target.id === 'guideModal') closeGuideModal();
     }
 
     function isStatsModalOpen() {
@@ -13054,10 +13313,12 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       const modal = document.getElementById('sourceModal');
       const modalOpen = modal && modal.style.display === 'flex';
       const statsOpen = isStatsModalOpen();
+      const guideOpen = isGuideModalOpen();
       const reportOpen = isReportModalOpen();
 
       if (e.key === 'Escape') {
         if (reportOpen) { closeReportModal(); return; }
+        if (guideOpen) { closeGuideModal(); return; }
         if (statsOpen) { closeStatsModal(); return; }
         if (modalOpen) { closeSourceModal(); return; }
         if (!document.fullscreenElement && screen !== 'home') { goHome(); return; }
@@ -13065,6 +13326,12 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       if (reportOpen) return;
       const activeTag = document.activeElement ? document.activeElement.tagName : '';
       if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+      if (e.key === '?') {
+        if (guideOpen) closeGuideModal();
+        else openGuideModal();
+        return;
+      }
+      if (guideOpen) return;
       if (['h', 'H'].includes(e.key)) {
         if (statsOpen) closeStatsModal();
         else openStatsModal(screen === 'cards' ? 'cards' : 'quiz');
