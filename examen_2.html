@@ -1158,7 +1158,15 @@
 
       .tv-brand {
         order: 1;
-        gap: 4px;
+        flex: 0 0 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .tv-brand > .tv-badge.secondary {
+        margin-left: auto;
       }
 
       .tv-mascot-img {
@@ -1166,23 +1174,52 @@
         height: 24px;
       }
 
+      .tv-home-btn {
+        min-width: 38px;
+        min-height: 36px;
+        padding: 2px 4px;
+        border-radius: 9px;
+      }
+
+      .tv-home-mascot-wrap {
+        width: 30px;
+        height: 30px;
+      }
+
       .tv-badge {
-        padding: 2px 6px;
+        padding: 3px 7px;
         font-size: 0.72rem;
-        border-radius: 5px;
+        border-radius: 6px;
       }
 
       .tv-actions {
         order: 2;
-        margin-left: auto;
-        gap: 3px;
+        flex: 0 0 100%;
+        width: 100%;
+        margin-left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      html[data-theme="light"] .tv-actions {
+        border-top-color: rgba(15, 23, 42, 0.08);
+      }
+
+      .tv-actions-icons {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
       }
 
       .score-badge {
-        padding: 2px 6px;
-        font-size: 0.72rem;
-        gap: 3px;
-        border-radius: 5px;
+        padding: 3px 7px;
+        font-size: 0.73rem;
+        gap: 4px;
+        border-radius: 6px;
       }
 
       .tv-coin-icon {
@@ -1190,16 +1227,25 @@
       }
 
       .tv-actions .tv-btn {
-        padding: 2px 5px;
-        font-size: 0.76rem;
-        min-height: 26px;
-        min-width: 26px;
+        padding: 2px;
+        font-size: 0.78rem;
+        min-height: 29px;
+        min-width: 29px;
         justify-content: center;
-        border-radius: 5px;
+        border-radius: 6px;
       }
 
-      .tv-actions .tv-btn[onclick="toggleFullscreen()"] {
-        display: none;
+      html.is-fullscreen-mode .tv-wrapper {
+        padding: 3px 6px;
+      }
+
+      html.is-fullscreen-mode .tv-topbar {
+        padding: 4px 6px;
+        gap: 3px 6px;
+      }
+
+      html.is-fullscreen-mode .tv-stage {
+        padding: calc(var(--p-scale, 1) * 0.35vh) 2px;
       }
 
       .tv-filters {
@@ -2310,10 +2356,56 @@
         flex-wrap: wrap;
       }
       .fc-card-shell {
-        padding: 14px 16px;
+        padding: 12px 14px;
+        gap: 8px;
+      }
+      .fc-card-shell .tv-question-meta {
+        font-size: 0.75rem;
+        margin-bottom: 0;
       }
       .fc-prompt-text {
-        font-size: 1.25rem;
+        font-size: 1.12rem;
+        line-height: 1.3;
+        text-align: center;
+      }
+      .fc-flip-cue {
+        font-size: 0.78rem;
+        justify-content: center;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .fc-flip-cue .fc-cue-desktop {
+        display: none;
+      }
+      .fc-flip-cue .fc-cue-mobile {
+        display: inline;
+      }
+      .fc-rate-btn .key-pill {
+        display: none !important;
+      }
+      .fc-rate-btn {
+        white-space: nowrap;
+        min-height: 44px;
+        font-size: 0.92rem;
+        padding: 6px 10px;
+      }
+      .fc-bottombar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        padding: 4px 6px;
+        height: auto;
+        min-height: 44px;
+      }
+      .fc-bottombar-right {
+        display: contents !important;
+      }
+      .fc-bottombar .nav-arrow-btn {
+        width: 100%;
+        white-space: nowrap;
+        padding: 5px 4px;
+        font-size: 0.78rem;
+        min-height: 34px;
       }
       .fc-back-title {
         font-size: 1.05rem;
@@ -3324,23 +3416,37 @@
     @media (orientation: portrait) and (max-width: 699px) {
       .tv-question-meta {
         flex-wrap: wrap;
-        row-gap: 6px;
+        row-gap: 5px;
+      }
+      .tv-question-meta-left {
+        display: block;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        line-height: 1.3;
       }
       .tv-question-meta-right {
         flex-wrap: wrap;
         flex-shrink: 1;
         width: 100%;
-        justify-content: space-between;
-        gap: 6px;
+        justify-content: flex-end;
+        gap: 4px;
+      }
+      .tv-question-meta-right:empty {
+        display: none;
+      }
+      .tv-question-meta-right .tts-controls-group {
+        margin-right: auto;
+        gap: 4px;
       }
       .tts-btn {
-        font-size: 0.72rem;
-        padding: 3px 7px;
+        font-size: 0.7rem;
+        padding: 3px 6px;
         border-radius: 7px;
       }
       .tts-rate-select {
-        font-size: 0.72rem;
-        padding: 3px 4px;
+        font-size: 0.7rem;
+        padding: 3px 3px;
       }
       .opt-audio-btn {
         width: 28px;
@@ -3622,6 +3728,45 @@
         justify-content: center;
       }
     }
+    .tv-actions-icons {
+      display: contents;
+    }
+
+    .tv-star-inline {
+      height: 1.05em;
+      width: auto;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      vertical-align: -0.12em;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+    }
+
+    .tv-btn.fs-active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .fc-prompt-text {
+      text-align: center;
+    }
+
+    .fc-flip-cue {
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .fc-flip-cue .fc-cue-mobile {
+      display: none;
+    }
+
+    .fc-bottombar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .tv-home-btn {
       display: inline-flex;
       align-items: center;
@@ -3764,9 +3909,26 @@
       .guide-grid {
         grid-template-columns: 1fr;
       }
-      .tv-home-btn {
-        padding: 2px 6px 2px 4px;
+      .tv-actions-icons {
+        display: inline-flex;
+        align-items: center;
         gap: 4px;
+      }
+      .fc-flip-cue .fc-cue-desktop {
+        display: none;
+      }
+      .fc-flip-cue .fc-cue-mobile {
+        display: inline;
+      }
+      .tv-home-btn {
+        min-width: 38px;
+        min-height: 36px;
+        padding: 2px 4px;
+        border-radius: 9px;
+      }
+      .tv-home-mascot-wrap {
+        width: 30px;
+        height: 30px;
       }
       .tv-home-label {
         display: none;
@@ -10157,10 +10319,10 @@
     const LETTERS = ['A', 'B', 'C', 'D'];
     const AVAILABLE_COURSES = new Set([8, 9, 10, 12]);
     const COURSE_META = {
-      8: 'Cours 8 · IA générative (Pierre Poirier)',
-      9: 'Cours 9 · Agents et modèles raisonnants (Pierre Poirier)',
-      10: 'Cours 10 · Enjeux éthiques et épistémologiques (Pierre Poirier)',
-      12: 'Cours 12 · Interactions humain-machines (Mario Passalacqua)'
+      8: 'Cours 8 · IA générative',
+      9: 'Cours 9 · Agents et modèles raisonnants',
+      10: 'Cours 10 · Enjeux éthiques et épistémologiques',
+      12: 'Cours 12 · Interactions humain-machines'
     };
 
     // Échantillon Audio Authentique Super Mario Bros (Collecte de Sou)
@@ -11116,11 +11278,30 @@
       render();
     }
 
+    function syncFullscreenUI() {
+      const isFs = Boolean(document.fullscreenElement);
+      document.documentElement.classList.toggle('is-fullscreen-mode', isFs);
+      const btn = document.getElementById('fsTopBtn');
+      if (btn) btn.classList.toggle('fs-active', isFs);
+      const ico = document.getElementById('fsIcon');
+      if (ico) ico.textContent = isFs ? '✕' : '⛶';
+      if (screen === 'quiz') setTimeout(() => fitPortraitStage(), 120);
+    }
+
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
+        const el = document.documentElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) {
+          Promise.resolve(req.call(el)).then(() => syncFullscreenUI()).catch(() => {});
+        }
       } else {
-        document.exitFullscreen?.().catch(() => {});
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) {
+          Promise.resolve(ex.call(document)).then(() => syncFullscreenUI()).catch(() => {});
+        }
       }
     }
 
@@ -11328,25 +11509,27 @@
 
       return `
         ${badgeHTML}
-        <button class="tv-btn" id="guideTopBtn" onclick="openGuideModal()" title="Guide d'utilisation (optionnel) [?]" aria-label="Guide d'utilisation">
-          <span>❓</span>
-        </button>
-        <button class="tv-btn" id="statsTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}')" title="Statistiques, historique daté et sauvegarde [H]">
-          <span>📊</span>
-        </button>
-        <button class="tv-btn" id="soundToggleBtn" onclick="toggleSound()" title="${soundEnabled ? 'Couper le son [S]' : 'Activer le son [S]'}">
-          <span id="soundIcon">${soundEnabled ? '🔊' : '🔇'}</span>
-        </button>
-        ${mode !== 'home' ? `<button class="tv-btn" id="sourceTopBtn" onclick="toggleSourceModal()" title="Lire la source contextualisée [T]"><span>📖</span></button>` : ''}
-        <button class="tv-btn" onclick="toggleTheme()" title="Basculer le thème clair / sombre [M]">
-          <span id="themeIcon">${isLight ? '☀️' : '🌙'}</span>
-        </button>
-        <button class="tv-btn" onclick="toggleFullscreen()" title="Plein écran [F]">
-          <span id="fsIcon">⛶</span>
-        </button>
-        <button class="tv-btn" id="resetTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}', '${mode === 'home' ? 'all' : mode}')" title="Réinitialiser la progression" style="color: var(--danger); border-color: var(--danger);">
-          <span>🔄</span>
-        </button>
+        <div class="tv-actions-icons">
+          <button class="tv-btn" id="guideTopBtn" onclick="openGuideModal()" title="Guide d'utilisation (optionnel) [?]" aria-label="Guide d'utilisation">
+            <span>❓</span>
+          </button>
+          <button class="tv-btn" id="statsTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}')" title="Statistiques, historique daté et sauvegarde [H]">
+            <span>📊</span>
+          </button>
+          <button class="tv-btn" id="soundToggleBtn" onclick="toggleSound()" title="${soundEnabled ? 'Couper le son [S]' : 'Activer le son [S]'}">
+            <span id="soundIcon">${soundEnabled ? '🔊' : '🔇'}</span>
+          </button>
+          ${mode !== 'home' ? `<button class="tv-btn" id="sourceTopBtn" onclick="toggleSourceModal()" title="Lire la source contextualisée [T]"><span>📖</span></button>` : ''}
+          <button class="tv-btn" onclick="toggleTheme()" title="Basculer le thème clair / sombre [M]">
+            <span id="themeIcon">${isLight ? '☀️' : '🌙'}</span>
+          </button>
+          <button class="tv-btn ${document.fullscreenElement ? 'fs-active' : ''}" id="fsTopBtn" onclick="toggleFullscreen()" title="Plein écran [F]" aria-label="Plein écran">
+            <span id="fsIcon">${document.fullscreenElement ? '✕' : '⛶'}</span>
+          </button>
+          <button class="tv-btn" id="resetTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}', '${mode === 'home' ? 'all' : mode}')" title="Réinitialiser la progression" style="color: var(--danger); border-color: var(--danger);">
+            <span>🔄</span>
+          </button>
+        </div>
       `;
     }
 
@@ -11427,7 +11610,6 @@
         <main class="home-stage">
           <section class="home-hero">
             <div class="home-hero-left">
-              <img src="toad.png" alt="Toad" class="home-hero-mascot">
               <div>
                 <div class="home-eyebrow"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Lundi 21 décembre 2026 à 14 h · Non cumulatif (35 %)</div>
                 <h1 class="home-title">Station d'étude · Examen 2</h1>
@@ -11605,9 +11787,8 @@
           <div class="tv-question-box" id="questionBox">
             <div class="tv-question-meta">
               <div class="tv-question-meta-left">
-                <span id="questionCounter">Question ${currentIndex + 1} sur ${filteredQuestions.length}</span>
-                <span>•</span>
-                <span id="courseFullTitle">${esc(COURSE_META[q.course] || ('Cours ' + q.course))} · ${esc(q.slides)}</span>
+                <img src="mario_star.png" class="tv-star-inline" alt="">
+                <span id="questionCounter">Question ${currentIndex + 1} sur ${filteredQuestions.length}</span> · <span id="courseFullTitle">${esc(COURSE_META[q.course] || ('Cours ' + q.course))} · ${esc(q.slides)}</span>
               </div>
               <div class="tv-question-meta-right">
                 ${(qAudio && qAudio.q) ? `
@@ -11618,11 +11799,8 @@
                   </div>
                 ` : ''}
                 <button class="source-reader-btn ${(!hasAnswered && consultedDraft[q.id]) || (hasAnswered && ansInfo.consultedSource) ? 'consulted' : ''}" id="readSourceInlineBtn" onclick="openSourceModal()" title="Lire l'extrait pertinent de l'article ou du cours [T]">
-                  <span>📖</span> <span>${hasAnswered ? 'Source [T]' : (consultedDraft[q.id] ? 'Relire source [T]' : 'Lire la source [T]')}</span>
+                  <span>📖</span> <span>${hasAnswered ? 'Source' : (consultedDraft[q.id] ? 'Relire source' : 'Source')}<span class="nav-key-hint"> [T]</span></span>
                 </button>
-                <span class="tv-exam-priority-badge" id="tvExamPriorityBadge" style="display: inline-flex;" title="Examen 2 · PSY9613">
-                  <img src="mario_star.png" class="mario-star-icon" alt="">
-                </span>
               </div>
             </div>
             <h1 class="tv-question-text" id="questionText">${esc(q.stem)}</h1>
@@ -11734,34 +11912,24 @@
         ? `<div class="fc-card-shell front-btn" role="button" tabindex="0" onclick="flipCard()">
              <div class="tv-question-meta">
                <div class="tv-question-meta-left">
-                 <span>${esc(c.id)} · Palier ${c.tier}</span>
-                 <span>•</span>
-                 <span>${esc(COURSE_META[c.course] || ('Cours ' + c.course))} · ${esc(c.slides)}</span>
-                 ${isAgain ? '<span style="color: var(--warning);">• À revoir</span>' : ''}
+                 <img src="mario_star.png" class="tv-star-inline" alt="">
+                 <span>${esc(c.id)} · Palier ${c.tier}</span> · <span>${esc(COURSE_META[c.course] || ('Cours ' + c.course))} · ${esc(c.slides)}</span>${isAgain ? ' <span style="color: var(--warning);">· À revoir</span>' : ''}
                </div>
-               <div class="tv-question-meta-right" onclick="event.stopPropagation()">
-                 ${fcAudioControls}
-                 <span class="tv-exam-priority-badge" style="display: inline-flex;" title="Examen 2 · PSY9613">
-                   <img src="mario_star.png" class="mario-star-icon" alt="">
-                 </span>
-               </div>
+               <div class="tv-question-meta-right" onclick="event.stopPropagation()">${fcAudioControls}</div>
              </div>
              <div class="fc-prompt-text">${esc(c.front)}</div>
-             <div class="fc-flip-cue">↻ Cliquer ou appuyer sur <span class="key-pill">Espace</span> pour retourner la carte (${due.length} à valider)</div>
+             <div class="fc-flip-cue">
+               <span class="fc-cue-desktop">↻ Cliquer ou appuyer sur <span class="key-pill">Espace</span> pour retourner la carte (${due.length} à valider)</span>
+               <span class="fc-cue-mobile">↻ Toucher la carte pour voir la réponse (${due.length} à valider)</span>
+             </div>
            </div>`
         : `<div class="fc-card-shell">
              <div class="tv-question-meta">
                <div class="tv-question-meta-left">
-                 <span>${esc(c.id)} · Palier ${c.tier}</span>
-                 <span>•</span>
-                 <span>${esc(COURSE_META[c.course] || ('Cours ' + c.course))}</span>
+                 <img src="mario_star.png" class="tv-star-inline" alt="">
+                 <span>${esc(c.id)} · Palier ${c.tier}</span> · <span>${esc(COURSE_META[c.course] || ('Cours ' + c.course))}</span>
                </div>
-               <div class="tv-question-meta-right">
-                 ${fcAudioControls}
-                 <span class="tv-exam-priority-badge" style="display: inline-flex;" title="Examen 2 · PSY9613">
-                   <img src="mario_star.png" class="mario-star-icon" alt="">
-                 </span>
-               </div>
+               <div class="tv-question-meta-right">${fcAudioControls}</div>
              </div>
              <div class="fc-back-title">${esc(c.front)}</div>
              <ol class="fc-points">${c.back.map((pt, i) => `<li><span class="fc-num">${i + 1}</span><span>${esc(pt)}</span></li>`).join('')}</ol>
@@ -11789,7 +11957,7 @@
 
         <main class="fc-stage">${cardBody}</main>
 
-        <footer class="tv-bottombar">
+        <footer class="tv-bottombar fc-bottombar">
           <button class="nav-arrow-btn" onclick="goHome()">◀ Accueil</button>
           <div class="airmouse-legend">
             <div class="legend-item"><span class="key-pill">Espace / Entrée</span><span class="legend-label">Retourner</span></div>
@@ -11802,9 +11970,9 @@
             <span class="legend-sep">•</span>
             <div class="legend-item"><span class="key-pill">S</span><span class="legend-label">Son</span></div>
           </div>
-          <div style="display: inline-flex; align-items: center; gap: 8px;">
+          <div class="fc-bottombar-right">
             <button class="nav-arrow-btn" onclick="openSourceModal()" title="Lire l'extrait pertinent de la source [T]">📖 Source</button>
-            <button class="nav-arrow-btn" onclick="flipCard()">${fcFlipped ? 'Voir recto' : 'Retourner'} ↻</button>
+            <button class="nav-arrow-btn" onclick="flipCard()">${fcFlipped ? '↻ Recto' : '↻ Retourner'}</button>
           </div>
         </footer>
       `;
@@ -12789,7 +12957,7 @@
           const inlineBtn = document.getElementById('readSourceInlineBtn');
           if (inlineBtn) {
             inlineBtn.classList.add('consulted');
-            inlineBtn.innerHTML = '<span>📖</span> <span>Relire source [T]</span>';
+            inlineBtn.innerHTML = '<span>📖</span> <span>Relire source<span class="nav-key-hint"> [T]</span></span>';
           }
         }
         noticeEl.style.display = 'block';
