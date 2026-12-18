@@ -9957,6 +9957,9 @@
     const FC_STATE_KEY = 'psy9613_exam2_v2_cards';
     const HISTORY_KEY = 'psy9613_exam2_v2_history';
     const CONSULTED_KEY = 'psy9613_exam2_v2_consulted_draft';
+    const SYNC_META_KEY = 'psy9613_exam2_v2_sync_meta';
+    const SYNC_SCHEMA = 'psy9613_exam2_v2_sync';
+    const SYNC_API_PATH = '/api/progress';
     const IDB_NAME = 'psy9613_exam2_v2_db';
     const IDB_STORE = 'state';
     const IDB_KEY = 'snapshot';
@@ -10024,10 +10027,374 @@
     try {
       const sc = JSON.parse(localStorage.getItem(CONSULTED_KEY) || '{}');
       if (sc && typeof sc === 'object' && !Array.isArray(sc)) {
-        Object.keys(sc).forEach(id => { if (sc[id]) consultedDraft[id] = true; });
+        Object.keys(sc).forEach(id => {
+          if (sc[id]) consultedDraft[id] = (typeof sc[id] === 'number' && sc[id] > 0) ? sc[id] : 1;
+        });
       }
     } catch (e) {
       consultedDraft = {};
+    }
+
+    function normalizeSyncMeta(sm) {
+      const src = (sm && typeof sm === 'object') ? sm : {};
+      const ra = (src.reset_at && typeof src.reset_at === 'object') ? src.reset_at : {};
+      const num = v => (typeof v === 'number' && Number.isFinite(v) && v > 0) ? Math.floor(v) : 0;
+      const dqIn = (src.deleted_quiz && typeof src.deleted_quiz === 'object') ? src.deleted_quiz : {};
+      const deleted_quiz = {};
+      Object.keys(dqIn).forEach(id => {
+        const ts = num(dqIn[id]);
+        if (QUESTIONS_BY_ID.has(id) && ts > 0) deleted_quiz[id] = ts;
+      });
+      return {
+        reset_at: { all: num(ra.all), quiz: num(ra.quiz), cards: num(ra.cards) },
+        deleted_quiz
+      };
+    }
+
+    let syncMeta = normalizeSyncMeta({});
+    try {
+      syncMeta = normalizeSyncMeta(JSON.parse(localStorage.getItem(SYNC_META_KEY) || '{}'));
+    } catch (e) {
+      syncMeta = normalizeSyncMeta({});
+    }
+
+    function isLanSyncOrigin() {
+      try {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return false;
+        const h = (location.hostname || '').toLowerCase();
+        return (
+          h === 'localhost' ||
+          h === '127.0.0.1' ||
+          h.endsWith('.local') ||
+          /^192\.168\.\d{1,3}\.\d{1,3}$/.test(h) ||
+          /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h) ||
+          /^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(h)
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    const LAN_SYNC_ENABLED = isLanSyncOrigin();
+    let lanSyncStatus = 'idle'; // 'idle' | 'syncing' | 'ok' | 'offline'
+    let lanSyncLastAt = 0;
+    let lanSyncDebounceTimer = null;
+    let lanSyncPendingPush = false;
+    let lanSyncPendingForceReplace = false;
+
+    function buildSyncPayload(forceReplace = false) {
+      const payload = {
+        schema: SYNC_SCHEMA,
+        updated_at: Date.now(),
+        reset_at: { ...syncMeta.reset_at },
+        deleted_quiz: { ...syncMeta.deleted_quiz },
+        raw_state: {
+          userProgress,
+          fcState,
+          activityLog,
+          consultedDraft
+        }
+      };
+      if (forceReplace) payload.force_replace = true;
+      return payload;
+    }
+
+    function normalizeSyncDocClient(doc) {
+      if (!doc || typeof doc !== 'object') {
+        return {
+          schema: SYNC_SCHEMA,
+          updated_at: 0,
+          reset_at: { all: 0, quiz: 0, cards: 0 },
+          deleted_quiz: {},
+          raw_state: { userProgress: {}, fcState: normalizeFcState({}), activityLog: [], consultedDraft: {} }
+        };
+      }
+      const meta = normalizeSyncMeta(doc);
+      const raw = (doc.raw_state && typeof doc.raw_state === 'object') ? doc.raw_state : {};
+      const cdOut = {};
+      if (raw.consultedDraft && typeof raw.consultedDraft === 'object') {
+        Object.keys(raw.consultedDraft).forEach(id => {
+          const v = raw.consultedDraft[id];
+          if (QUESTIONS_BY_ID.has(id) && v) {
+            cdOut[id] = (typeof v === 'number' && Number.isFinite(v) && v > 0) ? Math.floor(v) : 1;
+          }
+        });
+      }
+      return {
+        schema: SYNC_SCHEMA,
+        updated_at: (typeof doc.updated_at === 'number' && Number.isFinite(doc.updated_at)) ? Math.floor(doc.updated_at) : 0,
+        reset_at: meta.reset_at,
+        deleted_quiz: meta.deleted_quiz,
+        raw_state: {
+          userProgress: normalizeUserProgress(raw.userProgress),
+          fcState: normalizeFcState(raw.fcState),
+          activityLog: normalizeHistory(raw.activityLog),
+          consultedDraft: cdOut
+        }
+      };
+    }
+
+    function mergeSyncStates(localRaw, remoteRaw) {
+      const a = normalizeSyncDocClient(localRaw);
+      const b = normalizeSyncDocClient(remoteRaw);
+      const reset_at = {
+        all: Math.max(a.reset_at.all, b.reset_at.all),
+        quiz: Math.max(a.reset_at.quiz, b.reset_at.quiz),
+        cards: Math.max(a.reset_at.cards, b.reset_at.cards)
+      };
+      const quizCut = Math.max(reset_at.all, reset_at.quiz);
+      const cardsCut = Math.max(reset_at.all, reset_at.cards);
+
+      const deleted_quiz = {};
+      new Set([...Object.keys(a.deleted_quiz), ...Object.keys(b.deleted_quiz)]).forEach(qid => {
+        const ts = Math.max(a.deleted_quiz[qid] || 0, b.deleted_quiz[qid] || 0);
+        if (ts > quizCut) deleted_quiz[qid] = ts;
+      });
+
+      const mergedUp = {};
+      new Set([...Object.keys(a.raw_state.userProgress), ...Object.keys(b.raw_state.userProgress)]).forEach(qid => {
+        const cut = Math.max(quizCut, deleted_quiz[qid] || 0);
+        const ca = a.raw_state.userProgress[qid];
+        const cb = b.raw_state.userProgress[qid];
+        const ta = ca ? (ca.timestamp || 0) : -1;
+        const tb = cb ? (cb.timestamp || 0) : -1;
+        const va = (ca && (cut === 0 || ta > cut)) ? ca : null;
+        const vb = (cb && (cut === 0 || tb > cut)) ? cb : null;
+        if (!va && !vb) return;
+        if (!va) mergedUp[qid] = vb;
+        else if (!vb) mergedUp[qid] = va;
+        else mergedUp[qid] = (tb >= ta) ? vb : va;
+      });
+
+      const aFc = a.raw_state.fcState;
+      const bFc = b.raw_state.fcState;
+      const allCids = new Set([
+        ...Object.keys(aFc.meta), ...Object.keys(bFc.meta),
+        ...aFc.known, ...bFc.known,
+        ...aFc.again, ...bFc.again
+      ]);
+      const mergedMeta = {};
+      const mergedKnown = [];
+      const mergedAgain = [];
+      allCids.forEach(cid => {
+        if (!CARDS_BY_ID.has(cid)) return;
+        const ma = aFc.meta[cid];
+        const mb = bFc.meta[cid];
+        const ta = ma ? (ma.lastReviewedAt || 0) : -1;
+        const tb = mb ? (mb.lastReviewedAt || 0) : -1;
+        const va = (ma && (cardsCut === 0 || ta > cardsCut)) ? ma : null;
+        const vb = (mb && (cardsCut === 0 || tb > cardsCut)) ? mb : null;
+        let chosen = null;
+        if (va && vb) {
+          if (tb > ta) chosen = vb;
+          else if (ta > tb) chosen = va;
+          else chosen = ((vb.reviews || 0) >= (va.reviews || 0)) ? vb : va;
+        } else {
+          chosen = vb || va;
+        }
+        if (chosen) {
+          mergedMeta[cid] = chosen;
+          const st = chosen.lastStatus || chosen.status;
+          if (st === 'known') mergedKnown.push(cid);
+          else if (st === 'again') mergedAgain.push(cid);
+        } else if (cardsCut === 0) {
+          if (bFc.known.includes(cid) || aFc.known.includes(cid)) mergedKnown.push(cid);
+          else if (bFc.again.includes(cid) || aFc.again.includes(cid)) mergedAgain.push(cid);
+        }
+      });
+      const prefQueue = (b.updated_at >= a.updated_at) ? [...bFc.queue, ...aFc.queue] : [...aFc.queue, ...bFc.queue];
+      const mergedFc = normalizeFcState({ known: mergedKnown, again: mergedAgain, queue: prefQueue, meta: mergedMeta });
+
+      const seenHist = new Map();
+      [...a.raw_state.activityLog, ...b.raw_state.activityLog].forEach(entry => {
+        const ts = entry.timestamp || 0;
+        const cut = entry.mode === 'quiz' ? quizCut : cardsCut;
+        if (cut > 0 && ts <= cut) return;
+        const key = `${ts}|${entry.mode}|${entry.id}|${entry.ok ? 1 : 0}|${entry.selected || ''}`;
+        if (!seenHist.has(key)) seenHist.set(key, entry);
+      });
+      const mergedHist = [...seenHist.values()].sort((x, y) => (y.timestamp || 0) - (x.timestamp || 0)).slice(0, 5000);
+
+      const mergedCd = {};
+      new Set([...Object.keys(a.raw_state.consultedDraft), ...Object.keys(b.raw_state.consultedDraft)]).forEach(qid => {
+        if (mergedUp[qid]) return;
+        const ts = Math.max(a.raw_state.consultedDraft[qid] || 0, b.raw_state.consultedDraft[qid] || 0);
+        const cut = Math.max(quizCut, deleted_quiz[qid] || 0);
+        if (ts > 0 && (cut === 0 || ts > cut)) mergedCd[qid] = ts;
+      });
+
+      return {
+        schema: SYNC_SCHEMA,
+        updated_at: Math.max(a.updated_at, b.updated_at, Date.now()),
+        reset_at,
+        deleted_quiz,
+        raw_state: {
+          userProgress: mergedUp,
+          fcState: mergedFc,
+          activityLog: mergedHist,
+          consultedDraft: mergedCd
+        }
+      };
+    }
+
+    function syncContentSignature(doc) {
+      const n = normalizeSyncDocClient(doc);
+      return JSON.stringify({
+        reset_at: n.reset_at,
+        deleted_quiz: n.deleted_quiz,
+        userProgress: n.raw_state.userProgress,
+        fcKnown: [...n.raw_state.fcState.known].sort(),
+        fcAgain: [...n.raw_state.fcState.again].sort(),
+        fcMeta: n.raw_state.fcState.meta,
+        activityLen: n.raw_state.activityLog.length,
+        activityTop: n.raw_state.activityLog[0] ? n.raw_state.activityLog[0].timestamp : 0,
+        consultedDraft: n.raw_state.consultedDraft
+      });
+    }
+
+    function applySyncDocLocally(doc) {
+      const n = normalizeSyncDocClient(doc);
+      syncMeta = { reset_at: n.reset_at, deleted_quiz: n.deleted_quiz };
+      userProgress = n.raw_state.userProgress;
+      fcState = n.raw_state.fcState;
+      activityLog = n.raw_state.activityLog;
+      consultedDraft = n.raw_state.consultedDraft;
+      persistAllState({ skipRemote: true });
+    }
+
+    function formatSyncClock(ts) {
+      if (!ts) return '';
+      try {
+        return new Intl.DateTimeFormat('fr-CA', { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date(ts));
+      } catch (e) {
+        return new Date(ts).toLocaleTimeString();
+      }
+    }
+
+    async function pushLanSyncNow(forceReplace = false) {
+      if (!LAN_SYNC_ENABLED) return false;
+      if (lanSyncDebounceTimer) {
+        clearTimeout(lanSyncDebounceTimer);
+        lanSyncDebounceTimer = null;
+      }
+      lanSyncPendingPush = false;
+      const doReplace = forceReplace || lanSyncPendingForceReplace;
+      lanSyncPendingForceReplace = false;
+      const payload = buildSyncPayload(doReplace);
+      try {
+        const resp = await fetch(SYNC_API_PATH, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          cache: 'no-store'
+        });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const serverDoc = await resp.json();
+        if (serverDoc && serverDoc.schema === SYNC_SCHEMA && !doReplace) {
+          const beforeSig = syncContentSignature(payload);
+          const serverSig = syncContentSignature(serverDoc);
+          if (beforeSig !== serverSig) {
+            applySyncDocLocally(mergeSyncStates(buildSyncPayload(), serverDoc));
+            render();
+          }
+        }
+        lanSyncStatus = 'ok';
+        lanSyncLastAt = Date.now();
+        if (isStatsModalOpen()) renderStatsModal();
+        return true;
+      } catch (e) {
+        lanSyncStatus = 'offline';
+        if (isStatsModalOpen()) renderStatsModal();
+        return false;
+      }
+    }
+
+    function scheduleLanSyncPush(forceReplace = false) {
+      if (!LAN_SYNC_ENABLED) return;
+      lanSyncPendingPush = true;
+      if (forceReplace) lanSyncPendingForceReplace = true;
+      if (lanSyncDebounceTimer) clearTimeout(lanSyncDebounceTimer);
+      lanSyncDebounceTimer = setTimeout(() => {
+        lanSyncDebounceTimer = null;
+        pushLanSyncNow(false);
+      }, 300);
+    }
+
+    function flushLanSyncKeepalive() {
+      if (!LAN_SYNC_ENABLED || !lanSyncPendingPush) return;
+      if (lanSyncDebounceTimer) {
+        clearTimeout(lanSyncDebounceTimer);
+        lanSyncDebounceTimer = null;
+      }
+      const doReplace = lanSyncPendingForceReplace;
+      lanSyncPendingPush = false;
+      lanSyncPendingForceReplace = false;
+      const bodyStr = JSON.stringify(buildSyncPayload(doReplace));
+      try {
+        fetch(SYNC_API_PATH, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: bodyStr,
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(SYNC_API_PATH, new Blob([bodyStr], { type: 'application/json' }));
+          }
+        } catch (e2) {}
+      }
+    }
+
+    async function pullAndMergeLanSync(manual = false) {
+      if (!LAN_SYNC_ENABLED) return false;
+      lanSyncStatus = 'syncing';
+      if (manual && isStatsModalOpen()) renderStatsModal();
+      try {
+        const resp = await fetch(SYNC_API_PATH, { method: 'GET', cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const remoteDoc = await resp.json();
+        if (!remoteDoc || remoteDoc.schema !== SYNC_SCHEMA) throw new Error('Bad schema');
+
+        const localDoc = buildSyncPayload();
+        const merged = mergeSyncStates(localDoc, remoteDoc);
+        const localChanged = syncContentSignature(localDoc) !== syncContentSignature(merged);
+        const remoteNeedsPush = syncContentSignature(remoteDoc) !== syncContentSignature(merged);
+
+        if (localChanged) {
+          applySyncDocLocally(merged);
+          render();
+        }
+        if (remoteNeedsPush) {
+          await pushLanSyncNow(false);
+        } else {
+          lanSyncStatus = 'ok';
+          lanSyncLastAt = Date.now();
+        }
+        if (manual) {
+          statsBannerMsg = `Synchronisation LAN réussie (${formatSyncClock(lanSyncLastAt)}).`;
+        }
+        if (isStatsModalOpen()) renderStatsModal();
+        return true;
+      } catch (e) {
+        lanSyncStatus = 'offline';
+        if (manual) {
+          statsBannerMsg = 'Serveur LAN indisponible : ta progression reste sauvegardée localement dans ce navigateur.';
+        }
+        if (isStatsModalOpen()) renderStatsModal();
+        return false;
+      }
+    }
+
+    function manualLanSyncNow() {
+      pullAndMergeLanSync(true);
+    }
+
+    if (LAN_SYNC_ENABLED) {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushLanSyncKeepalive();
+      });
+      window.addEventListener('pagehide', flushLanSyncKeepalive);
     }
 
     let retryFocusIds = null;
@@ -10074,18 +10441,23 @@
       })).catch(() => null);
     }
 
-    function persistAllState() {
+    function persistAllState(opts = {}) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress)); } catch (e) {}
       try { localStorage.setItem(FC_STATE_KEY, JSON.stringify(fcState)); } catch (e) {}
       try { localStorage.setItem(HISTORY_KEY, JSON.stringify(activityLog)); } catch (e) {}
       try { localStorage.setItem(CONSULTED_KEY, JSON.stringify(consultedDraft)); } catch (e) {}
+      try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)); } catch (e) {}
       saveSnapshotToIDB({
         userProgress,
         fcState,
         activityLog,
         consultedDraft,
+        syncMeta,
         savedAt: Date.now()
       });
+      if (LAN_SYNC_ENABLED && !opts.skipRemote) {
+        scheduleLanSyncPush(Boolean(opts.forceReplace));
+      }
     }
 
     async function hydrateFromIndexedDB() {
@@ -10103,7 +10475,7 @@
       const snap = await loadSnapshotFromIDB();
       if (!snap || typeof snap !== 'object') {
         if (!lsMissing) {
-          saveSnapshotToIDB({ userProgress, fcState, activityLog, consultedDraft, savedAt: Date.now() });
+          saveSnapshotToIDB({ userProgress, fcState, activityLog, consultedDraft, syncMeta, savedAt: Date.now() });
         }
         return;
       }
@@ -10112,6 +10484,7 @@
       const idbFc = normalizeFcState(snap.fcState);
       const idbHist = normalizeHistory(snap.activityLog);
       const idbConsulted = (snap.consultedDraft && typeof snap.consultedDraft === 'object') ? snap.consultedDraft : {};
+      const idbSyncMeta = normalizeSyncMeta(snap.syncMeta);
       const idbCount = Object.keys(idbProgress).length + idbFc.known.length + idbFc.again.length + Object.keys(idbFc.meta).length + idbHist.length;
 
       if (lsMissing && idbCount > 0) {
@@ -10119,10 +10492,12 @@
         fcState = idbFc;
         activityLog = idbHist;
         consultedDraft = idbConsulted;
+        syncMeta = idbSyncMeta;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress)); } catch (e) {}
         try { localStorage.setItem(FC_STATE_KEY, JSON.stringify(fcState)); } catch (e) {}
         try { localStorage.setItem(HISTORY_KEY, JSON.stringify(activityLog)); } catch (e) {}
         try { localStorage.setItem(CONSULTED_KEY, JSON.stringify(consultedDraft)); } catch (e) {}
+        try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)); } catch (e) {}
         render();
         if (isStatsModalOpen()) renderStatsModal();
       }
@@ -11316,6 +11691,7 @@
       const prevMeta = (fcState.meta && fcState.meta[id]) ? fcState.meta[id] : {};
       fcState.meta[id] = {
         status: pass ? 'known' : 'again',
+        lastStatus: pass ? 'known' : 'again',
         lastReviewedAt: now,
         reviews: (prevMeta.reviews || 0) + 1,
         knownCount: (prevMeta.knownCount || 0) + (pass ? 1 : 0),
@@ -11346,6 +11722,7 @@
     }
 
     function executeClearScope(scope) {
+      const now = Date.now();
       if (scope === 'quiz' || scope === 'all') {
         userProgress = {};
         consultedDraft = {};
@@ -11354,6 +11731,8 @@
         inspectedOptionIdx = null;
         showAllOptions = false;
         activityLog = activityLog.filter(e => e.mode !== 'quiz');
+        syncMeta.reset_at[scope === 'all' ? 'all' : 'quiz'] = now;
+        syncMeta.deleted_quiz = {};
         try {
           localStorage.removeItem(INDEX_KEY);
           localStorage.removeItem(SHUFFLE_ORDER_KEY);
@@ -11364,9 +11743,11 @@
         fcState = normalizeFcState({});
         fcFlipped = false;
         activityLog = activityLog.filter(e => e.mode !== 'cards');
+        syncMeta.reset_at[scope === 'all' ? 'all' : 'cards'] = now;
       }
       if (scope === 'all') {
         activityLog = [];
+        syncMeta.reset_at.all = now;
       }
       statsPendingReset = null;
       statsBannerMsg = scope === 'quiz'
@@ -11512,6 +11893,7 @@
       if (!QUESTIONS_BY_ID.has(qId)) return;
       delete userProgress[qId];
       delete consultedDraft[qId];
+      syncMeta.deleted_quiz[qId] = Date.now();
       persistAllState();
       jumpToQuestion(qId);
     }
@@ -11524,9 +11906,11 @@
         })
         .map(q => q.id);
       if (!targetIds.length) return;
+      const now = Date.now();
       targetIds.forEach(id => {
         delete userProgress[id];
         delete consultedDraft[id];
+        syncMeta.deleted_quiz[id] = now;
       });
       retryFocusIds = new Set(targetIds);
       persistAllState();
@@ -11689,10 +12073,21 @@
           if (src.userProgress) userProgress = normalizeUserProgress(src.userProgress);
           if (src.fcState) fcState = normalizeFcState(src.fcState);
           if (Array.isArray(src.activityLog)) activityLog = normalizeHistory(src.activityLog);
-          if (src.consultedDraft && typeof src.consultedDraft === 'object') consultedDraft = src.consultedDraft;
-          persistAllState();
+          if (src.consultedDraft && typeof src.consultedDraft === 'object') {
+            const cleanCd = {};
+            Object.keys(src.consultedDraft).forEach(id => {
+              const v = src.consultedDraft[id];
+              if (QUESTIONS_BY_ID.has(id) && v) cleanCd[id] = (typeof v === 'number' && v > 0) ? v : 1;
+            });
+            consultedDraft = cleanCd;
+          }
+          syncMeta = (parsed.schema === SYNC_SCHEMA) ? normalizeSyncMeta(parsed) : normalizeSyncMeta({});
+          persistAllState({ skipRemote: true });
+          if (LAN_SYNC_ENABLED) pushLanSyncNow(true);
           render();
-          statsBannerMsg = 'Sauvegarde importée et restaurée dans la mémoire du navigateur.';
+          statsBannerMsg = LAN_SYNC_ENABLED
+            ? 'Sauvegarde importée, restaurée localement et synchronisée sur le serveur LAN.'
+            : 'Sauvegarde importée et restaurée dans la mémoire du navigateur.';
           if (isStatsModalOpen()) renderStatsModal();
         } catch (err) {
           statsBannerMsg = 'Erreur d\'importation : fichier JSON invalide.';
@@ -11961,6 +12356,18 @@
           </div>
         </div>
         <div class="stats-persist-note">💾 Sauvegarde automatique locale active (localStorage + miroir IndexedDB) : tes scores, erreurs et dates sont conservés après fermeture du navigateur.</div>
+        ${LAN_SYNC_ENABLED ? `
+          <div class="stats-persist-note" id="lanSyncStatusBar" style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <span>${lanSyncStatus === 'ok'
+              ? `🟢 Synchro LAN active · dernière synchro ${esc(formatSyncClock(lanSyncLastAt))}`
+              : lanSyncStatus === 'syncing'
+                ? '🔄 Synchronisation LAN en cours…'
+                : lanSyncStatus === 'offline'
+                  ? '🟠 Synchro LAN indisponible (sauvegarde locale active)'
+                  : `⚪ Synchro LAN prête (${esc(location.host)})`}</span>
+            <button type="button" class="stats-action-btn" id="lanSyncNowBtn" onclick="manualLanSyncNow()">🔄 Synchroniser maintenant</button>
+          </div>
+        ` : ''}
       `;
     }
 
@@ -12118,7 +12525,7 @@
 
       if (isQuiz && !ansInfo) {
         if (!consultedDraft[item.id]) {
-          consultedDraft[item.id] = true;
+          consultedDraft[item.id] = Date.now();
           persistAllState();
           const inlineBtn = document.getElementById('readSourceInlineBtn');
           if (inlineBtn) {
@@ -12748,7 +13155,9 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       } else if (params.get('mode') === 'quiz') screen = 'quiz';
       else if (params.get('mode') === 'cards') screen = 'cards';
       render();
-      hydrateFromIndexedDB();
+      hydrateFromIndexedDB().then(() => {
+        if (LAN_SYNC_ENABLED) pullAndMergeLanSync(false);
+      });
       loadAudioManifest();
     });
   </script>
