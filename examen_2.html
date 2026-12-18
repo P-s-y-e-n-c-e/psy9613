@@ -100,8 +100,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: clamp(10px, 1.2vw, 24px);
-      padding: 0 clamp(10px, 1.2vw, 24px);
+      gap: clamp(8px, 0.85vw, 18px);
+      padding: 0 clamp(8px, 0.9vw, 18px);
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: clamp(10px, 1.2vh, 18px);
@@ -113,7 +113,7 @@
     .tv-brand {
       display: flex;
       align-items: center;
-      gap: clamp(8px, 0.8vw, 16px);
+      gap: clamp(6px, 0.6vw, 12px);
       flex-shrink: 0;
     }
 
@@ -140,13 +140,13 @@
     .tv-badge {
       display: inline-flex;
       align-items: center;
-      padding: clamp(4px, 0.5vh, 8px) clamp(10px, 0.8vw, 18px);
+      padding: clamp(4px, 0.45vh, 7px) clamp(8px, 0.65vw, 14px);
       border-radius: clamp(6px, 0.8vh, 12px);
-      font-size: clamp(1rem, 1.1vw, 1.6rem);
+      font-size: clamp(0.95rem, 1.02vw, 1.5rem);
       font-weight: 800;
       background: var(--primary);
       color: #ffffff;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .tv-badge.secondary {
@@ -1133,18 +1133,22 @@
        ------------------------------------------------------------- */
     @media (orientation: portrait) and (max-width: 699px) {
       html, body {
-        height: 100vh;
-        height: 100dvh;
-        max-height: 100vh;
-        max-height: 100dvh;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: var(--app-h, 100svh);
+        max-height: var(--app-h, 100svh);
+        overscroll-behavior: none;
       }
 
       .tv-wrapper {
-        height: 100vh;
-        height: 100dvh;
-        max-height: 100vh;
-        max-height: 100dvh;
-        padding: 6px 8px;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: var(--app-h, 100svh);
+        max-height: var(--app-h, 100svh);
+        padding: 5px 8px;
+        padding-bottom: max(5px, env(safe-area-inset-bottom, 0px));
       }
 
       .tv-topbar {
@@ -1281,12 +1285,17 @@
         margin-bottom: 3px;
       }
 
-      /* Scène principale mobile portrait : remplissage dynamique (--p-scale) */
+      /* Scène principale mobile portrait : remplissage dynamique (--p-scale) sans jamais masquer Précédente/Suivante */
       .tv-stage {
+        flex: 1 1 0;
+        min-height: 0;
         justify-content: space-between;
-        gap: calc(var(--p-scale, 1) * 1.2vh);
-        padding: calc(var(--p-scale, 1) * 0.6vh) 2px;
-        overflow: hidden;
+        gap: calc(var(--p-scale, 1) * 1.0vh);
+        padding: calc(var(--p-scale, 1) * 0.5vh) 2px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
       }
 
       .option-card.focused {
@@ -1318,19 +1327,19 @@
       }
 
       .tv-options {
-        flex: 1 0 auto;
+        flex: 1 1 auto;
         display: flex;
         flex-direction: column;
         justify-content: stretch;
-        gap: calc(var(--p-scale, 1) * 0.95vh);
+        gap: calc(var(--p-scale, 1) * 0.85vh);
         min-height: 0;
       }
 
       .option-card {
-        flex: 1 0 auto;
+        flex: 1 1 auto;
         min-height: 0;
-        padding: calc(var(--p-scale, 1) * 1.0vh) calc(var(--p-scale, 1) * 2.6vw);
-        gap: calc(var(--p-scale, 1) * 2.4vw);
+        padding: calc(var(--p-scale, 1) * 0.9vh) calc(var(--p-scale, 1) * 2.5vw);
+        gap: calc(var(--p-scale, 1) * 2.3vw);
         border-radius: 11px;
         border-width: 1.5px;
       }
@@ -1464,8 +1473,9 @@
         margin-top: 0;
       }
 
-      /* Barre inférieure tactile épurée sur S24 */
+      /* Barre inférieure tactile épurée sur S24 (toujours ancrée dans le cadre visible) */
       .tv-bottombar {
+        flex-shrink: 0;
         height: 42px;
         min-height: 42px;
         padding: 0 6px;
@@ -3461,10 +3471,22 @@
     /* Pastille ID cliquable (discrete) + Modale commentaire ecrit/vocal */
     button.tv-badge.tv-badge-clickable {
       font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       cursor: pointer;
       appearance: none;
       -webkit-appearance: none;
       transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .badge-feedback-ico {
+      font-size: 0.92em;
+      opacity: 0.78;
+      line-height: 1;
+      transition: opacity 0.15s ease;
+    }
+    button.tv-badge.tv-badge-clickable:hover .badge-feedback-ico {
+      opacity: 1;
     }
     button.tv-badge.tv-badge-clickable:hover,
     button.tv-badge.tv-badge-clickable:focus-visible {
@@ -11510,21 +11532,21 @@
       return `
         ${badgeHTML}
         <div class="tv-actions-icons">
-          <button class="tv-btn" id="guideTopBtn" onclick="openGuideModal()" title="Guide d'utilisation (optionnel) [?]" aria-label="Guide d'utilisation">
-            <span>❓</span>
-          </button>
           <button class="tv-btn" id="statsTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}')" title="Statistiques, historique daté et sauvegarde [H]">
             <span>📊</span>
           </button>
+          ${mode !== 'home' ? `<button class="tv-btn" id="sourceTopBtn" onclick="toggleSourceModal()" title="Lire la source contextualisée [T]"><span>📖</span></button>` : ''}
           <button class="tv-btn" id="soundToggleBtn" onclick="toggleSound()" title="${soundEnabled ? 'Couper le son [S]' : 'Activer le son [S]'}">
             <span id="soundIcon">${soundEnabled ? '🔊' : '🔇'}</span>
           </button>
-          ${mode !== 'home' ? `<button class="tv-btn" id="sourceTopBtn" onclick="toggleSourceModal()" title="Lire la source contextualisée [T]"><span>📖</span></button>` : ''}
           <button class="tv-btn" onclick="toggleTheme()" title="Basculer le thème clair / sombre [M]">
             <span id="themeIcon">${isLight ? '☀️' : '🌙'}</span>
           </button>
           <button class="tv-btn ${document.fullscreenElement ? 'fs-active' : ''}" id="fsTopBtn" onclick="toggleFullscreen()" title="Plein écran [F]" aria-label="Plein écran">
             <span id="fsIcon">${document.fullscreenElement ? '✕' : '⛶'}</span>
+          </button>
+          <button class="tv-btn" id="guideTopBtn" onclick="openGuideModal()" title="Guide d'utilisation (optionnel) [?]" aria-label="Guide d'utilisation">
+            <span>❓</span>
           </button>
           <button class="tv-btn" id="resetTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}', '${mode === 'home' ? 'all' : mode}')" title="Réinitialiser la progression" style="color: var(--danger); border-color: var(--danger);">
             <span>🔄</span>
@@ -11773,7 +11795,7 @@
           <div class="tv-brand">
             ${buildHomeMascotBtnHTML()}
             <span class="tv-badge" id="courseBadge">Cours ${q.course}</span>
-            <button type="button" class="tv-badge secondary tv-badge-clickable" id="qNumBadge" onclick="openReportModal('quiz')" title="Signaler une remarque écrite ou vocale sur ${esc(q.id)}" aria-label="Signaler une remarque sur ${esc(q.id)}">${esc(q.id)} · Palier ${q.tier}</button>
+            <button type="button" class="tv-badge secondary tv-badge-clickable" id="qNumBadge" onclick="openReportModal('quiz')" title="Signaler une remarque écrite ou vocale sur ${esc(q.id)}" aria-label="Signaler une remarque sur ${esc(q.id)}">${esc(q.id)} · Palier ${q.tier} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
           </div>
           <div class="tv-filters">${buildFilterButtonsHTML(false)}</div>
           <div class="tv-actions">${buildActionsHTML('quiz')}</div>
@@ -11945,7 +11967,7 @@
           <div class="tv-brand">
             ${buildHomeMascotBtnHTML()}
             <span class="tv-badge">Cours ${c.course}</span>
-            <button type="button" class="tv-badge secondary tv-badge-clickable" id="fcNumBadge" onclick="openReportModal('cards')" title="Signaler une remarque écrite ou vocale sur ${esc(c.id)}" aria-label="Signaler une remarque sur ${esc(c.id)}">${esc(c.id)} · ${due.length} restante${due.length > 1 ? 's' : ''}</button>
+            <button type="button" class="tv-badge secondary tv-badge-clickable" id="fcNumBadge" onclick="openReportModal('cards')" title="Signaler une remarque écrite ou vocale sur ${esc(c.id)}" aria-label="Signaler une remarque sur ${esc(c.id)}">${esc(c.id)} · ${due.length} restante${due.length > 1 ? 's' : ''} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
           </div>
           <div class="tv-filters">${buildFilterButtonsHTML(true)}</div>
           <div class="tv-actions">${buildActionsHTML('cards')}</div>
@@ -12817,19 +12839,22 @@
       const isAnswered = stage.classList.contains('answered');
       const lastEl = (isAnswered && fbBox && fbBox.style.display !== 'none') ? fbBox : optBox;
       const isMobile = window.innerWidth < 700;
-      const targetH = availH * (isAnswered ? (isMobile ? 0.95 : 0.92) : (isMobile ? 0.94 : 0.89));
-      const hardMaxH = availH - 4;
+      const targetH = availH * (isAnswered ? (isMobile ? 0.96 : 0.92) : (isMobile ? 0.96 : 0.89));
+      const hardMaxH = availH - 2;
 
       stage.classList.add('measuring-fit');
-      let low = isMobile ? 0.65 : 0.60;
-      let high = isMobile ? (isAnswered ? 1.50 : 1.40) : (isAnswered ? 1.42 : 1.36);
+      let low = isMobile ? 0.48 : 0.60;
+      let high = isMobile ? (isAnswered ? 1.45 : 1.35) : (isAnswered ? 1.42 : 1.36);
       let best = low;
 
-      for (let i = 0; i < 9; i++) {
+      for (let i = 0; i < 10; i++) {
         const mid = (low + high) / 2;
         stage.style.setProperty('--p-scale', mid.toFixed(4));
-        const padV = qBox.offsetTop;
-        const usedH = lastEl.offsetTop + lastEl.offsetHeight + padV;
+        const stageRect = stage.getBoundingClientRect();
+        const lastRect = lastEl.getBoundingClientRect();
+        const qRect = qBox.getBoundingClientRect();
+        const padV = Math.max(0, qRect.top - stageRect.top);
+        const usedH = (lastRect.bottom - stageRect.top) + padV;
         const overflowsHorizontally = stage.scrollWidth > stage.clientWidth + 2;
         if (usedH <= targetH && usedH <= hardMaxH && !overflowsHorizontally) {
           best = mid;
@@ -12840,6 +12865,7 @@
       }
       stage.style.setProperty('--p-scale', best.toFixed(4));
       stage.classList.remove('measuring-fit');
+      stage.scrollTop = 0;
     }
 
     function closeSourceModal() {
@@ -13569,11 +13595,22 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       }
     });
 
-    window.addEventListener('resize', () => {
+    function syncAppViewportHeight() {
+      const vh = Math.floor((window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight);
+      if (vh > 200) {
+        document.documentElement.style.setProperty('--app-h', vh + 'px');
+      }
       if (screen === 'quiz') fitPortraitStage();
-    });
+    }
+
+    window.addEventListener('resize', syncAppViewportHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncAppViewportHeight, 120));
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncAppViewportHeight);
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
+      syncAppViewportHeight();
       initTheme();
       rebuildQuestionList(true);
       const params = new URLSearchParams(window.location.search);
