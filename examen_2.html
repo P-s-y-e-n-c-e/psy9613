@@ -234,6 +234,8 @@
       border: 1px solid var(--success);
       color: var(--success);
       border-radius: clamp(6px, 0.8vh, 12px);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .tv-coin-icon {
       height: clamp(1.2rem, 1.3vw, 1.8rem);
@@ -5370,6 +5372,225 @@
         align-items: center;
       }
     }
+
+    /* Aide lexicale anti-spoiler : soulignement sans inflation verticale + popover global fixed */
+    .lex-term {
+      text-decoration: underline dotted var(--accent);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      cursor: help;
+      border-radius: 3px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .lex-term:hover,
+    .lex-term:focus-visible,
+    .lex-term.lex-open {
+      background: rgba(56, 189, 248, 0.18);
+      outline: none;
+    }
+
+    html[data-theme="light"] .lex-term:hover,
+    html[data-theme="light"] .lex-term:focus-visible,
+    html[data-theme="light"] .lex-term.lex-open {
+      background: rgba(2, 132, 199, 0.15);
+    }
+
+    .lex-popover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9500;
+      width: min(340px, calc(100vw - 16px));
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent);
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56);
+      display: none;
+      text-align: left;
+      line-height: 1.38;
+      font-size: 0.9rem;
+    }
+
+    .lex-popover.open {
+      display: block;
+    }
+
+    html[data-theme="light"] .lex-popover {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #0284c7;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+    }
+
+    .lex-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .lex-pop-term {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .lex-pop-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .lex-pop-close:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] .lex-pop-close {
+      background: rgba(15, 23, 42, 0.05);
+      color: #334155;
+      border-color: rgba(15, 23, 42, 0.2);
+    }
+
+    .lex-pop-full {
+      font-style: italic;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-bottom: 5px;
+      line-height: 1.28;
+    }
+
+    html[data-theme="light"] .lex-pop-full {
+      color: #0369a1;
+    }
+
+    .lex-pop-gloss {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+
+    html[data-theme="light"] .lex-pop-gloss {
+      color: #1e293b;
+    }
+
+    @media (min-width: 1200px) and (max-width: 2100px) {
+      .tv-topbar {
+        gap: 8px;
+        padding: 0 12px;
+      }
+      .tv-brand {
+        gap: 6px;
+      }
+      .tv-badge {
+        padding: 4px 9px;
+        font-size: clamp(0.84rem, 0.88vw, 1.05rem);
+      }
+      .score-badge {
+        padding: 4px 9px;
+        font-size: clamp(0.86rem, 0.92vw, 1.12rem);
+      }
+      .tv-filters {
+        gap: 4px;
+      }
+      .tv-filters .tv-btn {
+        padding: 4px 8px;
+        font-size: clamp(0.82rem, 0.88vw, 1.08rem);
+      }
+      .tv-actions {
+        gap: 5px;
+      }
+      .tv-actions-icons {
+        gap: 4px;
+      }
+      .tv-actions .tv-btn {
+        padding: 4px 7px;
+        font-size: clamp(0.84rem, 0.9vw, 1.1rem);
+      }
+    }
+
+    .tv-actions .tv-btn.tv-lex-toggle {
+      gap: 4px;
+      padding-left: 8px;
+      padding-right: 9px;
+    }
+
+    .tv-actions .tv-btn.tv-lex-toggle .tv-lex-label {
+      display: inline;
+      font-size: 0.88em;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .tv-actions .tv-btn.tv-lex-toggle.lex-on {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .tv-actions .tv-btn.tv-lex-toggle.lex-off {
+      opacity: 0.62;
+    }
+
+    @media (orientation: portrait) and (max-width: 720px) {
+      .tv-actions-icons {
+        gap: 3px;
+      }
+      .score-badge {
+        padding: 3px 6px;
+        font-size: 0.71rem;
+        gap: 3px;
+      }
+      .tv-actions .tv-btn {
+        min-width: 26px;
+        padding: 2px 3px;
+        font-size: 0.74rem;
+      }
+      .tv-actions .tv-btn.tv-lex-toggle {
+        padding: 2px 3px;
+        gap: 0;
+      }
+      .tv-actions .tv-btn.tv-lex-toggle .tv-lex-label {
+        display: none;
+      }
+      .tv-topbar-home .tv-actions .tv-btn.tv-action-labeled {
+        padding: 3px 4px;
+        font-size: 0.62rem;
+        min-width: 0;
+        gap: 2px;
+      }
+      .tv-topbar-home .tv-actions .tv-btn.tv-lex-toggle {
+        padding: 3px 4px;
+        gap: 2px;
+      }
+      .tv-topbar-home .score-badge {
+        padding: 3px 5px;
+        font-size: 0.66rem;
+      }
+      .tv-topbar-home .tv-actions .tv-btn.tv-lex-toggle .tv-lex-label {
+        display: inline;
+        font-size: 0.94em;
+      }
+    }
   </style>
 </head>
 <body>
@@ -5476,6 +5697,7 @@
             <ul>
               <li><strong>Diagnostics sur A, B, C et D :</strong> après avoir répondu à un QCM, clique sur les 3 autres choix (ou appuie sur <code>V</code>) pour voir pourquoi chaque distracteur est faux ou incomplet.</li>
               <li><strong>Source contextualisée (<code>[T]</code>) :</strong> disponible sur l'ensemble des exercices. Affiche l'extrait pertinent de l'article obligatoire ou du cours, avec explication.</li>
+              <li><strong>Aide sur les termes et sigles (<code>[G]</code>) :</strong> les sigles ou termes techniques soulignés en pointillé s'expliquent au survol (ou en touchant le mot sur mobile, sans valider de choix ni retourner la carte). Le bouton <code>🔤 Termes</code> permet d'activer ou de masquer cette aide à tout moment.</li>
               <li><strong>Lire avant de répondre :</strong> permis librement ; le site note simplement la question « avec lecture » pour que tu puisses la retenter sans aide plus tard.</li>
             </ul>
           </div>
@@ -5506,6 +5728,7 @@
             <span><span class="key-pill">1 à 4</span> / <span class="key-pill">A à D</span> Choisir ou inspecter</span>
             <span><span class="key-pill">← / →</span> Précédente / Suivante</span>
             <span><span class="key-pill">T</span> Source</span>
+            <span><span class="key-pill">G</span> Termes</span>
             <span><span class="key-pill">V</span> Tous les diagnostics</span>
             <span><span class="key-pill">R</span> Ordre / Mélangé</span>
             <span><span class="key-pill">Espace</span> Retourner carte</span>
@@ -5525,6 +5748,7 @@
   </div>
 
   <div class="ptr-indicator" id="ptrIndicator" aria-hidden="true">↓ Tirer pour rafraîchir</div>
+  <div class="lex-popover" id="lexPopover" role="tooltip" aria-hidden="true" onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()" onmouseenter="clearLexCloseTimer()" onmouseleave="handleLexPopoverLeave()"></div>
   <div class="psy-toast" id="psyToast" role="status" aria-live="polite"></div>
   <div class="site-update-banner" id="siteUpdateBanner" role="status" aria-live="polite">
     <span id="siteUpdateBannerText"></span>
@@ -11739,6 +11963,1337 @@
 }
   </script>
 
+  <script id="lexicalGlossary" type="application/json">
+{
+  "schema": "psy9613_exam2_lexical_help_v1",
+  "bank_sha256": "8da983d2ab3ecf9db1f1c9070d32fa6c678624b91e1be75f64d4ddff6202952c",
+  "generated_at": "2026-12-19T13:01:44-05:00",
+  "entries": [
+    {
+      "term": "GPT",
+      "kind": "acronym",
+      "aliases": [
+        "GPT",
+        "GPT-3"
+      ],
+      "caseSensitive": true,
+      "full": "Generative Pretrained Transformer",
+      "gloss": "Ce sigle désigne une famille de modèles de langage dont fait partie GPT-3.",
+      "sourceRef": "Cours 8, D14 à D16, 01:11:52. Sejnowski (2023), p. 311. sources_c8.js, E2R32d.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R32d",
+        "E2R43",
+        "E2R60f",
+        "E2R61f",
+        "E2R74b",
+        "E2R137",
+        "E2R112c",
+        "E2R80b",
+        "E2F27"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R32d",
+        "E2R43"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "CBOW",
+      "kind": "acronym",
+      "aliases": [
+        "CBOW"
+      ],
+      "caseSensitive": true,
+      "full": "Continuous Bag of Words",
+      "gloss": "C’est le nom d’une des deux variantes de Word2Vec présentées au cours.",
+      "sourceRef": "Cours 8, D41 et D45, 01:40:49. sources_c8.js, E2R37.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R37",
+        "E2F13c"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R37"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "Skip-gram",
+      "kind": "term",
+      "aliases": [
+        "Skip-gram"
+      ],
+      "caseSensitive": true,
+      "full": "",
+      "gloss": "Ce nom désigne une variante du modèle de langage Word2Vec.",
+      "sourceRef": "Cours 8, D41, 01:41:24. sources_c8.js, E2R37.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R37",
+        "E2F13c"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R37"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "Word2Vec",
+      "kind": "term",
+      "aliases": [
+        "Word2Vec"
+      ],
+      "caseSensitive": true,
+      "full": "",
+      "gloss": "Word2Vec est un modèle de langage dont le cours présente deux variantes.",
+      "sourceRef": "Cours 8, D41 à D46, 01:44:01. sources_c8.js, E2R37 et E2R38b.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R37",
+        "E2R38b",
+        "E2R40e",
+        "E2R41c",
+        "E2F13c"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "NETtalk",
+      "kind": "term",
+      "aliases": [
+        "NETtalk"
+      ],
+      "caseSensitive": true,
+      "full": "",
+      "gloss": "Ce réseau de neurones a été entraîné à prononcer du texte écrit.",
+      "sourceRef": "Cours 8, D36 à D38, 01:36:30 à 01:39:11. sources_c8.js, E2R36c. sources_c9.js, E2R76c.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R34c",
+        "E2R36c",
+        "E2R129c",
+        "E2R76c",
+        "E2R84c",
+        "E2R80b"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R36c",
+        "E2R76c"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "HAS",
+      "kind": "term",
+      "aliases": [
+        "HAS"
+      ],
+      "caseSensitive": true,
+      "full": "",
+      "gloss": "Dans le réseau de Rumelhart, cette étiquette se lit « possède ».",
+      "sourceRef": "McClelland et Rogers (2003), p. 311, figure 1. sources_c8.js, E2F10.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R01",
+        "E2R14c",
+        "E2F04c",
+        "E2F10"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2F10"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "CAN",
+      "kind": "term",
+      "aliases": [
+        "CAN"
+      ],
+      "caseSensitive": true,
+      "full": "",
+      "gloss": "Dans le réseau de Rumelhart, cette étiquette se lit « peut faire ».",
+      "sourceRef": "McClelland et Rogers (2003), p. 311, figure 1, et p. 313. sources_c8.js, E2R08c.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R01",
+        "E2R08c"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": [
+        "E2R08c"
+      ]
+    },
+    {
+      "term": "IS",
+      "kind": "term",
+      "aliases": [
+        "IS"
+      ],
+      "caseSensitive": true,
+      "full": "",
+      "gloss": "Dans le réseau de Rumelhart, cette étiquette se lit « est ».",
+      "sourceRef": "McClelland et Rogers (2003), p. 311, figure 1. sources_c8.js, E2F10.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2F10"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2F10"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "entrée nette",
+      "kind": "term",
+      "aliases": [
+        "entrée nette"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "C’est la valeur qui résume les signaux reçus par une unité du réseau.",
+      "sourceRef": "McClelland et Rogers (2003), p. 313, encadré 1, « net input ». sources_c8.js, E2R10c.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R10c"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "époque",
+      "kind": "term",
+      "aliases": [
+        "époque"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "En apprentissage automatique, une époque correspond à un passage sur tous les exemples d’entraînement.",
+      "sourceRef": "McClelland et Rogers (2003), p. 313, encadré 1. sources_c8.js, E2R12c.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R12c",
+        "E2R110c"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R12c"
+      ],
+      "excludeIds": [
+        "E2R110c"
+      ]
+    },
+    {
+      "term": "rétropropagation",
+      "kind": "term",
+      "aliases": [
+        "rétropropagation"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "La rétropropagation est une méthode d’entraînement des réseaux de neurones.",
+      "sourceRef": "McClelland et Rogers (2003), p. 313, encadré 1. Cours 8, 01:41:17. sources_c8.js, E2R27b.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R27b",
+        "E2R11e",
+        "E2R15d",
+        "E2R76c",
+        "E2F04c",
+        "E2F05c"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "propagation avant",
+      "kind": "term",
+      "aliases": [
+        "propagation avant"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Ce terme décrit la circulation de l’activité dans un réseau qui produit une réponse.",
+      "sourceRef": "McClelland et Rogers (2003), p. 313, encadré 1. sources_c8.js, E2R09.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R27b",
+        "E2R09",
+        "E2R84c"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": [
+        "E2R09"
+      ]
+    },
+    {
+      "term": "réseau récurrent",
+      "kind": "term",
+      "aliases": [
+        "réseau récurrent",
+        "réseaux récurrents"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Dans cette architecture, l’activité peut revenir vers des unités déjà sollicitées.",
+      "sourceRef": "McClelland et Rogers (2003), p. 313. Sejnowski (2023), p. 324. sources_c8.js, E2F04c. sources_c9.js, E2R84c.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R84c",
+        "E2F04c",
+        "E2F11b"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": [
+        "E2R84c",
+        "E2F11b"
+      ]
+    },
+    {
+      "term": "traitement parallèle distribué",
+      "kind": "term",
+      "aliases": [
+        "traitement parallèle distribué"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Cette approche modélise la cognition à l’aide de réseaux d’unités simples interconnectées.",
+      "sourceRef": "McClelland et Rogers (2003), p. 311, glossaire. sources_c8.js, E2F03.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R28",
+        "E2F03"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "interférence catastrophique",
+      "kind": "term",
+      "aliases": [
+        "interférence catastrophique"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Ce terme désigne une perte importante de connaissances antérieures lors d’un nouvel apprentissage.",
+      "sourceRef": "McClelland et Rogers (2003), p. 315, glossaire. sources_c8.js, E2R18c et E2F62.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R18c",
+        "E2F62"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": [
+        "E2R18c"
+      ]
+    },
+    {
+      "term": "covariation",
+      "kind": "term",
+      "aliases": [
+        "covariation"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Il y a covariation lorsque plusieurs propriétés varient ensemble d’un exemple à l’autre.",
+      "sourceRef": "McClelland et Rogers (2003), p. 315 et 318. sources_c8.js, E2R24.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R56d",
+        "E2R24",
+        "E2R30b",
+        "E2F09c"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": [
+        "E2R56d"
+      ]
+    },
+    {
+      "term": "démence sémantique",
+      "kind": "term",
+      "aliases": [
+        "démence sémantique"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Cette affection se caractérise par une perte progressive des connaissances sur les concepts.",
+      "sourceRef": "McClelland et Rogers (2003), p. 311, glossaire, et p. 312, figure 2. sources_c8.js, E2R16c.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R16c",
+        "E2R20c"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": [
+        "E2R16c"
+      ]
+    },
+    {
+      "term": "bayésien",
+      "kind": "term",
+      "aliases": [
+        "bayésien",
+        "bayésienne"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Cette approche de la catégorisation tient compte des liens probabilistes entre les catégories et leurs propriétés.",
+      "sourceRef": "McClelland et Rogers (2003), p. 312, colonne de droite. sources_c8.js, E2R54b.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R54b"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R54b"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "hebbien",
+      "kind": "term",
+      "aliases": [
+        "hebbien",
+        "hebbienne"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Ce qualificatif renvoie à une forme d’apprentissage associatif entre neurones.",
+      "sourceRef": "Cours 8, D53 et D54, 02:13:07 à 02:16:30. sources_c8.js, E2R52c.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R52c"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R52c"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "plongement lexical",
+      "kind": "term",
+      "aliases": [
+        "plongement lexical",
+        "plongements lexicaux",
+        "plongement",
+        "plongements"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Un plongement lexical représente une unité de langue par une suite de nombres.",
+      "sourceRef": "Cours 8, D41 à D46, 01:44:01. Sejnowski (2023), p. 322 et 323. sources_c8.js, E2R38b. sources_c9.js, E2R79b.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R38b",
+        "E2R79b",
+        "E2F13c"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R38b",
+        "E2R79b"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "jeton",
+      "kind": "term",
+      "aliases": [
+        "jeton",
+        "jetons"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Un jeton est une unité de texte que traite le modèle de langage.",
+      "sourceRef": "Cours 8, D42, 01:41:52 à 01:42:25. sources_c8.js, E2R39d.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R39d",
+        "E2R44d",
+        "E2R48c",
+        "E2R49d"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R39d"
+      ],
+      "excludeIds": [
+        "E2R49d"
+      ]
+    },
+    {
+      "term": "vecteur",
+      "kind": "term",
+      "aliases": [
+        "vecteur"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Ici, un vecteur est une suite de nombres qui représente un élément du texte.",
+      "sourceRef": "Cours 8, D45 et D46, 01:48:23 à 01:52:09. sources_c8.js, E2R39d.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R38b",
+        "E2R39d",
+        "E2R41c"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R39d",
+        "E2R41c"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "transformeur",
+      "kind": "term",
+      "aliases": [
+        "transformeur",
+        "transformeurs"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "C’est une architecture de réseau de neurones utilisée notamment pour traiter le langage.",
+      "sourceRef": "Cours 8, D58 à D61, 02:24:00 à 02:28:01. Sejnowski (2023), p. 325. sources_c8.js, E2R53.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R53",
+        "E2R43",
+        "E2R44d",
+        "E2R51b",
+        "E2R48c",
+        "E2R49d",
+        "E2R50d",
+        "E2R90c",
+        "E2R84c",
+        "E2R117e",
+        "E2R103f",
+        "E2F15b",
+        "E2F24c",
+        "E2F34"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R51b",
+        "E2R84c",
+        "E2R103f"
+      ],
+      "excludeIds": [
+        "E2R117e"
+      ]
+    },
+    {
+      "term": "tête d’attention",
+      "kind": "term",
+      "aliases": [
+        "tête d’attention",
+        "têtes d’attention",
+        "tête spécialisée",
+        "têtes"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Une tête est un composant du module d’attention d’un transformeur.",
+      "sourceRef": "Cours 8, D64 à D68, 02:44:33 à 02:44:55. sources_c8.js, E2R44d et E2R45b.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R53",
+        "E2R44d",
+        "E2R45b",
+        "E2R51b",
+        "E2R48c",
+        "E2R62d",
+        "E2R90c",
+        "E2R117e",
+        "E2F15b"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R44d",
+        "E2R45b",
+        "E2R51b",
+        "E2R48c",
+        "E2R62d",
+        "E2R90c",
+        "E2R117e"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "perceptron multicouche",
+      "kind": "term",
+      "aliases": [
+        "perceptron multicouche",
+        "perceptron"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Dans ces exemples, il s’agit d’un réseau de neurones organisé en plusieurs couches.",
+      "sourceRef": "Cours 8, D60 et D74, 02:27:50 et 02:50:13. sources_c8.js, E2R53 et E2R48c.",
+      "courses": [
+        8
+      ],
+      "itemIds": [
+        "E2R53",
+        "E2R48c",
+        "E2F15b"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R53",
+        "E2R48c",
+        "E2F15b"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "PPO",
+      "kind": "acronym",
+      "aliases": [
+        "PPO"
+      ],
+      "caseSensitive": true,
+      "full": "",
+      "gloss": "Le PPO est un algorithme de postentraînement des modèles de langage.",
+      "sourceRef": "Cours 9, D23 et D24, 01:17:29. sources_c9.js, E2R115g et E2F25f.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R115g",
+        "E2R114e",
+        "E2F25f"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "FLAN",
+      "kind": "acronym",
+      "aliases": [
+        "FLAN"
+      ],
+      "caseSensitive": true,
+      "full": "",
+      "gloss": "Ce nom désigne une famille de modèles de langage de Google.",
+      "sourceRef": "Cours 9, D21, 01:06:34. sources_c9.js, E2R119c.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R119c"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "ORM",
+      "kind": "acronym",
+      "aliases": [
+        "ORM"
+      ],
+      "caseSensitive": true,
+      "full": "Output-supervised reinforcement model",
+      "gloss": "Le cours présente cette méthode de renforcement pour entraîner des modèles à raisonner en plusieurs étapes.",
+      "sourceRef": "Cours 9, D59, 02:58:16 à 02:59:56. sources_c9.js, E2R116g et E2F35.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R116g",
+        "E2F35"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R116g"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "PRM",
+      "kind": "acronym",
+      "aliases": [
+        "PRM"
+      ],
+      "caseSensitive": true,
+      "full": "Process-supervised reinforcement model",
+      "gloss": "Le cours présente cette méthode de renforcement pour entraîner des modèles à raisonner en plusieurs étapes.",
+      "sourceRef": "Cours 9, D59, 02:58:16 à 02:59:56. sources_c9.js, E2R116g et E2F35.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R116g",
+        "E2F35"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R116g"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "RLAIF",
+      "kind": "acronym",
+      "aliases": [
+        "RLAIF"
+      ],
+      "caseSensitive": true,
+      "full": "Reinforcement learning with AI feedback",
+      "gloss": "Ce sigle désigne une méthode d’apprentissage par renforcement utilisée après le préentraînement.",
+      "sourceRef": "Cours 9, D18, D22 et D23. sources_c9.js, E2R123f.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R123f"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R123f"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "LaMDA",
+      "kind": "acronym",
+      "aliases": [
+        "LaMDA"
+      ],
+      "caseSensitive": true,
+      "full": "Language Model for Dialog Applications",
+      "gloss": "Ce modèle de langage de Google peut dialoguer avec une personne.",
+      "sourceRef": "Sejnowski (2023), p. 311 et annexe A, p. 333. sources_c9.js, E2F32b.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R63d",
+        "E2F32b"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "TD-Gammon",
+      "kind": "term",
+      "aliases": [
+        "TD-Gammon"
+      ],
+      "caseSensitive": true,
+      "full": "",
+      "gloss": "C’est le nom d’un réseau de neurones conçu pour jouer au backgammon.",
+      "sourceRef": "Sejnowski (2023), p. 320 et 326. sources_c9.js, E2R132b.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R132b"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "inférence",
+      "kind": "term",
+      "aliases": [
+        "inférence"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Ici, l’inférence désigne le travail du modèle entraîné lorsqu’il produit une réponse.",
+      "sourceRef": "Cours 9, D28. sources_c9.js, E2R114e et E2F39c.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R114e",
+        "E2R117e",
+        "E2R124f",
+        "E2R80b",
+        "E2F23",
+        "E2F19c",
+        "E2F39c"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R114e",
+        "E2F39c"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "affinement",
+      "kind": "term",
+      "aliases": [
+        "affinement"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Ce terme désigne l’adaptation d’un modèle déjà entraîné à une tâche particulière.",
+      "sourceRef": "Cours 9, D12 et D19. Sejnowski (2023), p. 311. sources_c9.js, E2R138b.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R115g",
+        "E2R114e",
+        "E2R118c",
+        "E2R109d",
+        "E2R117e",
+        "E2R124f",
+        "E2R119c",
+        "E2R123f",
+        "E2R108e",
+        "E2R138b",
+        "E2F23",
+        "E2F19c"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R138b",
+        "E2F19c"
+      ],
+      "excludeIds": [
+        "E2R115g",
+        "E2R119c"
+      ]
+    },
+    {
+      "term": "amorce",
+      "kind": "term",
+      "aliases": [
+        "amorce",
+        "amorces"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Une amorce est le texte fourni au modèle pour lancer ou orienter sa réponse.",
+      "sourceRef": "Cours 9, D19 et D28. Sejnowski (2023), p. 311. sources_c9.js, E2F36b.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R131",
+        "E2F17c",
+        "E2F29c",
+        "E2F36b"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "amorçage",
+      "kind": "term",
+      "aliases": [
+        "amorçage"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "L’amorçage désigne la préparation d’un échange avec le modèle à l’aide d’un texte initial.",
+      "sourceRef": "Sejnowski (2023), p. 311 et 313 à 315. sources_c9.js, E2R60f et E2F16d.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R60f",
+        "E2F16d"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "modèle de fondation",
+      "kind": "term",
+      "aliases": [
+        "modèle de fondation",
+        "fondationnel"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Un modèle de fondation est un modèle de base qui peut servir à plusieurs tâches.",
+      "sourceRef": "Cours 8, D20 à D24. Sejnowski (2023), p. 310 et 331. sources_c8.js, E2R32d. sources_c9.js, E2R108e.",
+      "courses": [
+        8,
+        9
+      ],
+      "itemIds": [
+        "E2R32d",
+        "E2R108e"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R32d"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "zero-shot",
+      "kind": "term",
+      "aliases": [
+        "zero-shot"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Ce terme qualifie une généralisation à une tâche pour laquelle le modèle n’a pas reçu d’entraînement spécifique.",
+      "sourceRef": "Cours 9, D21, 01:06:12 à 01:08:41. sources_c9.js, E2R119c.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R119c"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "autoattention",
+      "kind": "term",
+      "aliases": [
+        "autoattention"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Il s’agit d’une forme d’attention qui porte sur les relations au sein d’une même séquence.",
+      "sourceRef": "Sejnowski (2023), p. 325. sources_c9.js, E2F34.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R84c",
+        "E2F34"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "autosupervision",
+      "kind": "term",
+      "aliases": [
+        "autosupervision"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Dans ce mode d’apprentissage, les données elles-mêmes fournissent ce que le modèle doit prédire.",
+      "sourceRef": "Sejnowski (2023), p. 330 et 331. sources_c9.js, E2F20b.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2F20b"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "apprentissage par différence temporelle",
+      "kind": "term",
+      "aliases": [
+        "apprentissage par différence temporelle"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Cette méthode d’apprentissage par renforcement porte sur la prévision des récompenses futures.",
+      "sourceRef": "Sejnowski (2023), p. 320, 329 et 330. sources_c9.js, E2R101d et E2F30b.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R101d",
+        "E2F30b"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "phlogistique",
+      "kind": "term",
+      "aliases": [
+        "phlogistique"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Le phlogistique désigne une substance dans une théorie de la combustion.",
+      "sourceRef": "Sejnowski (2023), p. 318, section 5. sources_c9.js, E2R70e.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2R70e"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "vitalisme",
+      "kind": "term",
+      "aliases": [
+        "vitalisme"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Cette théorie biologique fait appel à une force vitale pour expliquer la vie.",
+      "sourceRef": "Sejnowski (2023), p. 318, section 5. sources_c9.js, E2F31.",
+      "courses": [
+        9
+      ],
+      "itemIds": [
+        "E2F31"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2F31"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "HIPAA",
+      "kind": "acronym",
+      "aliases": [
+        "HIPAA"
+      ],
+      "caseSensitive": true,
+      "full": "Health Insurance Portability and Accountability Act",
+      "gloss": "L’article cite cette loi américaine dans sa discussion de la confidentialité des renseignements de santé.",
+      "sourceRef": "Martinez-Martin et coll. (2021), p. e118. sources_c10.js, E2R156b.",
+      "courses": [
+        10
+      ],
+      "itemIds": [
+        "E2R156b"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": []
+    },
+    {
+      "term": "annotation",
+      "kind": "term",
+      "aliases": [
+        "annotation",
+        "annotations",
+        "annoter",
+        "annotent",
+        "annoté",
+        "annotés",
+        "annotées",
+        "annotateurs"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Annoter des données, c’est y indiquer les objets ou les actions qu’on y observe.",
+      "sourceRef": "Martinez-Martin et coll. (2021), p. e116 et e117. sources_c10.js, E2R139c et E2R146b.",
+      "courses": [
+        10
+      ],
+      "itemIds": [
+        "E2R139c",
+        "E2R141b",
+        "E2R145d",
+        "E2R146b",
+        "E2R147c",
+        "E2R153b",
+        "E2R156b",
+        "E2R157b",
+        "E2R159c",
+        "E2R160b",
+        "E2R161c",
+        "E2R162b",
+        "E2R167b",
+        "E2R168b",
+        "E2R170d",
+        "E2R188",
+        "E2F46",
+        "E2F48b",
+        "E2F50"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R141b",
+        "E2R146b",
+        "E2R160b",
+        "E2R161c",
+        "E2R170d",
+        "E2R188"
+      ],
+      "excludeIds": [
+        "E2R139c",
+        "E2R156b",
+        "E2R157b",
+        "E2R159c",
+        "E2R168b"
+      ]
+    },
+    {
+      "term": "chiffrement",
+      "kind": "term",
+      "aliases": [
+        "chiffrement",
+        "chiffrés",
+        "Chiffrer"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Le chiffrement sert à protéger les données contre la lecture non autorisée.",
+      "sourceRef": "Martinez-Martin et coll. (2021), p. e119. sources_c10.js, E2R159c et E2F49.",
+      "courses": [
+        10
+      ],
+      "itemIds": [
+        "E2R158c",
+        "E2R159c",
+        "E2R187b",
+        "E2F49"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R159c"
+      ],
+      "excludeIds": [
+        "E2R187b"
+      ]
+    },
+    {
+      "term": "changement de domaine",
+      "kind": "term",
+      "aliases": [
+        "changement de domaine"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Ce terme désigne un écart entre les conditions d’entraînement et celles d’utilisation d’un modèle.",
+      "sourceRef": "Martinez-Martin et coll. (2021), p. e117, « domain shift ». sources_c10.js, E2R141b.",
+      "courses": [
+        10
+      ],
+      "itemIds": [
+        "E2R141b"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R141b"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "injustice testimoniale",
+      "kind": "term",
+      "aliases": [
+        "injustice testimoniale"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Un préjugé social réduit indûment la crédibilité accordée à la parole d’une personne.",
+      "sourceRef": "Cours 10, D7 à D9, 01:01:21. sources_c10.js, E2R177 et E2F55.",
+      "courses": [
+        10
+      ],
+      "itemIds": [
+        "E2R177",
+        "E2R178b",
+        "E2F55"
+      ],
+      "hideBeforeAnswerIds": [],
+      "excludeIds": [
+        "E2R177"
+      ]
+    },
+    {
+      "term": "injustice herméneutique",
+      "kind": "term",
+      "aliases": [
+        "injustice herméneutique"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Les concepts disponibles permettent mal à certains groupes de faire comprendre leur expérience.",
+      "sourceRef": "Cours 10, D10 à D12, 01:05:22 à 01:12:26. sources_c10.js, E2R178b et E2F55.",
+      "courses": [
+        10
+      ],
+      "itemIds": [
+        "E2R178b",
+        "E2F55"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R178b"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "boîte grise",
+      "kind": "term",
+      "aliases": [
+        "boîte grise"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Cette image renvoie à la difficulté de comprendre le fonctionnement d’un système.",
+      "sourceRef": "Cours 10, D28, 01:33:14 à 01:33:30. sources_c10.js, E2R186.",
+      "courses": [
+        10
+      ],
+      "itemIds": [
+        "E2R186",
+        "E2F57"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R186"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "boîte noire",
+      "kind": "term",
+      "aliases": [
+        "boîte noire"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Ici, cette image évoque la difficulté d’établir qui répond d’une décision du système.",
+      "sourceRef": "Cours 10, D29, 01:33:14 à 01:36:06. sources_c10.js, E2R186.",
+      "courses": [
+        10
+      ],
+      "itemIds": [
+        "E2R186"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R186"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "affordance",
+      "kind": "term",
+      "aliases": [
+        "affordance"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Une affordance est une possibilité d’action qu’un objet ou un environnement offre à une personne selon ses capacités.",
+      "sourceRef": "Cours 12, D23, 00:50:41 à 00:50:55. sources_c12.js, E2R202.",
+      "courses": [
+        12
+      ],
+      "itemIds": [
+        "E2R202"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R202"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "saillance perceptuelle",
+      "kind": "term",
+      "aliases": [
+        "saillance perceptuelle",
+        "saillance"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "La saillance est la capacité d’une information à se distinguer de son environnement.",
+      "sourceRef": "Cours 12, D16 et D17, 00:41:37 à 00:42:33. sources_c12.js, E2R201 et E2R202.",
+      "courses": [
+        12
+      ],
+      "itemIds": [
+        "E2R201",
+        "E2R202"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2R202"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "agentivité",
+      "kind": "term",
+      "aliases": [
+        "agentivité"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "L’agentivité désigne ici le sentiment d’être à l’origine de ses propres actions.",
+      "sourceRef": "Cours 12, discussion de D64, 01:56:25. Steyvers et Kumar (2024), p. 729. sources_c12.js, E2F02d.",
+      "courses": [
+        12
+      ],
+      "itemIds": [
+        "E2F02d"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2F02d"
+      ],
+      "excludeIds": []
+    },
+    {
+      "term": "métacognition",
+      "kind": "term",
+      "aliases": [
+        "métacognition"
+      ],
+      "caseSensitive": false,
+      "full": "",
+      "gloss": "Dans cette tâche, la métacognition consiste à examiner son propre jugement.",
+      "sourceRef": "Cours 12, D61, 01:51:50. Steyvers et Kumar (2024), p. 726. sources_c12.js, E2M03.",
+      "courses": [
+        12
+      ],
+      "itemIds": [
+        "E2M03"
+      ],
+      "hideBeforeAnswerIds": [
+        "E2M03"
+      ],
+      "excludeIds": []
+    }
+  ]
+}
+  </script>
+
   <script src="sources_c8.js"></script>
   <script src="sources_c9.js"></script>
   <script src="sources_c10.js"></script>
@@ -11748,6 +13303,282 @@
 
     // Données Examen 2 chargées depuis le bloc JSON dédié (préservé entre vagues)
     const BANK = JSON.parse(document.getElementById('bank').textContent);
+    const LEX_HELP_KEY = 'psy9613_e2_lex_help_v1';
+    const LEX_GLOSSARY_EL = document.getElementById('lexicalGlossary');
+    const LEX_GLOSSARY = LEX_GLOSSARY_EL ? JSON.parse(LEX_GLOSSARY_EL.textContent) : { entries: [] };
+    const LEX_ENTRIES = Array.isArray(LEX_GLOSSARY.entries) ? LEX_GLOSSARY.entries : [];
+    const LEX_BY_ITEM = new Map();
+    const LEX_WORD_CHAR_RE = /[\p{L}\p{N}_]/u;
+
+    function escapeLexRegex(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "['’]");
+    }
+
+    LEX_ENTRIES.forEach((entry, entryIdx) => {
+      entry._idx = entryIdx;
+      entry._excludeSet = new Set(Array.isArray(entry.excludeIds) ? entry.excludeIds : []);
+      entry._hideBeforeSet = new Set(Array.isArray(entry.hideBeforeAnswerIds) ? entry.hideBeforeAnswerIds : []);
+      entry._compiledAliases = (Array.isArray(entry.aliases) ? entry.aliases : []).map(a => {
+        const norm = String(a || '').normalize('NFC');
+        return {
+          raw: norm,
+          len: norm.length,
+          re: new RegExp(escapeLexRegex(norm), entry.caseSensitive ? 'gu' : 'giu')
+        };
+      }).filter(a => a.len > 0);
+      const ids = Array.isArray(entry.itemIds) ? entry.itemIds : [];
+      ids.forEach(id => {
+        if (!LEX_BY_ITEM.has(id)) LEX_BY_ITEM.set(id, []);
+        LEX_BY_ITEM.get(id).push(entry);
+      });
+    });
+
+    let lexHelpEnabled = true;
+    try {
+      const savedLex = localStorage.getItem(LEX_HELP_KEY);
+      if (savedLex === 'false') lexHelpEnabled = false;
+    } catch (e) {}
+    let lexPopoverAnchor = null;
+    let lexPopoverMode = null; // 'hover' | 'focus' | 'click'
+    let lexCloseTimer = null;
+
+    function findLexMatches(rawText, itemId, phase) {
+      const text = String(rawText == null ? '' : rawText).normalize('NFC');
+      if (!text || !itemId) return [];
+      const entries = LEX_BY_ITEM.get(itemId);
+      if (!entries || !entries.length) return [];
+      const candidates = [];
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        const excluded = entry._excludeSet.has(itemId);
+        const hiddenBefore = entry._hideBeforeSet.has(itemId);
+        const allowed = !excluded && !(phase === 'before' && hiddenBefore);
+        for (let j = 0; j < entry._compiledAliases.length; j++) {
+          const al = entry._compiledAliases[j];
+          al.re.lastIndex = 0;
+          let m;
+          while ((m = al.re.exec(text)) !== null) {
+            const start = m.index;
+            const end = start + m[0].length;
+            const prevCh = start > 0 ? text[start - 1] : '';
+            const nextCh = end < text.length ? text[end] : '';
+            if (prevCh && LEX_WORD_CHAR_RE.test(prevCh)) continue;
+            if (nextCh && LEX_WORD_CHAR_RE.test(nextCh)) continue;
+            candidates.push({
+              start,
+              end,
+              len: end - start,
+              entry,
+              allowed,
+              excluded,
+              hiddenBefore,
+              matched: m[0]
+            });
+          }
+        }
+      }
+      if (!candidates.length) return [];
+      candidates.sort((a, b) => (a.start - b.start) || (b.len - a.len) || (a.entry._idx - b.entry._idx));
+      const picked = [];
+      let cursor = 0;
+      for (let i = 0; i < candidates.length; i++) {
+        const c = candidates[i];
+        if (c.start < cursor) continue;
+        cursor = c.end;
+        picked.push(c);
+      }
+      return picked;
+    }
+
+    function annotateLexicalHTML(rawText, itemId, phase = 'before', usedTerms = null) {
+      const text = String(rawText == null ? '' : rawText).normalize('NFC');
+      if (!lexHelpEnabled || !text || !itemId) return esc(text);
+      const matches = findLexMatches(text, itemId, phase);
+      if (!matches.length) return esc(text);
+      const seen = usedTerms || new Set();
+      let html = '';
+      let cursor = 0;
+      for (let i = 0; i < matches.length; i++) {
+        const m = matches[i];
+        if (!m.allowed || seen.has(m.entry.term)) continue;
+        seen.add(m.entry.term);
+        if (m.start > cursor) html += esc(text.slice(cursor, m.start));
+        html += `<span class="lex-term" data-lex-idx="${m.entry._idx}" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" onclick="handleLexTermClick(event, this)" onpointerdown="handleLexTermPointerDown(event)" onmouseenter="handleLexTermEnter(this)" onmouseleave="handleLexTermLeave()" onkeydown="handleLexTermKeyDown(event, this)">${esc(m.matched)}</span>`;
+        cursor = m.end;
+      }
+      if (cursor < text.length) html += esc(text.slice(cursor));
+      return html;
+    }
+
+    function clearLexCloseTimer() {
+      if (lexCloseTimer !== null) {
+        clearTimeout(lexCloseTimer);
+        lexCloseTimer = null;
+      }
+    }
+
+    function isLexPopoverOpen() {
+      const pop = document.getElementById('lexPopover');
+      return Boolean(pop && pop.classList.contains('open'));
+    }
+
+    function closeLexPopover(e) {
+      if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+      clearLexCloseTimer();
+      const pop = document.getElementById('lexPopover');
+      if (pop) {
+        pop.classList.remove('open');
+        pop.setAttribute('aria-hidden', 'true');
+        pop.style.visibility = '';
+      }
+      if (lexPopoverAnchor) {
+        lexPopoverAnchor.classList.remove('lex-open');
+        lexPopoverAnchor.setAttribute('aria-expanded', 'false');
+        lexPopoverAnchor = null;
+      }
+      lexPopoverMode = null;
+    }
+
+    function positionLexPopover(anchorEl) {
+      const pop = document.getElementById('lexPopover');
+      if (!pop || !anchorEl) return;
+      const r = anchorEl.getBoundingClientRect();
+      pop.style.visibility = 'hidden';
+      pop.classList.add('open');
+      pop.setAttribute('aria-hidden', 'false');
+      const pw = pop.offsetWidth || 280;
+      const ph = pop.offsetHeight || 88;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let left = r.left + (r.width / 2) - (pw / 2);
+      left = Math.max(8, Math.min(vw - pw - 8, left));
+      let top = r.top - ph - 10;
+      if (top < 8) top = r.bottom + 10;
+      top = Math.max(8, Math.min(vh - ph - 8, top));
+      pop.style.left = Math.round(left) + 'px';
+      pop.style.top = Math.round(top) + 'px';
+      pop.style.visibility = 'visible';
+    }
+
+    function openLexPopover(anchorEl, mode = 'click') {
+      if (!lexHelpEnabled || !anchorEl) return;
+      const idx = parseInt(anchorEl.dataset.lexIdx, 10);
+      const entry = Number.isInteger(idx) ? LEX_ENTRIES[idx] : null;
+      const pop = document.getElementById('lexPopover');
+      if (!entry || !pop) return;
+      clearLexCloseTimer();
+      if (lexPopoverAnchor && lexPopoverAnchor !== anchorEl) {
+        lexPopoverAnchor.classList.remove('lex-open');
+        lexPopoverAnchor.setAttribute('aria-expanded', 'false');
+      }
+      const fullClean = (typeof entry.full === 'string') ? entry.full.trim() : '';
+      pop.innerHTML = `
+        <div class="lex-pop-head">
+          <strong class="lex-pop-term">${esc(entry.term)}</strong>
+          <button type="button" class="lex-pop-close" onclick="closeLexPopover(event)" aria-label="Fermer la définition" title="Fermer [Échap]">✕</button>
+        </div>
+        ${fullClean ? `<div class="lex-pop-full">${esc(fullClean)}</div>` : ''}
+        <div class="lex-pop-gloss">${esc(entry.gloss)}</div>
+      `;
+      lexPopoverAnchor = anchorEl;
+      lexPopoverMode = mode;
+      anchorEl.classList.add('lex-open');
+      anchorEl.setAttribute('aria-expanded', 'true');
+      positionLexPopover(anchorEl);
+    }
+
+    function handleLexTermPointerDown(e) {
+      if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+    }
+
+    function handleLexTermClick(e, el) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (isLexPopoverOpen() && lexPopoverAnchor === el && lexPopoverMode === 'click') {
+        closeLexPopover();
+        return;
+      }
+      openLexPopover(el, 'click');
+    }
+
+    function handleLexTermEnter(el) {
+      if (!canHoverFinePointer()) return;
+      clearLexCloseTimer();
+      if (lexPopoverMode === 'click' && isLexPopoverOpen() && lexPopoverAnchor === el) return;
+      openLexPopover(el, 'hover');
+    }
+
+    function handleLexTermLeave() {
+      if (!canHoverFinePointer()) return;
+      if (lexPopoverMode !== 'hover') return;
+      clearLexCloseTimer();
+      lexCloseTimer = setTimeout(() => closeLexPopover(), 90);
+    }
+
+    function handleLexPopoverLeave() {
+      if (!canHoverFinePointer()) return;
+      if (lexPopoverMode !== 'hover') return;
+      clearLexCloseTimer();
+      lexCloseTimer = setTimeout(() => closeLexPopover(), 90);
+    }
+
+    function handleLexTermKeyDown(e, el) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isLexPopoverOpen() && lexPopoverAnchor === el && lexPopoverMode === 'click') {
+          closeLexPopover();
+        } else {
+          openLexPopover(el, 'click');
+        }
+      }
+    }
+
+    function toggleLexHelp() {
+      lexHelpEnabled = !lexHelpEnabled;
+      try { localStorage.setItem(LEX_HELP_KEY, String(lexHelpEnabled)); } catch (e) {}
+      closeLexPopover();
+      render();
+      const modal = document.getElementById('sourceModal');
+      if (modal && modal.style.display === 'flex') openSourceModal();
+      showPsyToast(lexHelpEnabled ? '🔤 Définitions des termes activées' : '🔤 Définitions des termes masquées');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!isLexPopoverOpen()) return;
+      const t = e.target;
+      if (t && t.closest && (t.closest('.lex-term') || t.closest('#lexPopover'))) return;
+      closeLexPopover();
+    });
+
+    document.addEventListener('focusin', (e) => {
+      const t = e.target;
+      if (t && t.classList && t.classList.contains('lex-term')) {
+        openLexPopover(t, 'focus');
+      }
+    });
+
+    document.addEventListener('focusout', () => {
+      if (lexPopoverMode !== 'focus') return;
+      setTimeout(() => {
+        if (lexPopoverMode !== 'focus') return;
+        const a = document.activeElement;
+        if (a && a.closest && (a.closest('.lex-term') || a.closest('#lexPopover'))) return;
+        closeLexPopover();
+      }, 0);
+    });
+
+    document.addEventListener('scroll', () => {
+      if (isLexPopoverOpen()) closeLexPopover();
+    }, true);
+
+    window.addEventListener('resize', () => {
+      if (!isLexPopoverOpen()) return;
+      if (lexPopoverAnchor && lexPopoverAnchor.isConnected) positionLexPopover(lexPopoverAnchor);
+      else closeLexPopover();
+    });
     const SOURCES_BY_ID = (window.PSY9613_SOURCES && typeof window.PSY9613_SOURCES === 'object') ? window.PSY9613_SOURCES : {};
     const RAW_QUESTIONS = BANK.quiz || [];
     const RAW_CARDS = BANK.cards || [];
@@ -11760,8 +13591,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T13:03:52-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 13 h 03';
+    const SITE_UPDATED_ISO = '2026-12-19T13:18:01-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 13 h 18';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -13933,6 +15764,9 @@
         <div class="tv-actions-icons">
           ${!isHome ? `<button class="tv-btn" id="statsTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}')" title="Statistiques, historique daté et sauvegarde [H]"><span>📊</span></button>` : ''}
           ${!isHome ? `<button class="tv-btn" id="sourceTopBtn" onclick="toggleSourceModal()" title="Lire la source contextualisée [T]"><span>📖</span></button>` : ''}
+          <button class="tv-btn tv-action-labeled tv-lex-toggle ${lexHelpEnabled ? 'lex-on' : 'lex-off'}" id="lexToggleBtn" onclick="toggleLexHelp()" title="${lexHelpEnabled ? 'Désactiver les définitions des sigles et termes [G]' : 'Activer les définitions des sigles et termes [G]'}" aria-pressed="${lexHelpEnabled ? 'true' : 'false'}" aria-label="Définitions des sigles et termes">
+            <span aria-hidden="true">🔤</span><span class="tv-btn-label tv-lex-label">Termes</span>
+          </button>
           <button class="tv-btn tv-action-labeled" id="soundToggleBtn" onclick="toggleSound()" title="${soundEnabled ? 'Couper le son [S]' : 'Activer le son [S]'}">
             <span id="soundIcon">${soundEnabled ? '🔊' : '🔇'}</span><span class="tv-btn-label">Son</span>
           </button>
@@ -14144,7 +15978,7 @@
         return `
           <div class="${cls}" data-index="${idx}" ${onclickAttr}>
             <div class="option-letter">${LETTERS[idx]}</div>
-            <div class="option-text">${esc(optText)}</div>
+            <div class="option-text">${!hasAnswered ? annotateLexicalHTML(optText, q.id, 'before') : esc(optText)}</div>
             ${optAudioBtnHTML}
             <div class="option-status-icon">${statusHTML}</div>
           </div>
@@ -14189,7 +16023,7 @@
                 ${advanceBtnHTML}
               </div>
             </div>
-            <div class="feedback-body" id="feedbackText"><span class="diag-toad-prefix">Toad · ${LETTERS[activeIdx]} :</span>${esc(diagText)}</div>
+            <div class="feedback-body" id="feedbackText"><span class="diag-toad-prefix">Toad · ${LETTERS[activeIdx]} :</span>${annotateLexicalHTML(diagText, q.id, 'after')}</div>
             <div class="feedback-source-cite" id="feedbackCite">Source : ${esc(COURSE_META[q.course] || ('Cours ' + q.course))} • ${esc(diagRef)} (Cible ${esc(q.target)})</div>
           </div>
         `;
@@ -14235,7 +16069,7 @@
                 </button>
               </div>
             </div>
-            <h1 class="tv-question-text" id="questionText">${esc(q.stem)}</h1>
+            <h1 class="tv-question-text" id="questionText">${annotateLexicalHTML(q.stem, q.id, 'before')}</h1>
           </div>
 
           <div class="tv-options" id="optionsContainer" onmouseleave="clearFocusedOption(true)">${optionsHTML}</div>
@@ -14349,7 +16183,7 @@
                </div>
                <div class="tv-question-meta-right" onclick="event.stopPropagation()">${fcAudioControls}</div>
              </div>
-             <div class="fc-prompt-text">${esc(c.front)}</div>
+             <div class="fc-prompt-text">${annotateLexicalHTML(c.front, c.id, 'before')}</div>
              <div class="fc-flip-cue">
                <span class="fc-cue-desktop">↻ Cliquer ou appuyer sur <span class="key-pill">Espace</span> pour retourner la carte</span>
                <span class="fc-cue-mobile">↻ Toucher la carte pour voir la réponse</span>
@@ -14364,8 +16198,8 @@
                </div>
                <div class="tv-question-meta-right">${fcAudioControls}</div>
              </div>
-             <div class="fc-back-title">${esc(c.front)}</div>
-             <ol class="fc-points">${c.back.map((pt, i) => `<li><span class="fc-num">${i + 1}</span><span>${esc(pt)}</span></li>`).join('')}</ol>
+             <div class="fc-back-title">${annotateLexicalHTML(c.front, c.id, 'before')}</div>
+             <ol class="fc-points">${(() => { const backUsed = new Set(); return c.back.map((pt, i) => `<li><span class="fc-num">${i + 1}</span><span>${annotateLexicalHTML(pt, c.id, 'after', backUsed)}</span></li>`).join(''); })()}</ol>
              <div class="feedback-source-cite">Source : ${esc(c.ref)} (Cible ${esc(c.target)})</div>
            </div>
            <div class="fc-rate-row">
@@ -14412,6 +16246,7 @@
     }
 
     function render() {
+      closeLexPopover();
       const root = document.getElementById('appRoot');
       if (screen === 'home') root.innerHTML = renderHome();
       else if (screen === 'quiz') {
@@ -14799,6 +16634,7 @@
     }
 
     function openGuideModal() {
+      closeLexPopover();
       stopTtsAudio(true);
       closeSourceModal();
       closeStatsModal();
@@ -14821,6 +16657,7 @@
     }
 
     function openStatsModal(tab = 'quiz', pendingReset = null) {
+      closeLexPopover();
       closeSourceModal();
       statsModalTab = tab || 'quiz';
       statsPendingReset = pendingReset;
@@ -15433,6 +17270,7 @@
     }
 
     function closeSourceModal() {
+      closeLexPopover();
       if (ttsActive && ttsActive.kind === 's') stopTtsAudio(false);
       const modal = document.getElementById('sourceModal');
       if (modal) modal.style.display = 'none';
@@ -15512,6 +17350,7 @@
     }
 
     function openSourceModal() {
+      closeLexPopover();
       let item = null;
       let isQuiz = false;
       if (screen === 'quiz') {
@@ -15600,7 +17439,7 @@
               <div class="modal-diag-item ${cls}">
                 <div class="modal-diag-head"><span>Option ${LETTERS[idx]}</span><span>${badge}</span></div>
                 <div class="modal-diag-opt">${esc(opt)}</div>
-                <div>${esc(item.feedback[idx])}</div>
+                <div>${annotateLexicalHTML(item.feedback[idx], item.id, 'after')}</div>
                 <div class="modal-diag-ref">Ancre : ${esc(item.refs[idx])}</div>
               </div>
             `;
@@ -15726,6 +17565,7 @@
     }
 
     function openReportModal(mode) {
+      closeLexPopover();
       let item = null;
       let kind = mode;
       if (mode === 'cards') {
@@ -16099,6 +17939,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (guideOpen) { closeGuideModal(); return; }
         if (statsOpen) { closeStatsModal(); return; }
         if (modalOpen) { closeSourceModal(); return; }
+        if (isLexPopoverOpen()) { e.preventDefault(); closeLexPopover(); return; }
         if (screen === 'quiz') {
           const curQ = filteredQuestions[currentIndex];
           const curAnswered = Boolean(curQ && userProgress[curQ.id]);
@@ -16128,6 +17969,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       if (['s', 'S'].includes(e.key)) { toggleSound(); return; }
       if (['m', 'M'].includes(e.key)) { toggleTheme(); return; }
       if (['f', 'F'].includes(e.key)) { toggleFullscreen(); return; }
+      if (['g', 'G'].includes(e.key)) { toggleLexHelp(); return; }
 
       if (screen === 'quiz') {
         if (['t', 'T'].includes(e.key)) { toggleSourceModal(); return; }
@@ -16177,7 +18019,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (['t', 'T'].includes(e.key)) { toggleSourceModal(); return; }
         if (modalOpen) return;
         if (e.key === ' ' || e.key === 'Enter') {
-          if ((!e.target.closest('button, select') || e.target.closest('.front-btn')) && !e.target.closest('.tts-controls-group')) {
+          if ((!e.target.closest('button, select') || e.target.closest('.front-btn')) && !e.target.closest('.tts-controls-group, .lex-term, .lex-popover')) {
             e.preventDefault();
             flipCard();
           }
@@ -16213,7 +18055,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (!e.touches || e.touches.length !== 1) return;
         if (isAnyModalOpen()) return;
         const target = e.target;
-        if (target && target.closest && target.closest('.tv-filters, input, textarea, select, audio, .tts-controls-group, .tts-audio-bar, .tv-topbar, .tv-bottombar')) return;
+        if (target && target.closest && target.closest('.tv-filters, input, textarea, select, audio, .tts-controls-group, .tts-audio-bar, .tv-topbar, .tv-bottombar, .lex-popover')) return;
         const t = e.touches[0];
         if (t.clientX < EDGE_GUARD_PX || t.clientX > window.innerWidth - EDGE_GUARD_PX) return;
         swipeStart = { x: t.clientX, y: t.clientY, time: Date.now(), canceled: false };
@@ -16329,7 +18171,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (!e.touches || e.touches.length !== 1) return;
         if (isAnyModalVisible()) return;
         const target = e.target;
-        if (target && target.closest && target.closest('input, textarea, select, audio')) return;
+        if (target && target.closest && target.closest('input, textarea, select, audio, .lex-popover')) return;
         if (!isScrolledAtTop(target)) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
