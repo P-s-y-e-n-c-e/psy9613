@@ -1186,7 +1186,7 @@
         gap: 6px;
       }
 
-      .tv-brand > .tv-badge.secondary {
+      .tv-brand .tv-badge.secondary {
         margin-left: auto;
       }
 
@@ -5589,6 +5589,107 @@
       .tv-topbar-home .tv-actions .tv-btn.tv-lex-toggle .tv-lex-label {
         display: inline;
         font-size: 0.94em;
+      }
+    }
+
+    .tv-brand-pills {
+      display: contents;
+    }
+
+    @media (min-width: 1025px) {
+      .tv-topbar:not(.tv-topbar-home) {
+        justify-content: flex-start;
+      }
+      .tv-topbar:not(.tv-topbar-home) > .tv-brand,
+      .tv-topbar:not(.tv-topbar-home) > .tv-actions {
+        display: contents;
+      }
+      .tv-topbar:not(.tv-topbar-home) .tv-home-btn,
+      .tv-topbar:not(.tv-topbar-home) .tv-mascot-img {
+        flex-shrink: 0;
+      }
+      .tv-topbar:not(.tv-topbar-home) .tv-brand-pills {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(6px, 0.55vw, 12px);
+        margin: 0 auto;
+        flex-shrink: 0;
+      }
+      .tv-topbar:not(.tv-topbar-home) .tv-filters {
+        flex: 0 1 auto;
+      }
+      .tv-topbar:not(.tv-topbar-home) .score-badge {
+        margin: 0 auto;
+        flex-shrink: 0;
+      }
+      .tv-topbar:not(.tv-topbar-home) .tv-actions-icons {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(4px, 0.45vw, 10px);
+        flex-shrink: 0;
+      }
+    }
+
+    @media (min-width: 1381px) {
+      .tv-topbar.tv-topbar-home {
+        justify-content: flex-start;
+      }
+      .tv-topbar.tv-topbar-home > .tv-brand,
+      .tv-topbar.tv-topbar-home > .tv-actions {
+        display: contents;
+      }
+      .tv-topbar.tv-topbar-home .tv-home-btn,
+      .tv-topbar.tv-topbar-home .tv-mascot-img {
+        flex-shrink: 0;
+      }
+      .tv-topbar.tv-topbar-home .tv-brand-pills {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(6px, 0.55vw, 12px);
+        margin: 0 auto;
+        flex-shrink: 0;
+      }
+      .tv-topbar.tv-topbar-home .tv-filters {
+        flex: 0 1 auto;
+      }
+      .tv-topbar.tv-topbar-home .score-badge {
+        margin: 0 auto;
+        flex-shrink: 0;
+      }
+      .tv-topbar.tv-topbar-home .tv-actions-icons {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(4px, 0.45vw, 10px);
+        flex-shrink: 0;
+      }
+    }
+
+    @media (min-width: 1200px) and (max-width: 2100px) {
+      .tv-topbar:not(.tv-topbar-home) .tv-brand-pills {
+        gap: 6px;
+      }
+      .tv-topbar:not(.tv-topbar-home) .tv-actions-icons {
+        gap: 4px;
+      }
+    }
+
+    @media (min-width: 1381px) and (max-width: 2100px) {
+      .tv-topbar.tv-topbar-home .tv-brand-pills {
+        gap: 6px;
+      }
+      .tv-topbar.tv-topbar-home .tv-actions-icons {
+        gap: 4px;
+      }
+    }
+
+    @media (min-width: 1025px) and (max-width: 1380px) {
+      .tv-topbar:not(.tv-topbar-home) .tv-actions .tv-btn.tv-lex-toggle {
+        padding-left: 7px;
+        padding-right: 7px;
+        gap: 0;
+      }
+      .tv-topbar:not(.tv-topbar-home) .tv-actions .tv-btn.tv-lex-toggle .tv-lex-label {
+        display: none;
       }
     }
   </style>
@@ -13591,8 +13692,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T14:26:45-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 14 h 26';
+    const SITE_UPDATED_ISO = '2026-12-19T14:57:39-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 14 h 57';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -15909,8 +16010,10 @@
         <header class="tv-topbar tv-topbar-home">
           <div class="tv-brand">
             <img src="toad.png" alt="Toad PSY9613" class="tv-mascot-img">
-            <span class="tv-badge">PSY9613</span>
-            <span class="tv-badge secondary">Examen 2</span>
+            <div class="tv-brand-pills">
+              <span class="tv-badge">PSY9613</span>
+              <span class="tv-badge secondary">Examen 2</span>
+            </div>
           </div>
           <div class="tv-filters">${buildFilterButtonsHTML(false)}</div>
           <div class="tv-actions">${buildActionsHTML('home')}</div>
@@ -15979,7 +16082,9 @@
           <header class="tv-topbar">
             <div class="tv-brand">
               ${buildHomeMascotBtnHTML()}
-              <span class="tv-badge">Quiz QCM</span>
+              <div class="tv-brand-pills">
+                <span class="tv-badge">Quiz QCM</span>
+              </div>
             </div>
             <div class="tv-filters">${buildFilterButtonsHTML(false)}</div>
             <div class="tv-actions">${buildActionsHTML('quiz')}</div>
@@ -16095,8 +16200,10 @@
         <header class="tv-topbar">
           <div class="tv-brand">
             ${buildHomeMascotBtnHTML()}
-            <span class="tv-badge" id="courseBadge">Cours ${q.course}</span>
-            <button type="button" class="tv-badge secondary tv-badge-clickable" id="qNumBadge" onclick="openReportModal('quiz')" title="Feedback sur ${esc(q.id)} (optionnel)" aria-label="Feedback sur ${esc(q.id)}">${esc(q.id)} · Palier ${q.tier} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
+            <div class="tv-brand-pills">
+              <span class="tv-badge" id="courseBadge">Cours ${q.course}</span>
+              <button type="button" class="tv-badge secondary tv-badge-clickable" id="qNumBadge" onclick="openReportModal('quiz')" title="Feedback sur ${esc(q.id)} (optionnel)" aria-label="Feedback sur ${esc(q.id)}">${esc(q.id)} · Palier ${q.tier} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
+            </div>
           </div>
           <div class="tv-filters">${buildFilterButtonsHTML(false)}</div>
           <div class="tv-actions">${buildActionsHTML('quiz')}</div>
@@ -16176,7 +16283,9 @@
           <header class="tv-topbar">
             <div class="tv-brand">
               ${buildHomeMascotBtnHTML()}
-              <span class="tv-badge">Flashcards</span>
+              <div class="tv-brand-pills">
+                <span class="tv-badge">Flashcards</span>
+              </div>
             </div>
             <div class="tv-filters">${buildFilterButtonsHTML(true)}</div>
             <div class="tv-actions">${buildActionsHTML('cards')}</div>
@@ -16202,7 +16311,9 @@
           <header class="tv-topbar">
             <div class="tv-brand">
               ${buildHomeMascotBtnHTML()}
-              <span class="tv-badge">Flashcards</span>
+              <div class="tv-brand-pills">
+                <span class="tv-badge">Flashcards</span>
+              </div>
             </div>
             <div class="tv-filters">${buildFilterButtonsHTML(true)}</div>
             <div class="tv-actions">${buildActionsHTML('cards')}</div>
@@ -16271,8 +16382,10 @@
         <header class="tv-topbar">
           <div class="tv-brand">
             ${buildHomeMascotBtnHTML()}
-            <span class="tv-badge">Cours ${c.course}</span>
-            <button type="button" class="tv-badge secondary tv-badge-clickable" id="fcNumBadge" onclick="openReportModal('cards')" title="Feedback sur ${esc(c.id)} (optionnel)" aria-label="Feedback sur ${esc(c.id)}">${esc(c.id)} · ${due.length} restante${due.length > 1 ? 's' : ''} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
+            <div class="tv-brand-pills">
+              <span class="tv-badge">Cours ${c.course}</span>
+              <button type="button" class="tv-badge secondary tv-badge-clickable" id="fcNumBadge" onclick="openReportModal('cards')" title="Feedback sur ${esc(c.id)} (optionnel)" aria-label="Feedback sur ${esc(c.id)}">${esc(c.id)} · ${due.length} restante${due.length > 1 ? 's' : ''} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
+            </div>
           </div>
           <div class="tv-filters">${buildFilterButtonsHTML(true)}</div>
           <div class="tv-actions">${buildActionsHTML('cards')}</div>
