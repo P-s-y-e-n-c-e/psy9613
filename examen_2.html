@@ -11562,8 +11562,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T11:40:56-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 11 h 40';
+    const SITE_UPDATED_ISO = '2026-12-19T12:52:25-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 12 h 52';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -11874,9 +11874,19 @@
       };
     }
 
+    function canonicalizeForSig(val) {
+      if (Array.isArray(val)) return val.map(canonicalizeForSig);
+      if (val && typeof val === 'object') {
+        const out = {};
+        Object.keys(val).sort().forEach(k => { out[k] = canonicalizeForSig(val[k]); });
+        return out;
+      }
+      return val;
+    }
+
     function syncContentSignature(doc) {
       const n = normalizeSyncDocClient(doc);
-      return JSON.stringify({
+      return JSON.stringify(canonicalizeForSig({
         reset_at: n.reset_at,
         deleted_quiz: n.deleted_quiz,
         userProgress: n.raw_state.userProgress,
@@ -11886,7 +11896,7 @@
         activityLen: n.raw_state.activityLog.length,
         activityTop: n.raw_state.activityLog[0] ? n.raw_state.activityLog[0].timestamp : 0,
         consultedDraft: n.raw_state.consultedDraft
-      });
+      }));
     }
 
     function applySyncDocLocally(doc) {
