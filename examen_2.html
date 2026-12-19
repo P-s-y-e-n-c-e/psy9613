@@ -4062,25 +4062,25 @@
   </div>
   <input type="file" id="statsImportInput" accept=".json,application/json" style="display:none" onchange="handleImportFile(event)">
 
-  <!-- Modale discrète de commentaire écrit / vocal (déclenchée en cliquant sur le code ID de la question) -->
+  <!-- Modale discrète de feedback écrit / vocal (déclenchée en cliquant sur le code ID de la question) -->
   <div class="modal-overlay" id="reportModal" onclick="handleReportBackdropClick(event)">
     <div class="modal-card report-modal-card" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
       <div class="modal-header">
-        <h3 id="reportModalTitle">💬 Commentaire</h3>
+        <h3 id="reportModalTitle">💬 Feedback</h3>
         <button type="button" class="modal-close-btn" onclick="closeReportModal()" title="Fermer [Échap]">✕</button>
       </div>
       <div class="report-modal-body">
         <div class="report-context-pill" id="reportContextPill"></div>
 
         <div>
-          <label class="report-field-label" for="reportCommentText">Remarque écrite (optionnelle si tu laisses un message vocal)</label>
-          <textarea id="reportCommentText" class="report-textarea" placeholder="Explique ce qui te semble flou, ambigu ou erroné sur cette question..." oninput="updateReportSubmitState()"></textarea>
+          <label class="report-field-label" for="reportCommentText">Feedback écrit (optionnel si tu laisses une note vocale)</label>
+          <textarea id="reportCommentText" class="report-textarea" placeholder="Aucune pression : indique simplement ce qui te semble flou, ambigu ou erroné sur cette question..." oninput="updateReportSubmitState()"></textarea>
         </div>
 
         <div class="report-voice-box">
           <div class="report-voice-row">
             <button type="button" class="report-rec-btn" id="reportRecBtn" onclick="toggleReportRecording()">🎙️ Enregistrer sa voix (optionnel)</button>
-            <span class="report-voice-meta" id="reportVoiceMeta">Max 1 min 30</span>
+            <span class="report-voice-meta" id="reportVoiceMeta">Max 1 min 30 · Traitement local RTX</span>
           </div>
           <div id="reportAudioPreviewWrap" style="display:none; flex-direction:column; gap:8px;">
             <audio id="reportAudioPreview" class="report-audio-preview" controls preload="metadata"></audio>
@@ -4106,18 +4106,14 @@
     </div>
   </div>
 
-  <!-- Modale Guide d'utilisation (100 % optionnel, jamais ouvert automatiquement) -->
+  <!-- Modale Guide d'utilisation (optionnelle, jamais ouverte automatiquement) -->
   <div class="modal-overlay" id="guideModal" onclick="handleGuideBackdropClick(event)">
     <div class="modal-card guide-modal-card" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
       <div class="modal-header">
-        <h3 id="guideModalTitle">❓ Guide d'utilisation · Station Examen 2</h3>
+        <h3 id="guideModalTitle">❓ Guide d'utilisation</h3>
         <button type="button" class="modal-close-btn" onclick="closeGuideModal()" title="Fermer [Échap]">✕</button>
       </div>
       <div class="modal-body">
-        <div class="guide-intro-box">
-          <strong>Zéro pression et libre choix :</strong> tu n'as absolument pas besoin de faire les 238 exercices ni d'utiliser toutes les options. Filtre un seul cours à la fois, utilise seulement ce qui t'aide vraiment, et ferme quand tu veux : ton avancement reste sauvegardé localement dans ton navigateur.
-        </div>
-
         <div class="guide-grid">
           <div class="guide-section">
             <h4>🎯 1. Réviser à ton rythme</h4>
@@ -4133,26 +4129,26 @@
             <h4>📖 2. Comprendre (pas juste la lettre)</h4>
             <ul>
               <li><strong>Diagnostics sur A, B, C et D :</strong> après avoir répondu à un QCM, clique sur les 3 autres choix (ou appuie sur <code>V</code>) pour voir pourquoi chaque distracteur est faux ou incomplet.</li>
-              <li><strong>Source contextualisée (<code>[T]</code>) :</strong> disponible sur 100 % des exercices. Affiche l'extrait pertinent de l'article obligatoire ou du cours, avec explication.</li>
+              <li><strong>Source contextualisée (<code>[T]</code>) :</strong> disponible sur l'ensemble des exercices. Affiche l'extrait pertinent de l'article obligatoire ou du cours, avec explication.</li>
               <li><strong>Lire avant de répondre :</strong> permis librement ; le site note simplement la question « avec lecture » pour que tu puisses la retenter sans aide plus tard.</li>
             </ul>
           </div>
 
           <div class="guide-section">
-            <h4>🎧 3. Écoute audio (100 % optionnelle)</h4>
+            <h4>🎧 3. Écoute audio (optionnelle)</h4>
             <ul>
-              <li><strong>Zéro bruit par surprise :</strong> par défaut, aucun audio ne démarre sans ton clic.</li>
+              <li><strong>Lecture manuelle par défaut :</strong> aucun audio ne démarre sans ton clic.</li>
               <li><strong>Énoncés et flashcards :</strong> clique sur <code>▶ Écouter</code> quand le bouton apparaît (<code>Auto : ON</code> lit l'énoncé seul si tu l'actives).</li>
-              <li><strong>Choix A, B, C, D :</strong> un discret bouton <code>▶</code> à droite de chaque choix permet d'en écouter un seul à la fois sans le sélectionner (jamais enchaînés automatiquement).</li>
+              <li><strong>Choix A, B, C, D :</strong> un bouton <code>▶</code> à droite de chaque choix permet d'en écouter un seul à la fois sans le sélectionner (jamais enchaînés automatiquement).</li>
               <li><strong>Dans Source :</strong> surlignage synchronisé phrase par phrase ; clique sur n'importe quelle phrase pour démarrer à cet endroit, et ajuste la vitesse (<code>0,9×</code> à <code>1,5×</code>) sans déformer la voix.</li>
             </ul>
           </div>
 
           <div class="guide-section">
-            <h4>📊 4. Suivi privé, retours et retour accueil</h4>
+            <h4>📊 4. Confidentialité, feedback et accueil</h4>
             <ul>
-              <li><strong>100 % privé :</strong> tes scores, erreurs et dates restent stockés uniquement dans ton navigateur (zéro compte). Utilise <strong>📊 Statistiques (<code>[H]</code>)</strong> pour retenter tes erreurs ou <strong>Exporter / Importer JSON</strong>.</li>
-              <li><strong>Signaler une question ambiguë :</strong> clique sur le <strong>badge d'identifiant</strong> en haut à gauche (ex. <code>E2R97c</code>, à côté de <code>Cours X</code>) pour laisser une remarque écrite ou une courte note vocale (optionnelle, jusqu'à 1 min 30), même sur téléphone.</li>
+              <li><strong>Confidentialité :</strong> tes scores, erreurs et dates restent stockés localement dans ton navigateur, sans compte ni suivi externe. Utilise <strong>📊 Statistiques (<code>[H]</code>)</strong> pour retenter tes erreurs ou <strong>Exporter / Importer JSON</strong>.</li>
+              <li><strong>Feedback (optionnel, sans pression) :</strong> clique sur le <strong>badge d'identifiant</strong> en haut à gauche (ex. <code>E2R97c 💬</code>, à côté de <code>Cours X</code>) pour envoyer un feedback écrit ou une courte note vocale (max 1 min 30), même sur téléphone. Les notes vocales sont transcrites par <strong>traitement local sur carte graphique RTX</strong> (aucun service vocal externe).</li>
               <li><strong>Retour à l'accueil :</strong> clique sur <strong>Toadette dans sa maison</strong> en haut à gauche (ou appuie sur <code>Échap</code>).</li>
             </ul>
           </div>
@@ -4175,10 +4171,8 @@
           </div>
         </div>
 
-        <p class="guide-footnote">Outil d'étude communautaire libre préparé pour la révision de l'Examen 2 (PSY9613). Complément volontaire qui ne remplace ni le plan de cours ni les consignes officielles des enseignants.</p>
-
         <div class="source-modal-footer">
-          <button type="button" class="btn-advance" onclick="closeGuideModal()">Compris, fermer</button>
+          <button type="button" class="btn-advance" onclick="closeGuideModal()">Fermer</button>
         </div>
       </div>
     </div>
@@ -11863,7 +11857,7 @@
           <div class="tv-brand">
             ${buildHomeMascotBtnHTML()}
             <span class="tv-badge" id="courseBadge">Cours ${q.course}</span>
-            <button type="button" class="tv-badge secondary tv-badge-clickable" id="qNumBadge" onclick="openReportModal('quiz')" title="Signaler une remarque écrite ou vocale sur ${esc(q.id)}" aria-label="Signaler une remarque sur ${esc(q.id)}">${esc(q.id)} · Palier ${q.tier} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
+            <button type="button" class="tv-badge secondary tv-badge-clickable" id="qNumBadge" onclick="openReportModal('quiz')" title="Feedback sur ${esc(q.id)} (optionnel)" aria-label="Feedback sur ${esc(q.id)}">${esc(q.id)} · Palier ${q.tier} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
           </div>
           <div class="tv-filters">${buildFilterButtonsHTML(false)}</div>
           <div class="tv-actions">${buildActionsHTML('quiz')}</div>
@@ -12038,7 +12032,7 @@
           <div class="tv-brand">
             ${buildHomeMascotBtnHTML()}
             <span class="tv-badge">Cours ${c.course}</span>
-            <button type="button" class="tv-badge secondary tv-badge-clickable" id="fcNumBadge" onclick="openReportModal('cards')" title="Signaler une remarque écrite ou vocale sur ${esc(c.id)}" aria-label="Signaler une remarque sur ${esc(c.id)}">${esc(c.id)} · ${due.length} restante${due.length > 1 ? 's' : ''} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
+            <button type="button" class="tv-badge secondary tv-badge-clickable" id="fcNumBadge" onclick="openReportModal('cards')" title="Feedback sur ${esc(c.id)} (optionnel)" aria-label="Feedback sur ${esc(c.id)}">${esc(c.id)} · ${due.length} restante${due.length > 1 ? 's' : ''} <span class="badge-feedback-ico" aria-hidden="true">💬</span></button>
           </div>
           <div class="tv-filters">${buildFilterButtonsHTML(true)}</div>
           <div class="tv-actions">${buildActionsHTML('cards')}</div>
@@ -13186,7 +13180,7 @@
         recBtn.disabled = false;
         recBtn.innerHTML = '🎙️ Enregistrer sa voix (optionnel)';
       }
-      if (metaEl) metaEl.textContent = 'Max 1 min 30';
+      if (metaEl) metaEl.textContent = 'Max 1 min 30 · Traitement local RTX';
       updateReportSubmitState();
     }
 
@@ -13251,7 +13245,7 @@
       const pillEl = document.getElementById('reportContextPill');
       const txtEl = document.getElementById('reportCommentText');
       const authorEl = document.getElementById('reportAuthorInput');
-      if (titleEl) titleEl.textContent = `💬 Commentaire · ${item.id}`;
+      if (titleEl) titleEl.textContent = `💬 Feedback · ${item.id}`;
       if (pillEl) {
         const typeLbl = kind === 'quiz' ? 'QCM' : 'Flashcard';
         pillEl.innerHTML = `<div class="report-context-head">Cours ${esc(item.course)} · ${typeLbl} ${esc(item.id)} (Palier ${esc(item.tier)})</div><div class="report-context-excerpt">${esc(reportContext.text)}</div>`;
@@ -13356,7 +13350,7 @@
       }
       setReportStatus(null, '');
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-        setReportStatus('error', 'Enregistrement micro non disponible dans ce navigateur (ou page non sécurisée). Tu peux laisser un commentaire écrit ci-dessus.');
+        setReportStatus('error', 'Enregistrement micro non disponible dans ce navigateur (ou page non sécurisée). Tu peux laisser un feedback écrit ci-dessus.');
         return;
       }
       clearReportAudio();
@@ -13436,7 +13430,7 @@
         updateReportSubmitState();
       } catch (err) {
         stopReportMicTracks();
-        setReportStatus('error', 'Accès au micro refusé ou indisponible. Tu peux quand même écrire ton commentaire ci-dessus.');
+        setReportStatus('error', 'Accès au micro refusé ou indisponible. Tu peux quand même écrire ton feedback ci-dessus.');
         updateReportSubmitState();
       }
     }
@@ -13457,7 +13451,7 @@
       const authorEl = document.getElementById('reportAuthorInput');
       const comment = txtEl ? txtEl.value.trim() : '';
       const author = authorEl ? authorEl.value.trim() : '';
-      const subject = encodeURIComponent(`[PSY9613 Examen 2] Commentaire ${ctx.id || ''} (Cours ${ctx.course || '?'})`);
+      const subject = encodeURIComponent(`[PSY9613 Examen 2] Feedback ${ctx.id || ''} (Cours ${ctx.course || '?'})`);
       const body = encodeURIComponent(
         `Question / Carte : ${ctx.id || ''} (Cours ${ctx.course || '?'}, Palier ${ctx.tier || '?'})
 ` +
@@ -13468,7 +13462,7 @@
         `Auteur : ${author || 'Anonyme'}
 
 ` +
-        `Commentaire :
+        `Feedback :
 ${comment || '(Joindre le fichier audio téléchargé)'}
 `
       );
@@ -13557,7 +13551,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
 
         const sentId = ctx.id;
         closeReportModal();
-        showPsyToast(`✅ Commentaire enregistré pour ${sentId} ! Merci.`);
+        showPsyToast(`✅ Feedback enregistré pour ${sentId} ! Merci.`);
       } catch (err) {
         reportSending = false;
         if (sendBtn) sendBtn.innerHTML = '📤 Réessayer';
@@ -13566,7 +13560,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
           : '';
         setReportStatus(
           'error',
-          `L'envoi automatique a échoué (${esc(err && err.message ? err.message : 'réseau')}). Ton commentaire n'est pas perdu :<div class="report-fallback-row">${dlBtn}<button type="button" class="report-cancel-btn" style="min-height:36px;padding:5px 10px;font-size:0.82rem;" onclick="openReportMailtoFallback()">✉️ Envoyer par courriel</button></div>`
+          `L'envoi automatique a échoué (${esc(err && err.message ? err.message : 'réseau')}). Ton feedback n'est pas perdu :<div class="report-fallback-row">${dlBtn}<button type="button" class="report-cancel-btn" style="min-height:36px;padding:5px 10px;font-size:0.82rem;" onclick="openReportMailtoFallback()">✉️ Envoyer par courriel</button></div>`
         );
         updateReportSubmitState();
       }
