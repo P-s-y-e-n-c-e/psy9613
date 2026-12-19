@@ -13591,8 +13591,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T14:11:44-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 14 h 11';
+    const SITE_UPDATED_ISO = '2026-12-19T14:23:43-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 14 h 23';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -13610,6 +13610,7 @@
     const STORAGE_KEY = 'psy9613_exam2_v2_progress';
     const THEME_KEY = 'psy9613_exam2_v2_theme';
     const INDEX_KEY = 'psy9613_exam2_v2_current_idx';
+    const NAV_SESSION_KEY = 'psy9613_exam2_v2_nav_state';
     const FILTER_KEY = 'psy9613_exam2_v2_filter';
     const RANDOM_KEY = 'psy9613_exam2_v2_random';
     const SHUFFLE_ORDER_KEY = 'psy9613_exam2_v2_shuffle_ids';
@@ -15443,9 +15444,24 @@
         .then(data => {
           if (data && data.items && typeof data.items === 'object') {
             audioManifest = data;
-            render();
+            const prevStage = document.querySelector('.home-stage, #tvStage, .fc-stage');
+            const prevStageScroll = prevStage ? (prevStage.scrollTop || 0) : 0;
             const modal = document.getElementById('sourceModal');
-            if (modal && modal.style.display === 'flex') openSourceModal();
+            const wasModalOpen = Boolean(modal && modal.style.display === 'flex');
+            const prevModalBody = document.querySelector('#sourceModal .modal-body');
+            const prevModalScroll = (wasModalOpen && prevModalBody) ? (prevModalBody.scrollTop || 0) : 0;
+            render();
+            if (prevStageScroll > 0) {
+              const curStage = document.querySelector('.home-stage, #tvStage, .fc-stage');
+              if (curStage) curStage.scrollTop = prevStageScroll;
+            }
+            if (wasModalOpen) {
+              openSourceModal();
+              if (prevModalScroll > 0) {
+                const curModalBody = document.querySelector('#sourceModal .modal-body');
+                if (curModalBody) curModalBody.scrollTop = prevModalScroll;
+              }
+            }
           }
         })
         .catch(() => {});
@@ -15460,6 +15476,7 @@
     } catch (e) {}
 
     let screen = 'home';
+    let isRestoringNavState = false;
     let filteredQuestions = [];
     let currentIndex = 0;
     let focusedOptionIndex = -1;
@@ -15554,6 +15571,49 @@
     function saveCurrentIndex() {
       try { localStorage.setItem(INDEX_KEY, String(currentIndex)); } catch (e) {}
     }
+
+    function readNavSessionState() {
+      try {
+        const raw = sessionStorage.getItem(NAV_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveNavSessionState() {
+      if (isRestoringNavState) return;
+      try {
+        const srcModal = document.getElementById('sourceModal');
+        const srcBody = document.querySelector('#sourceModal .modal-body');
+        const stageEl = document.querySelector('.home-stage, #tvStage, .fc-stage');
+        const curQ = (screen === 'quiz' && Array.isArray(filteredQuestions)) ? filteredQuestions[currentIndex] : null;
+        const dueCards = (screen === 'cards') ? getDueCardQueue() : [];
+        const payload = {
+          screen: (screen === 'quiz' || screen === 'cards') ? screen : 'home',
+          qid: (curQ && curQ.id) ? curQ.id : null,
+          currentIndex: Number.isInteger(currentIndex) ? currentIndex : 0,
+          inspectedOptionIdx: (inspectedOptionIdx !== null && Number.isInteger(inspectedOptionIdx)) ? inspectedOptionIdx : null,
+          showAllOptions: Boolean(showAllOptions),
+          retryFocusIds: (retryFocusIds && retryFocusIds.size > 0) ? [...retryFocusIds] : null,
+          fcFlipped: Boolean(fcFlipped),
+          fcCardId: dueCards.length > 0 ? dueCards[0] : null,
+          sourceModalOpen: Boolean(srcModal && srcModal.style.display === 'flex'),
+          statsModalOpen: isStatsModalOpen(),
+          statsModalTab: statsModalTab || 'quiz',
+          guideModalOpen: isGuideModalOpen(),
+          scrollTop: stageEl ? Math.round(stageEl.scrollTop || 0) : 0,
+          sourceScrollTop: srcBody ? Math.round(srcBody.scrollTop || 0) : 0,
+          savedAt: Date.now()
+        };
+        sessionStorage.setItem(NAV_SESSION_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeunload', saveNavSessionState);
+    window.addEventListener('pagehide', saveNavSessionState);
 
     function saveFcState() {
       persistAllState();
@@ -16260,6 +16320,7 @@
         updateAudioButtonsUI();
       }
       syncSiteUpdateUI();
+      saveNavSessionState();
     }
 
     function syncSiteUpdateUI() {
@@ -16287,27 +16348,20 @@
     function dismissSiteUpdateBanner() {
       siteUpdateDismissed = true;
       syncSiteUpdateUI();
+      saveNavSessionState();
     }
 
     function refreshSitePage() {
       try { flushLanSyncKeepalive(); } catch (e) {}
       try { persistAllState({ skipRemote: true }); } catch (e) {}
       try { saveCurrentIndex(); } catch (e) {}
+      try { saveNavSessionState(); } catch (e) {}
       try { savePodcastState(true); } catch (e) {}
       try {
         const u = new URL(window.location.href);
+        u.searchParams.delete('q');
+        u.searchParams.delete('mode');
         u.searchParams.set('_r', String(Date.now()));
-        if (screen === 'quiz') {
-          const curQ = filteredQuestions[currentIndex];
-          if (curQ && curQ.id) u.searchParams.set('q', curQ.id);
-          u.searchParams.set('mode', 'quiz');
-        } else if (screen === 'cards') {
-          u.searchParams.delete('q');
-          u.searchParams.set('mode', 'cards');
-        } else {
-          u.searchParams.delete('q');
-          u.searchParams.delete('mode');
-        }
         window.location.replace(u.toString());
       } catch (e) {
         window.location.reload();
@@ -16640,11 +16694,13 @@
       closeStatsModal();
       const m = document.getElementById('guideModal');
       if (m) m.style.display = 'flex';
+      saveNavSessionState();
     }
 
     function closeGuideModal() {
       const m = document.getElementById('guideModal');
       if (m) m.style.display = 'none';
+      saveNavSessionState();
     }
 
     function handleGuideBackdropClick(e) {
@@ -16664,6 +16720,7 @@
       statsBannerMsg = '';
       renderStatsModal();
       document.getElementById('statsModal').style.display = 'flex';
+      saveNavSessionState();
     }
 
     function closeStatsModal() {
@@ -16671,6 +16728,7 @@
       if (m) m.style.display = 'none';
       statsPendingReset = null;
       statsBannerMsg = '';
+      saveNavSessionState();
     }
 
     function handleStatsBackdropClick(e) {
@@ -16681,6 +16739,7 @@
       statsModalTab = tab;
       statsBannerMsg = '';
       renderStatsModal();
+      saveNavSessionState();
     }
 
     function setStatsQuizFilter(f) {
@@ -17274,6 +17333,7 @@
       if (ttsActive && ttsActive.kind === 's') stopTtsAudio(false);
       const modal = document.getElementById('sourceModal');
       if (modal) modal.style.display = 'none';
+      saveNavSessionState();
     }
 
     function toggleSourceModal() {
@@ -17456,6 +17516,7 @@
       document.getElementById('sourceModal').style.display = 'flex';
       updateAudioButtonsUI();
       updateSourceChapterPromptUI();
+      saveNavSessionState();
     }
 
     function handleModalBackdropClick(e) {
@@ -18260,20 +18321,66 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       setTimeout(syncAppViewportHeight, 180);
       setTimeout(syncAppViewportHeight, 450);
       initTheme();
-      rebuildQuestionList(true);
+      isRestoringNavState = true;
       const params = new URLSearchParams(window.location.search);
+      const savedNav = readNavSessionState();
       const targetQ = params.get('q');
-      if (targetQ && QUESTIONS_BY_ID.has(targetQ)) {
-        screen = 'quiz';
-        const qObj = QUESTIONS_BY_ID.get(targetQ);
-        if (activeFilter !== 'all' && qObj.course !== parseInt(activeFilter, 10)) {
-          activeFilter = 'all';
-          rebuildQuestionList(false);
+      const hasExplicitUrlTarget = Boolean(
+        (targetQ && QUESTIONS_BY_ID.has(targetQ)) ||
+        params.get('mode') === 'quiz' ||
+        params.get('mode') === 'cards'
+      );
+      if (!hasExplicitUrlTarget && savedNav && Array.isArray(savedNav.retryFocusIds) && savedNav.retryFocusIds.length > 0) {
+        const validRetry = savedNav.retryFocusIds.filter(id => QUESTIONS_BY_ID.has(id));
+        retryFocusIds = validRetry.length > 0 ? new Set(validRetry) : null;
+      }
+      rebuildQuestionList(true);
+      if (hasExplicitUrlTarget) {
+        if (targetQ && QUESTIONS_BY_ID.has(targetQ)) {
+          screen = 'quiz';
+          const qObj = QUESTIONS_BY_ID.get(targetQ);
+          if (activeFilter !== 'all' && qObj.course !== parseInt(activeFilter, 10)) {
+            activeFilter = 'all';
+            rebuildQuestionList(false);
+          }
+          const idx = filteredQuestions.findIndex(x => x.id === targetQ);
+          if (idx >= 0) currentIndex = idx;
+        } else if (params.get('mode') === 'quiz') {
+          screen = 'quiz';
+        } else if (params.get('mode') === 'cards') {
+          screen = 'cards';
         }
-        const idx = filteredQuestions.findIndex(x => x.id === targetQ);
-        if (idx >= 0) currentIndex = idx;
-      } else if (params.get('mode') === 'quiz') screen = 'quiz';
-      else if (params.get('mode') === 'cards') screen = 'cards';
+      } else if (savedNav) {
+        if (savedNav.screen === 'quiz') {
+          screen = 'quiz';
+          if (savedNav.qid) {
+            const idx = filteredQuestions.findIndex(x => x.id === savedNav.qid);
+            if (idx >= 0) currentIndex = idx;
+            else if (Number.isInteger(savedNav.currentIndex) && filteredQuestions.length > 0) {
+              currentIndex = Math.max(0, Math.min(filteredQuestions.length - 1, savedNav.currentIndex));
+            }
+          } else if (Number.isInteger(savedNav.currentIndex) && filteredQuestions.length > 0) {
+            currentIndex = Math.max(0, Math.min(filteredQuestions.length - 1, savedNav.currentIndex));
+          }
+          const curQ = filteredQuestions[currentIndex];
+          if (curQ && userProgress[curQ.id]) {
+            inspectedOptionIdx = (Number.isInteger(savedNav.inspectedOptionIdx) && savedNav.inspectedOptionIdx >= 0 && savedNav.inspectedOptionIdx <= 3)
+              ? savedNav.inspectedOptionIdx
+              : null;
+            showAllOptions = Boolean(savedNav.showAllOptions);
+          }
+        } else if (savedNav.screen === 'cards') {
+          screen = 'cards';
+          const due = getDueCardQueue();
+          if (due.length > 0 && (!savedNav.fcCardId || due[0] === savedNav.fcCardId)) {
+            fcFlipped = Boolean(savedNav.fcFlipped);
+          } else {
+            fcFlipped = false;
+          }
+        } else {
+          screen = 'home';
+        }
+      }
       const wasRefreshed = params.has('_r');
       if (wasRefreshed && window.history && typeof window.history.replaceState === 'function') {
         try {
@@ -18283,6 +18390,27 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         } catch (e) {}
       }
       render();
+      if (!hasExplicitUrlTarget && savedNav) {
+        if (savedNav.sourceModalOpen && (screen === 'quiz' || screen === 'cards')) {
+          openSourceModal();
+          if (savedNav.sourceScrollTop > 0) {
+            const srcBody = document.querySelector('#sourceModal .modal-body');
+            if (srcBody) srcBody.scrollTop = savedNav.sourceScrollTop;
+          }
+        } else if (savedNav.statsModalOpen) {
+          openStatsModal(savedNav.statsModalTab || 'quiz');
+        } else if (savedNav.guideModalOpen) {
+          openGuideModal();
+        }
+      }
+      if (savedNav && savedNav.scrollTop > 0) {
+        requestAnimationFrame(() => {
+          const st = document.querySelector('.home-stage, #tvStage, .fc-stage');
+          if (st) st.scrollTop = savedNav.scrollTop;
+        });
+      }
+      isRestoringNavState = false;
+      saveNavSessionState();
       if (wasRefreshed) {
         setTimeout(() => showPsyToast(`✅ Page actualisée (${SITE_UPDATED_LABEL})`), 180);
       }
