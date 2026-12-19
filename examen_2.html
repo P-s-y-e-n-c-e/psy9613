@@ -5669,6 +5669,20 @@
       opacity: 0.5;
     }
 
+    .vol-sfx-coin-icon {
+      height: 15px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+    }
+
+    .vol-sfx-btn:not(.sfx-on) .vol-sfx-coin-icon {
+      opacity: 0.45;
+      filter: grayscale(0.75);
+    }
+
     .tv-btn.vol-open {
       border-color: var(--accent);
       color: var(--accent);
@@ -5684,6 +5698,31 @@
       padding: 4px 8px;
       min-width: 34px;
       justify-content: center;
+    }
+
+    @keyframes volNudgePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.55), 0 0 14px rgba(56, 189, 248, 0.45);
+        transform: scale(1.1);
+      }
+    }
+
+    .tv-btn.vol-nudge-highlight,
+    .tts-btn.tts-vol-btn.vol-nudge-highlight {
+      border-color: var(--warning) !important;
+      background: rgba(245, 158, 11, 0.22) !important;
+      animation: volNudgePulse 0.85s ease-in-out 4;
+      position: relative;
+      z-index: 2;
+    }
+
+    html[data-theme="light"] .tv-btn.vol-nudge-highlight,
+    html[data-theme="light"] .tts-btn.tts-vol-btn.vol-nudge-highlight {
+      background: rgba(245, 158, 11, 0.2) !important;
     }
 
     @media (min-width: 1200px) and (max-width: 2100px) {
@@ -6085,7 +6124,7 @@
       </div>
     </div>
     <button type="button" class="vol-mute-btn" id="volMuteBtn" onclick="toggleSound()" title="Couper ou rétablir tout l'audio [S]"><span id="volMuteIcon">🔇</span> <span id="volMuteText">Couper</span></button>
-    <button type="button" class="vol-sfx-btn sfx-on" id="volSfxBtn" onclick="toggleSfxSound()" aria-pressed="true" title="Activer ou couper uniquement le son de pièce Mario"><span>🪙</span> <span id="volSfxText">Pièce : ON</span></button>
+    <button type="button" class="vol-sfx-btn sfx-on" id="volSfxBtn" onclick="toggleSfxSound()" aria-pressed="true" title="Activer ou couper uniquement le son de pièce Mario"><img src="mario_coin.png" class="vol-sfx-coin-icon" alt="" aria-hidden="true"> <span id="volSfxText">Pièce : ON</span></button>
   </div>
   <div class="psy-toast" id="psyToast" role="status" aria-live="polite"></div>
   <div class="site-update-banner" id="siteUpdateBanner" role="status" aria-live="polite">
@@ -13632,10 +13671,10 @@
 }
   </script>
 
-  <script src="sources_c8.js"></script>
-  <script src="sources_c9.js"></script>
-  <script src="sources_c10.js"></script>
-  <script src="sources_c12.js"></script>
+  <script src="sources_c8.js?v=20261219175420"></script>
+  <script src="sources_c9.js?v=20261219175420"></script>
+  <script src="sources_c10.js?v=20261219175420"></script>
+  <script src="sources_c12.js?v=20261219175420"></script>
   <script>
     "use strict";
 
@@ -13939,8 +13978,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T17:44:38-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 17 h 44';
+    const SITE_UPDATED_ISO = '2026-12-19T17:54:20-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 17 h 54';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -14700,6 +14739,7 @@
 
     let volPopoverAnchor = null;
     let volDragging = false;
+    let volNudgeTimer = null;
 
     let isRandomMode = true;
     try {
@@ -15628,6 +15668,11 @@
       ttsPrerollTimer = setTimeout(doPlay, remaining);
     }
 
+    function getAudioTrackUrl(track) {
+      if (!track || !track.file) return '';
+      return track.hash ? `${track.file}?h=${encodeURIComponent(track.hash)}` : track.file;
+    }
+
     function startTtsSegment(desc) {
       const sameFile = ttsAudio.dataset.file === desc.file;
       const token = ++ttsPlayToken;
@@ -15655,7 +15700,7 @@
       if (!sameFile) {
         ttsAudio.pause();
         ttsAudio.dataset.file = desc.file;
-        ttsAudio.src = desc.file;
+        ttsAudio.src = desc.url || desc.file;
         ttsAudio.load();
         if (desc.start && desc.start > 0) {
           const onMeta = () => {
@@ -15695,11 +15740,13 @@
           ttsAudio.pause();
           updateAudioButtonsUI();
         } else {
+          ensureAudibleForManualPlay();
           scheduleTtsAudioStart(ttsActive, { skipPreroll: false });
         }
         return;
       }
-      startTtsSegment({ kind: 'q', id: qid, optIdx: null, start: 0, end: null, file: entry.q.file });
+      ensureAudibleForManualPlay();
+      startTtsSegment({ kind: 'q', id: qid, optIdx: null, start: 0, end: null, file: entry.q.file, url: getAudioTrackUrl(entry.q) });
     }
 
     function toggleOptionAudio(qid, optIdx) {
@@ -15710,7 +15757,8 @@
         return;
       }
       const [t0, t1] = entry.o.ranges[optIdx];
-      startTtsSegment({ kind: 'o', id: qid, optIdx, start: t0, end: t1, file: entry.o.file });
+      ensureAudibleForManualPlay();
+      startTtsSegment({ kind: 'o', id: qid, optIdx, start: t0, end: t1, file: entry.o.file, url: getAudioTrackUrl(entry.o) });
     }
 
     function buildSourceTtsDesc(qid, entry, startSec, allowExplanation) {
@@ -15722,6 +15770,7 @@
         start: startSec,
         end: entry.s.dur,
         file: entry.s.file,
+        url: getAudioTrackUrl(entry.s),
         chapterStopAt: ch ? ch.stopAt : null,
         explStart: ch ? ch.explStart : null,
         allowExplanation: Boolean(allowExplanation),
@@ -15732,6 +15781,7 @@
     function replaySourceExtract(qid) {
       const entry = getAudioEntry(qid);
       if (!entry || !entry.s) return;
+      ensureAudibleForManualPlay();
       startTtsSegment(buildSourceTtsDesc(qid, entry, 0, false));
       updateSourceChapterPromptUI();
     }
@@ -15739,6 +15789,7 @@
     function playSourceExplanation(qid) {
       const entry = getAudioEntry(qid);
       if (!entry || !entry.s) return;
+      ensureAudibleForManualPlay();
       const ch = getSourceChapterInfo(entry);
       const startSec = ch ? ch.explStart : 0;
       const detailsEl = document.getElementById('sourceExplainDetails');
@@ -15774,6 +15825,7 @@
           if (detailsEl && !detailsEl.open) detailsEl.open = true;
           ttsActive.pausedAtChapter = false;
           updateSourceChapterPromptUI();
+          ensureAudibleForManualPlay();
           scheduleTtsAudioStart(ttsActive, { skipPreroll: false });
           return;
         }
@@ -15795,10 +15847,12 @@
           ttsAudio.pause();
           updateAudioButtonsUI();
         } else {
+          ensureAudibleForManualPlay();
           scheduleTtsAudioStart(ttsActive, { skipPreroll: false });
         }
         return;
       }
+      ensureAudibleForManualPlay();
       startTtsSegment(buildSourceTtsDesc(qid, entry, 0, false));
       updateSourceChapterPromptUI();
     }
@@ -15813,6 +15867,7 @@
         const detailsEl = document.getElementById('sourceExplainDetails');
         if (detailsEl && !detailsEl.open) detailsEl.open = true;
       }
+      ensureAudibleForManualPlay();
       if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid && ttsAudio.dataset.file === entry.s.file) {
         const wasPlaying = Boolean(!ttsPrerollPending && !ttsAudio.paused && !ttsAudio.ended);
         ttsActive.allowExplanation = inExpl;
@@ -15869,11 +15924,11 @@
       const key = `${currentIndex}:${qid}`;
       if (lastAutoPlayedKey === key) return;
       lastAutoPlayedKey = key;
-      startTtsSegment({ kind: 'q', id: qid, optIdx: null, start: 0, end: null, file: entry.q.file });
+      startTtsSegment({ kind: 'q', id: qid, optIdx: null, start: 0, end: null, file: entry.q.file, url: getAudioTrackUrl(entry.q) });
     }
 
     function loadAudioManifest() {
-      fetch('audio/manifest.json', { cache: 'no-cache' })
+      fetch(`audio/manifest.json?v=${encodeURIComponent(SITE_UPDATED_ISO)}`, { cache: 'no-store' })
         .then(r => (r.ok ? r.json() : null))
         .then(data => {
           if (data && data.items && typeof data.items === 'object') {
@@ -16051,6 +16106,36 @@
       }
     }
 
+    function clearSoundButtonHighlight() {
+      if (volNudgeTimer !== null) {
+        clearTimeout(volNudgeTimer);
+        volNudgeTimer = null;
+      }
+      ['soundToggleBtn', 'sourceVolBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('vol-nudge-highlight');
+      });
+    }
+
+    function triggerSoundButtonHighlight() {
+      clearSoundButtonHighlight();
+      ['soundToggleBtn', 'sourceVolBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        void el.offsetWidth;
+        el.classList.add('vol-nudge-highlight');
+      });
+      volNudgeTimer = setTimeout(clearSoundButtonHighlight, 3400);
+    }
+
+    function ensureAudibleForManualPlay() {
+      if (!isMasterMuted()) return false;
+      setMasterVolume(0.5, true);
+      triggerSoundButtonHighlight();
+      showPsyToast('🔉 Son rétabli à 50 % · Clique sur 🔉 pour ajuster le volume');
+      return true;
+    }
+
     function toggleSfxSound() {
       sfxEnabled = !sfxEnabled;
       try { localStorage.setItem(SFX_KEY, String(sfxEnabled)); } catch (e) {}
@@ -16103,6 +16188,7 @@
 
     function openVolumePopover(anchorEl) {
       if (!anchorEl) return;
+      clearSoundButtonHighlight();
       if (volPopoverAnchor && volPopoverAnchor !== anchorEl) {
         volPopoverAnchor.classList.remove('vol-open');
         volPopoverAnchor.setAttribute('aria-expanded', 'false');
@@ -17045,6 +17131,14 @@
       }
     }
 
+    function isNewerSiteIso(remoteIso, localIso) {
+      if (!remoteIso || remoteIso === localIso) return false;
+      const rMs = Date.parse(remoteIso);
+      const lMs = Date.parse(localIso);
+      if (Number.isFinite(rMs) && Number.isFinite(lMs)) return rMs > lMs;
+      return remoteIso !== localIso;
+    }
+
     function checkForSiteUpdate(force = false) {
       if (!location.protocol || !location.protocol.startsWith('http')) return;
       const now = Date.now();
@@ -17055,7 +17149,7 @@
         .then(r => (r.ok ? r.json() : null))
         .then(data => {
           if (!data || typeof data.updated_iso !== 'string') return;
-          if (data.updated_iso && data.updated_iso !== SITE_UPDATED_ISO) {
+          if (isNewerSiteIso(data.updated_iso, SITE_UPDATED_ISO)) {
             const changed = !pendingSiteUpdate || pendingSiteUpdate.iso !== data.updated_iso;
             pendingSiteUpdate = {
               iso: data.updated_iso,
