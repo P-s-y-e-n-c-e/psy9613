@@ -1959,11 +1959,19 @@
       display: none;
     }
 
+    .home-main-fold {
+      display: contents;
+    }
+
+    .home-bottombar-mobile {
+      display: none;
+    }
+
     @media (min-width: 901px) {
-      .home-stage > :first-child {
+      .home-main-fold > :first-child {
         margin-top: auto;
       }
-      .home-stage > :last-child {
+      .home-main-fold > :last-child {
         margin-bottom: auto;
       }
     }
@@ -5170,6 +5178,196 @@
         flex: 1;
         width: auto;
         height: 8px;
+      }
+    }
+
+    /* Accueil mobile : remplir 100 % du viewport (normal et plein écran), Archive sous le pli au défilement */
+    @media (orientation: portrait) and (max-width: 720px) {
+      .home-bottombar-desktop {
+        display: none;
+      }
+      .home-stage {
+        --home-gap: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 6px 0 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .home-main-fold {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+        min-height: 100%;
+        gap: clamp(8px, 1.4svh, 14px);
+        padding-bottom: 2px;
+        box-sizing: border-box;
+      }
+      .home-main-fold > .home-hero {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: clamp(8px, 1.4svh, 15px) 12px;
+        gap: clamp(6px, 1.1svh, 12px);
+      }
+      .home-main-fold .home-stats-actions {
+        flex-wrap: nowrap;
+        gap: 5px;
+        margin-top: 3px;
+      }
+      .home-main-fold .home-stats-btn {
+        flex: 0 1 auto;
+        min-width: 0;
+        padding: 6px 7px;
+        font-size: 0.69rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .home-main-fold .home-stats-btn:first-child {
+        flex: 1.35 1 auto;
+      }
+      .home-main-fold .home-stats-btn#homeGuideBtn {
+        flex: 0.72 0 auto;
+      }
+      .home-main-fold .home-stats-btn.danger {
+        flex: 0.98 1 auto;
+      }
+      .home-main-fold > .home-modes {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(7px, 1.35svh, 14px);
+        max-height: none;
+        min-height: 0;
+      }
+      .home-main-fold > .home-modes > .home-mode-card {
+        flex: 1 0 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(9px, 1.7svh, 18px) 13px;
+        overflow: hidden;
+      }
+      .home-main-fold > .home-modes > .home-mode-card .home-mode-top {
+        align-items: center;
+        margin: auto 0;
+      }
+      .home-main-fold > .home-modes > .home-mode-card .home-mode-sprite {
+        width: clamp(40px, 6.2svh, 62px);
+        height: clamp(40px, 6.2svh, 62px);
+      }
+      .home-main-fold > .home-modes > .home-mode-card h2 {
+        font-size: clamp(1.06rem, 2.15svh, 1.42rem);
+      }
+      .home-main-fold > .home-modes > .home-mode-card .home-mode-footer {
+        margin-top: clamp(5px, 1svh, 12px);
+        padding-top: clamp(6px, 1svh, 12px);
+      }
+      .home-bottombar-mobile {
+        display: flex;
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        min-height: 44px;
+        padding: 8px 10px;
+        margin-top: 2px;
+        margin-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+        justify-content: center;
+        align-items: center;
+      }
+    }
+
+    @media (orientation: portrait) and (max-width: 720px) and (max-height: 690px) {
+      .home-main-fold {
+        gap: 6px;
+      }
+      .home-main-fold > .home-hero {
+        padding: 8px 11px;
+        gap: 5px;
+      }
+      .home-main-fold .home-title {
+        font-size: 1.12rem;
+      }
+      .home-main-fold .home-sub {
+        font-size: 0.7rem;
+        margin-top: 1px;
+      }
+      .home-main-fold .home-update-row {
+        margin-top: 3px;
+        gap: 5px;
+      }
+      .home-main-fold .home-refresh-btn,
+      .home-main-fold .home-sync-pill {
+        min-height: 26px;
+        padding: 3px 8px;
+        font-size: 0.69rem;
+      }
+      .home-main-fold > .home-modes {
+        gap: 6px;
+      }
+      .home-main-fold > .home-modes > .home-mode-card {
+        padding: 8px 12px;
+      }
+      .home-main-fold > .home-modes > .home-mode-card .home-mode-footer {
+        margin-top: 4px;
+        padding-top: 5px;
+      }
+      .home-main-fold > .home-modes > .home-mode-card .home-mode-cta {
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+      .home-bottombar-desktop {
+        display: none;
+      }
+      .home-stage {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 6px 0 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .home-main-fold {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+        min-height: 100%;
+        gap: 8px;
+        padding-bottom: 2px;
+        box-sizing: border-box;
+      }
+      .home-main-fold > .home-hero {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+      }
+      .home-main-fold > .home-modes {
+        flex: 1 1 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        max-height: none;
+      }
+      .home-main-fold > .home-modes > .home-mode-card {
+        min-height: 104px;
+        padding: 10px 12px;
+      }
+      .home-bottombar-mobile {
+        display: flex;
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        min-height: 40px;
+        padding: 6px 10px;
+        margin-bottom: 6px;
+        justify-content: center;
+        align-items: center;
       }
     }
   </style>
@@ -11562,8 +11760,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T12:52:25-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 12 h 52';
+    const SITE_UPDATED_ISO = '2026-12-19T13:03:52-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 13 h 03';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -13825,43 +14023,51 @@
         </header>
 
         <main class="home-stage">
-          <section class="home-hero">
-            <div class="home-hero-left">
-              <div>
-                <div class="home-eyebrow"><img src="mario_mushroom.png" class="tv-star-btn-icon" alt=""> Lundi 21 décembre 2026 à 14 h · Non cumulatif (35 %)</div>
-                <h1 class="home-title">Station d'étude · Examen 2</h1>
-                <p class="home-sub">4 cours évalués : Cours 8, 9, 10 et 12 · Tous les cours disponibles maintenant</p>
-                <div class="home-update-row" id="homeUpdateRow">
-                  <span class="home-update-badge" title="Dernière mise à jour du site (heure de Montréal)">🕒 Mise à jour : ${esc(SITE_UPDATED_LABEL)}</span>
-                  <button type="button" class="home-refresh-btn ${pendingSiteUpdate ? 'has-update' : ''}" id="homeRefreshBtn" onclick="refreshSitePage()" title="${pendingSiteUpdate ? `Nouvelle version du ${esc(pendingSiteUpdate.label)} disponible : cliquer pour rafraîchir` : 'Rafraîchir la page pour charger la dernière version sans perdre ta progression'}">${pendingSiteUpdate ? `✨ Nouvelle mise à jour (${esc(pendingSiteUpdate.label)}) · Rafraîchir` : '🔄 Rafraîchir la page'}</button>
-                  ${LAN_SYNC_ENABLED ? `<button type="button" class="home-sync-pill ${lanSyncStatus === 'syncing' ? 'syncing' : (lanSyncStatus === 'offline' ? 'offline' : '')}" id="homeSyncPill" onclick="manualLanSyncNow()" title="Synchronisation automatique active sur ${esc(location.host)} · Cliquer pour synchroniser maintenant">${lanSyncStatus === 'syncing' ? '🔵 Synchro LAN…' : (lanSyncStatus === 'offline' ? '🟠 Synchro LAN hors ligne' : '🟢 Synchro LAN')}</button>` : ''}
+          <div class="home-main-fold">
+            <section class="home-hero">
+              <div class="home-hero-left">
+                <div>
+                  <div class="home-eyebrow"><img src="mario_mushroom.png" class="tv-star-btn-icon" alt=""> Lundi 21 décembre 2026 à 14 h · Non cumulatif (35 %)</div>
+                  <h1 class="home-title">Station d'étude · Examen 2</h1>
+                  <p class="home-sub">4 cours évalués : Cours 8, 9, 10 et 12 · Tous les cours disponibles maintenant</p>
+                  <div class="home-update-row" id="homeUpdateRow">
+                    <span class="home-update-badge" title="Dernière mise à jour du site (heure de Montréal)">🕒 Mise à jour : ${esc(SITE_UPDATED_LABEL)}</span>
+                    <button type="button" class="home-refresh-btn ${pendingSiteUpdate ? 'has-update' : ''}" id="homeRefreshBtn" onclick="refreshSitePage()" title="${pendingSiteUpdate ? `Nouvelle version du ${esc(pendingSiteUpdate.label)} disponible : cliquer pour rafraîchir` : 'Rafraîchir la page pour charger la dernière version sans perdre ta progression'}">${pendingSiteUpdate ? `✨ Nouvelle mise à jour (${esc(pendingSiteUpdate.label)}) · Rafraîchir` : '🔄 Rafraîchir la page'}</button>
+                    ${LAN_SYNC_ENABLED ? `<button type="button" class="home-sync-pill ${lanSyncStatus === 'syncing' ? 'syncing' : (lanSyncStatus === 'offline' ? 'offline' : '')}" id="homeSyncPill" onclick="manualLanSyncNow()" title="Synchronisation automatique active sur ${esc(location.host)} · Cliquer pour synchroniser maintenant">${lanSyncStatus === 'syncing' ? '🔵 Synchro LAN…' : (lanSyncStatus === 'offline' ? '🟠 Synchro LAN hors ligne' : '🟢 Synchro LAN')}</button>` : ''}
+                  </div>
                 </div>
               </div>
+              <div class="home-stats">
+                <div class="home-stat-row">
+                  <span>Quiz QCM · Score</span>
+                  <span style="color: var(--success);">${qCorrect} / ${qs.length} (${qPct}%)</span>
+                </div>
+                <div class="home-bar-track"><div class="home-bar-fill" style="width: ${qPct}%"></div></div>
+                ${qBreakdown}
+                <div class="home-stat-row">
+                  <span>Flashcards · Maîtrisées</span>
+                  <span style="color: var(--accent);">${fMastered} / ${fs.length} (${fPct}%)</span>
+                </div>
+                <div class="home-bar-track"><div class="home-bar-fill cards-fill" style="width: ${fPct}%"></div></div>
+                <div class="home-stats-actions">
+                  <button class="home-stats-btn" onclick="openStatsModal('quiz')">📊 Statistiques &amp; dates</button>
+                  <button class="home-stats-btn" id="homeGuideBtn" onclick="openGuideModal()">❓ Guide</button>
+                  <button class="home-stats-btn danger" onclick="openStatsModal('quiz', 'all')">🔄 Réinitialiser</button>
+                </div>
+              </div>
+            </section>
+            ${stageHTML}
+            ${buildHomePodcastsHTML()}
+          </div>
+          <footer class="tv-bottombar home-bottombar home-bottombar-mobile">
+            <div class="home-bottom-links">
+              <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">Archive :</span>
+              <a href="fullscreen.html" class="home-archive-link">Quiz Examen 1</a>
             </div>
-            <div class="home-stats">
-              <div class="home-stat-row">
-                <span>Quiz QCM · Score</span>
-                <span style="color: var(--success);">${qCorrect} / ${qs.length} (${qPct}%)</span>
-              </div>
-              <div class="home-bar-track"><div class="home-bar-fill" style="width: ${qPct}%"></div></div>
-              ${qBreakdown}
-              <div class="home-stat-row">
-                <span>Flashcards · Maîtrisées</span>
-                <span style="color: var(--accent);">${fMastered} / ${fs.length} (${fPct}%)</span>
-              </div>
-              <div class="home-bar-track"><div class="home-bar-fill cards-fill" style="width: ${fPct}%"></div></div>
-              <div class="home-stats-actions">
-                <button class="home-stats-btn" onclick="openStatsModal('quiz')">📊 Statistiques &amp; dates</button>
-                <button class="home-stats-btn" id="homeGuideBtn" onclick="openGuideModal()">❓ Guide</button>
-                <button class="home-stats-btn danger" onclick="openStatsModal('quiz', 'all')">🔄 Réinitialiser</button>
-              </div>
-            </div>
-          </section>
-          ${stageHTML}
-          ${buildHomePodcastsHTML()}
+          </footer>
         </main>
 
-        <footer class="tv-bottombar home-bottombar">
+        <footer class="tv-bottombar home-bottombar home-bottombar-desktop">
           <div class="home-bottom-links">
             <span style="font-size: clamp(0.9rem, 1.02vw, 1.48rem); font-weight: 700; color: var(--text-muted);">Archive :</span>
             <a href="fullscreen.html" class="home-archive-link">Quiz Examen 1</a>
