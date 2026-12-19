@@ -4538,11 +4538,11 @@
     }
 
     .podcast-seek-wrap {
-      flex: 1 1 200px;
+      flex: 1 1 160px;
       display: flex;
       align-items: center;
       gap: clamp(10px, 0.85vw, 16px);
-      min-width: 160px;
+      min-width: 140px;
     }
 
     .podcast-time-lbl {
@@ -4557,6 +4557,58 @@
     .podcast-seek-slider {
       flex: 1;
       height: clamp(8px, 0.65vh, 10px);
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+
+    .podcast-volume-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(6px, 0.5vw, 10px);
+      min-height: clamp(44px, 3.3vh, 50px);
+      padding: 0 clamp(10px, 0.75vw, 14px);
+      border-radius: clamp(9px, 0.8vh, 12px);
+      border: 1px solid var(--border-color);
+      background: var(--bg-panel);
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .podcast-volume-wrap:hover,
+    .podcast-volume-wrap:focus-within {
+      border-color: #f59e0b;
+    }
+
+    .podcast-mute-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      min-height: 28px;
+      padding: 2px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-main);
+      font-size: clamp(0.92rem, min(0.98vw, 1.48vh), 1.32rem);
+      line-height: 1;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .podcast-mute-btn:hover,
+    .podcast-mute-btn:focus-visible {
+      transform: scale(1.08);
+      outline: none;
+    }
+
+    .podcast-mute-btn.muted {
+      opacity: 0.68;
+    }
+
+    .podcast-vol-slider {
+      width: clamp(66px, 5.2vw, 118px);
+      height: clamp(6px, 0.55vh, 8px);
       accent-color: #f59e0b;
       cursor: pointer;
     }
@@ -4705,6 +4757,22 @@
         width: 100%;
         padding: 0 8px;
         font-size: 0.8rem;
+      }
+      .podcast-volume-wrap {
+        grid-column: 1 / -1;
+        min-height: 44px;
+        padding: 0 10px;
+        gap: 8px;
+      }
+      .podcast-mute-btn {
+        min-width: 36px;
+        min-height: 36px;
+        font-size: 1rem;
+      }
+      .podcast-vol-slider {
+        flex: 1;
+        width: auto;
+        height: 8px;
       }
     }
   </style>
@@ -11773,7 +11841,8 @@
 
     const podcastAudio = new Audio();
     podcastAudio.preload = 'metadata';
-    let podcastState = { activeId: 'c8', speed: 1, positions: {} };
+    let podcastState = { activeId: 'c8', speed: 1, volume: 1, muted: false, positions: {} };
+    let podcastLastNonZeroVol = 1;
     let podcastTrapsOpen = false;
     let podcastLoadedId = null;
     let podcastLastSavedAt = 0;
@@ -11785,10 +11854,15 @@
         if (parsed && typeof parsed === 'object') {
           if (PODCAST_EPISODES.some(e => e.id === parsed.activeId)) podcastState.activeId = parsed.activeId;
           if (PODCAST_SPEEDS.includes(Number(parsed.speed))) podcastState.speed = Number(parsed.speed);
+          if (typeof parsed.volume === 'number' && Number.isFinite(parsed.volume)) {
+            podcastState.volume = Math.max(0, Math.min(1, parsed.volume));
+          }
+          if (typeof parsed.muted === 'boolean') podcastState.muted = parsed.muted;
           if (parsed.positions && typeof parsed.positions === 'object') podcastState.positions = parsed.positions;
         }
       }
     } catch (e) {}
+    if (podcastState.volume > 0) podcastLastNonZeroVol = podcastState.volume;
 
     function getPodcastById(id) {
       return PODCAST_EPISODES.find(e => e.id === id) || PODCAST_EPISODES[0];
@@ -11810,6 +11884,26 @@
       } catch (e) {}
     }
 
+    function getPodcastEffectiveVolume() {
+      return podcastState.muted ? 0 : Math.max(0, Math.min(1, Number(podcastState.volume)));
+    }
+
+    function getPodcastVolumeIcon() {
+      const v = getPodcastEffectiveVolume();
+      if (v <= 0) return '🔇';
+      if (v < 0.55) return '🔉';
+      return '🔊';
+    }
+
+    function applyPodcastVolume() {
+      try {
+        podcastAudio.volume = Math.max(0, Math.min(1, Number(podcastState.volume)));
+        podcastAudio.muted = Boolean(podcastState.muted || podcastState.volume <= 0);
+      } catch (e) {}
+    }
+
+    applyPodcastVolume();
+
     function pausePodcastAudio() {
       if (!podcastAudio.paused) {
         try { podcastAudio.pause(); } catch (e) {}
@@ -11825,6 +11919,7 @@
     podcastAudio.addEventListener('play', () => {
       stopTtsAudio(true);
       applyPodcastSpeed();
+      applyPodcastVolume();
       syncPodcastUI();
     });
     podcastAudio.addEventListener('pause', () => {
@@ -11851,6 +11946,7 @@
     });
     podcastAudio.addEventListener('loadedmetadata', () => {
       applyPodcastSpeed();
+      applyPodcastVolume();
       syncPodcastUI();
     });
     window.addEventListener('pagehide', () => savePodcastState(true));
@@ -11859,6 +11955,7 @@
       const ep = getPodcastById(epId);
       if (podcastLoadedId === ep.id && podcastAudio.dataset.file === ep.file) {
         applyPodcastSpeed();
+        applyPodcastVolume();
         return;
       }
       if (podcastLoadedId && Number.isFinite(podcastAudio.currentTime)) {
@@ -11872,6 +11969,7 @@
       const resumeAt = (savedSec > 0 && savedSec < ep.durationSec - 5) ? savedSec : 0;
       const seekResume = () => {
         applyPodcastSpeed();
+        applyPodcastVolume();
         if (resumeAt > 0) {
           try { podcastAudio.currentTime = resumeAt; } catch (e) {}
         }
@@ -11956,6 +12054,38 @@
       syncPodcastUI();
     }
 
+    function setPodcastVolume(val) {
+      const pct = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+      const vol = pct / 100;
+      podcastState.volume = vol;
+      if (vol > 0) {
+        podcastState.muted = false;
+        podcastLastNonZeroVol = vol;
+      } else {
+        podcastState.muted = true;
+      }
+      applyPodcastVolume();
+      savePodcastState(false);
+      syncPodcastUI();
+    }
+
+    function togglePodcastMute() {
+      if (podcastState.muted || podcastState.volume <= 0) {
+        podcastState.muted = false;
+        if (podcastState.volume <= 0) {
+          podcastState.volume = podcastLastNonZeroVol > 0 ? podcastLastNonZeroVol : 0.8;
+        }
+      } else {
+        podcastLastNonZeroVol = podcastState.volume;
+        podcastState.muted = true;
+      }
+      applyPodcastVolume();
+      savePodcastState(true);
+      const volSlider = document.getElementById('podcastVolSlider');
+      if (volSlider) volSlider.value = String(Math.round(getPodcastEffectiveVolume() * 100));
+      syncPodcastUI();
+    }
+
     function togglePodcastTraps() {
       podcastTrapsOpen = !podcastTrapsOpen;
       updatePodcastPlayerHeaderDOM();
@@ -12029,6 +12159,19 @@
       }
       const speedBtn = document.getElementById('podcastSpeedBtn');
       if (speedBtn) speedBtn.textContent = `${String(podcastState.speed).replace('.', ',')}×`;
+      const effVolPct = Math.round(getPodcastEffectiveVolume() * 100);
+      const muteBtn = document.getElementById('podcastMuteBtn');
+      if (muteBtn) {
+        muteBtn.textContent = getPodcastVolumeIcon();
+        muteBtn.classList.toggle('muted', effVolPct === 0);
+        muteBtn.title = effVolPct === 0 ? 'Rétablir le volume du podcast' : `Couper le volume du podcast (${effVolPct} %)`;
+        muteBtn.setAttribute('aria-pressed', String(effVolPct === 0));
+      }
+      const volSlider = document.getElementById('podcastVolSlider');
+      if (volSlider) {
+        if (document.activeElement !== volSlider) volSlider.value = String(effVolPct);
+        volSlider.title = effVolPct === 0 ? 'Son coupé (0 %)' : `Volume du podcast : ${effVolPct} %`;
+      }
     }
 
     function buildHomePodcastsHTML() {
@@ -12101,6 +12244,10 @@
                 <span class="podcast-time-lbl" id="podcastDurTime">${esc(activeEp.durationLabel)}</span>
               </div>
               <button type="button" class="podcast-ctrl-btn" id="podcastSpeedBtn" onclick="cyclePodcastSpeed()" title="Changer la vitesse de lecture" aria-label="Vitesse de lecture">${String(podcastState.speed).replace('.', ',')}×</button>
+              <div class="podcast-volume-wrap" title="Volume du podcast">
+                <button type="button" class="podcast-mute-btn ${getPodcastEffectiveVolume() === 0 ? 'muted' : ''}" id="podcastMuteBtn" onclick="togglePodcastMute()" title="${getPodcastEffectiveVolume() === 0 ? 'Rétablir le volume du podcast' : `Couper le volume du podcast (${Math.round(getPodcastEffectiveVolume() * 100)} %)`}" aria-label="Couper ou rétablir le volume du podcast" aria-pressed="${String(getPodcastEffectiveVolume() === 0)}">${getPodcastVolumeIcon()}</button>
+                <input type="range" class="podcast-vol-slider" id="podcastVolSlider" min="0" max="100" step="1" value="${Math.round(getPodcastEffectiveVolume() * 100)}" oninput="setPodcastVolume(this.value)" onchange="savePodcastState(true)" title="${getPodcastEffectiveVolume() === 0 ? 'Son coupé (0 %)' : `Volume du podcast : ${Math.round(getPodcastEffectiveVolume() * 100)} %`}" aria-label="Volume du podcast">
+              </div>
             </div>
             <div class="podcast-traps-panel ${podcastTrapsOpen ? 'open' : ''}" id="podcastTrapsPanel">
               <ul>${activeEp.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
