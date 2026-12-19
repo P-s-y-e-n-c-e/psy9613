@@ -13671,10 +13671,10 @@
 }
   </script>
 
-  <script src="sources_c8.js?v=20261219175420"></script>
-  <script src="sources_c9.js?v=20261219175420"></script>
-  <script src="sources_c10.js?v=20261219175420"></script>
-  <script src="sources_c12.js?v=20261219175420"></script>
+  <script src="sources_c8.js?v=20261219180207"></script>
+  <script src="sources_c9.js?v=20261219180207"></script>
+  <script src="sources_c10.js?v=20261219180207"></script>
+  <script src="sources_c12.js?v=20261219180207"></script>
   <script>
     "use strict";
 
@@ -13978,8 +13978,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T17:54:20-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 17 h 54';
+    const SITE_UPDATED_ISO = '2026-12-19T18:02:07-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 18 h 02';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -17114,12 +17114,57 @@
       saveNavSessionState();
     }
 
+    let siteRefreshFallbackTimer = null;
+    let siteRefreshNoticeTimer = null;
+    let siteRefreshUnloading = false;
+
+    function clearSiteRefreshFallbacks() {
+      siteRefreshUnloading = true;
+      if (siteRefreshFallbackTimer !== null) {
+        clearTimeout(siteRefreshFallbackTimer);
+        siteRefreshFallbackTimer = null;
+      }
+      if (siteRefreshNoticeTimer !== null) {
+        clearTimeout(siteRefreshNoticeTimer);
+        siteRefreshNoticeTimer = null;
+      }
+    }
+
+    window.addEventListener('pagehide', clearSiteRefreshFallbacks);
+    window.addEventListener('beforeunload', clearSiteRefreshFallbacks);
+
     function refreshSitePage() {
       try { flushLanSyncKeepalive(); } catch (e) {}
       try { persistAllState({ skipRemote: true }); } catch (e) {}
       try { saveCurrentIndex(); } catch (e) {}
       try { saveNavSessionState(); } catch (e) {}
       try { savePodcastState(true); } catch (e) {}
+      siteRefreshUnloading = false;
+      if (siteRefreshFallbackTimer !== null) { clearTimeout(siteRefreshFallbackTimer); siteRefreshFallbackTimer = null; }
+      if (siteRefreshNoticeTimer !== null) { clearTimeout(siteRefreshNoticeTimer); siteRefreshNoticeTimer = null; }
+
+      const bannerBtn = document.querySelector('#siteUpdateBanner .site-update-banner-btn');
+      const homeBtn = document.getElementById('homeRefreshBtn');
+      const prevBannerTxt = bannerBtn ? bannerBtn.textContent : '';
+      const prevHomeTxt = homeBtn ? homeBtn.textContent : '';
+      if (bannerBtn) bannerBtn.textContent = '⏳ Actualisation…';
+      if (homeBtn) homeBtn.textContent = '⏳ Actualisation…';
+
+      const reloadDelayMs = LAN_SYNC_ENABLED ? 1200 : 2500;
+      const noticeDelayMs = LAN_SYNC_ENABLED ? 2600 : 4500;
+      siteRefreshFallbackTimer = setTimeout(() => {
+        siteRefreshFallbackTimer = null;
+        if (siteRefreshUnloading) return;
+        try { window.location.reload(); } catch (e) {}
+      }, reloadDelayMs);
+      siteRefreshNoticeTimer = setTimeout(() => {
+        siteRefreshNoticeTimer = null;
+        if (siteRefreshUnloading) return;
+        if (bannerBtn && prevBannerTxt) bannerBtn.textContent = prevBannerTxt;
+        if (homeBtn && prevHomeTxt) homeBtn.textContent = prevHomeTxt;
+        showPsyToast('🔄 Ce navigateur intégré bloque le rechargement · Clique sur ↻ dans la barre d’adresse');
+      }, noticeDelayMs);
+
       try {
         const u = new URL(window.location.href);
         u.searchParams.delete('q');
@@ -17127,7 +17172,7 @@
         u.searchParams.set('_r', String(Date.now()));
         window.location.replace(u.toString());
       } catch (e) {
-        window.location.reload();
+        try { window.location.reload(); } catch (e2) {}
       }
     }
 
