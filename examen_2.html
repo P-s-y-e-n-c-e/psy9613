@@ -5497,6 +5497,195 @@
       color: #1e293b;
     }
 
+    .vol-popover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9450;
+      width: 108px;
+      padding: 10px 9px 9px;
+      border-radius: 14px;
+      border: 1.5px solid var(--accent);
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .vol-popover.open {
+      display: flex;
+    }
+
+    html[data-theme="light"] .vol-popover {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #0284c7;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+    }
+
+    .vol-pct {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .vol-pct.muted {
+      color: var(--danger);
+    }
+
+    .vol-track-hit {
+      position: relative;
+      width: 48px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      outline: none;
+      border-radius: 10px;
+    }
+
+    .vol-track-hit:focus-visible {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .vol-track-rail {
+      position: relative;
+      width: 8px;
+      height: 116px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+      pointer-events: none;
+    }
+
+    html[data-theme="light"] .vol-track-rail {
+      background: rgba(15, 23, 42, 0.16);
+    }
+
+    .vol-track-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      pointer-events: none;
+    }
+
+    .vol-popover.is-muted .vol-track-fill {
+      background: var(--text-muted);
+      opacity: 0.45;
+    }
+
+    .vol-track-thumb {
+      position: absolute;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      transform: translate(-50%, 50%);
+      pointer-events: none;
+    }
+
+    .vol-popover.is-muted .vol-track-thumb {
+      border-color: var(--text-muted);
+    }
+
+    .vol-mute-btn {
+      width: 100%;
+      min-height: 32px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .vol-mute-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .vol-mute-btn.muted {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    html[data-theme="light"] .vol-mute-btn {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.2);
+    }
+
+    html[data-theme="light"] .vol-mute-btn.muted {
+      background: rgba(220, 38, 38, 0.1);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .vol-sfx-btn {
+      width: 100%;
+      min-height: 28px;
+      padding: 4px 5px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .vol-sfx-btn.sfx-on {
+      color: var(--text-main);
+      border-color: rgba(148, 163, 184, 0.38);
+    }
+
+    .vol-popover.is-muted .vol-sfx-btn {
+      opacity: 0.5;
+    }
+
+    .tv-btn.vol-open {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .tv-btn.vol-muted {
+      opacity: 0.7;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .tts-btn.tts-vol-btn {
+      padding: 4px 8px;
+      min-width: 34px;
+      justify-content: center;
+    }
+
     @media (min-width: 1200px) and (max-width: 2100px) {
       .tv-topbar {
         gap: 8px;
@@ -5846,6 +6035,7 @@
               <li><strong>Énoncés et flashcards :</strong> clique sur <code>▶ Écouter</code> quand le bouton apparaît (<code>Auto : ON</code> lit l'énoncé seul si tu l'actives).</li>
               <li><strong>Choix A, B, C, D :</strong> un bouton <code>▶</code> à droite de chaque choix permet d'en écouter un seul à la fois sans le sélectionner (jamais enchaînés automatiquement).</li>
               <li><strong>Dans Source :</strong> surlignage synchronisé phrase par phrase ; clique sur n'importe quelle phrase pour démarrer à cet endroit, et ajuste la vitesse (<code>0,9×</code> à <code>1,5×</code>) sans déformer la voix.</li>
+              <li><strong>Volume et coupure rapide (<code>[S]</code>) :</strong> clique sur l'icône <code>🔊</code> en haut (ou dans la barre audio de Source) pour ouvrir le curseur vertical de volume qui contrôle à la fois la voix et les effets sonores, ou couper tout l'audio en un geste.</li>
             </ul>
           </div>
 
@@ -5870,7 +6060,7 @@
             <span><span class="key-pill">R</span> Ordre / Mélangé</span>
             <span><span class="key-pill">Espace</span> Retourner carte</span>
             <span><span class="key-pill">H</span> Statistiques</span>
-            <span><span class="key-pill">S</span> Effets sonores</span>
+            <span><span class="key-pill">S</span> Couper / rétablir le son</span>
             <span><span class="key-pill">M</span> Thème</span>
             <span><span class="key-pill">?</span> Ce guide</span>
             <span><span class="key-pill">Échap</span> Fermer / Accueil</span>
@@ -5886,6 +6076,17 @@
 
   <div class="ptr-indicator" id="ptrIndicator" aria-hidden="true">↓ Tirer pour rafraîchir</div>
   <div class="lex-popover" id="lexPopover" role="tooltip" aria-hidden="true" onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()" onmouseenter="clearLexCloseTimer()" onmouseleave="handleLexPopoverLeave()"></div>
+  <div class="vol-popover" id="volPopover" role="dialog" aria-label="Réglage du volume" aria-hidden="true" onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()">
+    <div class="vol-pct" id="volPctLabel">100 %</div>
+    <div class="vol-track-hit" id="volTrackHit" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Volume audio global">
+      <div class="vol-track-rail" id="volTrackRail">
+        <div class="vol-track-fill" id="volTrackFill" style="height: 100%;"></div>
+        <div class="vol-track-thumb" id="volTrackThumb" style="bottom: 100%;"></div>
+      </div>
+    </div>
+    <button type="button" class="vol-mute-btn" id="volMuteBtn" onclick="toggleSound()" title="Couper ou rétablir tout l'audio [S]"><span id="volMuteIcon">🔇</span> <span id="volMuteText">Couper</span></button>
+    <button type="button" class="vol-sfx-btn sfx-on" id="volSfxBtn" onclick="toggleSfxSound()" aria-pressed="true" title="Activer ou couper uniquement le son de pièce Mario"><span>🪙</span> <span id="volSfxText">Pièce : ON</span></button>
+  </div>
   <div class="psy-toast" id="psyToast" role="status" aria-live="polite"></div>
   <div class="site-update-banner" id="siteUpdateBanner" role="status" aria-live="polite">
     <span id="siteUpdateBannerText"></span>
@@ -13599,6 +13800,7 @@
 
     function openLexPopover(anchorEl, mode = 'click') {
       if (!lexHelpEnabled || !anchorEl) return;
+      closeVolumePopover();
       const idx = parseInt(anchorEl.dataset.lexIdx, 10);
       const entry = Number.isInteger(idx) ? LEX_ENTRIES[idx] : null;
       const pop = document.getElementById('lexPopover');
@@ -13737,8 +13939,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T17:27:51-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 17 h 27';
+    const SITE_UPDATED_ISO = '2026-12-19T17:44:38-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 17 h 44';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -13761,6 +13963,8 @@
     const RANDOM_KEY = 'psy9613_exam2_v2_random';
     const SHUFFLE_ORDER_KEY = 'psy9613_exam2_v2_shuffle_ids';
     const SOUND_KEY = 'psy9613_exam2_v2_sound';
+    const VOLUME_KEY = 'psy9613_exam2_v2_volume';
+    const SFX_KEY = 'psy9613_exam2_v2_sfx';
     const AUDIO_RATE_KEY = 'psy9613_exam2_v2_audio_rate';
     const AUDIO_AUTO_KEY = 'psy9613_exam2_v2_audio_auto';
     const AUDIO_RATES = [0.9, 1, 1.05, 1.1, 1.15, 1.25, 1.5];
@@ -14482,6 +14686,21 @@
       if (ss !== null) soundEnabled = (ss === 'true');
     } catch (e) {}
 
+    let masterVolume = 1;
+    try {
+      const sv = parseFloat(localStorage.getItem(VOLUME_KEY));
+      if (Number.isFinite(sv)) masterVolume = Math.max(0, Math.min(1, Math.round(sv * 100) / 100));
+    } catch (e) {}
+    let masterLastNonZeroVol = masterVolume > 0 ? masterVolume : 0.8;
+
+    let sfxEnabled = true;
+    try {
+      if (localStorage.getItem(SFX_KEY) === 'false') sfxEnabled = false;
+    } catch (e) {}
+
+    let volPopoverAnchor = null;
+    let volDragging = false;
+
     let isRandomMode = true;
     try {
       const sr = localStorage.getItem(RANDOM_KEY);
@@ -14553,6 +14772,7 @@
     }
 
     function fireOpticalWakeBurst(durationMs = AUDIO_WAKE_PREROLL_MS + AUDIO_WAKE_OVERLAP_MS) {
+      if (isMasterMuted()) return false;
       const ctx = getWakeAudioContext();
       if (!ctx) return false;
       try {
@@ -14635,6 +14855,39 @@
     let lastAutoPlayedKey = '';
     let lastHighlightedSentIdx = -1;
 
+    function getMasterEffectiveVolume() {
+      return (!soundEnabled || masterVolume <= 0) ? 0 : Math.max(0, Math.min(1, Number(masterVolume)));
+    }
+
+    function isMasterMuted() {
+      return getMasterEffectiveVolume() <= 0;
+    }
+
+    function getMasterVolumeIcon() {
+      const eff = getMasterEffectiveVolume();
+      if (eff <= 0) return '🔇';
+      if (eff < 0.55) return '🔉';
+      return '🔊';
+    }
+
+    function applyMasterVolume() {
+      const eff = getMasterEffectiveVolume();
+      const muted = eff <= 0;
+      try {
+        ttsAudio.volume = eff;
+        ttsAudio.muted = muted;
+      } catch (e) {}
+      if (coinAudio) {
+        try {
+          coinAudio.volume = eff;
+          coinAudio.muted = Boolean(muted || !sfxEnabled);
+        } catch (e) {}
+      }
+      if (typeof applyPodcastVolume === 'function') applyPodcastVolume();
+    }
+
+    applyMasterVolume();
+
     // -------------------------------------------------------------
     // LECTEUR DES 4 BALADOS BONUS (1 PAR COURS · PERSISTANCE + EXCLUSION TTS)
     // -------------------------------------------------------------
@@ -14701,8 +14954,9 @@
 
     function applyPodcastVolume() {
       try {
-        podcastAudio.volume = Math.max(0, Math.min(1, Number(podcastState.volume)));
-        podcastAudio.muted = Boolean(podcastState.muted || podcastState.volume <= 0);
+        const eff = Math.max(0, Math.min(1, Number(podcastState.volume))) * getMasterEffectiveVolume();
+        podcastAudio.volume = eff;
+        podcastAudio.muted = Boolean(podcastState.muted || podcastState.volume <= 0 || isMasterMuted());
       } catch (e) {}
     }
 
@@ -15325,6 +15579,7 @@
         ttsPrerollTimer = null;
         ttsPrerollPending = false;
         applyAudioRate(ttsAudio);
+        applyMasterVolume();
         const targetSeek = (desc.pendingSeek != null) ? desc.pendingSeek : seekTo;
         desc.pendingSeek = null;
         try {
@@ -15673,16 +15928,17 @@
     }
 
     function playCoinSound() {
-      if (!soundEnabled || !coinAudio) return;
+      if (isMasterMuted() || !sfxEnabled || !coinAudio) return;
       const token = ++coinPlayToken;
       if (coinPrerollTimer !== null) {
         clearTimeout(coinPrerollTimer);
         coinPrerollTimer = null;
       }
       const playNow = () => {
-        if (token !== coinPlayToken || !soundEnabled || !coinAudio) return;
+        if (token !== coinPlayToken || isMasterMuted() || !sfxEnabled || !coinAudio) return;
         coinPrerollTimer = null;
         try {
+          applyMasterVolume();
           coinAudio.currentTime = 0;
           lastAudioSoundAt = Date.now();
           coinAudio.play().catch(() => {});
@@ -15699,10 +15955,239 @@
       coinPrerollTimer = setTimeout(playNow, AUDIO_WAKE_PREROLL_MS);
     }
 
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
+    function updateSoundUI() {
+      const eff = getMasterEffectiveVolume();
+      const pct = Math.round(eff * 100);
+      const muted = eff <= 0;
+      const ico = getMasterVolumeIcon();
+      const titleTxt = muted
+        ? 'Son coupé (cliquer pour régler le volume) [S]'
+        : `Volume : ${pct} % (cliquer pour régler) [S]`;
+
+      const topBtn = document.getElementById('soundToggleBtn');
+      const topIco = document.getElementById('soundIcon');
+      if (topIco) topIco.textContent = ico;
+      if (topBtn) {
+        topBtn.title = titleTxt;
+        topBtn.classList.toggle('vol-muted', muted);
+      }
+
+      const srcBtn = document.getElementById('sourceVolBtn');
+      if (srcBtn) {
+        const srcIco = srcBtn.querySelector('.vol-btn-ico');
+        if (srcIco) srcIco.textContent = ico;
+        srcBtn.title = titleTxt;
+        srcBtn.classList.toggle('vol-muted', muted);
+      }
+
+      const pop = document.getElementById('volPopover');
+      if (pop) pop.classList.toggle('is-muted', muted);
+
+      const pctEl = document.getElementById('volPctLabel');
+      if (pctEl) {
+        pctEl.textContent = muted ? 'Muet' : `${pct} %`;
+        pctEl.classList.toggle('muted', muted);
+      }
+
+      const fillEl = document.getElementById('volTrackFill');
+      if (fillEl) fillEl.style.height = `${pct}%`;
+
+      const thumbEl = document.getElementById('volTrackThumb');
+      if (thumbEl) thumbEl.style.bottom = `${pct}%`;
+
+      const hitEl = document.getElementById('volTrackHit');
+      if (hitEl) hitEl.setAttribute('aria-valuenow', String(pct));
+
+      const muteBtn = document.getElementById('volMuteBtn');
+      const muteIco = document.getElementById('volMuteIcon');
+      const muteTxt = document.getElementById('volMuteText');
+      if (muteBtn) muteBtn.classList.toggle('muted', muted);
+      if (muteIco) muteIco.textContent = muted ? '🔊' : '🔇';
+      if (muteTxt) muteTxt.textContent = muted ? 'Rétablir' : 'Couper';
+
+      const sfxBtn = document.getElementById('volSfxBtn');
+      const sfxTxt = document.getElementById('volSfxText');
+      if (sfxBtn) {
+        sfxBtn.classList.toggle('sfx-on', sfxEnabled);
+        sfxBtn.setAttribute('aria-pressed', String(sfxEnabled));
+      }
+      if (sfxTxt) sfxTxt.textContent = sfxEnabled ? 'Pièce : ON' : 'Pièce : OFF';
+    }
+
+    function setMasterVolume(vol, persist = true) {
+      const v = Math.round(Math.max(0, Math.min(1, Number(vol) || 0)) * 100) / 100;
+      masterVolume = v;
+      if (v > 0) {
+        soundEnabled = true;
+        masterLastNonZeroVol = v;
+      } else {
+        soundEnabled = false;
+      }
+      if (persist) {
+        try { localStorage.setItem(VOLUME_KEY, String(masterVolume)); } catch (e) {}
+        try { localStorage.setItem(SOUND_KEY, String(soundEnabled)); } catch (e) {}
+      }
+      applyMasterVolume();
+      updateSoundUI();
+    }
+
+    function toggleSound(showToast = false) {
+      if (isMasterMuted()) {
+        soundEnabled = true;
+        if (masterVolume <= 0) {
+          masterVolume = masterLastNonZeroVol > 0 ? masterLastNonZeroVol : 0.8;
+        }
+      } else {
+        if (masterVolume > 0) masterLastNonZeroVol = masterVolume;
+        soundEnabled = false;
+      }
       try { localStorage.setItem(SOUND_KEY, String(soundEnabled)); } catch (e) {}
-      render();
+      try { localStorage.setItem(VOLUME_KEY, String(masterVolume)); } catch (e) {}
+      applyMasterVolume();
+      updateSoundUI();
+      if (showToast) {
+        const pct = Math.round(getMasterEffectiveVolume() * 100);
+        showPsyToast(isMasterMuted() ? '🔇 Son coupé (voix et effets)' : `🔊 Son rétabli (${pct} %)`);
+      }
+    }
+
+    function toggleSfxSound() {
+      sfxEnabled = !sfxEnabled;
+      try { localStorage.setItem(SFX_KEY, String(sfxEnabled)); } catch (e) {}
+      applyMasterVolume();
+      updateSoundUI();
+    }
+
+    function isVolumePopoverOpen() {
+      const pop = document.getElementById('volPopover');
+      return Boolean(pop && pop.classList.contains('open'));
+    }
+
+    function closeVolumePopover() {
+      volDragging = false;
+      const pop = document.getElementById('volPopover');
+      if (pop) {
+        pop.classList.remove('open');
+        pop.setAttribute('aria-hidden', 'true');
+        pop.style.visibility = '';
+      }
+      if (volPopoverAnchor) {
+        volPopoverAnchor.classList.remove('vol-open');
+        volPopoverAnchor.setAttribute('aria-expanded', 'false');
+        volPopoverAnchor = null;
+      }
+    }
+
+    function positionVolumePopover(anchorEl) {
+      const pop = document.getElementById('volPopover');
+      if (!pop || !anchorEl) return;
+      const r = anchorEl.getBoundingClientRect();
+      pop.style.visibility = 'hidden';
+      pop.classList.add('open');
+      pop.setAttribute('aria-hidden', 'false');
+      const pw = pop.offsetWidth || 108;
+      const ph = pop.offsetHeight || 240;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let left = r.left + (r.width / 2) - (pw / 2);
+      left = Math.max(8, Math.min(vw - pw - 8, left));
+      let top = r.bottom + 8;
+      if (top + ph > vh - 8) {
+        top = r.top - ph - 8;
+      }
+      top = Math.max(8, Math.min(vh - ph - 8, top));
+      pop.style.left = Math.round(left) + 'px';
+      pop.style.top = Math.round(top) + 'px';
+      pop.style.visibility = 'visible';
+    }
+
+    function openVolumePopover(anchorEl) {
+      if (!anchorEl) return;
+      if (volPopoverAnchor && volPopoverAnchor !== anchorEl) {
+        volPopoverAnchor.classList.remove('vol-open');
+        volPopoverAnchor.setAttribute('aria-expanded', 'false');
+      }
+      volPopoverAnchor = anchorEl;
+      anchorEl.classList.add('vol-open');
+      anchorEl.setAttribute('aria-expanded', 'true');
+      updateSoundUI();
+      positionVolumePopover(anchorEl);
+    }
+
+    function toggleVolumePopover(e, anchorEl) {
+      if (e) e.stopPropagation();
+      if (!anchorEl) return;
+      if (isVolumePopoverOpen() && volPopoverAnchor === anchorEl) {
+        closeVolumePopover();
+        return;
+      }
+      closeLexPopover();
+      openVolumePopover(anchorEl);
+    }
+
+    function initVolumePopoverListeners() {
+      const trackHit = document.getElementById('volTrackHit');
+      const rail = document.getElementById('volTrackRail');
+      const updateFromY = (clientY, persist) => {
+        if (!rail) return;
+        const rect = rail.getBoundingClientRect();
+        if (!rect.height) return;
+        const ratio = Math.max(0, Math.min(1, 1 - ((clientY - rect.top) / rect.height)));
+        setMasterVolume(ratio, persist);
+      };
+      if (trackHit) {
+        trackHit.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          volDragging = true;
+          try { trackHit.setPointerCapture(e.pointerId); } catch (err) {}
+          updateFromY(e.clientY, false);
+        });
+        trackHit.addEventListener('pointermove', (e) => {
+          if (!volDragging) return;
+          e.preventDefault();
+          updateFromY(e.clientY, false);
+        });
+        const endDrag = (e) => {
+          if (!volDragging) return;
+          volDragging = false;
+          updateFromY(e.clientY, true);
+        };
+        trackHit.addEventListener('pointerup', endDrag);
+        trackHit.addEventListener('pointercancel', endDrag);
+        trackHit.addEventListener('keydown', (e) => {
+          const cur = getMasterEffectiveVolume();
+          let next = null;
+          if (e.key === 'ArrowUp' || e.key === 'ArrowRight') next = cur + 0.05;
+          else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') next = cur - 0.05;
+          else if (e.key === 'PageUp') next = cur + 0.15;
+          else if (e.key === 'PageDown') next = cur - 0.15;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = 1;
+          if (next !== null) {
+            e.preventDefault();
+            e.stopPropagation();
+            setMasterVolume(next, true);
+          }
+        });
+      }
+      document.addEventListener('click', (e) => {
+        if (!isVolumePopoverOpen()) return;
+        const t = e.target;
+        if (t && t.closest && (t.closest('#volPopover') || t.closest('#soundToggleBtn') || t.closest('#sourceVolBtn'))) return;
+        closeVolumePopover();
+      });
+      document.addEventListener('scroll', (e) => {
+        if (!isVolumePopoverOpen() || volDragging) return;
+        const t = e.target;
+        if (t && t.closest && t.closest('#volPopover')) return;
+        closeVolumePopover();
+      }, true);
+      window.addEventListener('resize', () => {
+        if (!isVolumePopoverOpen()) return;
+        if (volPopoverAnchor && volPopoverAnchor.isConnected) positionVolumePopover(volPopoverAnchor);
+        else closeVolumePopover();
+      });
     }
 
     function initTheme() {
@@ -16006,8 +16491,8 @@
           <button class="tv-btn tv-action-labeled tv-lex-toggle ${lexHelpEnabled ? 'lex-on' : 'lex-off'}" id="lexToggleBtn" onclick="toggleLexHelp()" title="${lexHelpEnabled ? 'Désactiver les définitions des sigles et termes [G]' : 'Activer les définitions des sigles et termes [G]'}" aria-pressed="${lexHelpEnabled ? 'true' : 'false'}" aria-label="Définitions des sigles et termes">
             <span aria-hidden="true">🔤</span><span class="tv-btn-label tv-lex-label">Termes</span>
           </button>
-          <button class="tv-btn tv-action-labeled" id="soundToggleBtn" onclick="toggleSound()" title="${soundEnabled ? 'Couper le son [S]' : 'Activer le son [S]'}">
-            <span id="soundIcon">${soundEnabled ? '🔊' : '🔇'}</span><span class="tv-btn-label">Son</span>
+          <button class="tv-btn tv-action-labeled ${isMasterMuted() ? 'vol-muted' : ''}" id="soundToggleBtn" onclick="toggleVolumePopover(event, this)" aria-haspopup="dialog" aria-expanded="false" title="${isMasterMuted() ? 'Son coupé (cliquer pour régler le volume) [S]' : `Volume : ${Math.round(getMasterEffectiveVolume() * 100)} % (cliquer pour régler) [S]`}">
+            <span id="soundIcon">${getMasterVolumeIcon()}</span><span class="tv-btn-label">Son</span>
           </button>
           <button class="tv-btn tv-action-labeled" id="themeToggleBtn" onclick="toggleTheme()" title="Basculer le thème clair / sombre [M]">
             <span id="themeIcon">${isLight ? '☀️' : '🌙'}</span><span class="tv-btn-label">Thème</span>
@@ -16498,6 +16983,7 @@
 
     function render() {
       closeLexPopover();
+      closeVolumePopover();
       const root = document.getElementById('appRoot');
       if (screen === 'home') root.innerHTML = renderHome();
       else if (screen === 'quiz') {
@@ -16881,6 +17367,7 @@
 
     function openGuideModal() {
       closeLexPopover();
+      closeVolumePopover();
       stopTtsAudio(true);
       closeSourceModal();
       closeStatsModal();
@@ -16906,6 +17393,7 @@
 
     function openStatsModal(tab = 'quiz', pendingReset = null) {
       closeLexPopover();
+      closeVolumePopover();
       stopTtsAudio(true);
       closeSourceModal();
       statsModalTab = tab || 'quiz';
@@ -17529,6 +18017,7 @@
 
     function closeSourceModal() {
       closeLexPopover();
+      closeVolumePopover();
       if (ttsActive && ttsActive.kind === 's') stopTtsAudio(false);
       const modal = document.getElementById('sourceModal');
       if (modal) modal.style.display = 'none';
@@ -17645,6 +18134,7 @@
                 </div>
                 <span class="source-audio-time" id="sourceAudioTime">0:00 / ${formatMMSS(totalDur)}</span>
                 ${buildRateSelectHTML()}
+                <button type="button" class="tts-btn tts-vol-btn ${isMasterMuted() ? 'vol-muted' : ''}" id="sourceVolBtn" onclick="toggleVolumePopover(event, this)" aria-haspopup="dialog" aria-expanded="false" title="${isMasterMuted() ? 'Son coupé (cliquer pour régler le volume) [S]' : `Volume : ${Math.round(getMasterEffectiveVolume() * 100)} % (cliquer pour régler) [S]`}"><span class="vol-btn-ico">${getMasterVolumeIcon()}</span></button>
               </div>
               <div class="source-audio-hint">${ch ? `Pause automatique à ${formatMMSS(ch.prevEnd)} avant l'explication en clair (optionnelle) · Clique sur une phrase pour démarrer à cet endroit.` : 'Lecture manuelle · Clique sur n\'importe quelle phrase pour démarrer à cet endroit.'}</div>
             </div>
@@ -17836,6 +18326,7 @@
     function openReportModal(mode) {
       reportSessionToken++;
       closeLexPopover();
+      closeVolumePopover();
       let item = null;
       let kind = mode;
       if (mode === 'cards') {
@@ -18225,6 +18716,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       const reportOpen = isReportModalOpen();
 
       if (e.key === 'Escape') {
+        if (isVolumePopoverOpen()) { e.preventDefault(); closeVolumePopover(); return; }
         if (reportOpen) { closeReportModal(); return; }
         if (guideOpen) { closeGuideModal(); return; }
         if (statsOpen) { closeStatsModal(); return; }
@@ -18256,7 +18748,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         return;
       }
       if (statsOpen) return;
-      if (['s', 'S'].includes(e.key)) { toggleSound(); return; }
+      if (['s', 'S'].includes(e.key)) { toggleSound(true); return; }
       if (['m', 'M'].includes(e.key)) { toggleTheme(); return; }
       if (['f', 'F'].includes(e.key)) { toggleFullscreen(); return; }
       if (['g', 'G'].includes(e.key)) { toggleLexHelp(); return; }
@@ -18286,7 +18778,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
           return;
         }
         if (e.key === 'Enter' || e.key === ' ') {
-          if (e.target && e.target.closest && e.target.closest('button, a, select, .tts-controls-group, .lex-term, .lex-popover') && !e.target.closest('#nextAutoBtn')) {
+          if (e.target && e.target.closest && e.target.closest('button, a, select, .tts-controls-group, .lex-term, .lex-popover, .vol-popover') && !e.target.closest('#nextAutoBtn')) {
             return;
           }
           if (!answered && focusedOptionIndex >= 0 && focusedOptionIndex <= 3) {
@@ -18312,7 +18804,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (['t', 'T'].includes(e.key)) { toggleSourceModal(); return; }
         if (modalOpen) return;
         if (e.key === ' ' || e.key === 'Enter') {
-          if ((!e.target.closest('button, select') || e.target.closest('.front-btn')) && !e.target.closest('.tts-controls-group, .lex-term, .lex-popover')) {
+          if ((!e.target.closest('button, select') || e.target.closest('.front-btn')) && !e.target.closest('.tts-controls-group, .lex-term, .lex-popover, .vol-popover')) {
             e.preventDefault();
             flipCard();
           }
@@ -18348,7 +18840,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (!e.touches || e.touches.length !== 1) return;
         if (isAnyModalOpen()) return;
         const target = e.target;
-        if (target && target.closest && target.closest('.tv-filters, input, textarea, select, audio, .tts-controls-group, .tts-audio-bar, .tv-topbar, .tv-bottombar, .lex-popover')) return;
+        if (target && target.closest && target.closest('.tv-filters, input, textarea, select, audio, .tts-controls-group, .tts-audio-bar, .tv-topbar, .tv-bottombar, .lex-popover, .vol-popover')) return;
         const t = e.touches[0];
         if (t.clientX < EDGE_GUARD_PX || t.clientX > window.innerWidth - EDGE_GUARD_PX) return;
         swipeStart = { x: t.clientX, y: t.clientY, time: Date.now(), canceled: false };
@@ -18464,7 +18956,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (!e.touches || e.touches.length !== 1) return;
         if (isAnyModalVisible()) return;
         const target = e.target;
-        if (target && target.closest && target.closest('input, textarea, select, audio, .lex-popover')) return;
+        if (target && target.closest && target.closest('input, textarea, select, audio, .lex-popover, .vol-popover')) return;
         if (!isScrolledAtTop(target)) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
@@ -18643,6 +19135,9 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       }
       isRestoringNavState = false;
       saveNavSessionState();
+      initVolumePopoverListeners();
+      applyMasterVolume();
+      updateSoundUI();
       if (wasRefreshed) {
         setTimeout(() => showPsyToast(`✅ Page actualisée (${SITE_UPDATED_LABEL})`), 180);
       }
