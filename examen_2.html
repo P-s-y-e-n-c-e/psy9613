@@ -2079,6 +2079,82 @@
       border-color: #16a34a;
     }
 
+    .home-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: clamp(2px, 0.25vh, 5px) clamp(8px, 0.65vw, 12px);
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--success);
+      font-size: clamp(0.72rem, min(0.76vw, 1.2vh), 1.08rem);
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .home-sync-pill.syncing {
+      border-color: rgba(56, 189, 248, 0.48);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+
+    .home-sync-pill.offline {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--warning);
+    }
+
+    html[data-theme="light"] .home-sync-pill {
+      color: #15803d;
+      background: rgba(22, 163, 74, 0.12);
+      border-color: rgba(22, 163, 74, 0.4);
+    }
+
+    .ptr-indicator {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translate(-50%, -150%);
+      z-index: 980;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.80rem;
+      font-weight: 800;
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    html[data-theme="light"] .ptr-indicator {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    }
+
+    .ptr-indicator.pulling {
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ptr-indicator.ready {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    html[data-theme="light"] .ptr-indicator.ready {
+      color: #15803d;
+    }
+
     .site-update-banner {
       position: fixed;
       left: 50%;
@@ -2790,6 +2866,11 @@
         min-height: 30px;
         white-space: normal;
         text-align: left;
+      }
+      .home-sync-pill {
+        font-size: 0.7rem;
+        padding: 3px 9px;
+        min-height: 28px;
       }
       .home-stats {
         gap: 4px;
@@ -5245,6 +5326,7 @@
     </div>
   </div>
 
+  <div class="ptr-indicator" id="ptrIndicator" aria-hidden="true">↓ Tirer pour rafraîchir</div>
   <div class="psy-toast" id="psyToast" role="status" aria-live="polite"></div>
   <div class="site-update-banner" id="siteUpdateBanner" role="status" aria-live="polite">
     <span id="siteUpdateBannerText"></span>
@@ -11480,8 +11562,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T11:05:00-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 11 h 05';
+    const SITE_UPDATED_ISO = '2026-12-19T11:40:56-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 11 h 40';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -11633,6 +11715,9 @@
     let lanSyncDebounceTimer = null;
     let lanSyncPendingPush = false;
     let lanSyncPendingForceReplace = false;
+    let lanSyncInFlight = false;
+    let lanSyncLastPullAt = 0;
+    let lanSyncPollTimer = null;
 
     function buildSyncPayload(forceReplace = false) {
       const payload = {
@@ -11823,6 +11908,72 @@
       }
     }
 
+    function updateLiveScoreBadgeDOM() {
+      const badge = document.getElementById('scoreBadge');
+      const scoreText = document.getElementById('scoreText');
+      if (!badge || !scoreText) return;
+      if (screen === 'cards') {
+        const fs = getFilteredCards();
+        const mastered = fs.filter(c => fcState.known.includes(c.id)).length;
+        const pct = fs.length ? Math.round((mastered / fs.length) * 100) : 0;
+        badge.title = `${mastered} cartes maîtrisées sur ${fs.length}`;
+        scoreText.innerHTML = `<span class="score-corr">${mastered}</span><span class="score-denom"> / ${fs.length}</span> <span class="score-pct">(${pct}%)</span>`;
+      } else {
+        const s = computeScoreInfo();
+        badge.title = `${s.corr} réponses exactes sur ${s.total} questions (${s.pct}%)`;
+        scoreText.innerHTML = `<span class="score-corr">${s.corr}</span><span class="score-denom"> / ${s.total}</span> <span class="score-pct">(${s.pct}%)</span>`;
+      }
+    }
+
+    function updateHomeSyncPillUI() {
+      const pill = document.getElementById('homeSyncPill');
+      if (!pill) return;
+      pill.classList.remove('syncing', 'offline');
+      if (lanSyncStatus === 'syncing') {
+        pill.classList.add('syncing');
+        pill.textContent = '🔵 Synchro LAN…';
+        pill.title = `Synchronisation en cours avec ${location.host}`;
+      } else if (lanSyncStatus === 'offline') {
+        pill.classList.add('offline');
+        pill.textContent = '🟠 Synchro LAN hors ligne';
+        pill.title = 'Serveur LAN temporairement indisponible (cliquer pour réessayer)';
+      } else {
+        const clk = lanSyncLastAt ? ` (${formatSyncClock(lanSyncLastAt)})` : '';
+        pill.textContent = '🟢 Synchro LAN';
+        pill.title = `Synchronisation automatique active sur ${location.host}${clk} · Cliquer pour synchroniser maintenant`;
+      }
+    }
+
+    function applyRemoteSyncToUI(mergedDoc) {
+      const curQ = (screen === 'quiz') ? filteredQuestions[currentIndex] : null;
+      const curQPrev = curQ ? JSON.stringify(userProgress[curQ.id] || null) : null;
+      const curDuePrev = (screen === 'cards') ? getDueCardQueue()[0] : null;
+      const curCardPrev = curDuePrev ? JSON.stringify({
+        known: fcState.known.includes(curDuePrev),
+        again: fcState.again.includes(curDuePrev),
+        meta: fcState.meta[curDuePrev] || null
+      }) : null;
+
+      applySyncDocLocally(mergedDoc);
+
+      if (screen === 'home') {
+        render();
+      } else if (screen === 'quiz') {
+        const curQNow = curQ ? JSON.stringify(userProgress[curQ.id] || null) : null;
+        if (curQPrev !== curQNow) render();
+        else updateLiveScoreBadgeDOM();
+      } else if (screen === 'cards') {
+        const curCardNow = curDuePrev ? JSON.stringify({
+          known: fcState.known.includes(curDuePrev),
+          again: fcState.again.includes(curDuePrev),
+          meta: fcState.meta[curDuePrev] || null
+        }) : null;
+        if (curCardPrev !== curCardNow) render();
+        else updateLiveScoreBadgeDOM();
+      }
+      if (isStatsModalOpen()) renderStatsModal();
+    }
+
     async function pushLanSyncNow(forceReplace = false) {
       if (!LAN_SYNC_ENABLED) return false;
       if (lanSyncDebounceTimer) {
@@ -11846,16 +11997,17 @@
           const beforeSig = syncContentSignature(payload);
           const serverSig = syncContentSignature(serverDoc);
           if (beforeSig !== serverSig) {
-            applySyncDocLocally(mergeSyncStates(buildSyncPayload(), serverDoc));
-            render();
+            applyRemoteSyncToUI(mergeSyncStates(buildSyncPayload(), serverDoc));
           }
         }
         lanSyncStatus = 'ok';
         lanSyncLastAt = Date.now();
+        updateHomeSyncPillUI();
         if (isStatsModalOpen()) renderStatsModal();
         return true;
       } catch (e) {
         lanSyncStatus = 'offline';
+        updateHomeSyncPillUI();
         if (isStatsModalOpen()) renderStatsModal();
         return false;
       }
@@ -11900,10 +12052,18 @@
 
     async function pullAndMergeLanSync(manual = false) {
       if (!LAN_SYNC_ENABLED) return false;
-      lanSyncStatus = 'syncing';
-      if (manual && isStatsModalOpen()) renderStatsModal();
+      if (lanSyncInFlight) return false;
+      const now = Date.now();
+      if (!manual && now - lanSyncLastPullAt < 1200) return false;
+      lanSyncInFlight = true;
+      lanSyncLastPullAt = now;
+      if (manual) {
+        lanSyncStatus = 'syncing';
+        updateHomeSyncPillUI();
+        if (isStatsModalOpen()) renderStatsModal();
+      }
       try {
-        const resp = await fetch(SYNC_API_PATH, { method: 'GET', cache: 'no-store' });
+        const resp = await fetch(`${SYNC_API_PATH}?_t=${now}`, { method: 'GET', cache: 'no-store' });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const remoteDoc = await resp.json();
         if (!remoteDoc || remoteDoc.schema !== SYNC_SCHEMA) throw new Error('Bad schema');
@@ -11914,8 +12074,7 @@
         const remoteNeedsPush = syncContentSignature(remoteDoc) !== syncContentSignature(merged);
 
         if (localChanged) {
-          applySyncDocLocally(merged);
-          render();
+          applyRemoteSyncToUI(merged);
         }
         if (remoteNeedsPush) {
           await pushLanSyncNow(false);
@@ -11923,18 +12082,23 @@
           lanSyncStatus = 'ok';
           lanSyncLastAt = Date.now();
         }
+        updateHomeSyncPillUI();
         if (manual) {
           statsBannerMsg = `Synchronisation LAN réussie (${formatSyncClock(lanSyncLastAt)}).`;
+          showPsyToast(`🟢 Synchronisé (${formatSyncClock(lanSyncLastAt)})`);
         }
         if (isStatsModalOpen()) renderStatsModal();
         return true;
       } catch (e) {
         lanSyncStatus = 'offline';
+        updateHomeSyncPillUI();
         if (manual) {
           statsBannerMsg = 'Serveur LAN indisponible : ta progression reste sauvegardée localement dans ce navigateur.';
         }
         if (isStatsModalOpen()) renderStatsModal();
         return false;
+      } finally {
+        lanSyncInFlight = false;
       }
     }
 
@@ -11944,10 +12108,45 @@
 
     if (LAN_SYNC_ENABLED) {
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') flushLanSyncKeepalive();
+        if (document.visibilityState === 'hidden') {
+          flushLanSyncKeepalive();
+        } else if (document.visibilityState === 'visible') {
+          pullAndMergeLanSync(false);
+        }
+      });
+      window.addEventListener('focus', () => {
+        pullAndMergeLanSync(false);
       });
       window.addEventListener('pagehide', flushLanSyncKeepalive);
+      lanSyncPollTimer = setInterval(() => {
+        if (document.visibilityState === 'visible' && !lanSyncPendingPush && !lanSyncInFlight) {
+          pullAndMergeLanSync(false);
+        }
+      }, 4000);
     }
+
+    // Synchronisation instantanée entre plusieurs onglets du même navigateur (localStorage)
+    window.addEventListener('storage', (e) => {
+      if (!e || ![STORAGE_KEY, FC_STATE_KEY, HISTORY_KEY, CONSULTED_KEY, SYNC_META_KEY].includes(e.key)) return;
+      try {
+        const lsDoc = {
+          schema: SYNC_SCHEMA,
+          updated_at: Date.now(),
+          reset_at: normalizeSyncMeta(JSON.parse(localStorage.getItem(SYNC_META_KEY) || '{}')).reset_at,
+          deleted_quiz: normalizeSyncMeta(JSON.parse(localStorage.getItem(SYNC_META_KEY) || '{}')).deleted_quiz,
+          raw_state: {
+            userProgress: normalizeUserProgress(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')),
+            fcState: normalizeFcState(JSON.parse(localStorage.getItem(FC_STATE_KEY) || '{}')),
+            activityLog: normalizeHistory(JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]')),
+            consultedDraft: JSON.parse(localStorage.getItem(CONSULTED_KEY) || '{}')
+          }
+        };
+        const merged = mergeSyncStates(buildSyncPayload(), lsDoc);
+        if (syncContentSignature(buildSyncPayload()) !== syncContentSignature(merged)) {
+          applyRemoteSyncToUI(merged);
+        }
+      } catch (err) {}
+    });
 
     let retryFocusIds = null;
 
@@ -12085,6 +12284,134 @@
       audioAutoStem = localStorage.getItem(AUDIO_AUTO_KEY) === 'true';
     } catch (e) {}
 
+    // Pré-réveil actif de la sortie audio (barre de son optique S/PDIF / TOSLINK, HDMI, Bluetooth)
+    // Envoie un signal sub-audible (20 Hz à -50 dBFS + bruit brun à -58 dBFS, fondu anti-clic 15 ms)
+    // pendant 400 ms avant la lecture pour verrouiller l'horloge S/PDIF et ouvrir le DAC sans couper le premier mot.
+    const AUDIO_WAKE_PREROLL_MS = 400;
+    const AUDIO_WAKE_OVERLAP_MS = 120;
+    let wakeAudioCtx = null;
+    let wakeNoiseBuffer = null;
+    let wakeSuspendTimer = null;
+    let lastAudioSoundAt = 0;
+    let ttsPlayToken = 0;
+    let ttsPrerollTimer = null;
+    let ttsPrerollPending = false;
+    let podcastPlayToken = 0;
+    let podcastPrerollTimer = null;
+    let podcastPrerollPending = false;
+    let coinPlayToken = 0;
+    let coinPrerollTimer = null;
+
+    function getWakeAudioContext() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      try {
+        if (!wakeAudioCtx || wakeAudioCtx.state === 'closed') {
+          wakeAudioCtx = new Ctx();
+          wakeNoiseBuffer = null;
+        }
+        if (wakeAudioCtx.state === 'suspended') {
+          const p = wakeAudioCtx.resume();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+        return wakeAudioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getWakeBrownNoiseBuffer(ctx) {
+      if (wakeNoiseBuffer && wakeNoiseBuffer.sampleRate === ctx.sampleRate) {
+        return wakeNoiseBuffer;
+      }
+      const len = Math.max(1, Math.floor(ctx.sampleRate * 0.65));
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + 0.02 * white) / 1.02;
+        data[i] = Math.max(-1, Math.min(1, lastOut * 3.2));
+      }
+      wakeNoiseBuffer = buf;
+      return buf;
+    }
+
+    function fireOpticalWakeBurst(durationMs = AUDIO_WAKE_PREROLL_MS + AUDIO_WAKE_OVERLAP_MS) {
+      const ctx = getWakeAudioContext();
+      if (!ctx) return false;
+      try {
+        if (wakeSuspendTimer !== null) {
+          clearTimeout(wakeSuspendTimer);
+          wakeSuspendTimer = null;
+        }
+        const durSec = Math.max(0.14, durationMs / 1000);
+        const fadeSec = Math.min(0.015, durSec * 0.15);
+        const t0 = ctx.currentTime + 0.002;
+        const tEnd = t0 + durSec;
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.00001, t0);
+        masterGain.gain.linearRampToValueAtTime(1.0, t0 + fadeSec);
+        masterGain.gain.setValueAtTime(1.0, Math.max(t0 + fadeSec, tEnd - fadeSec));
+        masterGain.gain.linearRampToValueAtTime(0.00001, tEnd);
+        masterGain.connect(ctx.destination);
+
+        const osc = ctx.createOscillator();
+        const oscGain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(20, t0);
+        oscGain.gain.setValueAtTime(0.003, t0);
+        osc.connect(oscGain);
+        oscGain.connect(masterGain);
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = getWakeBrownNoiseBuffer(ctx);
+        noise.loop = true;
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.0012, t0);
+        noise.connect(noiseGain);
+        noiseGain.connect(masterGain);
+
+        osc.start(t0);
+        noise.start(t0);
+        osc.stop(tEnd + 0.01);
+        noise.stop(tEnd + 0.01);
+        osc.onended = () => {
+          try { osc.disconnect(); } catch (e) {}
+          try { oscGain.disconnect(); } catch (e) {}
+          try { noise.disconnect(); } catch (e) {}
+          try { noiseGain.disconnect(); } catch (e) {}
+          try { masterGain.disconnect(); } catch (e) {}
+        };
+        wakeSuspendTimer = setTimeout(() => {
+          wakeSuspendTimer = null;
+          if (wakeAudioCtx && wakeAudioCtx.state === 'running') {
+            wakeAudioCtx.suspend().catch(() => {});
+          }
+        }, Math.round(durSec * 1000) + 350);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function clearTtsPreroll() {
+      if (ttsPrerollTimer !== null) {
+        clearTimeout(ttsPrerollTimer);
+        ttsPrerollTimer = null;
+      }
+      ttsPrerollPending = false;
+    }
+
+    function clearPodcastPreroll() {
+      if (podcastPrerollTimer !== null) {
+        clearTimeout(podcastPrerollTimer);
+        podcastPrerollTimer = null;
+      }
+      podcastPrerollPending = false;
+    }
+
     let audioManifest = null;
     const ttsAudio = new Audio();
     ttsAudio.preload = 'none';
@@ -12167,6 +12494,8 @@
     applyPodcastVolume();
 
     function pausePodcastAudio() {
+      podcastPlayToken++;
+      clearPodcastPreroll();
       if (!podcastAudio.paused) {
         try { podcastAudio.pause(); } catch (e) {}
       }
@@ -12177,9 +12506,33 @@
       syncPodcastUI();
     }
 
+    function playPodcastWithOpticalPreroll() {
+      const token = ++podcastPlayToken;
+      clearPodcastPreroll();
+      stopTtsAudio(true);
+      fireOpticalWakeBurst(AUDIO_WAKE_PREROLL_MS + AUDIO_WAKE_OVERLAP_MS);
+      podcastPrerollPending = true;
+      syncPodcastUI();
+      podcastPrerollTimer = setTimeout(() => {
+        if (token !== podcastPlayToken) return;
+        podcastPrerollTimer = null;
+        podcastPrerollPending = false;
+        applyPodcastSpeed();
+        applyPodcastVolume();
+        podcastAudio.play().then(() => {
+          lastAudioSoundAt = Date.now();
+          syncPodcastUI();
+        }).catch(() => {
+          podcastPrerollPending = false;
+          syncPodcastUI();
+        });
+      }, AUDIO_WAKE_PREROLL_MS);
+    }
+
     ttsAudio.addEventListener('play', () => pausePodcastAudio());
     podcastAudio.addEventListener('play', () => {
       stopTtsAudio(true);
+      lastAudioSoundAt = Date.now();
       applyPodcastSpeed();
       applyPodcastVolume();
       syncPodcastUI();
@@ -12200,6 +12553,7 @@
       syncPodcastUI();
     });
     podcastAudio.addEventListener('timeupdate', () => {
+      if (!podcastAudio.paused && !podcastAudio.ended) lastAudioSoundAt = Date.now();
       if (podcastLoadedId && Number.isFinite(podcastAudio.currentTime)) {
         podcastState.positions[podcastLoadedId] = podcastAudio.currentTime;
         savePodcastState(false);
@@ -12255,14 +12609,12 @@
       }
       ensurePodcastLoaded(ep.id);
       if (autoTogglePlay) {
-        stopTtsAudio(true);
         const savedSec = Number(podcastState.positions[ep.id] || 0);
         if (savedSec >= ep.durationSec - 5) {
           podcastState.positions[ep.id] = 0;
           try { podcastAudio.currentTime = 0; } catch (e) {}
         }
-        applyPodcastSpeed();
-        podcastAudio.play().then(() => syncPodcastUI()).catch(() => syncPodcastUI());
+        playPodcastWithOpticalPreroll();
       }
       updatePodcastPlayerHeaderDOM();
       syncPodcastUI();
@@ -12272,17 +12624,15 @@
       if (!PODCAST_EPISODES.length) return;
       const ep = getPodcastById(podcastState.activeId);
       ensurePodcastLoaded(ep.id);
-      if (!podcastAudio.paused && !podcastAudio.ended) {
-        podcastAudio.pause();
+      if (podcastPrerollPending || (!podcastAudio.paused && !podcastAudio.ended)) {
+        pausePodcastAudio();
         return;
       }
-      stopTtsAudio(true);
       if (podcastAudio.ended || (Number.isFinite(podcastAudio.currentTime) && podcastAudio.currentTime >= ep.durationSec - 2)) {
         try { podcastAudio.currentTime = 0; } catch (e) {}
         podcastState.positions[ep.id] = 0;
       }
-      applyPodcastSpeed();
-      podcastAudio.play().then(() => syncPodcastUI()).catch(() => syncPodcastUI());
+      playPodcastWithOpticalPreroll();
     }
 
     function skipPodcastSeconds(delta) {
@@ -12379,7 +12729,7 @@
       if (!PODCAST_EPISODES.length) return;
       if (screen !== 'home') return;
       const activeEp = getPodcastById(podcastState.activeId);
-      const isPlaying = Boolean(podcastLoadedId === activeEp.id && !podcastAudio.paused && !podcastAudio.ended);
+      const isPlaying = Boolean(podcastLoadedId === activeEp.id && (podcastPrerollPending || (!podcastAudio.paused && !podcastAudio.ended)));
 
       PODCAST_EPISODES.forEach(ep => {
         const card = document.getElementById(`podcastCard_${ep.id}`);
@@ -12446,7 +12796,7 @@
     function buildHomePodcastsHTML() {
       if (!PODCAST_EPISODES.length) return '';
       const activeEp = getPodcastById(podcastState.activeId);
-      const isPlaying = Boolean(podcastLoadedId === activeEp.id && !podcastAudio.paused && !podcastAudio.ended);
+      const isPlaying = Boolean(podcastLoadedId === activeEp.id && (podcastPrerollPending || (!podcastAudio.paused && !podcastAudio.ended)));
 
       const cardsHTML = PODCAST_EPISODES.map(ep => {
         const isAct = ep.id === activeEp.id;
@@ -12589,6 +12939,8 @@
 
     function pauseSourceAtChapterBoundary() {
       if (!ttsActive || ttsActive.kind !== 's') return;
+      ttsPlayToken++;
+      clearTtsPreroll();
       if (ttsRafId !== null) {
         cancelAnimationFrame(ttsRafId);
         ttsRafId = null;
@@ -12618,6 +12970,7 @@
     }
 
     function checkSourceChapterStop() {
+      if (ttsPrerollPending) return false;
       if (!ttsActive || ttsActive.kind !== 's') return false;
       if (ttsActive.allowExplanation || ttsActive.chapterStopAt == null) return false;
       if (ttsAudio.currentTime >= ttsActive.chapterStopAt) {
@@ -12634,6 +12987,8 @@
     }
 
     function stopTtsAudio(keepUiClean = true) {
+      ttsPlayToken++;
+      clearTtsPreroll();
       if (ttsRafId !== null) {
         cancelAnimationFrame(ttsRafId);
         ttsRafId = null;
@@ -12649,7 +13004,7 @@
     }
 
     function updateAudioButtonsUI() {
-      const isPlaying = Boolean(ttsActive && !ttsAudio.paused && !ttsAudio.ended);
+      const isPlaying = Boolean(ttsActive && (ttsPrerollPending || (!ttsAudio.paused && !ttsAudio.ended)));
       const stemBtn = document.getElementById('stemAudioBtn');
       if (stemBtn) {
         const activeStem = Boolean(isPlaying && ttsActive.kind === 'q' && ttsActive.id === stemBtn.dataset.qid);
@@ -12743,27 +13098,88 @@
       }
     }
 
+    function scheduleTtsAudioStart(desc, opts = {}) {
+      const token = (opts.token != null) ? opts.token : (++ttsPlayToken);
+      clearTtsPreroll();
+      const skipPreroll = Boolean(opts.skipPreroll);
+      const seekTo = opts.seekTo;
+      const onPlayed = opts.onPlayed;
+
+      const doPlay = () => {
+        if (token !== ttsPlayToken || !ttsActive || ttsActive !== desc) return;
+        ttsPrerollTimer = null;
+        ttsPrerollPending = false;
+        applyAudioRate(ttsAudio);
+        try {
+          if (seekTo != null) ttsAudio.currentTime = seekTo;
+        } catch (e) {}
+        ttsAudio.play().then(() => {
+          lastAudioSoundAt = Date.now();
+          updateAudioButtonsUI();
+          if (typeof onPlayed === 'function') onPlayed();
+          if (desc.kind === 's') updateSourcePlaybackUI();
+          if (ttsRafId === null) ttsRafId = requestAnimationFrame(ttsTick);
+        }).catch(() => {
+          ttsPrerollPending = false;
+          updateAudioButtonsUI();
+        });
+      };
+
+      if (skipPreroll) {
+        fireOpticalWakeBurst(220);
+        doPlay();
+        return;
+      }
+
+      let wakeStartedAt = opts.wakeStartedAt;
+      if (!wakeStartedAt) {
+        wakeStartedAt = Date.now();
+        fireOpticalWakeBurst(AUDIO_WAKE_PREROLL_MS + AUDIO_WAKE_OVERLAP_MS);
+      }
+      const elapsed = Date.now() - wakeStartedAt;
+      let remaining = Math.max(0, AUDIO_WAKE_PREROLL_MS - elapsed);
+      if (elapsed > AUDIO_WAKE_PREROLL_MS + 300) {
+        // Téléchargement réseau plus long que l'impulsion initiale : relancer un pré-réveil court.
+        fireOpticalWakeBurst(AUDIO_WAKE_PREROLL_MS + AUDIO_WAKE_OVERLAP_MS);
+        remaining = elapsed > 1200 ? AUDIO_WAKE_PREROLL_MS : 220;
+      } else if (remaining <= 10 && elapsed > AUDIO_WAKE_PREROLL_MS) {
+        fireOpticalWakeBurst(220);
+      }
+
+      if (remaining <= 10) {
+        doPlay();
+        return;
+      }
+
+      ttsPrerollPending = true;
+      updateAudioButtonsUI();
+      ttsPrerollTimer = setTimeout(doPlay, remaining);
+    }
+
     function startTtsSegment(desc) {
       const sameFile = ttsAudio.dataset.file === desc.file;
+      const token = ++ttsPlayToken;
+      clearTtsPreroll();
       if (ttsRafId !== null) {
         cancelAnimationFrame(ttsRafId);
         ttsRafId = null;
       }
       ttsActive = desc;
+      const wakeStartedAt = Date.now();
+      fireOpticalWakeBurst(AUDIO_WAKE_PREROLL_MS + AUDIO_WAKE_OVERLAP_MS);
+      ttsPrerollPending = true;
+      updateAudioButtonsUI();
+
       const playNow = () => {
-        if (!ttsActive || ttsActive !== desc) return;
-        applyAudioRate(ttsAudio);
-        try {
-          if (desc.start != null) ttsAudio.currentTime = desc.start;
-        } catch (e) {}
-        ttsAudio.play().then(() => {
-          updateAudioButtonsUI();
-          if (desc.kind === 's') updateSourcePlaybackUI();
-          ttsRafId = requestAnimationFrame(ttsTick);
-        }).catch(() => {
-          updateAudioButtonsUI();
+        if (token !== ttsPlayToken || !ttsActive || ttsActive !== desc) return;
+        scheduleTtsAudioStart(desc, {
+          token,
+          wakeStartedAt,
+          seekTo: desc.start != null ? desc.start : null,
+          skipPreroll: false
         });
       };
+
       if (!sameFile) {
         ttsAudio.pause();
         ttsAudio.dataset.file = desc.file;
@@ -12779,6 +13195,11 @@
           playNow();
         }
       } else {
+        try { ttsAudio.pause(); } catch (e) {}
+        if (desc.start != null) {
+          try { ttsAudio.currentTime = desc.start; } catch (e) {}
+        }
+        if (desc.kind === 's') updateSourcePlaybackUI();
         playNow();
       }
     }
@@ -12786,6 +13207,7 @@
     ttsAudio.addEventListener('ended', () => { stopTtsAudio(true); });
     ttsAudio.addEventListener('pause', () => { updateAudioButtonsUI(); });
     ttsAudio.addEventListener('timeupdate', () => {
+      if (!ttsAudio.paused && !ttsAudio.ended) lastAudioSoundAt = Date.now();
       if (ttsActive && ttsActive.kind === 's') {
         checkSourceChapterStop();
       }
@@ -12795,15 +13217,13 @@
       const entry = getAudioEntry(qid);
       if (!entry || !entry.q) return;
       if (ttsActive && ttsActive.kind === 'q' && ttsActive.id === qid) {
-        if (!ttsAudio.paused && !ttsAudio.ended) {
+        if (ttsPrerollPending || (!ttsAudio.paused && !ttsAudio.ended)) {
+          ttsPlayToken++;
+          clearTtsPreroll();
           ttsAudio.pause();
           updateAudioButtonsUI();
         } else {
-          applyAudioRate(ttsAudio);
-          ttsAudio.play().then(() => {
-            updateAudioButtonsUI();
-            ttsRafId = requestAnimationFrame(ttsTick);
-          }).catch(() => {});
+          scheduleTtsAudioStart(ttsActive, { skipPreroll: false });
         }
         return;
       }
@@ -12813,7 +13233,7 @@
     function toggleOptionAudio(qid, optIdx) {
       const entry = getAudioEntry(qid);
       if (!entry || !entry.o || !Array.isArray(entry.o.ranges) || !entry.o.ranges[optIdx]) return;
-      if (ttsActive && ttsActive.kind === 'o' && ttsActive.id === qid && ttsActive.optIdx === optIdx && !ttsAudio.paused && !ttsAudio.ended) {
+      if (ttsActive && ttsActive.kind === 'o' && ttsActive.id === qid && ttsActive.optIdx === optIdx && (ttsPrerollPending || (!ttsAudio.paused && !ttsAudio.ended))) {
         stopTtsAudio(true);
         return;
       }
@@ -12854,16 +13274,10 @@
       if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid && ttsAudio.dataset.file === entry.s.file) {
         ttsActive.allowExplanation = true;
         ttsActive.pausedAtChapter = false;
-        ttsAudio.currentTime = startSec;
-        applyAudioRate(ttsAudio);
+        try { ttsAudio.pause(); } catch (e) {}
+        try { ttsAudio.currentTime = startSec; } catch (e) {}
         updateSourceChapterPromptUI();
-        ttsAudio.play().then(() => {
-          updateAudioButtonsUI();
-          updateSourcePlaybackUI();
-          if (ttsRafId === null) ttsRafId = requestAnimationFrame(ttsTick);
-        }).catch(() => {
-          updateAudioButtonsUI();
-        });
+        scheduleTtsAudioStart(ttsActive, { seekTo: startSec, skipPreroll: false });
       } else {
         startTtsSegment(buildSourceTtsDesc(qid, entry, startSec, true));
         updateSourceChapterPromptUI();
@@ -12876,7 +13290,9 @@
       const ch = getSourceChapterInfo(entry);
       if (!ch) return;
       if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid && ttsActive.allowExplanation) {
-        if (!ttsAudio.paused && !ttsAudio.ended) {
+        if (ttsPrerollPending || (!ttsAudio.paused && !ttsAudio.ended)) {
+          ttsPlayToken++;
+          clearTtsPreroll();
           ttsAudio.pause();
           updateAudioButtonsUI();
           return;
@@ -12886,11 +13302,7 @@
           if (detailsEl && !detailsEl.open) detailsEl.open = true;
           ttsActive.pausedAtChapter = false;
           updateSourceChapterPromptUI();
-          applyAudioRate(ttsAudio);
-          ttsAudio.play().then(() => {
-            updateAudioButtonsUI();
-            if (ttsRafId === null) ttsRafId = requestAnimationFrame(ttsTick);
-          }).catch(() => {});
+          scheduleTtsAudioStart(ttsActive, { skipPreroll: false });
           return;
         }
       }
@@ -12905,15 +13317,13 @@
           replaySourceExtract(qid);
           return;
         }
-        if (!ttsAudio.paused && !ttsAudio.ended) {
+        if (ttsPrerollPending || (!ttsAudio.paused && !ttsAudio.ended)) {
+          ttsPlayToken++;
+          clearTtsPreroll();
           ttsAudio.pause();
           updateAudioButtonsUI();
         } else {
-          applyAudioRate(ttsAudio);
-          ttsAudio.play().then(() => {
-            updateAudioButtonsUI();
-            ttsRafId = requestAnimationFrame(ttsTick);
-          }).catch(() => {});
+          scheduleTtsAudioStart(ttsActive, { skipPreroll: false });
         }
         return;
       }
@@ -12932,18 +13342,14 @@
         if (detailsEl && !detailsEl.open) detailsEl.open = true;
       }
       if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid && ttsAudio.dataset.file === entry.s.file) {
+        const wasPlaying = Boolean(!ttsPrerollPending && !ttsAudio.paused && !ttsAudio.ended);
         ttsActive.allowExplanation = inExpl;
         ttsActive.pausedAtChapter = false;
         ttsActive.chapterStopAt = ch ? ch.stopAt : null;
         ttsActive.explStart = ch ? ch.explStart : null;
         updateSourceChapterPromptUI();
-        ttsAudio.currentTime = targetSec;
-        applyAudioRate(ttsAudio);
-        ttsAudio.play().then(() => {
-          updateAudioButtonsUI();
-          updateSourcePlaybackUI();
-          if (ttsRafId === null) ttsRafId = requestAnimationFrame(ttsTick);
-        }).catch(() => {});
+        try { ttsAudio.currentTime = targetSec; } catch (e) {}
+        scheduleTtsAudioStart(ttsActive, { seekTo: targetSec, skipPreroll: wasPlaying });
       } else {
         startTtsSegment(buildSourceTtsDesc(qid, entry, targetSec, inExpl));
         updateSourceChapterPromptUI();
@@ -13033,10 +13439,29 @@
 
     function playCoinSound() {
       if (!soundEnabled || !coinAudio) return;
-      try {
-        coinAudio.currentTime = 0;
-        coinAudio.play().catch(() => {});
-      } catch (e) {}
+      const token = ++coinPlayToken;
+      if (coinPrerollTimer !== null) {
+        clearTimeout(coinPrerollTimer);
+        coinPrerollTimer = null;
+      }
+      const playNow = () => {
+        if (token !== coinPlayToken || !soundEnabled || !coinAudio) return;
+        coinPrerollTimer = null;
+        try {
+          coinAudio.currentTime = 0;
+          lastAudioSoundAt = Date.now();
+          coinAudio.play().catch(() => {});
+        } catch (e) {}
+      };
+      const alreadyWarm = (!ttsAudio.paused && !ttsAudio.ended)
+        || (!podcastAudio.paused && !podcastAudio.ended)
+        || (Date.now() - lastAudioSoundAt < 1200);
+      if (alreadyWarm) {
+        playNow();
+        return;
+      }
+      fireOpticalWakeBurst(AUDIO_WAKE_PREROLL_MS + AUDIO_WAKE_OVERLAP_MS);
+      coinPrerollTimer = setTimeout(playNow, AUDIO_WAKE_PREROLL_MS);
     }
 
     function toggleSound() {
@@ -13399,6 +13824,7 @@
                 <div class="home-update-row" id="homeUpdateRow">
                   <span class="home-update-badge" title="Dernière mise à jour du site (heure de Montréal)">🕒 Mise à jour : ${esc(SITE_UPDATED_LABEL)}</span>
                   <button type="button" class="home-refresh-btn ${pendingSiteUpdate ? 'has-update' : ''}" id="homeRefreshBtn" onclick="refreshSitePage()" title="${pendingSiteUpdate ? `Nouvelle version du ${esc(pendingSiteUpdate.label)} disponible : cliquer pour rafraîchir` : 'Rafraîchir la page pour charger la dernière version sans perdre ta progression'}">${pendingSiteUpdate ? `✨ Nouvelle mise à jour (${esc(pendingSiteUpdate.label)}) · Rafraîchir` : '🔄 Rafraîchir la page'}</button>
+                  ${LAN_SYNC_ENABLED ? `<button type="button" class="home-sync-pill ${lanSyncStatus === 'syncing' ? 'syncing' : (lanSyncStatus === 'offline' ? 'offline' : '')}" id="homeSyncPill" onclick="manualLanSyncNow()" title="Synchronisation automatique active sur ${esc(location.host)} · Cliquer pour synchroniser maintenant">${lanSyncStatus === 'syncing' ? '🔵 Synchro LAN…' : (lanSyncStatus === 'offline' ? '🟠 Synchro LAN hors ligne' : '🟢 Synchro LAN')}</button>` : ''}
                 </div>
               </div>
             </div>
@@ -13813,7 +14239,8 @@
     }
 
     function refreshSitePage() {
-      try { persistAllState(); } catch (e) {}
+      try { flushLanSyncKeepalive(); } catch (e) {}
+      try { persistAllState({ skipRemote: true }); } catch (e) {}
       try { saveCurrentIndex(); } catch (e) {}
       try { savePodcastState(true); } catch (e) {}
       try {
@@ -15617,6 +16044,132 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (moved) {
           lastSwipeNavAt = Date.now();
           triggerSwipeAnim(dir);
+        }
+      }, { passive: true });
+    })();
+
+    // Geste mobile « Tirer vers le bas pour rafraîchir » (Pull-to-Refresh)
+    (function initPullToRefresh() {
+      const THRESHOLD_PX = 76;
+      const MAX_PULL_PX = 128;
+      let startY = 0;
+      let startX = 0;
+      let pulling = false;
+      let readyToRefresh = false;
+      let currentPull = 0;
+
+      function isAnyModalVisible() {
+        const srcModal = document.getElementById('sourceModal');
+        return Boolean(
+          (srcModal && srcModal.style.display === 'flex') ||
+          isStatsModalOpen() ||
+          isGuideModalOpen() ||
+          isReportModalOpen()
+        );
+      }
+
+      function isScrolledAtTop(target) {
+        if ((window.scrollY || 0) > 2) return false;
+        let el = target && target.nodeType === 1 ? target : null;
+        while (el && el !== document.body) {
+          if (el.scrollTop > 2) return false;
+          el = el.parentElement;
+        }
+        const stage = document.querySelector('.home-stage, #tvStage, .fc-stage');
+        if (stage && stage.scrollTop > 2) return false;
+        return true;
+      }
+
+      function setIndicator(pullPx, ready, loading = false) {
+        const ind = document.getElementById('ptrIndicator');
+        if (!ind) return;
+        if (loading) {
+          ind.classList.remove('pulling');
+          ind.classList.add('ready');
+          ind.textContent = '🔄 Actualisation…';
+          ind.style.opacity = '1';
+          ind.style.transform = 'translate(-50%, 6px)';
+          return;
+        }
+        if (pullPx <= 0) {
+          ind.classList.remove('pulling', 'ready');
+          ind.style.opacity = '0';
+          ind.style.transform = 'translate(-50%, -150%)';
+          return;
+        }
+        const ratio = Math.min(1, pullPx / THRESHOLD_PX);
+        const yPx = Math.round(-44 + ratio * 54);
+        ind.classList.add('pulling');
+        ind.classList.toggle('ready', ready);
+        ind.textContent = ready ? '🔄 Relâcher pour rafraîchir' : '↓ Tirer pour rafraîchir';
+        ind.style.opacity = String(Math.min(1, ratio * 1.15));
+        ind.style.transform = `translate(-50%, ${yPx}px)`;
+      }
+
+      document.addEventListener('touchstart', (e) => {
+        pulling = false;
+        readyToRefresh = false;
+        currentPull = 0;
+        if (!e.touches || e.touches.length !== 1) return;
+        if (isAnyModalVisible()) return;
+        const target = e.target;
+        if (target && target.closest && target.closest('input, textarea, select, audio')) return;
+        if (!isScrolledAtTop(target)) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        pulling = true;
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!pulling) return;
+        if (!e.touches || e.touches.length !== 1) {
+          pulling = false;
+          readyToRefresh = false;
+          setIndicator(0, false);
+          return;
+        }
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        if (dy < 0 || Math.abs(dx) > Math.abs(dy) * 0.8) {
+          if (currentPull > 0) setIndicator(0, false);
+          pulling = false;
+          readyToRefresh = false;
+          return;
+        }
+        if (dy < 16) return;
+        if (!isScrolledAtTop(e.target)) {
+          pulling = false;
+          readyToRefresh = false;
+          setIndicator(0, false);
+          return;
+        }
+        const prevReady = readyToRefresh;
+        currentPull = Math.min(MAX_PULL_PX, dy * 0.72);
+        readyToRefresh = currentPull >= THRESHOLD_PX;
+        if (readyToRefresh && !prevReady && navigator.vibrate) {
+          try { navigator.vibrate(12); } catch (err) {}
+        }
+        setIndicator(currentPull, readyToRefresh);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', () => {
+        pulling = false;
+        readyToRefresh = false;
+        currentPull = 0;
+        setIndicator(0, false);
+      }, { passive: true });
+
+      document.addEventListener('touchend', () => {
+        if (!pulling) return;
+        const trigger = readyToRefresh;
+        pulling = false;
+        readyToRefresh = false;
+        currentPull = 0;
+        if (trigger) {
+          setIndicator(THRESHOLD_PX, true, true);
+          setTimeout(() => refreshSitePage(), 90);
+        } else {
+          setIndicator(0, false);
         }
       }, { passive: true });
     })();
