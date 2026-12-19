@@ -1897,30 +1897,44 @@
       font-style: italic;
     }
 
-    /* Accueil Examen 2 : disposition équilibrée (Hero + Modes compacts + Podcasts) */
+    /* Accueil Examen 2 : disposition fluide 1080p -> QHD -> 4K et separations verticales egales */
     .home-stage {
+      --home-gap: clamp(10px, 1.5vh, 22px);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: clamp(10px, 1.4vh, 20px);
+      gap: var(--home-gap);
       flex: 1;
       min-height: 0;
-      padding: clamp(8px, 1.2vh, 18px) 0;
+      padding: var(--home-gap) 0;
       overflow-y: auto;
-      scrollbar-width: thin;
+      scrollbar-width: none;
+    }
+
+    .home-stage::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 901px) {
+      .home-stage > :first-child {
+        margin-top: auto;
+      }
+      .home-stage > :last-child {
+        margin-bottom: auto;
+      }
     }
 
     .home-hero {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: clamp(14px, 1.8vw, 30px);
+      gap: clamp(16px, 2vw, 38px);
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: clamp(14px, 1.5vh, 22px);
-      padding: clamp(12px, 1.6vh, 22px) clamp(18px, 2vw, 32px);
+      border-radius: clamp(14px, 1.5vh, 24px);
+      padding: clamp(10px, 1.35vh, 22px) clamp(18px, 2.2vw, 38px);
       box-shadow: var(--shadow-card);
-      flex-shrink: 0;
+      flex: 0 0 auto;
     }
 
     .home-hero-left {
@@ -1941,23 +1955,23 @@
     .home-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: clamp(0.86rem, 0.96vw, 1.22rem);
+      gap: clamp(7px, 0.55vw, 12px);
+      font-size: clamp(0.88rem, min(0.92vw, 1.52vh), 1.42rem);
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 3px;
+      margin-bottom: clamp(2px, 0.3vh, 5px);
     }
 
     .home-title {
-      font-size: clamp(1.55rem, 2.3vw, 2.85rem);
+      font-size: clamp(1.55rem, min(2.2vw, 3.65vh), 3.4rem);
       font-weight: 900;
-      line-height: 1.12;
+      line-height: 1.1;
       color: var(--text-main);
     }
 
     .home-sub {
-      margin-top: 4px;
-      font-size: clamp(0.86rem, 0.98vw, 1.22rem);
+      margin-top: clamp(3px, 0.38vh, 7px);
+      font-size: clamp(0.88rem, min(0.94vw, 1.52vh), 1.42rem);
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -1966,8 +1980,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: clamp(6px, 0.75vh, 10px);
-      min-width: clamp(220px, 24vw, 400px);
+      gap: clamp(4px, 0.56vh, 9px);
+      min-width: clamp(240px, 26vw, 540px);
     }
 
     .home-stat-row {
@@ -1975,14 +1989,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: clamp(0.86rem, 0.96vw, 1.24rem);
+      gap: 14px;
+      font-size: clamp(0.86rem, min(0.9vw, 1.48vh), 1.38rem);
       font-weight: 700;
     }
 
     .home-bar-track {
       width: 100%;
-      height: clamp(7px, 0.8vh, 11px);
+      height: clamp(6px, 0.72vh, 11px);
       background: rgba(255, 255, 255, 0.1);
       border-radius: 999px;
       overflow: hidden;
@@ -2006,8 +2020,9 @@
     .home-modes {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(12px, 1.5vw, 24px);
-      flex: 0 0 auto;
+      gap: clamp(12px, 1.5vw, 28px);
+      flex: 0.75 0 auto;
+      max-height: clamp(220px, 31vh, 420px);
     }
 
     .home-mode-card {
@@ -2016,8 +2031,8 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
-      padding: clamp(14px, 1.8vh, 24px) clamp(18px, 2vw, 28px);
-      border-radius: clamp(14px, 1.5vh, 22px);
+      padding: clamp(10px, 1.3vh, 22px) clamp(18px, 2vw, 34px);
+      border-radius: clamp(14px, 1.5vh, 24px);
       border: 2px solid var(--border-color);
       background: var(--bg-card);
       color: var(--text-main);
@@ -2054,14 +2069,19 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
+      gap: clamp(14px, 1.5vw, 26px);
+    }
+
+    .home-mode-top > div {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .home-mode-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: clamp(0.76rem, 0.86vw, 1.08rem);
+      gap: clamp(7px, 0.5vw, 11px);
+      font-size: clamp(0.78rem, min(0.84vw, 1.38vh), 1.28rem);
       font-weight: 800;
       color: var(--accent);
       text-transform: uppercase;
@@ -2069,24 +2089,24 @@
     }
 
     .home-mode-card h2 {
-      margin-top: 4px;
-      font-size: clamp(1.3rem, 1.8vw, 2.2rem);
+      margin-top: clamp(3px, 0.35vh, 7px);
+      font-size: clamp(1.3rem, min(1.75vw, 2.85vh), 2.75rem);
       font-weight: 900;
-      line-height: 1.15;
+      line-height: 1.12;
     }
 
     .home-mode-desc {
-      margin-top: 6px;
-      font-size: clamp(0.84rem, 0.96vw, 1.15rem);
-      line-height: 1.38;
+      margin-top: clamp(4px, 0.5vh, 10px);
+      font-size: clamp(0.86rem, min(0.94vw, 1.5vh), 1.38rem);
+      line-height: 1.34;
       color: var(--text-muted);
       font-weight: 600;
-      max-width: 52ch;
+      max-width: none;
     }
 
     .home-mode-sprite {
-      width: clamp(50px, 6.2vh, 84px);
-      height: clamp(50px, 6.2vh, 84px);
+      width: clamp(50px, 6.4vh, 106px);
+      height: clamp(50px, 6.4vh, 106px);
       object-fit: contain;
       flex-shrink: 0;
       filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
@@ -2101,31 +2121,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: clamp(10px, 1.2vh, 16px);
-      padding-top: clamp(8px, 1vh, 14px);
+      gap: 14px;
+      margin-top: clamp(7px, 0.9vh, 15px);
+      padding-top: clamp(7px, 0.85vh, 14px);
       border-top: 1px solid var(--border-color);
     }
 
     .home-mode-meta {
       display: flex;
       align-items: center;
-      gap: clamp(8px, 0.8vw, 14px);
+      gap: clamp(8px, 0.8vw, 16px);
       flex-wrap: wrap;
-      font-size: clamp(0.84rem, 0.96vw, 1.2rem);
+      font-size: clamp(0.86rem, min(0.92vw, 1.48vh), 1.38rem);
       font-weight: 700;
       color: var(--text-main);
+    }
+
+    .home-mode-meta > span {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(5px, 0.4vw, 9px);
     }
 
     .home-mode-cta {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: clamp(7px, 0.85vh, 12px) clamp(14px, 1.4vw, 24px);
+      padding: clamp(6px, 0.72vh, 12px) clamp(14px, 1.4vw, 26px);
       border-radius: clamp(9px, 1vh, 14px);
       background: var(--primary);
       color: #ffffff;
-      font-size: clamp(0.88rem, 0.98vw, 1.22rem);
+      font-size: clamp(0.88rem, min(0.96vw, 1.52vh), 1.42rem);
       font-weight: 800;
       box-shadow: 0 0 18px var(--primary-glow);
       white-space: nowrap;
@@ -2679,12 +2705,12 @@
 
     .home-stats-btn {
       flex: 1;
-      padding: clamp(6px, 0.7vh, 10px) clamp(10px, 0.9vw, 16px);
-      border-radius: 9px;
+      padding: clamp(5px, 0.62vh, 10px) clamp(10px, 0.9vw, 17px);
+      border-radius: clamp(8px, 0.75vh, 11px);
       border: 1px solid var(--border-color);
       background: rgba(255, 255, 255, 0.05);
       color: var(--text-main);
-      font-size: clamp(0.82rem, 0.92vw, 1.2rem);
+      font-size: clamp(0.82rem, min(0.86vw, 1.4vh), 1.28rem);
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -3296,7 +3322,7 @@
 
     .home-stat-sub {
       width: 100%;
-      font-size: clamp(0.76rem, 0.85vw, 1.08rem);
+      font-size: clamp(0.76rem, min(0.8vw, 1.28vh), 1.18rem);
       color: var(--text-muted);
       font-weight: 600;
       margin-top: -2px;
@@ -4122,12 +4148,13 @@
        SECTION PODCASTS DE RÉVISION (ACCUEIL · 1 ÉPISODE PAR COURS)
        ------------------------------------------------------------- */
     .home-podcasts {
-      flex: 0 0 auto;
+      flex: 1.25 0 auto;
+      max-height: clamp(390px, 60vh, 840px);
       display: flex;
       flex-direction: column;
-      gap: clamp(10px, 1.2vh, 16px);
-      padding: clamp(13px, 1.6vh, 20px) clamp(16px, 1.8vw, 26px);
-      border-radius: clamp(14px, 1.5vh, 22px);
+      gap: clamp(7px, 0.95vh, 15px);
+      padding: clamp(10px, 1.25vh, 19px) clamp(16px, 1.85vw, 30px);
+      border-radius: clamp(14px, 1.5vh, 24px);
       border: 1.5px solid rgba(245, 158, 11, 0.36);
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.11), var(--bg-card) 58%);
       box-shadow: var(--shadow-card);
@@ -4142,19 +4169,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .home-podcasts-head-left {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: clamp(8px, 0.75vw, 14px);
       flex-wrap: wrap;
     }
 
     .podcasts-title {
-      font-size: clamp(1.02rem, 1.22vw, 1.48rem);
+      font-size: clamp(1.02rem, min(1.18vw, 1.92vh), 1.85rem);
       font-weight: 900;
       color: var(--text-main);
       letter-spacing: -0.01em;
@@ -4163,9 +4191,9 @@
     .podcasts-badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: clamp(2px, 0.28vh, 5px) clamp(8px, 0.6vw, 13px);
       border-radius: 999px;
-      font-size: clamp(0.72rem, 0.78vw, 0.88rem);
+      font-size: clamp(0.72rem, min(0.74vw, 1.18vh), 1.1rem);
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -4181,7 +4209,7 @@
     }
 
     .podcasts-sub {
-      font-size: clamp(0.8rem, 0.88vw, 1.02rem);
+      font-size: clamp(0.82rem, min(0.84vw, 1.34vh), 1.26rem);
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -4189,7 +4217,8 @@
     .podcast-cards-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(9px, 1vw, 16px);
+      gap: clamp(9px, 1vw, 18px);
+      flex: 1 0 auto;
     }
 
     .podcast-card {
@@ -4197,10 +4226,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: clamp(5px, 0.68vh, 11px);
       text-align: left;
-      padding: clamp(11px, 1.3vh, 16px) clamp(12px, 1.15vw, 16px);
-      border-radius: 14px;
+      padding: clamp(9px, 1.05vh, 17px) clamp(12px, 1.15vw, 20px);
+      border-radius: clamp(12px, 1.15vh, 17px);
       border: 1.5px solid var(--border-color);
       background: rgba(15, 23, 42, 0.52);
       color: var(--text-main);
@@ -4242,16 +4271,25 @@
     .podcast-card-pills {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: clamp(5px, 0.42vw, 9px);
       flex-wrap: wrap;
+    }
+
+    .podcast-musicbox-icon {
+      width: clamp(19px, min(1.3vw, 2.15vh), 30px);
+      height: clamp(19px, min(1.3vw, 2.15vh), 30px);
+      object-fit: contain;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
 
     .podcast-course-pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 8px;
-      border-radius: 7px;
-      font-size: 0.75rem;
+      padding: clamp(2px, 0.26vh, 5px) clamp(8px, 0.55vw, 12px);
+      border-radius: clamp(6px, 0.55vh, 9px);
+      font-size: clamp(0.75rem, min(0.76vw, 1.24vh), 1.12rem);
       font-weight: 800;
       background: rgba(245, 158, 11, 0.18);
       color: #fbbf24;
@@ -4271,22 +4309,22 @@
     }
 
     .podcast-dur-pill {
-      font-size: 0.74rem;
+      font-size: clamp(0.74rem, min(0.74vw, 1.2vh), 1.08rem);
       font-weight: 700;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .podcast-card-play {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      min-height: 38px;
+      width: clamp(34px, min(2.05vw, 3.25vh), 46px);
+      height: clamp(34px, min(2.05vw, 3.25vh), 46px);
+      min-width: clamp(34px, min(2.05vw, 3.25vh), 46px);
+      min-height: clamp(34px, min(2.05vw, 3.25vh), 46px);
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.92rem;
+      font-size: clamp(0.88rem, min(0.95vw, 1.5vh), 1.24rem);
       background: rgba(245, 158, 11, 0.16);
       border: 1.5px solid rgba(245, 158, 11, 0.45);
       color: #fbbf24;
@@ -4308,15 +4346,16 @@
     }
 
     .podcast-card-title {
-      font-size: clamp(0.88rem, 0.96vw, 1.06rem);
+      font-size: clamp(0.88rem, min(0.94vw, 1.54vh), 1.38rem);
       font-weight: 800;
-      line-height: 1.28;
+      line-height: 1.24;
       color: var(--text-main);
     }
 
     .podcast-card-sub {
-      font-size: clamp(0.76rem, 0.82vw, 0.9rem);
-      line-height: 1.35;
+      margin-top: clamp(2px, 0.28vh, 5px);
+      font-size: clamp(0.76rem, min(0.8vw, 1.3vh), 1.16rem);
+      line-height: 1.3;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -4324,14 +4363,14 @@
     .podcast-card-foot {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: clamp(3px, 0.35vh, 6px);
       margin-top: auto;
-      padding-top: 4px;
+      padding-top: clamp(3px, 0.35vh, 6px);
     }
 
     .podcast-mini-track {
       width: 100%;
-      height: 4px;
+      height: clamp(4px, 0.4vh, 6px);
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
@@ -4349,7 +4388,7 @@
     }
 
     .podcast-card-status {
-      font-size: 0.72rem;
+      font-size: clamp(0.74rem, min(0.74vw, 1.2vh), 1.08rem);
       font-weight: 700;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
@@ -4366,11 +4405,12 @@
     .podcast-player-bar {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 13px;
+      gap: clamp(6px, 0.68vh, 10px);
+      padding: clamp(8px, 0.9vh, 14px) clamp(12px, 1.1vw, 20px);
+      border-radius: clamp(12px, 1.1vh, 16px);
       border: 1px solid rgba(245, 158, 11, 0.34);
       background: rgba(15, 23, 42, 0.62);
+      flex-shrink: 0;
     }
 
     html[data-theme="light"] .podcast-player-bar {
@@ -4382,12 +4422,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .podcast-now-title {
-      font-size: clamp(0.84rem, 0.94vw, 1.04rem);
+      font-size: clamp(0.84rem, min(0.9vw, 1.44vh), 1.32rem);
       font-weight: 800;
       color: var(--text-main);
       min-width: 0;
@@ -4398,13 +4438,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 36px;
-      padding: 5px 11px;
-      border-radius: 9px;
+      min-height: clamp(32px, 2.8vh, 42px);
+      padding: clamp(4px, 0.4vh, 7px) clamp(10px, 0.8vw, 15px);
+      border-radius: clamp(8px, 0.75vh, 11px);
       border: 1px solid rgba(245, 158, 11, 0.42);
       background: rgba(245, 158, 11, 0.12);
       color: #fbbf24;
-      font-size: 0.8rem;
+      font-size: clamp(0.78rem, min(0.8vw, 1.28vh), 1.16rem);
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -4425,7 +4465,7 @@
     .podcast-controls-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: clamp(8px, 0.7vw, 14px);
       flex-wrap: wrap;
     }
 
@@ -4434,14 +4474,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 44px;
-      min-width: 44px;
-      padding: 0 11px;
-      border-radius: 10px;
+      min-height: clamp(44px, 3.3vh, 50px);
+      min-width: clamp(44px, 3.1vw, 56px);
+      padding: 0 clamp(10px, 0.8vw, 16px);
+      border-radius: clamp(9px, 0.8vh, 12px);
       border: 1px solid var(--border-color);
       background: var(--bg-panel);
       color: var(--text-main);
-      font-size: 0.84rem;
+      font-size: clamp(0.82rem, min(0.84vw, 1.32vh), 1.2rem);
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -4459,8 +4499,8 @@
       background: linear-gradient(135deg, #f59e0b, #d97706);
       border-color: #f59e0b;
       color: #0f172a;
-      min-width: 112px;
-      padding: 0 16px;
+      min-width: clamp(108px, 7.2vw, 148px);
+      padding: 0 clamp(14px, 1.05vw, 22px);
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.34);
     }
 
@@ -4472,30 +4512,30 @@
       flex: 1 1 200px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: clamp(10px, 0.85vw, 16px);
       min-width: 160px;
     }
 
     .podcast-time-lbl {
-      font-size: 0.82rem;
+      font-size: clamp(0.8rem, min(0.82vw, 1.28vh), 1.18rem);
       font-weight: 800;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
-      min-width: 40px;
+      min-width: clamp(42px, 2.9vw, 58px);
       text-align: center;
     }
 
     .podcast-seek-slider {
       flex: 1;
-      height: 8px;
+      height: clamp(8px, 0.65vh, 10px);
       accent-color: #f59e0b;
       cursor: pointer;
     }
 
     .podcast-traps-panel {
       display: none;
-      margin-top: 4px;
-      padding: 10px 14px;
+      margin-top: 2px;
+      padding: clamp(7px, 0.72vh, 11px) clamp(12px, 1vw, 18px);
       border-radius: 10px;
       border: 1px solid rgba(245, 158, 11, 0.28);
       background: rgba(245, 158, 11, 0.08);
@@ -4507,15 +4547,15 @@
 
     .podcast-traps-panel ul {
       margin: 0;
-      padding-left: 18px;
+      padding-left: clamp(16px, 1.2vw, 22px);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: clamp(3px, 0.38vh, 6px);
     }
 
     .podcast-traps-panel li {
-      font-size: 0.85rem;
-      line-height: 1.45;
+      font-size: clamp(0.76rem, min(0.78vw, 1.2vh), 1.08rem);
+      line-height: 1.32;
       color: var(--text-main);
     }
 
@@ -4523,9 +4563,24 @@
       .podcast-cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .home-modes,
+      .home-podcasts {
+        flex: 0 0 auto;
+        max-height: none;
+      }
     }
 
     @media (max-width: 720px) {
+      .home-stage {
+        --home-gap: 8px;
+        gap: 8px;
+        padding: 6px 0;
+      }
+      .home-modes,
+      .home-podcasts {
+        flex: 0 0 auto;
+        max-height: none;
+      }
       .home-podcasts {
         padding: 10px 10px;
         gap: 8px;
@@ -4546,25 +4601,51 @@
       .podcast-cards-grid {
         grid-template-columns: 1fr;
         gap: 8px;
+        flex: 0 0 auto;
       }
       .podcast-card {
         padding: 10px 11px;
         gap: 5px;
+      }
+      .podcast-musicbox-icon {
+        width: 22px;
+        height: 22px;
+      }
+      .podcast-course-pill {
+        font-size: 0.75rem;
+        padding: 3px 8px;
+      }
+      .podcast-dur-pill {
+        font-size: 0.74rem;
+      }
+      .podcast-card-title {
+        font-size: 0.88rem;
+      }
+      .podcast-card-sub {
+        font-size: 0.76rem;
+      }
+      .podcast-card-status {
+        font-size: 0.72rem;
       }
       .podcast-card-play {
         width: 44px;
         height: 44px;
         min-width: 44px;
         min-height: 44px;
+        font-size: 0.92rem;
       }
       .podcast-player-bar {
         padding: 9px;
         gap: 8px;
       }
+      .podcast-now-title {
+        font-size: 0.84rem;
+      }
       .podcast-traps-toggle {
         min-height: 44px;
         width: 100%;
         justify-content: center;
+        font-size: 0.8rem;
       }
       .podcast-controls-row {
         display: grid;
@@ -4572,6 +4653,8 @@
         gap: 5px;
       }
       .podcast-ctrl-btn {
+        min-height: 44px;
+        min-width: 44px;
         padding: 0 7px;
         font-size: 0.76rem;
         gap: 4px;
@@ -4580,6 +4663,13 @@
         grid-column: 1 / -1;
         order: -1;
         min-width: 0;
+      }
+      .podcast-time-lbl {
+        font-size: 0.78rem;
+        min-width: 38px;
+      }
+      .podcast-traps-panel li {
+        font-size: 0.82rem;
       }
       .podcast-ctrl-btn.primary {
         min-width: 92px;
@@ -11932,6 +12022,7 @@
           <button type="button" class="podcast-card ${isAct ? 'active' : ''} ${isCardPlaying ? 'playing' : ''}" id="podcastCard_${ep.id}" onclick="selectPodcastEpisode('${ep.id}', true)" aria-label="${esc(ep.displayTitle)}">
             <div class="podcast-card-top">
               <div class="podcast-card-pills">
+                <img src="mario_music_box.png" class="podcast-musicbox-icon" alt="">
                 <span class="podcast-course-pill">${esc(ep.courseLabel)}</span>
                 <span class="podcast-dur-pill">${esc(ep.durationLabel)}</span>
               </div>
@@ -12625,7 +12716,7 @@
                </div>
                <div class="home-mode-footer">
                  <div class="home-mode-meta">
-                   <span><img src="mario_star.png" class="tv-star-btn-icon" alt=""> ${qs.length} question${qs.length > 1 ? 's' : ''}</span>
+                   <span><img src="mario_flower.png" class="tv-star-btn-icon" alt=""> ${qs.length} question${qs.length > 1 ? 's' : ''}</span>
                    <span>•</span>
                    <span>${qAnswered} répondue${qAnswered > 1 ? 's' : ''}</span>
                  </div>
@@ -12644,7 +12735,7 @@
                </div>
                <div class="home-mode-footer">
                  <div class="home-mode-meta">
-                   <span><img src="mario_star.png" class="tv-star-btn-icon" alt=""> ${fs.length} carte${fs.length > 1 ? 's' : ''}</span>
+                   <span><img src="mario_flower.png" class="tv-star-btn-icon" alt=""> ${fs.length} carte${fs.length > 1 ? 's' : ''}</span>
                    <span>•</span>
                    <span>${fMastered} validée${fMastered > 1 ? 's' : ''}${fAgain ? ' · ' + fAgain + ' à revoir' : ''}</span>
                  </div>
@@ -12698,10 +12789,10 @@
 
         <footer class="tv-bottombar home-bottombar">
           <div class="home-bottom-links">
-            <span style="font-weight: 700; color: var(--text-muted);">Archive :</span>
+            <span style="font-size: clamp(0.9rem, 1.02vw, 1.48rem); font-weight: 700; color: var(--text-muted);">Archive :</span>
             <a href="fullscreen.html" class="home-archive-link">Quiz Examen 1</a>
           </div>
-          <div class="home-shortcuts-hint" style="font-size: clamp(0.85rem, 0.95vw, 1.3rem); color: var(--text-muted); font-weight: 600;">
+          <div class="home-shortcuts-hint" style="font-size: clamp(0.88rem, 0.98vw, 1.44rem); color: var(--text-muted); font-weight: 600;">
             Raccourcis : <span class="key-pill">H</span> Statistiques · <span class="key-pill">S</span> Son · <span class="key-pill">M</span> Thème · <span class="key-pill">F</span> Plein écran
           </div>
         </footer>
