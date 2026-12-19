@@ -13591,8 +13591,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T14:23:43-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 14 h 23';
+    const SITE_UPDATED_ISO = '2026-12-19T14:26:45-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 14 h 26';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -16337,7 +16337,7 @@
       const banner = document.getElementById('siteUpdateBanner');
       const bannerTxt = document.getElementById('siteUpdateBannerText');
       if (banner && bannerTxt) {
-        const showBanner = Boolean(pendingSiteUpdate && !siteUpdateDismissed && screen !== 'home');
+        const showBanner = Boolean(pendingSiteUpdate && !siteUpdateDismissed);
         banner.classList.toggle('show', showBanner);
         if (showBanner) {
           bannerTxt.textContent = `✨ Mise à jour disponible (${pendingSiteUpdate.label})`;
@@ -16371,7 +16371,8 @@
     function checkForSiteUpdate(force = false) {
       if (!location.protocol || !location.protocol.startsWith('http')) return;
       const now = Date.now();
-      if (!force && now - lastUpdateCheckAt < 120000) return;
+      const minIntervalMs = LAN_SYNC_ENABLED ? 5000 : 60000;
+      if (!force && now - lastUpdateCheckAt < minIntervalMs) return;
       lastUpdateCheckAt = now;
       fetch(`version.json?_chk=${now}`, { cache: 'no-store' })
         .then(r => (r.ok ? r.json() : null))
@@ -18422,6 +18423,12 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) checkForSiteUpdate(false);
       });
+      window.addEventListener('focus', () => {
+        checkForSiteUpdate(false);
+      });
+      setInterval(() => {
+        if (document.visibilityState === 'visible') checkForSiteUpdate(false);
+      }, LAN_SYNC_ENABLED ? 15000 : 90000);
     });
   </script>
 </body>
