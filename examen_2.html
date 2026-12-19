@@ -2208,6 +2208,10 @@
       white-space: nowrap;
     }
 
+    html[data-theme="light"] .site-update-banner-btn {
+      color: #ffffff;
+    }
+
     .site-update-banner-close {
       background: transparent;
       border: none;
@@ -5596,7 +5600,35 @@
       display: contents;
     }
 
-    @media (min-width: 1025px) {
+    @media (min-width: 721px) and (max-width: 1199px) {
+      .tv-topbar:not(.tv-topbar-home) {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 0;
+        padding: 8px 12px;
+        gap: 8px 12px;
+      }
+      .tv-topbar:not(.tv-topbar-home) .tv-brand {
+        order: 1;
+      }
+      .tv-topbar:not(.tv-topbar-home) .tv-actions {
+        order: 2;
+        margin-left: auto;
+      }
+      .tv-topbar:not(.tv-topbar-home) .tv-filters {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: center;
+        padding-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      html[data-theme="light"] .tv-topbar:not(.tv-topbar-home) .tv-filters {
+        border-top-color: rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    @media (min-width: 1200px) {
       .tv-topbar:not(.tv-topbar-home) {
         justify-content: flex-start;
       }
@@ -5682,7 +5714,11 @@
       }
     }
 
-    @media (min-width: 1025px) and (max-width: 1380px) {
+    @media (min-width: 1200px) and (max-width: 1380px) {
+      .tv-topbar:not(.tv-topbar-home) {
+        gap: 6px;
+        padding: 0 10px;
+      }
       .tv-topbar:not(.tv-topbar-home) .tv-actions .tv-btn.tv-lex-toggle {
         padding-left: 7px;
         padding-right: 7px;
@@ -13643,7 +13679,16 @@
       closeLexPopover();
       render();
       const modal = document.getElementById('sourceModal');
-      if (modal && modal.style.display === 'flex') openSourceModal();
+      if (modal && modal.style.display === 'flex') {
+        const wasDetailsOpen = Boolean(document.getElementById('sourceExplainDetails')?.open);
+        const prevBody = document.querySelector('#sourceModal .modal-body');
+        const prevScroll = prevBody ? (prevBody.scrollTop || 0) : 0;
+        openSourceModal();
+        const nextDetails = document.getElementById('sourceExplainDetails');
+        if (nextDetails) nextDetails.open = wasDetailsOpen;
+        const nextBody = document.querySelector('#sourceModal .modal-body');
+        if (nextBody) nextBody.scrollTop = prevScroll;
+      }
       showPsyToast(lexHelpEnabled ? '🔤 Définitions des termes activées' : '🔤 Définitions des termes masquées');
     }
 
@@ -13692,8 +13737,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T14:57:39-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 14 h 57';
+    const SITE_UPDATED_ISO = '2026-12-19T17:27:51-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 17 h 27';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -14087,8 +14132,10 @@
 
     function applyRemoteSyncToUI(mergedDoc) {
       const curQ = (screen === 'quiz') ? filteredQuestions[currentIndex] : null;
-      const curQPrev = curQ ? JSON.stringify(userProgress[curQ.id] || null) : null;
-      const curDuePrev = (screen === 'cards') ? getDueCardQueue()[0] : null;
+      const curQPrev = curQ ? JSON.stringify({ p: userProgress[curQ.id] || null, c: Boolean(consultedDraft[curQ.id]) }) : null;
+      const prevDue = (screen === 'cards') ? getDueCardQueue() : [];
+      const prevDueLen = prevDue.length;
+      const curDuePrev = prevDueLen > 0 ? prevDue[0] : null;
       const curCardPrev = curDuePrev ? JSON.stringify({
         known: fcState.known.includes(curDuePrev),
         again: fcState.again.includes(curDuePrev),
@@ -14100,17 +14147,44 @@
       if (screen === 'home') {
         render();
       } else if (screen === 'quiz') {
-        const curQNow = curQ ? JSON.stringify(userProgress[curQ.id] || null) : null;
-        if (curQPrev !== curQNow) render();
-        else updateLiveScoreBadgeDOM();
+        const curQNow = curQ ? JSON.stringify({ p: userProgress[curQ.id] || null, c: Boolean(consultedDraft[curQ.id]) }) : null;
+        if (curQPrev !== curQNow) {
+          if (curQ && !userProgress[curQ.id]) {
+            inspectedOptionIdx = null;
+            showAllOptions = false;
+          }
+          render();
+        } else {
+          updateLiveScoreBadgeDOM();
+        }
       } else if (screen === 'cards') {
+        const nowDue = getDueCardQueue();
+        const nowDueLen = nowDue.length;
+        const curDueNow = nowDueLen > 0 ? nowDue[0] : null;
         const curCardNow = curDuePrev ? JSON.stringify({
           known: fcState.known.includes(curDuePrev),
           again: fcState.again.includes(curDuePrev),
           meta: fcState.meta[curDuePrev] || null
         }) : null;
-        if (curCardPrev !== curCardNow) render();
-        else updateLiveScoreBadgeDOM();
+        if (curDuePrev !== curDueNow || curCardPrev !== curCardNow || prevDueLen === 0 || nowDueLen === 0) {
+          render();
+        } else if (prevDueLen !== nowDueLen) {
+          updateLiveScoreBadgeDOM();
+          const fcBadge = document.getElementById('fcNumBadge');
+          if (fcBadge && curDueNow) {
+            fcBadge.innerHTML = `${esc(curDueNow)} · ${nowDueLen} restante${nowDueLen > 1 ? 's' : ''} <span class="badge-feedback-ico" aria-hidden="true">💬</span>`;
+          }
+          const cueCount = document.querySelector('.fc-cue-count');
+          if (cueCount) cueCount.textContent = `(${nowDueLen} à valider)`;
+          const fs = getFilteredCards();
+          const fill = document.querySelector('.progress-fill');
+          if (fill && fs.length) {
+            const mastered = fs.length - nowDueLen;
+            fill.style.width = `${Math.round((mastered / fs.length) * 100)}%`;
+          }
+        } else {
+          updateLiveScoreBadgeDOM();
+        }
       }
       if (isStatsModalOpen()) renderStatsModal();
     }
@@ -15251,8 +15325,10 @@
         ttsPrerollTimer = null;
         ttsPrerollPending = false;
         applyAudioRate(ttsAudio);
+        const targetSeek = (desc.pendingSeek != null) ? desc.pendingSeek : seekTo;
+        desc.pendingSeek = null;
         try {
-          if (seekTo != null) ttsAudio.currentTime = seekTo;
+          if (targetSeek != null) ttsAudio.currentTime = targetSeek;
         } catch (e) {}
         ttsAudio.play().then(() => {
           lastAudioSoundAt = Date.now();
@@ -15502,7 +15578,7 @@
       if (!entry || !entry.s) return;
       const sec = parseFloat(val) || 0;
       const ch = getSourceChapterInfo(entry);
-      const inExpl = Boolean(ch && sec >= ch.explStart - 0.05);
+      const inExpl = Boolean(ch && sec >= ch.stopAt);
       if (inExpl) {
         const detailsEl = document.getElementById('sourceExplainDetails');
         if (detailsEl && !detailsEl.open) detailsEl.open = true;
@@ -15510,9 +15586,11 @@
       if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid && ttsAudio.dataset.file === entry.s.file) {
         ttsActive.allowExplanation = inExpl;
         ttsActive.pausedAtChapter = false;
+        if (ttsPrerollPending) ttsActive.pendingSeek = sec;
         updateSourceChapterPromptUI();
-        ttsAudio.currentTime = sec;
+        try { ttsAudio.currentTime = sec; } catch (e) {}
         updateSourcePlaybackUI();
+        updateAudioButtonsUI();
       } else {
         seekSourceAudio(qid, sec);
       }
@@ -15530,7 +15608,7 @@
       if (!audioAutoStem || hasAnswered || screen !== 'quiz') return;
       const modal = document.getElementById('sourceModal');
       if (modal && modal.style.display === 'flex') return;
-      if (isStatsModalOpen() || isGuideModalOpen()) return;
+      if (isStatsModalOpen() || isGuideModalOpen() || isReportModalOpen()) return;
       const entry = getAudioEntry(qid);
       if (!entry || !entry.q) return;
       const key = `${currentIndex}:${qid}`;
@@ -15649,7 +15727,7 @@
       }
       const ico = document.getElementById('fsIcon');
       if (ico) ico.textContent = isFs ? '✕' : '⛶';
-      if (screen === 'quiz') setTimeout(() => fitPortraitStage(), 120);
+      if (screen === 'quiz') setTimeout(() => fitPortraitStage(true), 120);
     }
 
     document.addEventListener('fullscreenchange', syncFullscreenUI);
@@ -16828,6 +16906,7 @@
 
     function openStatsModal(tab = 'quiz', pendingReset = null) {
       closeLexPopover();
+      stopTtsAudio(true);
       closeSourceModal();
       statsModalTab = tab || 'quiz';
       statsPendingReset = pendingReset;
@@ -16884,6 +16963,8 @@
 
     function jumpToQuestion(qId) {
       closeStatsModal();
+      stopTtsAudio(false);
+      lastAutoPlayedKey = '';
       const targetQ = QUESTIONS_BY_ID.get(qId);
       if (!targetQ) return;
       retryFocusIds = null;
@@ -16929,7 +17010,10 @@
       retryFocusIds = new Set(targetIds);
       persistAllState();
       closeStatsModal();
+      stopTtsAudio(false);
+      lastAutoPlayedKey = '';
       activeFilter = 'all';
+      try { localStorage.setItem(FILTER_KEY, 'all'); } catch (e) {}
       screen = 'quiz';
       currentIndex = 0;
       rebuildQuestionList(false);
@@ -17386,7 +17470,7 @@
     }
 
     // Ajustement dynamique de la taille du texte en mode portrait (moniteur 9:16 ou mobile S24)
-    function fitPortraitStage() {
+    function fitPortraitStage(preserveScroll = false) {
       const stage = document.getElementById('tvStage');
       if (!stage || !stage.style || typeof stage.style.setProperty !== 'function') return;
       const isPortrait = Boolean(window.matchMedia && window.matchMedia('(orientation: portrait)').matches);
@@ -17398,6 +17482,7 @@
       }
       const availH = stage.clientHeight;
       if (!availH || availH <= 0) return;
+      const prevScrollTop = preserveScroll ? (stage.scrollTop || 0) : 0;
       const qBox = document.getElementById('questionBox');
       const optBox = document.getElementById('optionsContainer');
       const fbBox = document.getElementById('feedbackContainer');
@@ -17439,7 +17524,7 @@
       } else {
         stage.style.overflowY = '';
       }
-      stage.scrollTop = 0;
+      stage.scrollTop = preserveScroll ? prevScrollTop : 0;
     }
 
     function closeSourceModal() {
@@ -17630,6 +17715,9 @@
       document.getElementById('sourceModal').style.display = 'flex';
       updateAudioButtonsUI();
       updateSourceChapterPromptUI();
+      if (ttsActive && ttsActive.kind === 's' && ttsActive.id === item.id) {
+        updateSourcePlaybackUI();
+      }
       saveNavSessionState();
     }
 
@@ -17657,6 +17745,8 @@
     let reportAudioDurationSec = 0;
     let reportAudioObjectUrl = null;
     let reportSending = false;
+    let reportSessionToken = 0;
+    let reportRecToken = 0;
     let psyToastTimer = null;
 
     function showPsyToast(msg) {
@@ -17689,8 +17779,12 @@
     }
 
     function clearReportAudio() {
-      if (reportRecorder && reportRecorder.state === 'recording') {
-        try { reportRecorder.stop(); } catch (e) {}
+      reportRecToken++;
+      if (reportRecorder) {
+        try { reportRecorder.ondataavailable = null; reportRecorder.onstop = null; } catch (e) {}
+        if (reportRecorder.state === 'recording') {
+          try { reportRecorder.stop(); } catch (e) {}
+        }
       }
       stopReportMicTracks();
       reportRecorder = null;
@@ -17740,6 +17834,7 @@
     }
 
     function openReportModal(mode) {
+      reportSessionToken++;
       closeLexPopover();
       let item = null;
       let kind = mode;
@@ -17797,6 +17892,7 @@
     }
 
     function closeReportModal() {
+      reportSessionToken++;
       clearReportAudio();
       const modal = document.getElementById('reportModal');
       if (modal) modal.style.display = 'none';
@@ -17888,17 +17984,29 @@
         return;
       }
       clearReportAudio();
+      const myModalToken = reportSessionToken;
+      const myRecToken = ++reportRecToken;
       const recBtn = document.getElementById('reportRecBtn');
       const metaEl = document.getElementById('reportVoiceMeta');
       try {
-        reportStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (myRecToken !== reportRecToken || myModalToken !== reportSessionToken || !isReportModalOpen()) {
+          try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          return;
+        }
+        reportStream = stream;
         const mime = pickBestRecorderMime();
         reportChunks = [];
         reportRecorder = mime ? new MediaRecorder(reportStream, { mimeType: mime }) : new MediaRecorder(reportStream);
         reportRecorder.ondataavailable = (ev) => {
+          if (myRecToken !== reportRecToken || myModalToken !== reportSessionToken) return;
           if (ev.data && ev.data.size > 0) reportChunks.push(ev.data);
         };
         reportRecorder.onstop = async () => {
+          if (myRecToken !== reportRecToken || myModalToken !== reportSessionToken || !isReportModalOpen()) {
+            stopReportMicTracks();
+            return;
+          }
           const elapsed = Math.max(1, Math.round((Date.now() - reportRecStartedAt) / 1000));
           stopReportMicTracks();
           if (recBtn) {
@@ -17918,6 +18026,9 @@
             }
           } catch (e) {
             // Repli transparent vers le format natif enregistré
+          }
+          if (myRecToken !== reportRecToken || myModalToken !== reportSessionToken || !isReportModalOpen()) {
+            return;
           }
           reportAudioBlob = finalBlob;
           reportAudioFilename = makeReportAudioFilename(ext);
@@ -18036,6 +18147,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         sendBtn.innerHTML = '⏳ Envoi...';
       }
 
+      const myModalToken = reportSessionToken;
       const ctx = reportContext;
       const hasAudio = Boolean(reportAudioBlob);
       let audioBase64 = '';
@@ -18084,9 +18196,12 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         }
 
         const sentId = ctx.id;
-        closeReportModal();
+        if (myModalToken === reportSessionToken && isReportModalOpen()) {
+          closeReportModal();
+        }
         showPsyToast(`✅ Feedback enregistré pour ${sentId} ! Merci.`);
       } catch (err) {
+        if (myModalToken !== reportSessionToken || !isReportModalOpen()) return;
         reportSending = false;
         if (sendBtn) sendBtn.innerHTML = '📤 Réessayer';
         const dlBtn = hasAudio
@@ -18171,6 +18286,9 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
           return;
         }
         if (e.key === 'Enter' || e.key === ' ') {
+          if (e.target && e.target.closest && e.target.closest('button, a, select, .tts-controls-group, .lex-term, .lex-popover') && !e.target.closest('#nextAutoBtn')) {
+            return;
+          }
           if (!answered && focusedOptionIndex >= 0 && focusedOptionIndex <= 3) {
             e.preventDefault();
             selectOption(focusedOptionIndex);
@@ -18413,7 +18531,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       if (vh > 200) {
         document.documentElement.style.setProperty('--app-h', vh + 'px');
       }
-      if (screen === 'quiz') fitPortraitStage();
+      if (screen === 'quiz') fitPortraitStage(true);
     }
 
     window.addEventListener('resize', syncAppViewportHeight);
