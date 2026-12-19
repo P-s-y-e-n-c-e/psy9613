@@ -3822,6 +3822,51 @@
       background: rgba(56, 189, 248, 0.16);
     }
 
+    .tv-btn-label {
+      display: none;
+      font-size: 0.88em;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .tv-topbar-home .tv-action-labeled .tv-btn-label {
+      display: inline;
+    }
+
+    .tv-topbar-home .tv-actions .tv-btn.tv-action-labeled {
+      padding: clamp(4px, 0.45vh, 8px) clamp(8px, 0.7vw, 14px);
+      gap: clamp(4px, 0.35vw, 7px);
+      color: var(--text-main);
+    }
+
+    @media (min-width: 721px) and (max-width: 1380px) {
+      .tv-topbar-home {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 0;
+        padding: 8px 12px;
+        gap: 8px 12px;
+      }
+      .tv-topbar-home .tv-brand {
+        order: 1;
+      }
+      .tv-topbar-home .tv-actions {
+        order: 2;
+        margin-left: auto;
+      }
+      .tv-topbar-home .tv-filters {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: center;
+        padding-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      html[data-theme="light"] .tv-topbar-home .tv-filters {
+        border-top-color: rgba(15, 23, 42, 0.08);
+      }
+    }
+
     .fc-prompt-text {
       text-align: center;
     }
@@ -4003,6 +4048,16 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
+      }
+      .tv-topbar-home .tv-actions .tv-btn.tv-action-labeled {
+        padding: 3px 6px;
+        font-size: 0.71rem;
+        min-width: 0;
+        gap: 3px;
+      }
+      .tv-topbar-home .tv-action-labeled .tv-btn-label {
+        display: inline;
+        font-size: 0.94em;
       }
       .fc-flip-cue .fc-cue-desktop {
         display: none;
@@ -11366,7 +11421,10 @@
       const isFs = Boolean(document.fullscreenElement);
       document.documentElement.classList.toggle('is-fullscreen-mode', isFs);
       const btn = document.getElementById('fsTopBtn');
-      if (btn) btn.classList.toggle('fs-active', isFs);
+      if (btn) {
+        btn.classList.toggle('fs-active', isFs);
+        btn.title = isFs ? 'Quitter le plein écran [F]' : 'Plein écran [F]';
+      }
       const ico = document.getElementById('fsIcon');
       if (ico) ico.textContent = isFs ? '✕' : '⛶';
       if (screen === 'quiz') setTimeout(() => fitPortraitStage(), 120);
@@ -11591,28 +11649,23 @@
         badgeHTML = `<div class="score-badge" id="scoreBadge" title="${s.corr} réponses exactes sur ${s.total} questions (${s.pct}%)"><img src="mario_coin.png" class="tv-coin-icon" alt="Score"> <span id="scoreText"><span class="score-corr">${s.corr}</span><span class="score-denom"> / ${s.total}</span> <span class="score-pct">(${s.pct}%)</span></span></div>`;
       }
 
+      const isHome = mode === 'home';
       return `
         ${badgeHTML}
         <div class="tv-actions-icons">
-          <button class="tv-btn" id="statsTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}')" title="Statistiques, historique daté et sauvegarde [H]">
-            <span>📊</span>
+          ${!isHome ? `<button class="tv-btn" id="statsTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}')" title="Statistiques, historique daté et sauvegarde [H]"><span>📊</span></button>` : ''}
+          ${!isHome ? `<button class="tv-btn" id="sourceTopBtn" onclick="toggleSourceModal()" title="Lire la source contextualisée [T]"><span>📖</span></button>` : ''}
+          <button class="tv-btn tv-action-labeled" id="soundToggleBtn" onclick="toggleSound()" title="${soundEnabled ? 'Couper le son [S]' : 'Activer le son [S]'}">
+            <span id="soundIcon">${soundEnabled ? '🔊' : '🔇'}</span><span class="tv-btn-label">Son</span>
           </button>
-          ${mode !== 'home' ? `<button class="tv-btn" id="sourceTopBtn" onclick="toggleSourceModal()" title="Lire la source contextualisée [T]"><span>📖</span></button>` : ''}
-          <button class="tv-btn" id="soundToggleBtn" onclick="toggleSound()" title="${soundEnabled ? 'Couper le son [S]' : 'Activer le son [S]'}">
-            <span id="soundIcon">${soundEnabled ? '🔊' : '🔇'}</span>
+          <button class="tv-btn tv-action-labeled" id="themeToggleBtn" onclick="toggleTheme()" title="Basculer le thème clair / sombre [M]">
+            <span id="themeIcon">${isLight ? '☀️' : '🌙'}</span><span class="tv-btn-label">Thème</span>
           </button>
-          <button class="tv-btn" onclick="toggleTheme()" title="Basculer le thème clair / sombre [M]">
-            <span id="themeIcon">${isLight ? '☀️' : '🌙'}</span>
+          <button class="tv-btn tv-action-labeled ${document.fullscreenElement ? 'fs-active' : ''}" id="fsTopBtn" onclick="toggleFullscreen()" title="${document.fullscreenElement ? 'Quitter le plein écran [F]' : 'Plein écran [F]'}" aria-label="Plein écran">
+            <span id="fsIcon">${document.fullscreenElement ? '✕' : '⛶'}</span><span class="tv-btn-label" id="fsLabel">Plein écran</span>
           </button>
-          <button class="tv-btn ${document.fullscreenElement ? 'fs-active' : ''}" id="fsTopBtn" onclick="toggleFullscreen()" title="Plein écran [F]" aria-label="Plein écran">
-            <span id="fsIcon">${document.fullscreenElement ? '✕' : '⛶'}</span>
-          </button>
-          <button class="tv-btn" id="guideTopBtn" onclick="openGuideModal()" title="Guide d'utilisation (optionnel) [?]" aria-label="Guide d'utilisation">
-            <span>❓</span>
-          </button>
-          <button class="tv-btn" id="resetTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}', '${mode === 'home' ? 'all' : mode}')" title="Réinitialiser la progression" style="color: var(--danger); border-color: var(--danger);">
-            <span>🔄</span>
-          </button>
+          ${!isHome ? `<button class="tv-btn" id="guideTopBtn" onclick="openGuideModal()" title="Guide d'utilisation (optionnel) [?]" aria-label="Guide d'utilisation"><span>❓</span></button>` : ''}
+          ${!isHome ? `<button class="tv-btn" id="resetTopBtn" onclick="openStatsModal('${mode === 'cards' ? 'cards' : 'quiz'}', '${mode}')" title="Réinitialiser la progression" style="color: var(--danger); border-color: var(--danger);"><span>🔄</span></button>` : ''}
         </div>
       `;
     }
@@ -11681,7 +11734,7 @@
            </div>`;
 
       return `
-        <header class="tv-topbar">
+        <header class="tv-topbar tv-topbar-home">
           <div class="tv-brand">
             <img src="toad.png" alt="Toad PSY9613" class="tv-mascot-img">
             <span class="tv-badge">PSY9613</span>
