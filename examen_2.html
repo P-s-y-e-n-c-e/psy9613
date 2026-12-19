@@ -3881,6 +3881,44 @@
       display: none;
     }
 
+    .fc-flip-cue .fc-cue-count {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.88em;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .tv-stage,
+    .fc-stage {
+      touch-action: pan-y;
+    }
+
+    @keyframes swipeInFromRight {
+      from { opacity: 0.55; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes swipeInFromLeft {
+      from { opacity: 0.55; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .swipe-anim-next {
+      animation: swipeInFromRight 0.16s ease-out;
+    }
+
+    .swipe-anim-prev {
+      animation: swipeInFromLeft 0.16s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .swipe-anim-next,
+      .swipe-anim-prev {
+        animation: none;
+      }
+    }
+
     .fc-bottombar-right {
       display: inline-flex;
       align-items: center;
@@ -12059,8 +12097,9 @@
              </div>
              <div class="fc-prompt-text">${esc(c.front)}</div>
              <div class="fc-flip-cue">
-               <span class="fc-cue-desktop">↻ Cliquer ou appuyer sur <span class="key-pill">Espace</span> pour retourner la carte (${due.length} à valider)</span>
-               <span class="fc-cue-mobile">↻ Toucher la carte pour voir la réponse (${due.length} à valider)</span>
+               <span class="fc-cue-desktop">↻ Cliquer ou appuyer sur <span class="key-pill">Espace</span> pour retourner la carte</span>
+               <span class="fc-cue-mobile">↻ Toucher la carte pour voir la réponse</span>
+               <span class="fc-cue-count">(${due.length} à valider)</span>
              </div>
            </div>`
         : `<div class="fc-card-shell">
@@ -12144,7 +12183,19 @@
       });
     }
 
+    let lastSwipeNavAt = 0;
+
+    function triggerSwipeAnim(dir) {
+      const stage = document.querySelector('.tv-stage, .fc-stage');
+      if (!stage) return;
+      const cls = dir === 'next' ? 'swipe-anim-next' : 'swipe-anim-prev';
+      stage.classList.remove('swipe-anim-next', 'swipe-anim-prev');
+      void stage.offsetWidth;
+      stage.classList.add(cls);
+    }
+
     function selectOption(idx) {
+      if (Date.now() - lastSwipeNavAt < 320) return;
       const q = filteredQuestions[currentIndex];
       if (!q || userProgress[q.id]) return;
       stopTtsAudio(false);
@@ -12219,7 +12270,38 @@
       }
     }
 
+    function nextCard() {
+      const due = getDueCardQueue();
+      if (due.length <= 1) return false;
+      stopTtsAudio(false);
+      const firstId = due[0];
+      const lastId = due[due.length - 1];
+      fcState.queue = fcState.queue.filter(id => id !== firstId);
+      const insertAfter = fcState.queue.indexOf(lastId);
+      fcState.queue.splice(insertAfter >= 0 ? insertAfter + 1 : fcState.queue.length, 0, firstId);
+      fcFlipped = false;
+      saveFcState();
+      render();
+      return true;
+    }
+
+    function prevCard() {
+      const due = getDueCardQueue();
+      if (due.length <= 1) return false;
+      stopTtsAudio(false);
+      const firstId = due[0];
+      const lastId = due[due.length - 1];
+      fcState.queue = fcState.queue.filter(id => id !== lastId);
+      const insertBefore = fcState.queue.indexOf(firstId);
+      fcState.queue.splice(insertBefore >= 0 ? insertBefore : 0, 0, lastId);
+      fcFlipped = false;
+      saveFcState();
+      render();
+      return true;
+    }
+
     function flipCard() {
+      if (Date.now() - lastSwipeNavAt < 320) return;
       fcFlipped = !fcFlipped;
       render();
     }
@@ -13712,6 +13794,80 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         }
       }
     });
+
+    // Balayage horizontal tactile (gauche = suivante, droite = précédente) sur Quiz et Flashcards
+    (function initTouchSwipeNavigation() {
+      let swipeStart = null;
+      const EDGE_GUARD_PX = 28;
+      const MIN_DIST_PX = 56;
+      const MAX_DURATION_MS = 650;
+
+      function isAnyModalOpen() {
+        const srcModal = document.getElementById('sourceModal');
+        return Boolean(
+          (srcModal && srcModal.style.display === 'flex') ||
+          isStatsModalOpen() ||
+          isGuideModalOpen() ||
+          isReportModalOpen()
+        );
+      }
+
+      document.addEventListener('touchstart', (e) => {
+        swipeStart = null;
+        if (screen !== 'quiz' && screen !== 'cards') return;
+        if (!e.touches || e.touches.length !== 1) return;
+        if (isAnyModalOpen()) return;
+        const target = e.target;
+        if (target && target.closest && target.closest('.tv-filters, input, textarea, select, audio, .tts-controls-group, .tts-audio-bar, .tv-topbar, .tv-bottombar')) return;
+        const t = e.touches[0];
+        if (t.clientX < EDGE_GUARD_PX || t.clientX > window.innerWidth - EDGE_GUARD_PX) return;
+        swipeStart = { x: t.clientX, y: t.clientY, time: Date.now(), canceled: false };
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!swipeStart) return;
+        if (!e.touches || e.touches.length !== 1) {
+          swipeStart.canceled = true;
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', () => {
+        swipeStart = null;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (!swipeStart || swipeStart.canceled) { swipeStart = null; return; }
+        const st = swipeStart;
+        swipeStart = null;
+        if (screen !== 'quiz' && screen !== 'cards') return;
+        if (isAnyModalOpen()) return;
+        const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+        if (sel.length > 0) return;
+        const t = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : null;
+        if (!t) return;
+        const dx = t.clientX - st.x;
+        const dy = t.clientY - st.y;
+        const dt = Date.now() - st.time;
+        if (dt > MAX_DURATION_MS) return;
+        if (Math.abs(dx) < MIN_DIST_PX) return;
+        if (Math.abs(dx) <= Math.abs(dy) * 1.6) return;
+
+        let moved = false;
+        const dir = dx < 0 ? 'next' : 'prev';
+        if (screen === 'quiz') {
+          const before = currentIndex;
+          if (dir === 'next') nextQuestion();
+          else prevQuestion();
+          moved = currentIndex !== before;
+        } else if (screen === 'cards') {
+          moved = dir === 'next' ? nextCard() : prevCard();
+        }
+        if (moved) {
+          lastSwipeNavAt = Date.now();
+          triggerSwipeAnim(dir);
+        }
+      }, { passive: true });
+    })();
 
     function syncAppViewportHeight() {
       const vvH = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
