@@ -287,7 +287,7 @@
       overflow-y: auto;
       scrollbar-width: none;
     }
-    @media (orientation: landscape) and (min-width: 700px) {
+    @media (orientation: landscape) and (min-width: 721px) and (min-height: 541px) {
       .tv-stage.answered > :first-child {
         margin-top: auto;
       }
@@ -891,7 +891,7 @@
       }
     }
 
-    @media (orientation: portrait) and (min-width: 700px) {
+    @media (orientation: portrait) and (min-width: 721px) {
       .tv-wrapper {
         padding: clamp(10px, 1.0vh, 22px) clamp(14px, 1.8vw, 34px);
       }
@@ -1083,7 +1083,7 @@
       }
 
       .tv-stage.answered .feedback-verdict {
-        font-size: calc(var(--p-scale, 1) * 2.25vw);
+        font-size: max(11.5px, calc(var(--p-scale, 1) * 2.25vw));
       }
 
       .tv-stage.answered .feedback-actions {
@@ -1105,12 +1105,12 @@
       }
 
       .tv-stage.answered .feedback-body {
-        font-size: calc(var(--p-scale, 1) * 2.45vw);
+        font-size: max(11.5px, calc(var(--p-scale, 1) * 2.45vw));
         line-height: 1.36;
       }
 
       .tv-stage.answered .feedback-source-cite {
-        font-size: calc(var(--p-scale, 1) * 1.55vw);
+        font-size: max(10.5px, calc(var(--p-scale, 1) * 1.55vw));
         margin-top: 0;
       }
 
@@ -1144,7 +1144,7 @@
            Adaptation intégrale de l'en-tête, de la barre inférieure
            et ajustement dynamique du texte (--p-scale) sans débordement
        ------------------------------------------------------------- */
-    @media (orientation: portrait) and (max-width: 699px) {
+    @media (orientation: portrait) and (max-width: 720px) {
       html, body {
         position: fixed;
         inset: 0;
@@ -1620,10 +1620,14 @@
       }
 
       .tv-stage {
-        justify-content: space-between;
+        justify-content: flex-start;
         gap: 6px;
-        padding: 4px 2px;
-        overflow: hidden;
+        padding: 4px 2px 8px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
       }
 
       .tv-question-box {
@@ -1673,10 +1677,22 @@
       }
 
       .tv-stage.answered {
-        justify-content: space-evenly;
+        justify-content: flex-start;
         gap: 6px;
-        padding: 3px 2px;
-        overflow: hidden;
+        padding: 4px 2px 10px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
+      }
+
+      .tv-stage.answered > :first-child {
+        margin-top: 0;
+      }
+
+      .tv-stage.answered > :last-child {
+        margin-bottom: 0;
       }
 
       .tv-stage.answered .tv-question-meta {
@@ -1715,6 +1731,7 @@
       .tv-stage.answered .tv-feedback {
         flex: 0 0 auto;
         max-height: none;
+        overflow-y: visible;
         padding: 6px 12px;
         gap: 4px;
       }
@@ -1980,7 +1997,7 @@
     .home-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: clamp(7px, 0.55vw, 12px);
+      gap: clamp(7px, 0.5vw, 11px);
       font-size: clamp(0.88rem, min(0.92vw, 1.52vh), 1.42rem);
       font-weight: 700;
       color: var(--accent);
@@ -2401,7 +2418,7 @@
       }
     }
 
-    @media (orientation: portrait) and (max-width: 699px) {
+    @media (orientation: portrait) and (max-width: 720px) {
       #starFilterText {
         display: none;
       }
@@ -2620,7 +2637,7 @@
       line-height: 1.45;
     }
 
-    @media (orientation: portrait) and (max-width: 699px) {
+    @media (orientation: portrait) and (max-width: 720px) {
       .home-stage {
         gap: 8px;
         padding: 6px 0;
@@ -3108,7 +3125,7 @@
       font-weight: 600;
     }
 
-    @media (orientation: portrait) and (max-width: 699px) {
+    @media (orientation: portrait) and (max-width: 720px) {
       .home-stats-actions {
         gap: 6px;
         margin-top: 3px;
@@ -3347,7 +3364,7 @@
       margin-top: -2px;
     }
 
-    @media (orientation: portrait) and (max-width: 699px) {
+    @media (orientation: portrait) and (max-width: 720px) {
       .source-reader-btn {
         font-size: 0.72rem;
         padding: 3px 8px;
@@ -3503,7 +3520,7 @@
       background: rgba(2, 132, 199, 0.18);
       box-shadow: inset 0 -2px 0 rgba(2, 132, 199, 0.78);
     }
-    @media (orientation: portrait) and (max-width: 699px) {
+    @media (orientation: portrait) and (max-width: 720px) {
       .tv-question-meta {
         display: flex;
         flex-wrap: wrap;
@@ -3833,7 +3850,7 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-    @media (orientation: portrait) and (max-width: 699px) {
+    @media (orientation: portrait) and (max-width: 720px) {
       button.tv-badge.tv-badge-clickable {
         min-height: 32px;
         padding: 4px 10px;
@@ -3856,6 +3873,41 @@
     }
     .tv-question-audio-row {
       display: contents;
+    }
+
+    @media (orientation: portrait) and (min-width: 721px) and (max-width: 960px) {
+      .tv-question-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 10px;
+      }
+      .tv-question-meta-left {
+        order: 1;
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: normal;
+        line-height: 1.24;
+      }
+      .tv-question-meta-left .meta-course-name {
+        display: none;
+      }
+      .tv-question-meta-right {
+        order: 2;
+        flex: 0 0 auto;
+      }
+      .tv-question-audio-row {
+        order: 3;
+        display: flex;
+        flex: 0 0 100%;
+        width: 100%;
+        align-items: center;
+        gap: 6px;
+      }
+      .airmouse-legend {
+        display: none !important;
+      }
     }
 
     .tv-actions-icons {
@@ -4122,11 +4174,21 @@
       .guide-grid {
         grid-template-columns: 1fr;
       }
+      .tv-question-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 8px;
+      }
       .tv-question-meta-left {
         order: 1;
+        flex: 1 1 0;
+        min-width: 0;
       }
       .tv-question-meta-right {
         order: 2;
+        flex: 0 0 auto;
       }
       .tv-question-audio-row {
         order: 3;
@@ -6693,7 +6755,7 @@
       "feedback": [
         "Corriger le dossier conserve bien l’œuvre intacte, mais répare une erreur factuelle sur ses matériaux. Dans le dialogue de Sejnowski avec GPT-3 sur Pluton, les faits connus restent les mêmes : c’est la règle définissant une planète qui change.",
         "Exact. Le raisonnement contrefactuel applique un autre critère au même objet. Pluton pourrait changer de catégorie sans être transformée.",
-        "Une restauration qui transforme les matériaux modifie physiquement l’objet classé. Dans le dialogue de Sejnowski sur Pluton, l’astre garde toutes ses propriétés physiques et seul un changement des critères de classement permettrait de le réintégrer parmi les planètes.",
+        "La restauration modifie l’œuvre elle-même. Dans le dialogue rapporté par Sejnowski, Pluton garde ses propriétés physiques et pourrait redevenir une planète si les critères de classement changeaient.",
         "Découvrir la fonction originale ajoute un renseignement historique sans transformer l’œuvre. Dans le dialogue de Sejnowski avec GPT-3 sur Pluton, aucun fait nouveau n’est découvert sur l’astre : ce sont uniquement les critères de la catégorie qui changent."
       ],
       "refs": [
@@ -8142,7 +8204,7 @@
       "key": "A",
       "feedback": [
         "Exact. Après préentraînement et affinement, le modèle pourrait généraliser à de nouvelles épreuves et servir de substitut au cerveau étudié.",
-        "Choisir des situations expérimentales fait du modèle un assistant de conception. Chez Sejnowski, le modèle affiné est plutôt interrogé lui-même comme un cerveau de substitution soumis aux épreuves, ce qui réduit le recours aux animaux.",
+        "Ici, le modèle aide à choisir les épreuves. Sejnowski propose de faire passer ces épreuves au modèle affiné pour explorer les réactions possibles du cerveau, ce qui pourrait réduire le nombre d’animaux nécessaires.",
         "Regrouper des conduites observées sert à classer les données naturelles du préentraînement. Sejnowski propose d’aller plus loin avec les versions affinées en les interrogeant comme un cerveau de substitution face à de nouvelles épreuves.",
         "Repérer les régions les plus variables vise une localisation anatomique, sur des mesures ou des simulations. Chez Sejnowski, l’usage central consiste plutôt à soumettre directement de nouvelles épreuves au modèle affiné comme cerveau de substitution."
       ],
@@ -12884,7 +12946,7 @@
              <button class="home-mode-card quiz-card" onclick="openMode('quiz')" ${qs.length ? '' : 'disabled'}>
                <div class="home-mode-top">
                  <div>
-                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Entraînement · A, B, C, D</div>
+                   <div class="home-mode-kicker"><img src="mario_flower.png" class="tv-star-btn-icon" alt=""> Entraînement · A, B, C, D</div>
                    <h2>Questions à choix multiples</h2>
                    <p class="home-mode-desc">Rétroaction immédiate, lecture des sources à la demande, suivi sauvegardé et explications détaillées sur A, B, C et D.</p>
                  </div>
@@ -12892,7 +12954,7 @@
                </div>
                <div class="home-mode-footer">
                  <div class="home-mode-meta">
-                   <span><img src="mario_flower.png" class="tv-star-btn-icon" alt=""> ${qs.length} question${qs.length > 1 ? 's' : ''}</span>
+                   <span><img src="mario_star.png" class="tv-star-btn-icon" alt=""> ${qs.length} question${qs.length > 1 ? 's' : ''}</span>
                    <span>•</span>
                    <span>${qAnswered} répondue${qAnswered > 1 ? 's' : ''}</span>
                  </div>
@@ -12903,7 +12965,7 @@
              <button class="home-mode-card cards-card" onclick="openMode('cards')" ${fs.length ? '' : 'disabled'}>
                <div class="home-mode-top">
                  <div>
-                   <div class="home-mode-kicker"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Répétition espacée</div>
+                   <div class="home-mode-kicker"><img src="mario_flower.png" class="tv-star-btn-icon" alt=""> Répétition espacée</div>
                    <h2>Flashcards</h2>
                    <p class="home-mode-desc">Cartes indépendantes conçues pour les questions à réponse courte et développement. Auto-évaluation « Je sais » ou « À revoir » avec réinjection espacée.</p>
                  </div>
@@ -12911,7 +12973,7 @@
                </div>
                <div class="home-mode-footer">
                  <div class="home-mode-meta">
-                   <span><img src="mario_flower.png" class="tv-star-btn-icon" alt=""> ${fs.length} carte${fs.length > 1 ? 's' : ''}</span>
+                   <span><img src="mario_star.png" class="tv-star-btn-icon" alt=""> ${fs.length} carte${fs.length > 1 ? 's' : ''}</span>
                    <span>•</span>
                    <span>${fMastered} validée${fMastered > 1 ? 's' : ''}${fAgain ? ' · ' + fAgain + ' à revoir' : ''}</span>
                  </div>
@@ -12935,7 +12997,7 @@
           <section class="home-hero">
             <div class="home-hero-left">
               <div>
-                <div class="home-eyebrow"><img src="mario_star.png" class="tv-star-btn-icon" alt=""> Lundi 21 décembre 2026 à 14 h · Non cumulatif (35 %)</div>
+                <div class="home-eyebrow"><img src="mario_mushroom.png" class="tv-star-btn-icon" alt=""> Lundi 21 décembre 2026 à 14 h · Non cumulatif (35 %)</div>
                 <h1 class="home-title">Station d'étude · Examen 2</h1>
                 <p class="home-sub">4 cours évalués : Cours 8, 9, 10 et 12 · Tous les cours disponibles maintenant</p>
               </div>
@@ -14177,6 +14239,8 @@
       const isPortrait = Boolean(window.matchMedia && window.matchMedia('(orientation: portrait)').matches);
       if (!isPortrait) {
         stage.style.removeProperty?.('--p-scale');
+        stage.style.removeProperty?.('overflow-y');
+        stage.classList.remove('measuring-fit');
         return;
       }
       const availH = stage.clientHeight;
@@ -14188,12 +14252,12 @@
 
       const isAnswered = stage.classList.contains('answered');
       const lastEl = (isAnswered && fbBox && fbBox.style.display !== 'none') ? fbBox : optBox;
-      const isMobile = window.innerWidth < 700;
+      const isMobile = window.innerWidth <= 720;
       const targetH = availH * (isAnswered ? (isMobile ? 0.96 : 0.92) : (isMobile ? 0.96 : 0.89));
       const hardMaxH = availH - 2;
 
       stage.classList.add('measuring-fit');
-      let low = isMobile ? (isAnswered ? 0.78 : 0.48) : 0.60;
+      let low = isMobile ? (isAnswered ? (window.innerWidth <= 480 ? 0.78 : 0.56) : 0.48) : 0.60;
       let high = isMobile ? (isAnswered ? 1.45 : 1.35) : (isAnswered ? 1.42 : 1.36);
       let best = low;
 
@@ -14215,7 +14279,7 @@
       }
       stage.style.setProperty('--p-scale', best.toFixed(4));
       stage.classList.remove('measuring-fit');
-      if (isMobile && isAnswered) {
+      if (isAnswered) {
         const sRect = stage.getBoundingClientRect();
         const lRect = lastEl.getBoundingClientRect();
         stage.style.overflowY = (lRect.bottom > sRect.bottom - 1) ? 'auto' : '';
@@ -15040,7 +15104,11 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       syncAppViewportHeight();
       setTimeout(syncAppViewportHeight, 250);
     });
-    window.addEventListener('orientationchange', () => setTimeout(syncAppViewportHeight, 150));
+    window.addEventListener('orientationchange', () => {
+      syncAppViewportHeight();
+      setTimeout(syncAppViewportHeight, 150);
+      setTimeout(syncAppViewportHeight, 350);
+    });
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', syncAppViewportHeight);
     }
