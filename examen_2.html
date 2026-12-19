@@ -279,13 +279,21 @@
       padding: clamp(4px, 0.8vh, 12px) 0;
     }
 
-    /* Mode Répondu : remplissage dynamique et généreux 16:9 (1080p à 4K) */
+    /* Mode Répondu : remplissage dynamique équilibré 16:9 (1080p à 4K) sans rognage de #feedbackCite */
     .tv-stage.answered {
-      justify-content: center;
-      gap: clamp(14px, 2.2vh, 32px);
-      padding: clamp(8px, 1.2vh, 20px) 0;
+      justify-content: flex-start;
+      gap: clamp(10px, 1.45vh, 24px);
+      padding: clamp(6px, 0.9vh, 16px) 0;
       overflow-y: auto;
       scrollbar-width: none;
+    }
+    @media (orientation: landscape) and (min-width: 700px) {
+      .tv-stage.answered > :first-child {
+        margin-top: auto;
+      }
+      .tv-stage.answered > :last-child {
+        margin-bottom: auto;
+      }
     }
     .tv-stage.answered::-webkit-scrollbar {
       display: none;
@@ -296,29 +304,29 @@
     }
 
     .tv-stage.answered .tv-question-meta {
-      font-size: clamp(0.95rem, 1.05vw, 1.45rem);
-      margin-bottom: clamp(3px, 0.4vh, 6px);
+      font-size: clamp(0.92rem, 1.02vw, 1.42rem);
+      margin-bottom: clamp(2px, 0.35vh, 6px);
     }
 
     .tv-stage.answered .tv-question-text {
-      font-size: clamp(1.6rem, min(2.2vw, 3.8vh), 3.0rem);
-      line-height: 1.3;
+      font-size: clamp(1.38rem, min(2.0vw, 3.2vh), 2.8rem);
+      line-height: 1.25;
       font-weight: 800;
     }
 
     .tv-stage.answered .tv-options {
-      gap: clamp(10px, 1.4vh, 20px);
+      gap: clamp(8px, 1.05vh, 16px);
       margin-bottom: 0;
     }
 
     .tv-stage.answered .option-card {
-      padding: clamp(14px, 1.8vh, 26px) clamp(20px, 2vw, 36px);
-      min-height: clamp(52px, 6vh, 84px);
+      padding: clamp(10px, 1.3vh, 20px) clamp(18px, 1.9vw, 34px);
+      min-height: clamp(44px, 5vh, 72px);
     }
 
     .tv-stage.answered .option-text {
-      font-size: clamp(1.35rem, min(1.8vw, 3.2vh), 2.4rem);
-      line-height: 1.35;
+      font-size: clamp(1.18rem, min(1.62vw, 2.75vh), 2.2rem);
+      line-height: 1.3;
     }
 
     .option-card.hidden-unselected {
@@ -326,28 +334,32 @@
     }
 
     .tv-stage.answered .tv-feedback {
-      padding: clamp(16px, 2vh, 32px) clamp(22px, 2.2vw, 42px);
-      max-height: clamp(260px, 44vh, 520px);
-      overflow-y: auto;
-      scrollbar-width: thin;
+      padding: clamp(12px, 1.5vh, 24px) clamp(20px, 2vw, 38px);
+      max-height: none;
+      overflow-y: visible;
+      flex-shrink: 0;
       margin-top: 0;
     }
 
     .tv-stage.answered .feedback-verdict {
-      font-size: clamp(1.4rem, 2.6vh, 2.5rem);
+      font-size: clamp(1.22rem, 2.25vh, 2.2rem);
       font-weight: 800;
-      gap: clamp(10px, 1vw, 20px);
+      gap: clamp(8px, 0.9vw, 18px);
     }
 
     .tv-stage.answered .feedback-body {
-      font-size: clamp(1.25rem, min(1.6vw, 2.7vh), 2.15rem);
-      line-height: 1.42;
+      font-size: clamp(1.12rem, min(1.48vw, 2.38vh), 1.95rem);
+      line-height: 1.36;
       font-weight: 600;
     }
 
     .tv-stage.answered .feedback-source-cite {
-      font-size: clamp(0.95rem, 1.1vw, 1.55rem);
-      margin-top: clamp(8px, 1vh, 14px);
+      font-size: clamp(0.88rem, min(1.02vw, 1.65vh), 1.42rem);
+      margin-top: clamp(5px, 0.65vh, 10px);
+    }
+
+    .advance-end-short {
+      display: none;
     }
 
     /* Animation et style de Toad (Mascotte avec tilt) */
@@ -1429,21 +1441,26 @@
       .tv-stage.answered .feedback-header-row {
         margin-bottom: 0;
         gap: 6px;
+        flex-wrap: wrap;
+        min-width: 0;
       }
 
       .tv-stage.answered .feedback-verdict {
-        font-size: calc(var(--p-scale, 1) * 3.55vw);
+        font-size: max(11.5px, calc(var(--p-scale, 1) * 3.55vw));
         gap: 5px;
       }
 
       .tv-stage.answered .feedback-actions {
-        gap: 5px;
-        flex-shrink: 0;
+        gap: 4px;
+        flex-wrap: wrap;
+        flex-shrink: 1;
+        min-width: 0;
+        max-width: 100%;
       }
 
       .tv-stage.answered .btn-details {
-        font-size: calc(var(--p-scale, 1) * 3.2vw);
-        padding: 4px 8px;
+        font-size: max(11px, calc(var(--p-scale, 1) * 3.2vw));
+        padding: 4px 7px;
         min-height: 28px;
         border-radius: 6px;
       }
@@ -1453,8 +1470,8 @@
       }
 
       .tv-stage.answered .btn-advance {
-        font-size: calc(var(--p-scale, 1) * 3.4vw);
-        padding: 4px 10px;
+        font-size: max(11px, calc(var(--p-scale, 1) * 3.3vw));
+        padding: 4px 8px;
         min-height: 28px;
         border-radius: 6px;
       }
@@ -1463,13 +1480,21 @@
         display: none !important;
       }
 
+      .advance-end-full {
+        display: none;
+      }
+
+      .advance-end-short {
+        display: inline;
+      }
+
       .tv-stage.answered .feedback-body {
-        font-size: calc(var(--p-scale, 1) * 3.3vw);
+        font-size: max(11.5px, calc(var(--p-scale, 1) * 3.3vw));
         line-height: 1.31;
       }
 
       .tv-stage.answered .feedback-source-cite {
-        font-size: calc(var(--p-scale, 1) * 2.7vw);
+        font-size: max(10.5px, calc(var(--p-scale, 1) * 2.7vw));
         line-height: 1.24;
         margin-top: 0;
       }
@@ -3496,17 +3521,27 @@
         flex: 1 1 0;
         min-width: 0;
         display: flex;
-        align-items: center;
-        gap: 5px;
-        white-space: nowrap;
+        align-items: flex-start;
+        gap: 4px;
+        white-space: normal;
         overflow: hidden;
-        text-overflow: ellipsis;
-        line-height: 1.25;
+        line-height: 1.22;
+      }
+      .tv-question-meta-left > #questionCounter {
+        white-space: nowrap;
+        flex-shrink: 0;
       }
       .tv-question-meta-left > span:last-child {
+        min-width: 0;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
         overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        word-break: break-word;
+      }
+      .tv-question-meta-left .meta-course-name {
+        display: none;
       }
       .tv-question-meta-right {
         flex: 0 0 auto;
@@ -4854,10 +4889,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Les plumes sont inscrites chez les oiseaux. Pour les attribuer au canari, la recherche doit remonter vers cette catégorie.",
+        "Le modèle prévoit une vérification plus rapide du chant, inscrit chez le canari, car il faut remonter aux oiseaux pour trouver les plumes. Les études contrôlées ne confirment pas cet avantage des traits distinctifs.",
         "Exact. Le modèle favorise les propriétés directement rattachées au concept. Les études contrôlées ne confirment pas ce gain de vitesse.",
         "Le chant est accessible directement dans le modèle. Cette proximité ne procure pas l’avantage temporel attendu dans les études contrôlées.",
-        "Inscrire une propriété commune une seule fois économise du stockage, mais sa vérification exige de remonter la hiérarchie."
+        "Le modèle prévoit une vérification plus rapide du chant, car trouver les plumes exige de remonter du canari aux oiseaux. Les études contrôlées ne retrouvent pas cet avantage du chant."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 310 et 311, figure 1",
@@ -4883,10 +4918,10 @@
       ],
       "key": "A",
       "feedback": [
-        "Exact. La ressemblance entre les représentations du cas et de la catégorie prédit mieux la vitesse que la distance hiérarchique.",
-        "À distance égale, le merle est plus typique. Pour le poulet, la catégorie plus éloignée est vérifiée plus vite.",
-        "La distance à « oiseau » est identique pour les deux espèces. La vérification favorise pourtant le merle, plus typique.",
-        "La proximité hiérarchique favorise « oiseau » pour le poulet. Les participants vérifient pourtant « animal » plus vite."
+        "Exact. Le merle est plus typique des oiseaux que le poulet, ce qui aide à comprendre son avantage. Le classement du poulet comme animal est plus rapide malgré le lien hiérarchique supplémentaire.",
+        "À distance égale de la catégorie « oiseau », le merle, plus typique, est reconnu plus rapidement que le poulet. Pour le poulet, les participants vérifient « animal » plus vite malgré le niveau supplémentaire.",
+        "Le poulet est bien reconnu plus vite comme animal que comme oiseau. À distance égale de la catégorie « oiseau », le merle, plus typique, est reconnu plus vite que le poulet.",
+        "Le merle, plus typique, est bien reconnu plus vite comme oiseau que le poulet. Pour le poulet, les participants vérifient « animal » plus vite malgré la plus grande distance hiérarchique."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 312, Graded category membership",
@@ -4913,9 +4948,9 @@
       "key": "C",
       "feedback": [
         "La recherche remonte vers la catégorie, sans consulter les modèles voisins. Les deux prédictions sont donc inversées.",
-        "Les cas connus ne créent pas de règle commune. Le second réseau ne trouve aucune inscription applicable au nouveau modèle.",
+        "Le premier réseau retrouve l’écran dans la catégorie, faute d’exception inscrite pour le nouvel appareil. Dans le second, la recherche ne passe pas par les autres modèles, seuls à porter cette propriété.",
         "Exact. Sans exception inscrite, le modèle hérite des propriétés de sa catégorie, jamais de celles des modèles voisins.",
-        "Le premier réseau attribue un écran au modèle à aiguille. Seule sa catégorie est inscrite, sans mention de son exception."
+        "Faute d’exception inscrite, le premier réseau attribue au nouvel appareil l’écran inscrit dans sa catégorie. Le second ne le trouve pas, car la recherche remonte la hiérarchie sans consulter les modèles voisins."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 310 et 311",
@@ -4942,8 +4977,8 @@
       "key": "D",
       "feedback": [
         "Chaque exemplaire contribue selon sa ressemblance. Le modèle bayésien exploite des indices incertains pour juger de la catégorie probable.",
-        "La remontée hiérarchique caractérise la recherche de propriétés chez Quillian. Le modèle bayésien raisonne sur des relations probabilistes.",
-        "Même les cas moins proches peuvent contribuer au jugement. La ressemblance avec chaque exemplaire compte dans l’évaluation de la catégorie.",
+        "Le modèle par exemplaires cumule bien les ressemblances avec les cas connus. Le modèle bayésien estime la catégorie probable à partir des propriétés observées, sans avoir à remonter une hiérarchie.",
+        "Le cas le plus proche contribue au jugement avec les autres exemplaires, puisque leurs ressemblances s’additionnent. Les liens probabilistes entre catégories et propriétés décrivent bien le second modèle.",
         "Exact. Le premier combine les ressemblances avec les cas rencontrés. Le second infère la catégorie probable à partir des propriétés observées."
       ],
       "refs": [
@@ -4971,9 +5006,9 @@
       "key": "A",
       "feedback": [
         "Exact. Les poids appris guident la reconstruction. Plusieurs unités partagées entre différents concepts participent simultanément au motif d’activité.",
-        "Les connexions gardent la trace des expériences. La proposition complète est reconstruite à chaque présentation des indices.",
-        "Hinton fait interagir des unités dans plusieurs directions. Suivre des liens explicites de catégorie en catégorie décrit plutôt Quillian.",
-        "Le réseau apprend des poids. Le complément émerge d’un motif réparti sur plusieurs unités réutilisées pour différents concepts."
+        "La propagation de l’activité reconstruit bien « oiseau » à partir des indices. Entre les essais, le réseau conserve ce qu’il a appris dans les poids des connexions sans stocker la proposition complète.",
+        "Le réseau conserve bien les poids des connexions. Chez Hinton, ces poids guident la propagation de l’activité qui reconstruit « oiseau », sans parcours de liens explicites entre catégories.",
+        "Le réseau conserve ce qu’il a appris dans les poids des connexions. À partir de « canari » et de « est un », l’activité se propage et fait émerger « oiseau » sans parcourir une hiérarchie explicite."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 310 à 312, traitement parallèle distribué",
@@ -4999,10 +5034,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Le canari active le même patron dans la couche Representation pour les deux questions. La relation intervient plus loin.",
+        "Le canari active le même motif de représentation dans les deux cas. La relation rejoint ce motif dans la couche cachée suivante, qui oriente la réponse vers les capacités ou les attributs possédés.",
         "La relation agit avant la sortie. Elle contribue déjà à déterminer l’activité de la couche cachée appelée Hidden.",
         "Exact. Hidden combine représentation et relation. Les sorties pertinentes incluent « chanter » pour CAN et « ailes » pour HAS.",
-        "Le concept et la relation occupent deux entrées distinctes. Seul le concept alimente directement la couche de représentation."
+        "Le concept active seul les unités de représentation du canari. L’entrée réservée à la relation rejoint cette représentation dans la couche cachée suivante."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 313 et 314, figure 3",
@@ -5029,8 +5064,8 @@
       "key": "D",
       "feedback": [
         "La cible inclut les capacités générales et particulières. L’exemple précise les sorties attendues sans dicter les représentations internes.",
-        "Grandir relève des êtres vivants, se déplacer des animaux et voler des oiseaux. Le chant distingue le canari.",
-        "La rétropropagation ajuste les poids selon l’erreur en sortie. Les motifs cachés se forment sans cible fournie à ces groupes.",
+        "Le réseau apprend bien les motifs cachés sans qu’on les lui impose. La cible comprend toutes les capacités du canari, donc grandir, se déplacer et voler en plus de chanter.",
+        "La cible inclut bien le chant et les capacités partagées. L’erreur en sortie guide l’ajustement des poids qui façonnent les motifs cachés, sans qu’on impose ces motifs au réseau.",
         "Exact. Même avec des sorties faibles, toutes les capacités sont visées. L’erreur guide les motifs cachés sans cible interne."
       ],
       "refs": [
@@ -5057,9 +5092,9 @@
       ],
       "key": "D",
       "feedback": [
-        "Chez Quillian, une catégorie transmet ses propriétés par un lien explicite. Ici, leur récupération dépend de la similarité des représentations.",
-        "Aucune réponse sur les plumes ne sert de cible. Les poids qui relient les unités cachées aux attributs restent fixes.",
-        "Le moineau ne copie aucun oiseau. Les traits communs sont fortement activés et les traits variables, modérément.",
+        "Le réseau n’a pas besoin de remonter un lien explicite. Le motif appris pour le moineau ressemble à celui des oiseaux connus et active, par les connexions déjà apprises, leurs propriétés communes comme les plumes.",
+        "Seuls les poids reliant l’entrée du moineau à sa représentation changent. Le motif obtenu ressemble à ceux des oiseaux connus et active les plumes par les connexions déjà apprises vers les attributs.",
+        "Le moineau acquiert un motif proche de ceux des deux oiseaux connus. Les plumes, communes aux deux, sont fortement activées, tandis que les traits qui les distinguent le sont moins.",
         "Exact. Seuls les poids de la nouvelle entrée vers la représentation changent. Les associations préservées favorisent les propriétés partagées."
       ],
       "refs": [
@@ -5086,10 +5121,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Chaque poids module l’influence d’une entrée avant la sommation. Une même activité peut donc contribuer différemment selon la connexion.",
+        "Chaque connexion pondère l’activité reçue avant la somme, donc deux entrées aussi actives peuvent contribuer différemment. La correction repose bien sur les écarts entre les sorties obtenues et leurs cibles.",
         "Exact. Les poids modulent les entrées. L’activité cachée influence les sorties, dont l’erreur revient guider la correction de ces poids.",
-        "Les poids interviennent dès la propagation. La rétropropagation exploite ensuite les écarts entre sorties obtenues et sorties attendues.",
-        "La coactivation ne dicte pas la correction. Une sortie excessive peut faire diminuer le poids associé à une entrée active."
+        "Chaque entrée contribue à la somme selon le poids de sa connexion. La correction vise à réduire les écarts entre les sorties et leurs cibles, même si certaines unités sont souvent actives ensemble.",
+        "L’unité transforme bien une somme pondérée. La correction dépend de l’écart à la cible, si bien qu’une sortie trop active peut entraîner une baisse du poids malgré l’activation conjointe."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 313, encadré 1",
@@ -5117,7 +5152,7 @@
       "feedback": [
         "Les activations progressent des entrées vers les sorties. Les signaux de correction suivent les connexions en sens inverse.",
         "Exact. L’activité avance vers la sortie. Sa correction revient pondérée par le poids de la connexion vers l’unité cachée.",
-        "Le signal de correction part des sorties. Chaque unité cachée combine les contributions pondérées des sorties auxquelles elle participe.",
+        "L’activité va bien de l’unité cachée vers la sortie. Pendant l’apprentissage, l’écart observé en sortie produit un signal de correction qui revient vers l’unité cachée par cette même connexion.",
         "La sortie ne fournit pas son activité aux groupes précédents. Seul le signal de correction revient pendant l’apprentissage."
       ],
       "refs": [
@@ -5144,10 +5179,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Une entrée nulle situe l’unité au milieu de la montée. Sa sensibilité est grande, son activation reste intermédiaire.",
-        "À entrée nulle, l’activation est intermédiaire et la pente est forte. Une petite hausse produit alors un changement marqué.",
+        "À entrée nulle, la première unité réagit davantage parce que la pente est maximale. Son activation initiale reste intermédiaire tandis que celle de la seconde approche déjà du plafond.",
+        "La première unité est au milieu de la courbe, là où la pente est la plus forte. La seconde, proche du plafond, est donc plus active au départ mais réagit moins à la hausse.",
         "Exact. L’activation monte du plancher au plafond. Sa sensibilité culmine à entrée nulle et devient faible aux deux extrêmes.",
-        "La hauteur indique l’activation, la pente indique sa sensibilité. Près du plafond, l’activation élevée varie peu."
+        "La seconde unité est bien plus active au départ, près du plafond où la pente est faible. À zéro, la pente est maximale, donc la première réagit davantage à la même hausse."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 313, encadré 1",
@@ -5173,8 +5208,8 @@
       ],
       "key": "D",
       "feedback": [
-        "Une entrée inactive ne transmet rien. Le poids du violon reste donc inchangé malgré l’erreur de la sortie commune.",
-        "La coactivation ne suffit pas à renforcer une connexion. La cible exige ici de réduire la réponse produite par la flûte.",
+        "La sortie dépasse sa cible, donc le réseau réduit le poids de la flûte, seule entrée active. Le violon ne transmet aucune activité et son poids reste inchangé.",
+        "Le poids du violon reste bien stable puisque son entrée est inactive. La sortie dépasse sa cible, donc il faut diminuer le poids de la flûte pour réduire son influence.",
         "Renforcer la connexion active aggraverait cette erreur. L’autre poids reste stable puisque son entrée ne transmet aucune activité.",
         "Exact. Le poids de l’entrée active diminue en cas d’excès et augmente en cas de déficit. L’autre reste stable."
       ],
@@ -5202,10 +5237,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Une variation de l’activité cachée aiderait une sortie et nuirait à l’autre. Leurs demandes de correction se contrarient.",
+        "À poids égaux, les signaux opposés de même intensité se compensent pour cette unité. L’erreur globale reste bien positive, car elle additionne les carrés des écarts.",
         "Les influences opposées se compensent localement. Les écarts au carré restent positifs, même lorsque les erreurs sont de sens contraire.",
         "Exact. À poids égaux, les signaux opposés se compensent localement. Les deux écarts au carré restent positifs et s’ajoutent.",
-        "Une correction locale nulle ne prouve pas que les sorties sont exactes. Chaque écart contribue encore à l’erreur globale."
+        "Les deux signaux se compensent bien dans la somme pondérée de l’unité cachée. Chaque écart non nul contribue toutefois par un carré positif à l’erreur globale, qui reste donc positive."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 313, encadré 1",
@@ -5232,7 +5267,7 @@
       "key": "A",
       "feedback": [
         "Exact. Chaque passage complet forme une époque. Les corrections après chaque exemple peuvent se renforcer ou se compenser.",
-        "Cette méthode cumulerait les corrections avant de modifier les poids. Ici, le deuxième exemple utilise déjà les poids ajustés.",
+        "Une époque couvre bien toute la série. Le réseau ajuste toutefois ses poids après chaque exemple, de sorte que le deuxième utilise déjà les poids modifiés après le premier.",
         "Le réseau ajuste ses poids à chaque exemple. Il termine une époque après avoir parcouru la série complète.",
         "Les deux rythmes sont inversés. Une époque couvre la série complète et les poids sont ajustés après chaque exemple."
       ],
@@ -5260,10 +5295,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Le pin et le chêne partagent plusieurs propriétés. Leurs motifs se séparent après la distinction entre plantes et animaux.",
+        "Les branches résument bien les ressemblances entre motifs. Le pin se distingue du saumon dès la séparation des plantes et des animaux, avant de se distinguer du chêne avec lequel il partage plusieurs traits.",
         "Exact. Plantes et animaux se distinguent avant les arbres entre eux. Les branches regroupent les motifs internes selon leur ressemblance.",
-        "Les deux arbres se distinguent tardivement. Les branches indiquent des ressemblances entre représentations, sans décrire le câblage du réseau.",
-        "Les chercheurs regroupent les motifs voisins et remplacent chaque paire par sa moyenne. Les branches représentent ces regroupements."
+        "Le pin se distingue du saumon dès la séparation entre plantes et animaux, avant de se distinguer du chêne. Les branches regroupent des motifs semblables sans représenter les connexions entre unités.",
+        "Le pin et le saumon se séparent bien en premier, comme les plantes et les animaux. Les branches sont construites en regroupant les motifs qui se ressemblent, sans représenter les connexions du réseau."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 314 et 316, figure 4",
@@ -5290,7 +5325,7 @@
       "key": "A",
       "feedback": [
         "Exact. Dans ces données, le réseau généralise au pin les feuilles des autres plantes puis corrige son erreur en le différenciant.",
-        "Le chêne et les fleurs ont des feuilles dans cet ensemble, contrairement au pin. Cette régularité favorise une hausse initiale.",
+        "Le réseau apprend bien la régularité des plantes en premier. Dans ces données, il attribue d’abord au pin les feuilles des autres plantes, ce qui fait monter l’activation, puis la réduit en différenciant le pin.",
         "Le pin ressemble d’abord aux autres plantes dans le réseau. L’apprentissage des différences individuelles réduit ensuite la fausse attribution.",
         "La régularité apprise pour les plantes fait monter l’activation. Distinguer le pin des autres plantes la fait ensuite diminuer."
       ],
@@ -5318,9 +5353,9 @@
       ],
       "key": "D",
       "feedback": [
-        "La copie fidèle devant le modèle affaiblit cette hypothèse. Les quatre pattes évoquent un trait courant chez les animaux.",
+        "Les traits distinctifs sont bien les plus souvent omis. La copie fidèle devant le modèle affaiblit l’hypothèse d’une difficulté de dessin, tandis que les quatre pattes évoquent un trait fréquent chez les animaux.",
         "Le dessin illustre bien un ajout typique du domaine animal. Ce sont surtout les particularités de chaque objet qui disparaissent.",
-        "Les traits communs résistent mieux. Ajouter quatre pattes peut refléter une connaissance générale des animaux malgré la perte de détails.",
+        "Les particularités de chaque objet sont les plus souvent omises. La copie fidèle du modèle visible affaiblit l’explication par la complexité du dessin, et les quatre pattes du cygne évoquent un trait fréquent chez les animaux.",
         "Exact. Les détails distinctifs sont vulnérables. Le long cou subsiste ici, mais un trait fréquent chez les animaux s’ajoute."
       ],
       "refs": [
@@ -5347,10 +5382,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Le déplacement est partagé par les animaux du réseau. Le vol est propre aux oiseaux et se perd plus facilement.",
-        "Exact. Le motif perturbé peut quitter la région des oiseaux tout en restant parmi les animaux. Le déplacement résiste mieux.",
-        "La carte projette les motifs selon leur ressemblance. La région du vol, limitée aux oiseaux, est plus facile à quitter.",
-        "Les régions illustrent des ensembles de motifs. Celle des animaux englobe celle des oiseaux, ce qui protège davantage le déplacement."
+        "La carte rapproche bien les motifs semblables. Quand le bruit augmente, l’activation du vol diminue en moyenne davantage que celle du déplacement, capacité commune à tous les animaux du réseau.",
+        "Exact. La carte rapproche les motifs d’activation semblables. Sous l’effet du bruit, le motif peut quitter la région du vol propre aux oiseaux tout en restant dans celle du déplacement commun aux animaux.",
+        "Sous l’effet du bruit, l’activation du déplacement diminue en moyenne moins que celle du vol, car davantage d’animaux partagent cette capacité. La carte rapproche les motifs semblables sans localiser les neurones.",
+        "Le déplacement résiste bien davantage parce que la région des animaux englobe celle des oiseaux. La proximité sur la carte exprime une ressemblance entre motifs d’activation et ne situe pas les neurones dans le cerveau."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 311 et 317, figures 1 et 5",
@@ -5376,10 +5411,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Le bruit perturbe les entrées des unités de représentation après apprentissage. Les poids restent fixes pendant cette simulation.",
-        "L’apprentissage intensif peut modifier les poids partagés. Le bruit perturbe le motif d’activité utilisé pour produire une réponse.",
+        "L’apprentissage rapide modifie bien les poids qui soutiennent les anciens acquis. Dans la seconde simulation, le bruit perturbe le motif d’activité des unités de représentation sans changer les poids.",
+        "Dans la première simulation, le nouvel apprentissage modifie des poids utilisés pour les acquis antérieurs. Dans la seconde, le bruit perturbe le motif d’activité sans changer les poids des connexions.",
         "Exact. L’interférence modifie des poids partagés au détriment des acquis. Le bruit perturbe les motifs sans modifier ces poids.",
-        "L’interférence vient des changements de poids. Alterner anciens et nouveaux exemples en apprenant lentement réduit ce risque."
+        "Seule la seconde simulation perturbe les motifs à poids fixes. Dans la première, l’apprentissage rapide modifie les poids des connexions qui servaient aussi à produire les réponses déjà apprises."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 315 à 317, encadré 2 et figure 5",
@@ -5405,10 +5440,10 @@
       ],
       "key": "A",
       "feedback": [
-        "Exact. Le système temporal médian soutient l’acquisition rapide. La démence sémantique touche le néocortex temporal antérieur et latéral.",
+        "Exact. Les régions temporales médianes soutiennent l’acquisition rapide de faits nouveaux. La perte progressive des connaissances sur les objets familiers évoque une démence sémantique touchant le néocortex temporal antérieur et latéral.",
         "Une atteinte temporale médiane compromet l’acquisition rapide. La perte des connaissances familières touche ici le néocortex temporal antérieur et latéral.",
-        "Même étendue, une atteinte temporale médiane peut épargner les connaissances générales. Le second profil évoque une démence sémantique.",
-        "La démence sémantique touche les concepts familiers. La première difficulté concerne des faits nouveaux et implique le système temporal médian."
+        "Une atteinte temporale médiane même étendue peut gêner l’acquisition de faits nouveaux tout en épargnant les connaissances générales. Leur perte progressive évoque une atteinte du néocortex temporal antérieur et latéral.",
+        "Le néocortex temporal antérieur et latéral correspond au second profil, celui des connaissances familières qui se dégradent. Le premier évoque une atteinte des régions temporales médianes, qui soutiennent l’acquisition rapide de faits nouveaux."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 311, 315 et 316",
@@ -5434,10 +5469,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Un répertoire indique où chercher. Les auteurs proposent que les motifs du pôle temporal portent eux-mêmes des ressemblances sémantiques.",
-        "Les régions spécialisées contribuent à représenter les sons. Le rôle envisagé pour le pôle temporal relie plusieurs types de propriétés.",
+        "D’autres auteurs ont proposé que le pôle temporal conserve des adresses. McClelland et Rogers relient le transfert à la ressemblance des motifs intégrant plusieurs modalités, sans invoquer la proximité physique des adresses.",
+        "La ressemblance des sons ne concerne qu’une modalité. Le pôle temporal pourrait intégrer forme, son et mouvement dans un même motif, dont la ressemblance avec celui d’un autre objet favoriserait le transfert.",
         "Exact. Selon cette hypothèse, les motifs intègrent plusieurs modalités. Leur ressemblance favorise l’attribution de la propriété à un autre objet.",
-        "La mémorisation rapide relève du système temporal médian. Le pôle temporal pourrait soutenir l’intégration sémantique entre modalités."
+        "La mémorisation rapide relève du système temporal médian. Au pôle temporal, deux objets rencontrés à des moments éloignés pourraient partager des motifs similaires intégrant plusieurs modalités, ce qui favoriserait le transfert."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 315, encadré 2",
@@ -5492,9 +5527,9 @@
       ],
       "key": "A",
       "feedback": [
-        "Exact. Des neurones voisins pourraient représenter des objets semblables, ce qui réduirait la longueur des prolongements nécessaires à leurs échanges.",
+        "Exact. Si les neurones qui représentent des objets semblables sont voisins, leurs axones et leurs dendrites peuvent parcourir moins de distance pour les relier.",
         "Les auteurs proposent que des neurones voisins représentent des choses semblables. Le raccourcissement envisagé concerne les prolongements qui les relient.",
-        "La proximité pourrait réduire la longueur des prolongements. Elle ne permet pas de déduire une baisse du nombre des échanges.",
+        "Les neurones représentant des objets semblables pourraient bien être voisins. La proximité pourrait raccourcir les prolongements qui les relient, sans permettre de conclure à une diminution du nombre de messages échangés.",
         "Les neurones voisins représenteraient des objets semblables. L’économie proposée concerne la longueur des connexions, pas le nombre d’échanges."
       ],
       "refs": [
@@ -5521,10 +5556,10 @@
       ],
       "key": "C",
       "feedback": [
-        "La variabilité des formes ne garantit pas leur importance. La fréquence des noms intervient dans les simulations de dénomination.",
-        "La fréquence agit sur la dénomination. Les traits qui covarient régulièrement se soutiennent à l’apprentissage, ce qui facilite leur rétention.",
-        "Exact. Perdre un indice central désavantage la catégorie concernée. Les traits qui varient régulièrement ensemble peuvent aussi mieux se conserver.",
-        "Une grande variété de formes ne rend pas cet indice central. La reconnaissance des animaux doit en dépendre particulièrement."
+        "La forme doit aider davantage à identifier les animaux, quelle que soit sa diversité. Les auteurs évoquent aussi des différences entre catégories dans les traits qui varient ensemble, et non dans la fréquence des noms.",
+        "Les animaux seraient bien désavantagés si leur identification dépend davantage de la forme. L’autre hypothèse porte sur les traits qui varient ensemble selon les catégories, plutôt que sur la fréquence des noms.",
+        "Exact. Une atteinte des neurones représentant la forme pourrait surtout nuire à la reconnaissance des animaux si celle-ci dépend davantage de la forme. L’autre hypothèse concerne les différences entre catégories dans les propriétés qui varient ensemble.",
+        "Une grande diversité de formes ne suffit pas à montrer que la forme est plus utile pour identifier les animaux. Les catégories peuvent effectivement différer par les propriétés qui varient ensemble."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 315, encadré 2, et p. 317 et 318, figure 6",
@@ -5550,9 +5585,9 @@
       ],
       "key": "B",
       "feedback": [
-        "Le niveau de base correspond au nom usuel, souvent intermédiaire. Sa maîtrise peut précéder celle du nom général.",
+        "Les motifs séparent bien les plantes des animaux en premier. La fréquence des noms de base et les traits communs aux membres de ces catégories favorisent pourtant « oiseau » avant « animal ».",
         "Exact. Les grands ensembles se distinguent tôt. Les noms intermédiaires, fréquents et associés à des traits communs, sont maîtrisés en premier.",
-        "Les motifs séparent les domaines avant les catégories intermédiaires. Les noms de niveau intermédiaire sont pourtant maîtrisés les premiers.",
+        "Les motifs distinguent les plantes des animaux avant de séparer oiseaux et poissons. La fréquence des noms intermédiaires et les nombreux traits partagés dans ces groupes favorisent leur dénomination en premier.",
         "La dénomination privilégie le niveau intermédiaire. Les motifs internes séparent les animaux des plantes avant de différencier les oiseaux des poissons."
       ],
       "refs": [
@@ -5579,10 +5614,10 @@
       ],
       "key": "C",
       "feedback": [
-        "La rareté seule ne facilite pas l’apprentissage. Des propriétés associées orientent les modifications de poids dans le même sens.",
-        "Une contrainte causale réelle peut produire des régularités observables. Le réseau peut apprendre ces régularités sans représenter leur cause.",
+        "La rareté des ailes ne garantit pas des corrections plus fortes. Les ailes accompagnent plusieurs traits des oiseaux dont les apprentissages se renforcent mutuellement, avantage absent chez les objets jaunes.",
+        "Le réseau peut apprendre que les ailes accompagnent le vol et les plumes sans comprendre comment les ailes permettent de voler. Ces apprentissages se soutiennent, contrairement à ceux des objets jaunes, très différents entre eux.",
         "Exact. La covariation cohérente des traits des oiseaux favorise des ajustements compatibles. Les objets jaunes partagent moins de traits.",
-        "La différenciation persiste sans les noms de catégories. Les propriétés qui varient ensemble suffisent à structurer les représentations."
+        "Même sans apprendre le nom « oiseau », le réseau bénéficie des traits qui accompagnent régulièrement les ailes. Apprendre ces traits facilite aussi l’attribution des ailes, tandis que les objets jaunes partagent peu de caractéristiques."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 318 et 319",
@@ -5608,10 +5643,10 @@
       ],
       "key": "D",
       "feedback": [
-        "Quand le nom devient disponible, les plantes se distinguent déjà des animaux. Le pin échappe à la généralisation.",
-        "Les plantes sont déjà distinctes. Les oiseaux se différencient des animaux terrestres avant la distinction entre chien et chèvre.",
-        "La chèvre reste proche du chien dans le réseau après la séparation des oiseaux. Le nom erroné persiste donc davantage.",
-        "Exact. Les plantes se distinguent déjà des animaux. Le nom fréquent s’étend aux animaux encore proches du chien, surtout la chèvre."
+        "Le pin est déjà trop éloigné du chien pour recevoir son nom. L’erreur disparaît bien plus tôt pour le canari que pour la chèvre, car son motif s’éloigne du chien en premier.",
+        "Le nom « chien » s’étend aux motifs encore proches, ce qui épargne le pin déjà distinct. Le canari s’éloigne du chien avant la chèvre et cesse donc de recevoir ce nom avant elle.",
+        "Le pin, déjà distinct du chien, échappe bien à la confusion. Comme la chèvre reste proche du chien plus longtemps que le canari, l’erreur de dénomination persiste davantage chez elle.",
+        "Exact. Le pin, déjà distinct des animaux, échappe à la confusion. Le canari se différencie du chien avant la chèvre et cesse donc de recevoir le nom « chien » plus tôt."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 317 et 318, figure 6",
@@ -5638,9 +5673,9 @@
       "key": "A",
       "feedback": [
         "Exact. Les motifs initialement proches favorisent la confusion. Le motif dégradé peut rejoindre la vaste région associée au nom fréquent.",
-        "Un nom rencontré fréquemment peut être associé à une région étendue. Une représentation voisine dégradée risque de rejoindre cette région.",
-        "Le nom du chien devient disponible avant celui de la chèvre. La confusion peut donc précéder la maîtrise des deux noms.",
-        "Les motifs des animaux se différencient progressivement. Les expériences fréquentes avec le chien élargissent la région associée à son nom."
+        "Les motifs proches du chien et de la chèvre favorisent bien la confusion initiale. La fréquence du chien tend à élargir la région associée à son nom, où le motif dégradé de la chèvre peut retomber.",
+        "Avant de connaître le nom « chèvre », le réseau peut déjà produire « chien » par ressemblance des motifs. La fréquence élargit bien la région associée au nom « chien », où le motif dégradé peut retomber.",
+        "Au départ, les motifs se ressemblent avant même que le réseau maîtrise le nom « chèvre ». La fréquence du chien élargit la région associée à son nom, que le motif dégradé de la chèvre peut rejoindre."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 317 et 318, figure 6",
@@ -5666,9 +5701,9 @@
       ],
       "key": "D",
       "feedback": [
-        "L’explication intuitive s’appuie sur des relations causales. Le réseau peut exploiter leurs conséquences observables sans représenter ces relations au départ.",
-        "Apprendre que les ailes accompagnent régulièrement plusieurs propriétés des oiseaux peut suffire, sans représenter explicitement pourquoi les ailes permettent le vol.",
-        "La théorie intuitive rend certains traits centraux par leur rôle causal. La répétition seule ne fournit pas cette explication.",
+        "La théorie intuitive va au-delà de la fréquence des ailes en expliquant comment elles permettent de voler. Le réseau peut exploiter leur association régulière avec les plumes et le vol sans explication causale.",
+        "La théorie intuitive privilégie bien les ailes parce qu’elles permettent le vol. Pour le réseau, apprendre que les ailes accompagnent régulièrement le vol et les plumes peut suffire sans explication causale.",
+        "La théorie intuitive privilégie les ailes pour leur rôle dans le vol, ce que leur fréquence seule n’explique pas. Le réseau peut bien apprendre que les ailes accompagnent régulièrement d’autres traits des oiseaux.",
         "Exact. Une théorie intuitive attribue un rôle causal aux ailes. Le réseau peut apprendre les régularités observables qui en résultent."
       ],
       "refs": [
@@ -5695,9 +5730,9 @@
       ],
       "key": "D",
       "feedback": [
-        "La forme compte davantage pour les jouets. La ressemblance physique guide surtout le transfert d’une propriété comme le poids.",
-        "La couleur oriente le choix de l’aliment. Pour la propriété biologique, les enfants privilégient la catégorie commune.",
-        "Les enfants privilégient bien un autre dinosaure. La forme guide surtout leur choix quand la marionnette joue avec l’objet.",
+        "Pour un aliment, les enfants privilégient la même couleur plutôt que la même forme. Pour le sang froid, propriété biologique, ils se fient davantage à la catégorie commune de dinosaure qu’à la ressemblance avec le tricératops.",
+        "La même couleur guide bien le choix de l’aliment. Pour le sang froid, propriété biologique, les enfants privilégient un autre dinosaure, même si un animal d’une autre catégorie ressemble davantage au tricératops.",
+        "Dans le contexte alimentaire, les enfants privilégient la même couleur plutôt que la même forme. Ils attribuent bien le sang froid à un autre dinosaure, car la catégorie commune guide le transfert de cette propriété biologique.",
         "Exact. Les indices varient selon le jugement. La couleur compte davantage pour l’aliment et la catégorie pour la propriété biologique."
       ],
       "refs": [
@@ -5724,10 +5759,10 @@
       ],
       "key": "C",
       "feedback": [
-        "La taille varie au hasard entre poissons et oiseaux. Les traits distinctifs des arbres et des fleurs lui sont associés.",
-        "Chez les plantes, les ajustements liés à la taille et aux autres traits concordent. Cette convergence facilite aussi son apprentissage.",
+        "Chez les plantes, la taille accompagne les différences entre arbres et fleurs. Cette régularité facilite son apprentissage et accentue son effet sur les représentations, alors que la taille varie au hasard chez les animaux.",
+        "Chez les plantes, la taille distingue bien davantage les motifs parce qu’elle varie avec les autres traits des arbres et des fleurs. Les ajustements correspondants se renforcent et facilitent aussi son apprentissage.",
         "Exact. La taille covarie avec les traits distinguant arbres et fleurs. Ce lien facilite l’apprentissage et accentue les différences entre motifs.",
-        "La taille renseigne peu sur la distinction entre oiseaux et poissons. Elle modifie donc moins leurs représentations dans cette simulation."
+        "La taille s’apprend bien plus facilement chez les plantes parce qu’elle varie avec les autres traits. Cette régularité lui donne aussi plus de poids dans leurs représentations que dans celles des animaux."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 320, sous la figure 7, simulation de la taille",
@@ -5754,9 +5789,9 @@
       "key": "C",
       "feedback": [
         "Les descriptions d’apparence rapprochent d’abord le canari de la marguerite. Les propriétés partagées par les oiseaux les distinguent ensuite.",
-        "La couleur domine surtout au début. Les régularités cohérentes entre les actions, les parties et les catégories gagnent ensuite en influence.",
+        "Le jaune rapproche surtout la marguerite et le canari au début. Les autres propriétés qui varient ensemble finissent par l’emporter sur la couleur et les séparent en deux groupes, fleurs et oiseaux.",
         "Exact. La couleur, souvent présentée, rapproche les objets jaunes. La covariation des autres propriétés réorganise ensuite les motifs par catégorie.",
-        "La couleur revient souvent. Les parties et les capacités, moins souvent présentées, varient ensemble et structurent les regroupements tardifs."
+        "Le jaune fréquent rapproche bien le canari et la marguerite au début. Par la suite, les parties et les capacités qui varient ensemble regroupent le canari avec les oiseaux et la marguerite avec les fleurs."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 320, figure 7",
@@ -5782,10 +5817,10 @@
       ],
       "key": "D",
       "feedback": [
-        "Les plus jeunes acceptent les deux transformations. Les plus âgés favorisent l’injection. La simulation de ces récits reste à faire.",
-        "Le réseau pourrait prédire comment un déguisement s’enlève. La simulation publiée sur les couleurs ne teste pas cette transformation.",
-        "Le déguisement peut être retiré. Les enfants plus âgés acceptent davantage un changement d’identité après l’injection précoce.",
-        "Exact. Les plus âgés distinguent les causes. Un réseau récurrent pourrait apprendre à prédire les étapes suivantes, hypothèse à vérifier."
+        "Les enfants plus âgés acceptent davantage la transformation après l’injection qu’après un déguisement réversible. Les auteurs proposent une explication par apprentissage de séquences sans avoir simulé ce contraste.",
+        "Les enfants plus âgés acceptent bien davantage la transformation après l’injection. Les auteurs suggèrent qu’un réseau pourrait apprendre à prévoir le retour à l’apparence initiale après le retrait du déguisement, sans avoir simulé ces récits.",
+        "Les auteurs proposent bien un mécanisme sans simuler les récits. Les plus âgés acceptent davantage la transformation après l’injection, le déguisement pouvant être retiré pour retrouver l’apparence initiale.",
+        "Exact. Les enfants plus âgés acceptent davantage la transformation après l’injection. Sans simuler ces récits, les auteurs suggèrent qu’un réseau pourrait apprendre à prévoir le retour à l’apparence initiale après le retrait du déguisement."
       ],
       "refs": [
         "McClelland et Rogers (2003), p. 320 et 321",
@@ -5811,15 +5846,15 @@
       ],
       "key": "D",
       "feedback": [
-        "Le dialogue est une spécialisation. Un grand corpus peut aider, mais le caractère fondationnel tient au réemploi des représentations.",
-        "Un transformeur génératif préentraîné peut ensuite servir au dialogue. La spécialisation conversationnelle est une application des acquis.",
-        "La taille du corpus renseigne sur l’échelle de l’entraînement. Une base devient utile à plusieurs tâches grâce aux caractéristiques apprises.",
+        "Avant sa spécialisation pour le dialogue, le GPT apprend des régularités du langage pendant le préentraînement. La taille du corpus décrit l’échelle de cet apprentissage, tandis que le caractère fondationnel tient au réemploi des représentations.",
+        "Le réemploi des représentations caractérise bien un modèle fondationnel. Le GPT apprend les régularités du langage pendant le préentraînement et peut ensuite se spécialiser dans le dialogue.",
+        "Le GPT apprend bien les régularités du langage au préentraînement. La taille du corpus décrit l’échelle de l’apprentissage, tandis que le caractère fondationnel tient au réemploi possible des représentations pour différentes tâches.",
         "Exact. Prédire les suites de texte permet d’apprendre des régularités. Les représentations acquises peuvent ensuite servir à différentes tâches."
       ],
       "refs": [
         "Cours 8, D16, D24 et D45, 01:15:12, 01:23:00 et 01:47:53 à 01:48:13",
-        "Cours 8, D14 à D16, 01:11:52 à 01:15:12",
-        "Cours 8, D24 et D45, 01:23:00 à 01:23:50 et 01:47:53 à 01:48:13",
+        "Cours 8, D14 à D16, 01:11:52 à 01:15:12, D23 et D24, 01:21:21 à 01:23:50, retour à D64, 02:45:13.",
+        "Cours 8, D14, 01:13:27, D24, 01:22:21 à 01:23:50, D45, 01:47:53 à 01:48:13, retour à D64, 02:45:13.",
         "Cours 8, D14, D24 et D64, 01:13:27, 01:22:46 à 01:23:50 et 02:45:13"
       ]
     },
@@ -5841,9 +5876,9 @@
       "key": "A",
       "feedback": [
         "Exact. La nouvelle sortie exploite les caractéristiques déjà extraites. Un détail perdu dans la représentation reste inaccessible à cette sortie.",
-        "Un bijou visible sur une photo peut avoir été négligé pendant l’apprentissage de l’identité. Il faut un indice exploitable.",
-        "Le nom est le résultat de la tâche initiale. Les couches précédentes fournissent la représentation à réutiliser.",
-        "Une photo peut montrer le bijou sans que la représentation le conserve. Le dernier classificateur servait à nommer la personne."
+        "On conserve bien la base de représentation. Même si le bijou apparaît sur les photos, la nouvelle sortie pourra le repérer seulement si les caractéristiques apprises en gardent une trace.",
+        "L’indice des boucles d’oreilles doit bien figurer dans les caractéristiques apprises. On conserve les couches qui les produisent et on remplace la sortie spécialisée dans les noms.",
+        "On remplace la couche qui produit les noms et on conserve la base de représentation. La nouvelle sortie doit retrouver un indice du bijou dans cette base, même si le bijou est visible sur les photos."
       ],
       "refs": [
         "Cours 8, D20 à D24, 01:18:57 à 01:23:30",
@@ -5869,16 +5904,16 @@
       ],
       "key": "C",
       "feedback": [
-        "La grammaire du cours autorise plusieurs noms. Le modèle contextuel utilise aussi les mots précédents pour les départager.",
-        "Une règle de catégorie indique quels mots conviennent grammaticalement. Elle ne précise pas lequel est le plus courant dans la situation.",
-        "Exact. La règle accepte plusieurs noms. Leur vraisemblance dépend du contexte fourni, qui peut préciser le rôle du locuteur.",
-        "La fréquence globale vaut pour tout le corpus. Une suite rare dans ce corpus peut être fréquente après certains mots."
+        "La règle admet « médecin » et « livre » sans les classer, puisque ce sont deux noms. Le modèle probabiliste évalue leur vraisemblance après « aller voir un », au lieu de compter seulement leurs occurrences dans le corpus.",
+        "Le modèle probabiliste tient bien compte de la situation. La règle grammaticale vérifie seulement que « médecin » et « livre » sont des noms, sans les classer selon leur usage.",
+        "Exact. La règle admet « médecin » et « livre » sans les classer puisque ce sont deux noms. Le modèle probabiliste les départage selon leur vraisemblance après les mots de la phrase.",
+        "La règle admet bien les deux noms sans les ordonner. Comme NETtalk exploite les lettres voisines, le modèle probabiliste utilise les mots précédents pour estimer quel nom est ici le plus probable."
       ],
       "refs": [
         "Cours 8, D28 à D30 et D39, 01:28:27 à 01:30:41 et 01:39:12 à 01:39:39",
-        "Cours 8, D28 à D30, 01:28:27, 01:30:41 et 01:33:39",
+        "Cours 8, D28 à D30, 01:28:27, 01:30:41 et 01:33:39, D39, 01:39:12 à 01:39:39.",
         "Cours 8, D28 à D30 et D39, 01:30:41, 01:33:39 et 01:39:12 à 01:39:39",
-        "Cours 8, D32 à D35 et D39, 01:34:19 à 01:35:59 et 01:39:12"
+        "Cours 8, D30, 01:30:41 et 01:33:39, D32 à D35, 01:34:19 à 01:35:59, D36 et D37, 01:36:52 à 01:37:08, D39, 01:39:12."
       ]
     },
     {
@@ -5899,9 +5934,9 @@
       "key": "A",
       "feedback": [
         "Exact. La phrase respecte la suite de catégories prévue. Le lecteur peut imaginer une scène que la règle ne représente pas.",
-        "Une suite de catégories peut être correcte sans que le système attribue des intentions au sujet de la phrase.",
+        "La phrase est admise parce que « appartement » occupe la place du nom et « pense » celle du verbe. La règle vérifie ces catégories sans attribuer de pensée à l’appartement.",
         "La fiction reste possible. La phrase respecte la règle puisque « appartement » est un nom et « pense » un verbe.",
-        "La règle exige un nom comme sujet. Elle ne vérifie pas si ce nom désigne un être capable de penser."
+        "La règle accepte la phrase puisque « appartement » est un nom à la place prévue. Elle ne vérifie pas si ce que ce nom désigne peut penser."
       ],
       "refs": [
         "Cours 8, D28 à D30 et D35, 01:28:27 à 01:30:41 et 01:35:39 à 01:35:59",
@@ -5927,16 +5962,16 @@
       ],
       "key": "B",
       "feedback": [
-        "Les branches décrivent des ressemblances entre motifs internes. Elles ne retracent ni les décisions ni la succession des couches.",
+        "La lettre centrale et ses voisines sont bien les entrées. Après l’entraînement, on regroupe les motifs internes par ressemblance pour tracer les branches, qui ne décrivent donc aucune suite de décisions.",
         "Exact. NETtalk reçoit la lettre centrale et ses voisines. Après entraînement, l’arbre regroupe les motifs internes selon leur ressemblance.",
         "Les entrées représentent des lettres. Le réseau prédit un son et les branches résument les ressemblances entre représentations internes.",
-        "La fenêtre fournit les lettres voisines pour prédire le son central. Les sons voisins ne sont pas fournis en entrée."
+        "Les branches regroupent bien les motifs internes semblables. Pour prédire le son de la lettre centrale, NETtalk reçoit cette lettre et les lettres voisines, sans recevoir les sons voisins."
       ],
       "refs": [
         "Cours 8, D37 et D38, 01:37:54 à 01:39:11. Regroupement comparable dans McClelland et Rogers (2003), p. 316, figure 4b",
         "Cours 8, D36 à D38 et D62, 01:36:30 à 01:39:11 et 02:28:17 à 02:29:28. Pour le principe du regroupement, McClelland et Rogers (2003), p. 312, 314 et 316, figure 4b, sur un autre réseau.",
         "Cours 8, D36 à D38 et D62, 01:36:30 à 01:39:11 et 02:28:17 à 02:29:28. Pour le principe du regroupement, McClelland et Rogers (2003), p. 312, 314 et 316, figure 4b, sur un autre réseau.",
-        "Cours 8, D36, D37 et D62, 01:36:30 à 01:37:59 et 02:28:17 à 02:29:28"
+        "Cours 8, D36 à D38, 01:36:30 à 01:38:48, D62, 02:28:17 à 02:29:22. Pour la méthode sur un autre réseau, McClelland et Rogers (2003), p. 316, fig. 4b."
       ]
     },
     {
@@ -5958,8 +5993,8 @@
       "feedback": [
         "Exact. CBOW combine les voisins de gauche et de droite. Skip-gram prédit ces voisins à partir de l’élément central.",
         "Les directions sont inversées. CBOW vise le centre et Skip-gram vise les voisins à partir du centre.",
-        "Skip-gram prédit les éléments voisins des deux côtés du centre. La prédiction du prochain jeton est la tâche du GPT présenté.",
-        "CBOW prédit le centre, et Skip-gram ses voisins. Prédire le prochain jeton correspond au GPT présenté au cours."
+        "CBOW utilise bien les voisins pour prédire « d’aller ». Skip-gram part de « d’aller » pour prédire des mots des deux côtés, y compris ceux qui précèdent.",
+        "CBOW utilise les voisins pour prédire « d’aller ». Skip-gram part de « d’aller » pour prédire les voisins de gauche et de droite, ce qui dépasse la seule prédiction du mot suivant."
       ],
       "refs": [
         "Cours 8, D41, 01:40:24 à 01:41:37",
@@ -5985,9 +6020,9 @@
       ],
       "key": "B",
       "feedback": [
-        "Les poids servent à produire des scores. La sortie présente des probabilités pour les candidats, pas la liste des poids.",
+        "La couche de projection fournit bien le plongement réutilisable pour étudier la tonalité. Les poids servent à calculer les scores que le réseau convertit en probabilités de sortie.",
         "Exact. La projection fournit une représentation réutilisable. La fonction softmax transforme les scores en probabilités pour la prédiction en cours.",
-        "La représentation réutilisée est intermédiaire. Les poids des connexions servent à produire les prédictions, sans constituer la réponse du réseau.",
+        "Le plongement à réutiliser vient de la couche de projection, avant le calcul des scores de sortie. Les poids des connexions servent à calculer les scores dont on tire les probabilités des mots candidats.",
         "Les scores servent à établir les probabilités. La couche de projection fournit le vecteur appris pendant la tâche de prédiction."
       ],
       "refs": [
@@ -6014,10 +6049,10 @@
       ],
       "key": "B",
       "feedback": [
-        "La fenêtre délimite les éléments de contexte accessibles. Les coordonnées caractérisent la représentation d’un seul jeton.",
-        "Exact. Un jeton peut représenter un fragment réutilisable. Les coordonnées décrivent ce fragment sans inventorier les paramètres du modèle.",
-        "Un jeton peut être plus court qu’un mot. Le même fragment peut servir dans plusieurs formes lexicales.",
-        "Une sous-unité peut être un jeton. Les dimensions du vecteur et le nombre de positions accessibles sont deux caractéristiques différentes."
+        "Un fragment peut bien servir dans plusieurs mots. Les coordonnées donnent la dimension du vecteur d’un jeton, tandis que la fenêtre délimite les jetons accessibles autour de lui.",
+        "Exact. Un même fragment peut servir dans plusieurs formes, comme « vo » dans « voir » et « voyons ». Chaque coordonnée du vecteur associé à un jeton correspond à une dimension de sa représentation.",
+        "Le nombre de coordonnées indique bien la dimension du vecteur. Le découpage peut réutiliser un fragment comme « vo » dans « voir » et « voyons », sans exiger un jeton distinct pour chaque forme entière.",
+        "Le découpage permet de réutiliser des fragments entre plusieurs formes. Le nombre de coordonnées mesure la dimension du vecteur d’un jeton, tandis que la fenêtre délimite les positions accessibles."
       ],
       "refs": [
         "Cours 8, D42, D45 et D46, 01:42:25 et 01:48:23 à 01:52:09",
@@ -6045,14 +6080,14 @@
       "feedback": [
         "Exact. Des verbes différents peuvent suivre le même pronom. Des voisinages semblables rapprochent leurs représentations sans étiquette grammaticale.",
         "Deux noms peuvent avoir des fréquences très différentes. Ce sont leurs contextes d’emploi qui permettent de les rapprocher.",
-        "Un modèle entraîné à prédire des mots peut retrouver des régularités grammaticales sans recevoir la catégorie de chaque mot.",
-        "Les emplois de « python » illustrent la diversité des contextes. Un regroupement grammatical ne suppose pas la sélection d’un sens dominant."
+        "Word2Vec apprend à prédire des mots à partir de leur voisinage sans recevoir leurs catégories grammaticales. Des noms rencontrés dans des contextes semblables, par exemple après les mêmes déterminants, peuvent ainsi acquérir des représentations proches.",
+        "« Python » peut désigner un serpent ou un langage. Dans les deux cas, il partage avec d’autres noms des voisins comme les déterminants, ce qui peut rapprocher leurs représentations sans choisir de sens dominant."
       ],
       "refs": [
         "Cours 8, D41, 01:40:12 à 01:41:37 et D50, 02:07:41 à 02:09:13.",
         "Cours 8, D32 à D34, 01:34:19 à 01:35:33 et D50, 02:07:41 à 02:09:13.",
         "Cours 8, D41, 01:40:12 à 01:41:37, D50, 02:07:41 à 02:09:13 et D53, 02:14:25 à 02:16:06.",
-        "Cours 8, D47 et D48, 02:05:43 à 02:07:37 et D55, 02:16:35 à 02:16:47."
+        "Cours 8, D41, 01:40:24 à 01:41:37, D47 et D48, 02:05:43 à 02:07:27, D50, 02:07:41 à 02:09:13 et D53, 02:14:45 à 02:14:58."
       ]
     },
     {
@@ -6072,8 +6107,8 @@
       ],
       "key": "D",
       "feedback": [
-        "Les contextes appris révèlent une relation de genre. La fréquence de chaque mot prise isolément ne suffit pas à l’expliquer.",
-        "Les contextes comptent davantage que la fréquence brute. Les deux sens de Queen partagent un vecteur dans le modèle étudié.",
+        "Le parallélisme traduit une relation de genre que la fréquence isolée de chaque mot ne suffit pas à expliquer. Les textes sur le groupe influencent le même vecteur de « Queen » et peuvent perturber cet alignement.",
+        "Les deux paires de mots présentent une relation de genre que leurs fréquences seules ne révèlent pas. Les textes sur le groupe et ceux sur la reine influencent le même vecteur de « Queen ».",
         "La relation de genre reste pertinente. Les textes du corpus sur le groupe influencent aussi le vecteur commun de Queen.",
         "Exact. Les contextes révèlent une relation de genre. Ceux du groupe de rock peuvent déplacer Queen par rapport à King."
       ],
@@ -6101,10 +6136,10 @@
       ],
       "key": "C",
       "feedback": [
-        "L’apprentissage hebbien repose sur l’activité corrélée des neurones. Il peut extraire une régularité sans réponse cible imposée.",
-        "Aucune réponse cible n’est nécessaire à la règle hebbienne. Une association fréquente ne suffit pas à guider l’action.",
+        "La personne doit bien connaître les consignes de la course. L’apprentissage hebbien peut toutefois capter des régularités grâce à l’activité corrélée des neurones sans qu’on lui impose de réponse cible.",
+        "La règle hebbienne capte les corrélations entre activités neuronales sans exiger de réponse cible. L’association fréquente entre « vert » et « départ » ne précise pas quel signal autorise le départ dans cette course.",
         "Exact. Le rapprochement concerne les régularités apprises. Les mots souvent associés ne précisent pas la règle à suivre sur la piste.",
-        "Une association décrit ce qui revient souvent. Le feu pourrait concerner un autre groupe de coureurs."
+        "Les deux apprentissages repèrent bien des régularités. Même si les mots « vert » et « départ » reviennent souvent ensemble, ce sont les consignes de la course qui déterminent quand partir."
       ],
       "refs": [
         "Cours 8, D41 et D53 à D54, 01:41:17 et 02:14:25 à 02:16:30",
@@ -6131,7 +6166,7 @@
       "key": "A",
       "feedback": [
         "Exact. Le regard indique le référent. Les gestes et sensations propres à la chaise peuvent faciliter l’apprentissage de cette catégorie.",
-        "Le regard aide à repérer la chaise. L’expérience de s’asseoir ne se généralise pas à tous les meubles.",
+        "Le regard aide bien à repérer la chaise. Les gestes et sensations liés au fait de s’asseoir aident à la reconnaître, mais tous les meubles ne servent pas à soutenir une personne assise.",
         "Le regard aide à repérer un objet précis. S’asseoir caractérise mieux la chaise que l’ensemble des meubles.",
         "S’asseoir aide à reconnaître une chaise. Le regard désigne l’objet présent sans délimiter toute la catégorie."
       ],
@@ -6159,10 +6194,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Le modèle présenté relie les positions sans convolution. Un perceptron traite ensuite l’information contextualisée dans chaque bloc.",
-        "Exact. Le titre concerne les relations dans la séquence. Les blocs conservent le perceptron qui intègre les contributions des têtes.",
-        "La focalisation ne résume pas tout le traitement. Les informations issues des têtes alimentent un perceptron multicouche.",
-        "Le transformeur original relie les positions sans convolution. Le perceptron continue de traiter les informations reçues dans chaque bloc."
+        "L’attention relie les positions de la séquence sans récurrence ni convolution. Le perceptron multicouche conserve bien son rôle en traitant les indices réunis par les têtes.",
+        "Exact. L’attention permet de relier les positions de la séquence sans convolution ni récurrence. Le titre vise cette fonction précise, car le perceptron reste nécessaire dans le bloc présenté pour intégrer les contributions des têtes.",
+        "Pour relier les positions, l’attention remplace bien la récurrence et la convolution. Le perceptron multicouche reste chargé d’intégrer les indices sélectionnés par les différentes têtes.",
+        "Le titre concerne les liens entre positions, que l’attention établit sans conserver de convolution. Il n’élimine pas le perceptron multicouche, qui traite les informations réunies par les têtes."
       ],
       "refs": [
         "Cours 8, D58 à D61 et D74, 02:25:33 à 02:27:50 et 02:50:33",
@@ -6188,10 +6223,10 @@
       ],
       "key": "D",
       "feedback": [
-        "Le transformeur de traduction encode la phrase source. GPT traite le contexte disponible avec un décodeur pour prédire la suite.",
-        "Un dialogue peut alterner questions et réponses sans nécessiter deux modules. GPT utilise un décodeur pour traiter la séquence.",
-        "Le décodeur produit la traduction à partir de la représentation que l’encodeur construit de la phrase source.",
-        "Exact. Le transformeur de traduction combine encodeur et décodeur. GPT prédit la suite du texte avec un décodeur seul."
+        "En traduction classique, l’encodeur représente la phrase anglaise et le décodeur produit la version française. Le GPT traite la question et génère la suite avec son seul décodeur.",
+        "La traduction classique mobilise bien les deux modules. Dans un GPT, la question fait partie de la séquence que le décodeur poursuit, sans encodeur distinct pour la question.",
+        "Le GPT poursuit bien le texte avec un décodeur seul. En traduction classique, le décodeur produit la phrase française en consultant la représentation que l’encodeur a construite à partir de la phrase anglaise.",
+        "Exact. En traduction classique, l’encodeur représente la phrase anglaise et le décodeur produit la phrase française. Le GPT utilise son décodeur seul pour prédire la suite du texte qui contient la question."
       ],
       "refs": [
         "Cours 8, D58 à D61, 02:25:33 à 02:27:50",
@@ -6218,14 +6253,14 @@
       "key": "A",
       "feedback": [
         "Exact. Chaque tête peut explorer les positions précédentes dans la fenêtre. Le contenu de la séquence influe sur les liens privilégiés.",
-        "Entre deux noms aux mêmes positions, changer le pronom peut inverser la préférence. La distance seule ne suffit pas.",
-        "La même fenêtre est accessible aux différentes têtes. Contrairement au voisinage fixe de NETtalk, la focalisation dépend de la séquence.",
+        "Les têtes partagent bien la même fenêtre. Sans déplacer les noms, changer le pronom peut modifier le nom privilégié, car la tête tient compte du contenu de la séquence.",
+        "Les têtes du bloc ont accès aux mêmes jetons précédents. Si le pronom change, la tête peut privilégier un autre nom même quand les distances restent identiques.",
         "Les têtes peuvent privilégier des relations différentes sur les mêmes jetons. La spécialisation concerne les relations recherchées, pas l’accès aux positions."
       ],
       "refs": [
         "Cours 8, D63 et D64, 02:29:28, 02:32:27 à 02:32:56 et 02:44:33 à 02:44:55",
-        "Cours 8, D69, 02:37:50 à 02:38:24",
-        "Cours 8, D62 à D64, 02:28:17 à 02:30:38 et 02:44:33 à 02:44:55",
+        "Cours 8, D63 et D64, 02:29:34 et 02:44:33 à 02:44:55, D69, comparaison de she et he, 02:38:24 à 02:39:33.",
+        "Cours 8, D62 à D64, 02:28:17 à 02:30:38 et 02:44:33 à 02:44:55, D65, 02:33:10 et D69, 02:38:24 à 02:39:33.",
         "Cours 8, D64, 02:31:02 à 02:32:56 et 02:44:33 à 02:44:55"
       ]
     },
@@ -6247,14 +6282,14 @@
       "key": "B",
       "feedback": [
         "Les têtes exploitent la même séquence en parallèle. Une liaison intense reste un indice, pas une preuve de référence correcte.",
-        "Exact. Les têtes travaillent en parallèle. Un lien fort peut refléter un biais du corpus, même si le référent est ailleurs.",
-        "Dans l’exemple du cours, le lien entre she et nurse peut refléter des usages historiques plutôt que la référence correcte.",
-        "Les têtes traitent simultanément leurs relations. Ce sont les blocs successifs qui retravaillent ensuite les représentations enrichies."
+        "Exact. Les deux têtes travaillent en parallèle et celle qui traite le pronom accorde plus de poids à un nom qu’à l’autre, sans garantir qu’il s’agit du bon référent.",
+        "Les deux têtes travaillent bien en parallèle. Le lien le plus fort indique à quel nom cette tête accorde le plus de poids, sans garantir que le pronom désigne ce nom.",
+        "Le lien le plus fort signale bien une contribution privilégiée. Dans le même bloc, une tête peut traiter le lien entre le pronom et les noms pendant que l’autre relie le sujet au verbe."
       ],
       "refs": [
         "Cours 8, D64, D65 et D69, 02:31:15 à 02:33:10 et 02:37:50 à 02:38:24",
         "Cours 8, D64 et D69, 02:30:38 à 02:32:56 et 02:38:24 à 02:39:33",
-        "Cours 8, D69, 02:38:24 à 02:39:33",
+        "Cours 8, D61, 02:27:50, D64, 02:30:38 à 02:32:56 et D69, 02:38:24 à 02:39:33.",
         "Cours 8, D61 et D64, 02:27:40 à 02:28:01, 02:31:02 à 02:32:56 et 02:44:48"
       ]
     },
@@ -6278,13 +6313,13 @@
         "Exact. Les poids appris du bloc restent stables. L’attention accordée aux mots varie avec la séquence et transforme la représentation.",
         "Un contexte différent change la contribution des informations disponibles. Le traitement d’une nouvelle phrase ne requiert pas un nouvel entraînement.",
         "Les liens privilégiés varient selon la phrase. Les connexions entraînées permettent cette variation sans devoir être réapprises.",
-        "La miniature évoque un objet manipulable. Le mot « Miniature » oriente le traitement vers des propriétés différentes de celles du monument."
+        "Les mêmes poids appris permettent de donner aux mots des contributions différentes selon le contexte. L’ajout de « Miniature » rend les propriétés d’un petit objet plus pertinentes que celles du monument parisien."
       ],
       "refs": [
         "Cours 8, D64, D66 à D68 et D74, 02:36:02 à 02:37:46, 02:45:13 et 02:51:08 à 02:52:11",
         "Cours 8, D64 et D74, 02:45:13 et 02:51:08 à 02:52:46",
         "Cours 8, D64, D66 à D68 et D74, 02:36:02 à 02:37:46, 02:45:13 et 02:51:08 à 02:52:11",
-        "Cours 8, D68, 02:36:35 à 02:37:46"
+        "Cours 8, D68, 02:36:35 à 02:37:46, retour à D64, 02:45:13 et 02:51:08 à 02:51:34, D74, 02:51:41 à 02:52:46."
       ]
     },
     {
@@ -6304,10 +6339,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Les textes disponibles peuvent refléter des usages plus anciens. Une préparation ciblée peut atténuer certains biais de ces textes.",
-        "Exact. Les textes peuvent conserver des associations historiques. Élargir le corpus peut les reproduire, tandis que le tri demande du travail.",
-        "Le lien observé renseigne sur ce que le modèle a appris. Il ne mesure pas la composition actuelle des professions.",
-        "Un corpus plus vaste peut répéter les mêmes associations. Le tri proposé cible les biais présents dans les données."
+        "Le lien entre « she » et « nurse » reflète les textes passés sans mesurer la composition actuelle des professions. Agrandir le corpus peut reproduire ces associations, d’où la proposition de sélectionner les textes selon les biais visés.",
+        "Exact. Le modèle peut avoir appris à associer « she » à « nurse » dans des textes plus anciens. Sélectionner les textes en fonction des biais visés peut atténuer cette association.",
+        "La sélection ciblée des textes est bien la piste proposée. Le lien entre « she » et « nurse » reflète des associations apprises dans les textes antérieurs et ne mesure pas la composition actuelle des professions.",
+        "Le lien entre « she » et « nurse » reflète bien les associations du corpus passé. Même un corpus plus vaste et plus varié peut les reproduire, d’où la proposition de sélectionner les textes en fonction du biais visé."
       ],
       "refs": [
         "Cours 8, D69, exemple et commentaire oral de 02:38:24 à 02:40:45",
@@ -6333,10 +6368,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Le contexte du match rend la joie plausible. Les prédictions descendent vers les niveaux sensoriels, les écarts remontent.",
-        "Exact. La scène oriente la prédiction, puis les écarts remontent. Le transformeur apprend des liens contextuels, sans preuve de mécanismes identiques.",
-        "La prédiction des suites guide l’apprentissage des liens pertinents. La contribution d’une tête peut varier avec la phrase.",
-        "Les prédictions perceptives contraignent les niveaux inférieurs. Le transformeur apprend quelles relations exploiter pour anticiper la suite."
+        "Les têtes privilégient bien des relations apprises. Dans la perception, le match rend la joie plausible et oriente les prédictions qui descendent vers les niveaux sensoriels, tandis que les écarts remontent.",
+        "Exact. La scène oriente les prédictions qui descendent vers les niveaux sensoriels, puis les écarts remontent. Les têtes privilégient des relations apprises entre mots, sans que cela démontre un mécanisme identique à la perception.",
+        "Les prédictions perceptives descendent bien et les erreurs remontent. Dans le transformeur, les têtes apprennent quelles relations privilégier en cherchant à prédire la suite du texte.",
+        "Dans le modèle perceptif, les prédictions descendent vers les niveaux sensoriels et les écarts remontent. Pour prédire la suite du texte, le transformeur apprend quelles relations entre les mots sont pertinentes."
       ],
       "refs": [
         "Cours 8, D63, D64, D71 et D72, schémas et commentaire à 02:29:28, 02:44:55 à 02:47:52 et 02:48:26 à 02:49:23",
@@ -6362,10 +6397,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Le bloc intègre les contributions de ses têtes dans le même perceptron multicouche pour la position traitée.",
+        "Le contexte pourrait bien orienter le rappel de connaissances acquises pendant l’entraînement. Pour un jeton donné, les contributions des différentes têtes convergent toutefois vers le même perceptron multicouche.",
         "Exact. Le perceptron combine les indices contextualisés. Il pourrait mobiliser des connaissances durables différentes selon les indices reçus.",
-        "La fenêtre fournit le contexte courant. Le perceptron entraîné réutilise des connaissances apprises sur de nombreux textes.",
-        "Les têtes alimentent ensemble le perceptron. Les acquis durables du modèle se distinguent des jetons accessibles dans la fenêtre."
+        "Les têtes alimentent bien un même perceptron. La fenêtre donne accès aux mots récents, tandis que le perceptron pourrait mobiliser des connaissances durables apprises pendant l’entraînement.",
+        "Les contributions des têtes convergent vers le même perceptron. La mémoire envisagée concerne les connaissances durables que ce perceptron pourrait mobiliser en contexte, au-delà des mots récents de la fenêtre."
       ],
       "refs": [
         "Cours 8, D64, D73 et D74, 02:44:33 à 02:44:55 et 02:49:58 à 02:52:46",
@@ -6392,14 +6427,14 @@
       "key": "D",
       "feedback": [
         "Chez Rumelhart, des motifs voisins dessinent des catégories dans une couche. Chaque bloc du transformeur enrichit la sortie du précédent.",
-        "La région du canari est incluse dans celle des oiseaux. Toutes deux appartiennent à la couche de représentation de Rumelhart.",
-        "Les indices initiaux peuvent subsister. Le bloc suivant reçoit la représentation transformée par le précédent.",
+        "Chaque bloc après le premier reçoit bien la sortie du précédent. Sur la carte de Rumelhart, les oiseaux forment une sous-catégorie des animaux dans la même couche de représentation.",
+        "Les zones emboîtées représentent bien des catégories de sens dans une même couche. Dans le transformeur, chaque bloc après le premier reçoit les représentations déjà transformées par le bloc précédent.",
         "Exact. Les motifs proches dessinent des catégories emboîtées dans une couche. Chaque bloc suivant enrichit la sortie du précédent."
       ],
       "refs": [
         "Cours 8, D64, D75 et D78, 02:44:48, 02:53:15 à 02:54:24 et 02:55:14. McClelland et Rogers (2003), p. 314, 316 et 317, figures 3 et 5a",
-        "Cours 8, D75, 02:53:15 à 02:54:24. McClelland et Rogers (2003), p. 314, 316 et 317, figures 3 et 5a",
-        "Cours 8, D61, D64 et D78, 02:27:40 à 02:28:01, 02:44:48 et 02:54:56 à 02:55:14",
+        "Cours 8, D64, 02:44:48, D75, 02:53:15 à 02:54:24 et D78, 02:55:14. McClelland et Rogers (2003), p. 314, 316 et 317, fig. 3 et 5a.",
+        "Cours 8, D61, 02:27:40 à 02:28:01, D64, 02:44:48, D75, 02:53:15 à 02:54:24 et D78, 02:55:14. McClelland et Rogers (2003), p. 316 et 317, fig. 5a.",
         "Cours 8, D64, D75 et D78, 02:44:48, 02:53:15 à 02:54:24 et 02:55:14. McClelland et Rogers (2003), p. 314, 316 et 317, figures 3 et 5a"
       ]
     },
@@ -6421,9 +6456,9 @@
       "key": "C",
       "feedback": [
         "Les niveaux inférieurs privilégieraient les liens locaux. Les caractéristiques utiles émergent au fil de l’apprentissage.",
-        "Les liens locaux entre jetons sont associés aux niveaux inférieurs. Les relations thématiques pourraient émerger plus haut.",
-        "Exact. Les liens locaux peuvent soutenir des relations thématiques. Chaque niveau apprend ses propres caractéristiques à partir des représentations précédentes.",
-        "Cette tendance résulte de l’apprentissage. Elle ne réserve pas une couche prédéfinie à chaque type de relation."
+        "Chaque niveau apprend bien les relations qui lui sont utiles. Selon la tendance évoquée, les premiers blocs privilégieraient les liens entre fragments voisins et les blocs supérieurs dégageraient davantage les thèmes.",
+        "Exact. Les premiers blocs privilégieraient les liens entre fragments voisins et les blocs supérieurs, les liens thématiques. Chaque niveau apprend à repérer les caractéristiques utiles dans les représentations du niveau précédent.",
+        "Les liens entre fragments voisins domineraient bien au début. Cet ordre pourrait émerger des caractéristiques apprises à chaque niveau, sans qu’on impose à un bloc de traiter un type de lien précis."
       ],
       "refs": [
         "Cours 8, D63, D64 et D78 à D80, 02:29:34, 02:31:34, 02:44:48 et 02:54:56 à 02:56:38",
@@ -6478,10 +6513,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Les poids du modèle ne constituent pas une archive intégrale des phrases. Ils encodent des régularités apprises dans le corpus.",
-        "Une représentation interne permet de généraliser. Un petit corpus peut rendre le modèle trop sensible aux particularités des exemples rencontrés.",
+        "Le risque d’ajustement excessif est bien réel avec trop peu de données. Pour répondre à une demande inédite, le modèle exploite les régularités apprises sans devoir retrouver une phrase en mémoire.",
+        "Le modèle peut répondre à une demande inédite grâce aux régularités apprises, sans consulter un répertoire de phrases. Avec trop peu de données pour le nombre de poids, il risque de trop s’ajuster aux exemples.",
         "Exact. Les régularités apprises permettent de généraliser. Le surapprentissage fixe des particularités des exemples qui se transfèrent mal aux demandes nouvelles.",
-        "Le surapprentissage rend la réponse trop dépendante des particularités des exemples. Ces particularités ne se retrouvent pas nécessairement ailleurs."
+        "Les régularités apprises permettent bien de généraliser. Avec un corpus trop petit pour le nombre de poids, le modèle risque de devenir trop dépendant des particularités des exemples au lieu de les perdre."
       ],
       "refs": [
         "Sejnowski (2023), section 3, p. 312, deux premiers paragraphes",
@@ -6507,9 +6542,9 @@
       ],
       "key": "B",
       "feedback": [
-        "Décomposer un raisonnement et repérer une fausse prémisse sont deux demandes distinctes. Le changement observé précède toute demande de justification.",
+        "Décomposer un raisonnement ne demande pas de vérifier si la question a du sens. Sejnowski a obtenu le changement en demandant de signaler les questions absurdes, avant toute demande de justification.",
         "Exact. La règle permet de rejeter un événement inventé présenté comme réel tout en préservant la réponse factuelle sur les Jeux.",
-        "Une hypothèse explicite invite à en explorer les conséquences. Ici, les questions présentent des événements fictifs comme des faits accomplis.",
+        "Explorer une hypothèse suppose de l’accepter provisoirement. Ici, la traversée et le transport du pont sont présentés comme des faits accomplis et la consigne demande de signaler l’absurdité des questions.",
         "Une précision peut lever une ambiguïté. Le modèle rejette les deux prémisses problématiques sans demander de renseignements supplémentaires."
       ],
       "refs": [
@@ -6536,7 +6571,7 @@
       ],
       "key": "D",
       "feedback": [
-        "Les plongements portent déjà des associations. Le rôle dans cette phrase dépend ensuite de la relation entre les groupes de mots.",
+        "Les plongements encodent des associations apprises. Ici, la place de « renarde » avant ou après le verbe indique si elle poursuit le lièvre ou si le lièvre la poursuit, sans plongement réservé à chaque rôle.",
         "Les représentations varient selon le contexte. Inverser deux mots lors de la lecture ne demande pas de réentraîner le réseau.",
         "Des associations apprises ne constituent pas un répertoire de récits. La structure de la phrase permet de préciser les rôles.",
         "Exact. Les plongements codent des associations apprises. L’ordre et les marques syntaxiques précisent ensuite qui poursuit qui dans chaque phrase."
@@ -6566,7 +6601,7 @@
       "key": "B",
       "feedback": [
         "Des règles syntaxiques innées constituent l’hypothèse discutée. Sejnowski situe la prédisposition dans les mécanismes qui rendent leur apprentissage possible.",
-        "Exact. Les biais inductifs orientent ce que le cerveau peut apprendre. Les paroles, les perceptions et les actions fournissent des indices complémentaires.",
+        "Exact. Les structures cérébrales et les mécanismes d’apprentissage innés prédisposent l’enfant à dégager des régularités. Les paroles, les perceptions et les actions lui fournissent des indices complémentaires malgré les phrases incomplètes.",
         "La capacité d’apprendre des significations dans son milieu ne suppose pas que ces significations précises soient déjà présentes.",
         "Les positions des mots sont des indices disponibles dans les phrases. Une prédisposition à apprendre ne fournit pas ces associations particulières."
       ],
@@ -6594,10 +6629,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Corriger une erreur change ce que le comité sait de l’œuvre. La question sur Pluton fait varier la règle de classement.",
+        "Corriger le dossier conserve bien l’œuvre intacte, mais répare une erreur factuelle sur ses matériaux. Dans le dialogue de Sejnowski avec GPT-3 sur Pluton, les faits connus restent les mêmes : c’est la règle définissant une planète qui change.",
         "Exact. Le raisonnement contrefactuel applique un autre critère au même objet. Pluton pourrait changer de catégorie sans être transformée.",
-        "La restauration modifie les propriétés de l’œuvre. Le scénario sur Pluton modifie plutôt les critères qui déterminent son statut.",
-        "Préciser la fonction renseigne sur l’œuvre. Un changement de critère modifie plutôt ce qui compte pour la classer."
+        "Une restauration qui transforme les matériaux modifie physiquement l’objet classé. Dans le dialogue de Sejnowski sur Pluton, l’astre garde toutes ses propriétés physiques et seul un changement des critères de classement permettrait de le réintégrer parmi les planètes.",
+        "Découvrir la fonction originale ajoute un renseignement historique sans transformer l’œuvre. Dans le dialogue de Sejnowski avec GPT-3 sur Pluton, aucun fait nouveau n’est découvert sur l’astre : ce sont uniquement les critères de la catégorie qui changent."
       ],
       "refs": [
         "Sejnowski (2023), section 3, p. 314 et 315",
@@ -6623,9 +6658,9 @@
       ],
       "key": "A",
       "feedback": [
-        "Exact. Sejnowski conserve le coucher de soleil sur Mars et ajoute une contrainte, le style de Van Gogh.",
+        "Exact. La chute d’eau sur la lune glacée reste le sujet. La palette et les coups de pinceau de l’artiste imposent une manière reconnaissable de la représenter.",
         "Changer de milieu modifie le contenu de la scène. Une contrainte de style précise plutôt la manière de la représenter.",
-        "Changer le point de vue transforme le cadrage. On peut conserver le même cadrage et modifier le style pictural.",
+        "Varier la hauteur de l’observateur conserve le sujet et modifie le point de vue. La consigne laisse toutefois le générateur libre de représenter la chute dans n’importe quel style pictural.",
         "Réorganiser les rochers produit une variante du sujet. Imposer une manière de peindre ajoute une contrainte sur son traitement."
       ],
       "refs": [
@@ -6652,9 +6687,9 @@
       ],
       "key": "D",
       "feedback": [
-        "ELIZA reprenait les propos reçus. Le miroir concerne aussi les croyances exprimées, même si le modèle emploie des mots différents.",
-        "Un ordre commun rend les entretiens comparables. Il ne dit pas quelle attente la personne communique au modèle.",
-        "Des précisions rendent un récit vivant. Leur accumulation peut aussi prolonger une hypothèse que la personne a déjà suggérée.",
+        "Reprendre des mots chargés d’émotion peut rendre un récit convaincant. Sejnowski relève surtout que Lemoine suppose déjà le modèle sensible dans ses questions et peut ainsi orienter ses réponses, même si le vocabulaire change.",
+        "Un ordre commun rend les entretiens comparables. La réserve de Sejnowski concerne la formulation des questions de Lemoine, qui présentait déjà la sensibilité du modèle comme acquise et pouvait orienter ses réponses.",
+        "Demander des exemples peut enrichir le récit. Chez Lemoine, les questions présupposent déjà la sensibilité du modèle, si bien que les détails obtenus peuvent refléter cette attente sans fournir de preuve indépendante.",
         "Exact. Lemoine présuppose la sentience de LaMDA. Refléter cette attente ne prouve pas que le modèle éprouve des sensations."
       ],
       "refs": [
@@ -6711,9 +6746,9 @@
       "key": "A",
       "feedback": [
         "Exact. Les questions orientent les réponses. Par effet miroir, plus la personne paraît intelligente, plus le modèle devrait le paraître.",
-        "Le modèle peut renforcer une conviction exprimée avec passion. Mesurer cette conviction testerait une autre hypothèse sur l’amorçage.",
-        "La créativité est un indice possible d’intelligence. Les juges évaluent plus largement les deux partenaires du dialogue.",
-        "Un texte technique peut susciter un résumé sans jargon. Les juges évaluent l’intelligence apparente de chacun, au-delà du vocabulaire."
+        "Le modèle peut renforcer une conviction exprimée dans le dialogue. Pour tester la prédiction de Sejnowski, les juges doivent comparer l’intelligence qu’ils attribuent à la personne et celle qu’ils attribuent au modèle.",
+        "La créativité peut être un indice d’intelligence. La prédiction porte sur le lien entre l’intelligence attribuée à la personne et celle attribuée au modèle, au-delà de la seule créativité de leurs propos.",
+        "Comparer la précision du vocabulaire renseigne sur une ressemblance linguistique. Le test proposé cherche une forte correspondance entre les jugements d’intelligence portés sur la personne et sur le modèle."
       ],
       "refs": [
         "Sejnowski (2023), section 4, p. 316 et 317",
@@ -6739,10 +6774,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Une représentation apprise permet de formuler une explication inédite sans assembler des extraits tirés du corpus.",
+        "Assembler des extraits suppose de retrouver des passages déjà rédigés. Selon Sejnowski, la consigne sur le public pourrait orienter l’attention du modèle vers un registre appris pour formuler une explication nouvelle.",
         "Exact. L’attention pourrait orienter la réponse vers un registre appris auprès de sources variées. La vulgarisation peut perdre des nuances.",
-        "Le changement se produit dans le dialogue. Rien ici ne suppose un nouvel entraînement qui modifierait les poids du réseau.",
-        "Le registre peut guider toute l’explication. Une substitution de termes après coup ne décrit pas ce mécanisme."
+        "La description du public fait partie de la consigne. Selon Sejnowski, les têtes d’attention pourraient orienter l’activité du modèle vers un registre déjà appris sans modifier les poids pendant le dialogue.",
+        "Remplacer les mots difficiles suppose que l’explication est déjà rédigée. Selon Sejnowski, l’attention pourrait orienter la formulation dès le départ vers un registre adapté au public indiqué."
       ],
       "refs": [
         "Sejnowski (2023), section 3, p. 312, 315 et 316",
@@ -6769,9 +6804,9 @@
       "key": "C",
       "feedback": [
         "Les boucles qui coordonnaient déjà les gestes auraient servi à enchaîner les mots. Ce choix inverse la direction du réemploi.",
-        "Les circuits moteurs participent à la production des suites de mots. L’auteur ne décrit pas le transfert d’un lexique constitué.",
-        "Exact. Des régions corticales existantes auraient pris de l’expansion et changé de fonction pour produire et reconnaître la parole.",
-        "Le conduit vocal a évolué lui aussi. Sejnowski ne le présente pas comme la cause de nouvelles structures cérébrales."
+        "Sejnowski attribue aux circuits moteurs la capacité d’enchaîner des gestes, ensuite réutilisée pour enchaîner les mots. Cette hypothèse de réemploi ne suppose aucun transfert de vocabulaire depuis les aires auditives.",
+        "Exact. Des régions corticales existantes se seraient agrandies et spécialisées dans la production et la reconnaissance de la parole. Des circuits qui coordonnaient déjà les gestes auraient servi à enchaîner les mots.",
+        "Les changements du conduit vocal auraient facilité l’articulation. Sejnowski explique l’apparition de la parole par l’adaptation de régions corticales existantes, sans attribuer au conduit vocal la création de nouvelles structures cérébrales."
       ],
       "refs": [
         "Sejnowski (2023), section 9, p. 328 et 329",
@@ -6828,7 +6863,7 @@
       "feedback": [
         "Exact. Deux tâches dites attentionnelles peuvent sonder des processus distincts. Le même mot ne garantit pas une mesure commune.",
         "Le filtre unique attribue l’écart à la vitesse du traitement. Les tâches pourraient plutôt mobiliser différentes formes d’attention.",
-        "Des stratégies différentes pourraient modifier la performance. L’article remet en cause le regroupement de phénomènes distincts sous une étiquette commune.",
+        "Ce choix attribue l’écart à des stratégies apprises selon la difficulté. Sejnowski avance que chaque tâche pourrait solliciter une composante différente du fonctionnement cérébral et donc une forme différente d’attention.",
         "Deux mesures différentes ne démontrent pas deux étapes obligatoires. Les expériences peuvent sonder des formes distinctes de sélection."
       ],
       "refs": [
@@ -6856,9 +6891,9 @@
       "key": "A",
       "feedback": [
         "Exact. La copie fixe protège les acquis initiaux. Si elle suit l’acteur, de petits écarts successifs peuvent s’accumuler.",
-        "Changer la référence ne réentraîne pas le modèle de récompense. Celui-ci continue de refléter les préférences des juges.",
-        "Le critique estime les récompenses futures. La décision change le point de comparaison de l’acteur, sans imposer de figer le critique.",
-        "L’acteur est le modèle entraîné. Le changement de référence ne remplace pas les récompenses par des réponses à imiter."
+        "La référence sert à mesurer l’écart de l’acteur par rapport au modèle initial. La synchroniser déplace ce point de comparaison sans réentraîner le modèle de récompense qui représente les préférences des juges.",
+        "Le critique estime les récompenses futures de l’acteur. Synchroniser la référence déplace le repère qui limite les écarts de l’acteur, sans faire des conduites initiales la base des prévisions du critique.",
+        "La référence sert à limiter l’écart entre l’acteur et le modèle initial. La synchroniser déplace le point de comparaison, mais l’acteur continue d’apprendre par récompenses sans revenir à l’imitation des exemples supervisés."
       ],
       "refs": [
         "Cours 9, D24, 01:17:29 à 01:19:06",
@@ -6884,7 +6919,7 @@
       ],
       "key": "B",
       "feedback": [
-        "Une recommandation adaptée peut donner une impression de compétence. ELIZA produisait déjà une impression de compréhension sans résoudre le problème.",
+        "Proposer un exercice de respiration, c’est déjà offrir une solution. ELIZA pouvait donner l’impression de comprendre la peur en renvoyant à la personne ses propres paroles sous forme de question.",
         "Exact. Reprendre les paroles sous forme de question peut créer une impression de compréhension sans analyse approfondie du problème.",
         "Une histoire semblable peut favoriser l’identification. La démonstration repose sur la reformulation des propos reçus, sans autre témoignage.",
         "Relever une contradiction exige une comparaison. La simple reprise des paroles pouvait déjà provoquer une attribution de compréhension."
@@ -6942,9 +6977,9 @@
       ],
       "key": "D",
       "feedback": [
-        "Des habitudes familières pourraient orienter le jugement. Le biais signalé vient de la possibilité de tenir une conversation avec le sujet.",
-        "La rapidité impressionne parfois. Le piège décrit par Sejnowski consiste à confondre la capacité de parler et les autres capacités.",
-        "La familiarité avec les tâches peut faciliter la réussite. Le contraste porte ici sur la parole comme indice trompeur d’intelligence.",
+        "Ce choix oppose habitudes familières et stratégies inattendues. Pour Sejnowski, on tend à surestimer les sujets capables de converser avec nous et à sous-estimer ceux avec qui on ne peut pas parler.",
+        "Ce choix fait dépendre le jugement de la vitesse de réponse. Sejnowski décrit une surestimation possible des agents qui nous parlent et une sous-estimation des animaux qui ne peuvent pas nous parler.",
+        "La familiarité de la tâche peut influencer la réussite. Le double biais concerne le jugement d’intelligence, trop favorable aux sujets avec qui on peut converser et trop défavorable aux autres.",
         "Exact. La parole peut faire surestimer un système peu fiable. Sans langage partagé, on peut sous-estimer les capacités d’un animal."
       ],
       "refs": [
@@ -6971,10 +7006,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Le rôle de l’oxygène dans la combustion a rendu le phlogistique inutile. La force demeure un concept scientifique.",
-        "Exact. On a abandonné le phlogistique et rendu la force mesurable. Une notion psychologique pourrait aussi être remplacée ou précisée.",
-        "Le phlogistique devait expliquer la combustion. La force illustre la précision acquise par un concept, pas la naissance d’une discipline.",
-        "L’exemple contre-intuitif concerne la mécanique quantique. La force devient mesurable sans être présentée comme un simple cas particulier."
+        "Ce choix inverse les deux évolutions. La découverte du rôle de l’oxygène dans la combustion a rendu le phlogistique inutile, tandis que les physiciens ont précisé la notion de force pour pouvoir la mesurer.",
+        "Exact. La découverte du rôle de l’oxygène a permis d’expliquer la combustion sans le phlogistique. En physique, la formalisation mathématique a transformé la notion vague de force en grandeur mesurable.",
+        "Chez Sejnowski, le phlogistique a été abandonné et la force est devenue mesurable. C’est la représentation par des séries de Fourier qui a ouvert la voie à un nouveau domaine, l’analyse fonctionnelle.",
+        "Le phlogistique a été abandonné et la force est devenue une grandeur mesurable, sans être réduite à un cas particulier. Sejnowski cite la mécanique quantique comme exemple de théorie contraire à l’intuition."
       ],
       "refs": [
         "Sejnowski (2023), section 5, p. 318",
@@ -7001,9 +7036,9 @@
       "key": "C",
       "feedback": [
         "Le premier trajet réunit des étapes correctes (PRM) et une arrivée réussie (ORM). Les deux méthodes le renforcent.",
-        "Ici, le dernier virage détermine le succès final. Juger ce virage ou juger le résultat conduit donc au même choix.",
-        "Exact. Le renforcement du processus (PRM) récompense les étapes correctes même quand la réponse finale est erronée.",
-        "Le renforcement des sorties (ORM) exige une bonne réponse finale pour renforcer la séquence. Le deuxième trajet échoue malgré son début correct."
+        "L’ORM renforce toutes les étapes du trajet réussi et le PRM renforce chaque étape correcte. Les deux renforcent donc le dernier virage du premier trajet et aucun ne renforce celui du deuxième.",
+        "Exact. Seul le PRM renforce les premières décisions correctes du deuxième trajet malgré l’erreur finale. Avec l’ORM, la mauvaise adresse prive tout ce trajet de renforcement.",
+        "Ce résultat correspond à l’ORM, qui ne renforce que les trajets réussis. Le PRM renforcerait aussi les premières décisions correctes du deuxième trajet malgré l’erreur au dernier virage."
       ],
       "refs": [
         "Cours 9, D59, 02:58:16 à 02:59:56",
@@ -7058,7 +7093,7 @@
       ],
       "key": "B",
       "feedback": [
-        "La diversité des exemples influence l’apprentissage. Le passage vise plutôt les hypothèses sur lesquelles reposent les prévisions théoriques.",
+        "La diversité concerne le choix des exemples. Sejnowski explique que les hypothèses servant à estimer la quantité de données en faible dimension peuvent cesser de valoir quand le nombre de paramètres augmente.",
         "Exact. Des hypothèses valables en faible dimension peuvent surestimer le nombre d’exemples requis quand les paramètres deviennent très nombreux.",
         "La fréquence relève du corpus. Le problème concerne plutôt la validité des hypothèses en grande dimension.",
         "Une simple répétition ne démontrerait pas la généralisation. L’observation à expliquer concerne la réussite sur de véritables cas nouveaux."
@@ -7089,7 +7124,7 @@
       "feedback": [
         "Exact. Le miroir consiste à ajuster l’aide au raisonnement de l’élève. Le bénéfice avec un modèle reste à vérifier.",
         "Reproduire une démonstration peut aider à apprendre. Cela ne montre pas si le tuteur tient compte du raisonnement de l’élève.",
-        "Réagir au succès permet de régler la difficulté. Le miroir décrit par Sejnowski concerne plus précisément la pensée de l’élève.",
+        "La réussite indique quand augmenter la difficulté. Pour agir en miroir, le tuteur devrait aussi tenir compte de la façon dont cet élève a raisonné pour obtenir sa réponse.",
         "Le registre choisi peut convenir à un groupe. Le miroir concerne la façon de penser de la personne qui reçoit l’aide."
       ],
       "refs": [
@@ -7116,10 +7151,10 @@
       ],
       "key": "B",
       "feedback": [
-        "Peser un souvenir suppose un objet physique. Le modèle conteste une prémisse semblable pour les anges sur une épingle.",
+        "Préciser quelle fourmi on mesure permet de tenir compte des différences de taille. Même en précisant le souvenir, on ne peut pas le déposer sur une balance.",
         "Exact. La durée varie selon le trajet, comme la taille selon la fourmi. Préciser le cas visé lève cette indétermination.",
-        "Le comité ne s’est jamais réuni. La question tient pour acquis un événement qui n’a pas eu lieu.",
-        "L’ouverture du pont est une hypothèse explicite. On peut en explorer les conséquences sans prétendre que le pont existe déjà."
+        "Aucune date ne convient puisque le comité ne s’est jamais réuni. Pour la fourmi, plusieurs tailles sont possibles et on peut lever l’incertitude en précisant quelle fourmi mesurer.",
+        "Le pont est une hypothèse explicite qui permet de raisonner sur une traversée. Pour la fourmi, la difficulté vient plutôt des tailles différentes selon la fourmi choisie."
       ],
       "refs": [
         "Sejnowski (2023), section 3, p. 314",
@@ -7176,7 +7211,7 @@
       "feedback": [
         "La fenêtre avance, mais les sons déjà produits ne sont pas réinjectés. Les lettres voisines renseignent sur le son central.",
         "Les lettres voisines servent de contexte. Le but est de prononcer la lettre centrale, pas le groupe le plus fréquent.",
-        "La cible se déplace avec la fenêtre. Elle ne reste pas attachée au début du mot.",
+        "À chaque déplacement, NETtalk doit prédire le son de la lettre au centre de la fenêtre. Le début du mot quitte cette position à mesure que le texte défile.",
         "Exact. Les lettres voisines guident la prononciation de la lettre centrale. La rétropropagation ajuste les poids selon l’erreur."
       ],
       "refs": [
@@ -7203,9 +7238,9 @@
       ],
       "key": "B",
       "feedback": [
-        "Une formation intensive peut convenir à une tâche ciblée. L’analogie porte sur les apprentissages successifs qui préparent à la vie sociale.",
+        "Une longue spécialisation laisse ici peu de temps aux échanges sociaux. L’analogie humaine suggère plusieurs étapes de développement où une forte plasticité prépare progressivement à la vie sociale.",
         "Exact. Une plasticité prolongée pourrait soutenir l’acquisition du langage et l’adaptation à la vie sociale au fil du développement.",
-        "Chez l’humain, les aires sensorielles primaires mûrissent avant le cortex préfrontal. Ce choix inverse l’ordre dont s’inspire l’analogie.",
+        "Chez l’humain, les aires sensorielles mûrissent tôt dans le développement. Attendre que la planification soit bien établie pour consolider la perception donnerait aux habiletés perceptives une place tardive.",
         "L’analogie met en valeur la souplesse du cerveau pendant l’acquisition du langage. Une stabilisation précoce réduirait cette souplesse."
       ],
       "refs": [
@@ -7232,8 +7267,8 @@
       ],
       "key": "C",
       "feedback": [
-        "Ce qui arrive après le geste permet de vérifier une prédiction. Une récompense distincte du résultat observé n’est pas nécessaire.",
-        "Retrouver un épisode semblable ne suffit pas à expliquer comment le bébé pourrait dégager des relations applicables à des situations nouvelles.",
+        "En lâchant l’objet, le bébé peut comparer la trajectoire qu’il prédit à celle qu’il observe. Dans cette hypothèse, le geste permet de vérifier une prédiction sans servir lui-même de récompense.",
+        "Retrouver une trajectoire semblable sollicite la mémoire. Sejnowski propose que le bébé affine son modèle des chutes en comparant ce qu’il prédit à ce qu’il observe.",
         "Exact. Les prédictions vérifiées par observation pourraient enrichir les modèles internes du bébé. Les résultats sur vidéo rendent cette hypothèse plausible.",
         "Observer le mouvement peut suffire à dégager certaines régularités physiques. L’hypothèse ne requiert pas de description verbale préalable."
       ],
@@ -7262,7 +7297,7 @@
       "key": "A",
       "feedback": [
         "Exact. Le modèle réutilise sa solution partielle pour prédire la suite. Cet ajout au contexte peut aider sans modifier les poids.",
-        "L’affinement supervisé ajuste le modèle à des sorties souhaitées. Une étape produite pendant la réponse ne constitue pas un nouvel entraînement.",
+        "Ajuster les poids à une sortie souhaitée relève de l’affinement supervisé. Pendant l’inférence, les mots de la solution partielle enrichissent le contexte qui sert à prédire la suite.",
         "Le renforcement peut favoriser la décomposition pendant l’entraînement. Ici, l’étape sert à prédire la suite de la réponse.",
         "La copie fixe de PPO limite les écarts pendant l’entraînement. À l’inférence, la solution partielle enrichit le contexte."
       ],
@@ -7291,13 +7326,13 @@
       "key": "C",
       "feedback": [
         "NETtalk fonctionne par propagation avant. Parcourir un texte dans l’ordre ne signifie pas que l’information recircule dans le réseau.",
-        "AlexNet reconnaît les objets par convolution. Ses couches traitent les caractéristiques des images par propagation avant.",
+        "Dans AlexNet, les caractéristiques de l’image passent d’une couche à la suivante sans boucle de retour. Sejnowski associe les réseaux récurrents au traitement des suites de mots en traduction.",
         "Exact. Un réseau récurrent fait recirculer l’information au fil de la séquence. La traduction illustre cette contribution.",
         "Le transformeur pondère les liens par autoattention. Sa propagation interne reste dirigée vers l’avant malgré la boucle externe de génération."
       ],
       "refs": [
         "Sejnowski (2023), section 7, p. 322 et 323, figure 3",
-        "Sejnowski (2023), section 7, p. 324, et section 9, p. 330",
+        "Sejnowski (2023), section 7, p. 324 et 325, et section 9, p. 330.",
         "Sejnowski (2023), section 7, p. 324 et 325. Cours 9, D13, 00:52:42 à 00:52:58",
         "Sejnowski (2023), section 7, p. 325 et 326, figure 5"
       ]
@@ -7320,8 +7355,8 @@
       "key": "D",
       "feedback": [
         "Les appréciations indiquent quels types de réponses privilégier. Reproduire la formulation préférée comme sortie attendue relèverait de l’affinement supervisé.",
-        "Des exemples dans la demande peuvent orienter une réponse. Le renforcement vise une modification durable des poids du modèle.",
-        "Les associations fréquentes du corpus s’apprennent au préentraînement. Ici, les juges indiquent quels types de réponses conviennent à la situation.",
+        "Des exemples joints à une demande peuvent orienter la réponse du moment. Ici, les appréciations des juges servent à entraîner un modèle de récompense qui guide ensuite l’ajustement des poids.",
+        "Le tri des textes changerait les associations apprises au préentraînement. Ici, les appréciations servent à construire le modèle de récompense qui guide ensuite l’ajustement des poids de l’assistant.",
         "Exact. Les jugements alimentent le modèle de récompense. Ajuster les poids en conséquence rend les comportements valorisés plus probables."
       ],
       "refs": [
@@ -7348,8 +7383,8 @@
       ],
       "key": "C",
       "feedback": [
-        "La précision progresse dans les deux langues. Rien ne montre une hausse de la note au détriment de la qualité.",
-        "Les deux langues bénéficient ici du changement. La hausse de la cote accompagne des réponses plus précises, sans perte apparente de qualité.",
+        "La précision progresse dans les deux langues tandis que la cote anglaise baisse. Ces deux constats ne montrent pas que la cote de courtoisie, devenue cible, mesure mal le tact recherché.",
+        "Selon la loi de Goodhart, une cote devenue cible peut mal refléter le tact recherché. Ici, la meilleure cote accompagne des réponses plus précises et nuancées dans les deux langues, sans indice de complaisance.",
         "Exact. Une cote devenue cible peut récompenser la complaisance aux dépens de la justesse. Cette habitude semble se transférer au français.",
         "La note peut masquer la complaisance en anglais. Le progrès observé en français va toutefois dans le sens opposé."
       ],
@@ -7377,10 +7412,10 @@
       ],
       "key": "C",
       "feedback": [
-        "La rédaction des consignes exige une collaboration avec le modèle. Un cycle plus court ne signifie pas une équipe réduite.",
-        "Les réponses du modèle peuvent contenir des erreurs. Les employer comme référence risquerait de reproduire ces erreurs.",
-        "Exact. L’affinement raccourcit le développement. On peut en déduire une économie de préparation, sans éliminer le besoin de données adaptées.",
-        "L’auteur maintient la collaboration humaine pour corriger les erreurs. Il ne fonde pas le gain de temps sur les souvenirs conversationnels."
+        "Sejnowski décrit un affinement plus rapide du modèle déjà préentraîné. La rédaction des consignes reste collaborative et cette comparaison ne renseigne pas sur le nombre de personnes nécessaires.",
+        "Sejnowski situe le gain de temps dans l’affinement du modèle préentraîné. Les réponses que ce modèle propose peuvent elles-mêmes contenir des erreurs, ce qui limite leur valeur pour remplacer les vérifications humaines.",
+        "Exact. Selon Sejnowski, affiner un modèle préentraîné est plus rapide que développer une application classique. Cela pourrait réduire le travail nécessaire pour constituer des données sur mesure et chercher les bons réglages.",
+        "Les modèles décrits par Sejnowski ne conservent pas durablement les nouvelles conversations sans affinement. L’étape accélérée est l’adaptation d’un modèle déjà préentraîné, tandis que la correction des erreurs reste collaborative."
       ],
       "refs": [
         "Sejnowski (2023), section 10, p. 331",
@@ -7407,8 +7442,8 @@
       "key": "B",
       "feedback": [
         "L’imitation peut convaincre un lecteur. Elle laisse ouverte la nature des capacités qui ont produit le comportement observé.",
-        "Exact. Créer et interpréter les intentions sont deux capacités distinctes. Le modèle pourrait partager certaines capacités humaines sans toutes les posséder.",
-        "Prendre un humain idéal comme étalon peut changer le jugement. La cohérence logique seule ne caractérise pas toute l’intelligence.",
+        "Exact. Inventer une fin et interpréter les intentions des personnages mobilisent des capacités distinctes. Le modèle pourrait partager certaines capacités humaines sans toutes les posséder.",
+        "Comparer le récit à un texte idéal renseigne sur sa cohérence logique. Sejnowski veut aussi savoir quelles capacités le programme partage avec les humains, par exemple pour interpréter les intentions des personnages.",
         "Extraire de l’information d’un vaste corpus est remarquable. Le volume consulté ne mesure pas la compréhension des intentions."
       ],
       "refs": [
@@ -7435,9 +7470,9 @@
       ],
       "key": "D",
       "feedback": [
-        "Ajouter des blocs agrandit le modèle. Les exemples de consignes et de réponses souhaitées servent ici à son affinement.",
-        "Un corpus plus vaste enrichit le préentraînement. Le travail pour répondre à une demande précise relève de l’inférence.",
-        "Les têtes contribuent à la taille du modèle. Les jugements sur ses réponses guident plutôt l’affinement par renforcement.",
+        "Ajouter des blocs agrandit le modèle et la loi prévoit d’augmenter aussi le corpus de préentraînement. Les consignes assorties de réponses souhaitées servent à l’affinement.",
+        "La loi associe un corpus de préentraînement plus vaste à un modèle plus grand. Le temps consacré à chaque demande relève de l’inférence.",
+        "Les têtes d’attention contribuent à la taille du modèle, que la loi associe à celle du corpus de préentraînement. Les jugements humains servent à l’affinement par renforcement.",
         "Exact. Dans un mélange d’experts, leur nombre contribue à la taille du modèle. Le corpus grandit aussi. Les gains peuvent plafonner."
       ],
       "refs": [
@@ -7466,7 +7501,7 @@
       "feedback": [
         "Un même nombre d’unités actives peut correspondre à des configurations différentes. La piste concerne les changements de ces configurations.",
         "Exact. Suivre les états internes du réseau au fil du temps pourrait révéler des régularités invisibles dans les seules réponses.",
-        "Comparer les délais ne restitue pas les trajectoires des états internes dans leur espace de représentation.",
+        "Les délais indiquent quand chaque couche change d’activité. Pour suivre la trajectoire proposée par Sejnowski, il faut aussi savoir quelles configurations d’activité des unités cachées se succèdent.",
         "Une moyenne peut masquer les différences entre unités. Le projet porte sur les configurations de leur activité collective."
       ],
       "refs": [
@@ -7493,10 +7528,10 @@
       ],
       "key": "D",
       "feedback": [
-        "Relier des indices témoigne des capacités du modèle. Économiser la mémoire concerne les ressources informatiques et ne renseigne pas sur l’éthique.",
-        "Éviter les propos sexistes illustre un progrès éthique. Traiter davantage de demandes ne démontre pas que le modèle les résout mieux.",
-        "Les deux gains illustrent les capacités intellectuelles. Ils ne montrent pas si les réponses respectent mieux les normes éthiques.",
-        "Exact. Un affinement plus abondant et de meilleure qualité peut améliorer la résolution des problèmes et la conduite éthique du modèle."
+        "La loi du postentraînement vise l’intelligence et l’éthique. Relier les indices illustre l’intelligence, mais une économie de mémoire renseigne sur les ressources utilisées, sans indiquer si la conduite est plus éthique.",
+        "La loi du postentraînement vise l’intelligence et l’éthique. Éviter les propos sexistes illustre le progrès éthique, mais traiter plus de demandes à la fois ne montre pas que le modèle les comprend mieux.",
+        "La loi du postentraînement vise deux progrès, l’un en intelligence et l’autre en éthique. Mieux comprendre les consignes et repérer les contradictions illustrent tous deux l’intelligence, sans renseigner sur la conduite éthique du modèle.",
+        "Exact. Les deux dimensions de la loi du postentraînement sont illustrées ici, car mieux résoudre les problèmes témoigne de l’intelligence et donner des conseils plus équitables témoigne d’une conduite plus éthique."
       ],
       "refs": [
         "Cours 9, D11 et D17, 00:47:07 à 00:48:45 et 00:57:40 à 00:57:57. D23, 01:13:11 à 01:13:49",
@@ -7524,8 +7559,8 @@
       "feedback": [
         "Le domaine change, mais la consigne est connue. Le transfert recherché porte sur la capacité à suivre une instruction nouvelle.",
         "La formulation change, mais le modèle a déjà appris à traduire. Une tâche nouvelle éprouverait davantage sa capacité à généraliser.",
-        "Exact. L’affinement sur des consignes variées peut préparer le modèle à suivre une consigne inédite sans démonstration ni entraînement spécifique.",
-        "La démonstration fournit une démarche pour la tâche nouvelle. On ignore si le modèle réussirait avec la consigne seule."
+        "Exact. Remplacer les noms par des pseudonymes constants est une tâche distincte du résumé, de la traduction et du classement. Le modèle suit cette nouvelle consigne sans que le cas mentionne de démonstration à reproduire.",
+        "La tâche est bien nouvelle, mais l’exemple donne déjà les étapes pour rétablir la chronologie. Il empêche de vérifier si le modèle généralise à partir de la seule consigne, comme dans la généralisation « zero-shot »."
       ],
       "refs": [
         "Cours 9, D20 et D21, 01:04:22 à 01:04:42 et 01:06:12 à 01:07:33",
@@ -7551,10 +7586,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Imiter une correction revient à apprendre une sortie souhaitée. La présence d’un correcteur automatique ne suffit pas à identifier le renforcement.",
+        "Reproduire les corrections de la seconde IA relève de l’affinement supervisé. En RLAIF, ses évaluations des conseils guident le renforcement qui modifie les poids du modèle.",
         "Ajouter des exemples oriente la réponse dans le contexte présent. Le renforcement modifie les poids en fonction des appréciations.",
         "Exact. En RLAIF, le renforcement ajuste les poids selon les évaluations d’une IA guidée par des principes de conduite.",
-        "Le premier examen est automatisé. Le renforcement repose sur les notes des spécialistes, donc sur la rétroaction humaine."
+        "En RLAIF, les évaluations de l’IA guident le renforcement. Ici, même si l’IA examine les conseils, les notes des spécialistes déterminent les ajustements des poids."
       ],
       "refs": [
         "Cours 9, D19, 00:59:42 à 01:00:24. D23, 01:15:37 à 01:16:14",
@@ -7581,7 +7616,7 @@
       "key": "D",
       "feedback": [
         "Après entraînement, la fonction est spécifiée. L’enjeu reste d’expliquer son comportement complexe, même si ses paramètres sont connus.",
-        "L’auteur reprend la portée historique de la démarche de Fourier. Il ne propose pas sa méthode comme analyse des réponses verbales.",
+        "Les séries de Fourier ont ouvert un nouveau domaine mathématique. Sejnowski envisage que l’étude des fonctions apprises par les réseaux fasse de même, sans proposer de décomposer leurs réponses en signaux périodiques.",
         "Notre intuition saisit mal les espaces de grande dimension. Fourier inspire de nouveaux outils, sans prescrire une réduction des dimensions.",
         "Exact. Comme les séries de Fourier, les réseaux forment une classe de fonctions dont l’étude pourrait ouvrir un domaine mathématique."
       ],
@@ -7640,8 +7675,8 @@
       "feedback": [
         "Reconnaître un lieu sollicite la mémoire. La piste illustrée par Gato et DALL-E concerne les liens entre images et mots.",
         "Exact. Gato légende des images et DALL-E illustre des textes. Le robot pourrait apprendre en associant directement perceptions et mots.",
-        "Reproduire un geste relie la vision au mouvement. Le robot pourrait l’imiter sans associer ce geste aux mots qui le désignent.",
-        "Le robot pourrait apprendre à choisir un trajet avantageux sans associer les objets perçus aux mots qui les désignent."
+        "Gato associe une image à une légende et DALL-E fait le trajet inverse. Imiter un geste relie la vision au mouvement sans établir ce lien entre perception et langage.",
+        "Gato et DALL-E relient des images à des descriptions verbales. Associer un trajet à une récompense guide le déplacement sans apprendre au robot les mots qui décrivent ce qu’il voit."
       ],
       "refs": [
         "Sejnowski (2023), section 8, points 2 et 4, p. 327 et 328",
@@ -7726,8 +7761,8 @@
       "key": "A",
       "feedback": [
         "Exact. Le cervelet anticipe les conséquences sensorielles et cognitives de la commande motrice, notamment les sensations attendues pendant le geste.",
-        "L’apprentissage par différence temporelle prédit les récompenses futures. Le cervelet est ici associé aux effets attendus de la commande motrice.",
-        "Le modèle prédit des mots manquants. Le cervelet anticipe ici les conséquences sensorielles et cognitives d’une commande motrice.",
+        "Obtenir le jouet est une récompense dont l’apprentissage par différence temporelle permet de prédire la valeur. Sejnowski attribue ici au cervelet la prédiction des effets sensoriels et cognitifs du geste.",
+        "Dans la comparaison de Sejnowski, c’est le modèle de langage qui prédit le mot manquant. Le cervelet anticipe les conséquences sensorielles et cognitives du geste de l’enfant.",
         "Choisir la prochaine action et anticiper les effets de la commande actuelle sont deux opérations différentes. Le cervelet illustre ici la seconde."
       ],
       "refs": [
@@ -7755,9 +7790,9 @@
       "key": "C",
       "feedback": [
         "Une réponse négative peut aussi refléter les commentaires lus. Un modèle qui nie posséder une capacité ne démontre pas son absence.",
-        "Un discours cohérent sur la compréhension ne démontre pas que le modèle observe son propre fonctionnement.",
+        "Les distinctions de GPT-3 peuvent reprendre celles des philosophes dans les commentaires qu’il vient de lire. Elles ne prouvent donc pas qu’il comprend son propre fonctionnement.",
         "Exact. Les philosophes avaient présenté leurs vues. Le modèle peut les refléter, ce qui limite la valeur indépendante de ses déclarations.",
-        "Le débat dépasse la cohérence des définitions. Il faut tenir compte des points de vue présentés au modèle avant les questions."
+        "Le passage ne fournit pas deux définitions de la pensée à comparer. Les réponses peuvent reprendre les vues des philosophes qui ont amorcé l’échange, ce qui limite leur valeur pour évaluer les connaissances du modèle."
       ],
       "refs": [
         "Sejnowski (2023), section 10, p. 332",
@@ -7784,9 +7819,9 @@
       "key": "A",
       "feedback": [
         "Exact. La hiérarchie des aires visuelles a guidé la conception des réseaux convolutifs. L’auteur décrit une influence historique précise.",
-        "Une ressemblance entre deux mécanismes ne prouve pas que la coordination des gestes ait inspiré l’attention du transformeur.",
-        "Les gestes articulatoires et les prédictions verbales se déroulent en séquence. Cette propriété commune ne démontre pas une filiation historique.",
-        "La maturation inspire une piste pour développer les futurs systèmes. L’auteur ne lui attribue pas les techniques de génération d’images."
+        "Sejnowski relie la hiérarchie du cortex visuel aux réseaux convolutifs. Il décrit le rôle du cervelet dans la prédiction des effets du geste sans en faire l’origine de l’attention du transformeur.",
+        "Les gestes articulatoires et les mots peuvent former des séquences, mais Sejnowski ne fait pas dériver la prédiction verbale de la commande motrice. Il relie la hiérarchie du cortex visuel aux réseaux convolutifs.",
+        "Sejnowski évoque la maturation pour réfléchir à la durée du développement des systèmes, sans lui attribuer la génération d’images. L’influence qu’il rapporte relie la hiérarchie du cortex visuel aux réseaux convolutifs."
       ],
       "refs": [
         "Sejnowski (2023), section 9, p. 330",
@@ -7812,7 +7847,7 @@
       ],
       "key": "B",
       "feedback": [
-        "Le profil des gains décrit la performance observée. Il ne fixe pas le rythme de croissance des besoins en données.",
+        "Une habileté peut progresser par bonds. Selon la relation rapportée par Sejnowski, le volume de données nécessaire augmente linéairement avec le nombre de poids du réseau, même entre deux bonds.",
         "Exact. Les besoins en données augmentent linéairement avec le nombre de poids, même si une habileté peut progresser brusquement.",
         "Le nombre de tâches réussies décrit la performance. Sejnowski relie les besoins en données au nombre de poids.",
         "Un bond de performance ne fixe pas de seuil de saturation. Les besoins en données continuent de croître avec le réseau."
@@ -7842,9 +7877,9 @@
       "key": "A",
       "feedback": [
         "Exact. Le contrôle facilite l’interprétation dans une tâche. Le même neurone pourrait contribuer autrement à une autre activité.",
-        "Mesurer le délai avec davantage de stimuli ne montre pas comment le même neurone participerait à une autre tâche.",
+        "Sous-estimer le temps de réponse quand on ajoute des stimuli serait une erreur sur la durée. Sejnowski vise la généralisation du rôle d’un neurone, qui peut changer d’une tâche à l’autre.",
         "Distinguer perception et mouvement peut clarifier un enregistrement. Cela ne révèle pas tous les rôles du neurone dans d’autres situations.",
-        "Inclure aussi les réponses tardives élargirait la période observée. Le neurone resterait étudié dans une seule tâche."
+        "Observer aussi les neurones plus lents corrigerait une sélection fondée sur la vitesse. Le risque signalé par Sejnowski subsisterait, car un même neurone peut jouer des rôles différents selon les tâches."
       ],
       "refs": [
         "Sejnowski (2023), section 9, p. 331",
@@ -7871,7 +7906,7 @@
       "key": "D",
       "feedback": [
         "Un format commun décrirait le codage des signaux. Il resterait à expliquer leur intégration dans la perception et la décision.",
-        "Les couches peuvent travailler à des rythmes différents. Leur intégration ne suppose pas de leur imposer une cadence unique.",
+        "Les couches prennent des décisions à des échelles temporelles différentes. Sejnowski demande comment leurs informations se combinent pour former une perception cohérente et guider un choix, sans préciser si elles doivent se synchroniser.",
         "Départager la vue et l’ouïe en cas de conflit est plus spécifique que réunir des informations distribuées pour guider un choix.",
         "Exact. Intégrer plusieurs réseaux dans un même système pourrait éclairer comment le cerveau unifie la perception et prépare une décision."
       ],
@@ -7929,9 +7964,9 @@
       "key": "A",
       "feedback": [
         "Exact. Ces prédispositions, appelées biais inductifs, orientent l’apprentissage et favoriseraient l’efficacité énergétique à l’échelle moléculaire.",
-        "Les changements corticaux évoqués expliqueraient l’apparition de la parole. Ils ne sont pas présentés comme une solution au coût énergétique.",
-        "La durée du développement concerne les conditions d’apprentissage. Un apprentissage prolongé ne garantit pas une baisse de la consommation énergétique.",
-        "La coordination des mouvements répond au défi de la souplesse du geste. Ce problème se distingue de celui du coût énergétique."
+        "La spécialisation corticale aide à expliquer l’apparition de la parole. Pour économiser l’énergie, Sejnowski s’intéresse aux prédispositions que l’évolution a inscrites jusque dans les mécanismes moléculaires du cerveau.",
+        "Une enfance prolongée laisserait plus de temps aux apprentissages sociaux. Pour réduire la consommation d’énergie, Sejnowski propose de s’inspirer des prédispositions sélectionnées jusque dans les mécanismes moléculaires du cerveau.",
+        "Répartir le contrôle des mouvements aide à coordonner les gestes. Pour économiser l’énergie, Sejnowski attire plutôt l’attention sur les prédispositions que l’évolution a inscrites jusque dans les mécanismes moléculaires du cerveau."
       ],
       "refs": [
         "Sejnowski (2023), section 9, p. 329",
@@ -7957,8 +7992,8 @@
       ],
       "key": "B",
       "feedback": [
-        "L’auteur envisage des assistants répandus. Il ne fait pas de la personnalisation du discours le point commun des deux œuvres.",
-        "Exact. Le langage deviendrait courant parmi les machines. L’auteur imagine même ce qu’elles pourraient se dire entre elles.",
+        "Les films évoquent des machines qui converseraient avec les humains et entre elles. Sejnowski ne prédit pas que chacun reconnaîtrait son assistant à une manière de parler adaptée à sa personnalité.",
+        "Exact. Sejnowski envisage que les machines du quotidien communiquent par le langage avec les humains et entre elles. Il laisse ouverte la question de ce qu’elles pourraient se dire.",
         "S’adapter aux émotions serait une capacité particulière. Les deux exemples illustrent plutôt la généralisation de la communication par le langage.",
         "Une conversation possible ne démontre pas une préférence pour les machines. L’auteur imagine la multiplication des interlocuteurs capables de parler."
       ],
@@ -7992,7 +8027,7 @@
         "L’exemple juridique dépend d’un accès aux décisions rendues. Sejnowski présente cette possibilité de manière conditionnelle."
       ],
       "refs": [
-        "Sejnowski (2023), section 10, p. 331",
+        "Sejnowski (2023), section 10, p. 331 et 332.",
         "Sejnowski (2023), section 10, p. 331",
         "Sejnowski (2023), section 10, p. 331",
         "Sejnowski (2023), section 10, p. 331 et 332"
@@ -8016,8 +8051,8 @@
       "key": "D",
       "feedback": [
         "Deux situations semblables peuvent exiger des interventions différentes. Le système apprend à prévoir ce que chaque intervention pourrait rapporter.",
-        "La fréquence renseigne sur les habitudes. Une intervention courante peut donner de mauvais résultats pour le but poursuivi.",
-        "Une intervention peut reprendre les mots du but sans aider à l’atteindre. Ses conséquences importent pour le choix.",
+        "Une intervention fréquente peut mal servir le but poursuivi. Avec le renforcement, l’assistant compare la récompense qu’il a appris à prévoir pour chaque intervention dans la situation présente.",
+        "Reprendre les mots du but ne garantit pas qu’on s’en approche. Le renforcement apprend à l’assistant à estimer ce que chaque intervention pourrait lui rapporter dans cette situation.",
         "Exact. Le renforcement inspiré des noyaux gris centraux oriente le choix selon les récompenses attendues pour chaque intervention."
       ],
       "refs": [
@@ -8045,9 +8080,9 @@
       "key": "A",
       "feedback": [
         "Exact. Après préentraînement et affinement, le modèle pourrait généraliser à de nouvelles épreuves et servir de substitut au cerveau étudié.",
-        "Sélectionner des situations aide à concevoir une expérience. Ici, le modèle lui-même servirait de substitut expérimental au cerveau étudié.",
-        "Classer les conduites observées renseigne sur l’animal. Ici, on ferait passer des épreuves au modèle pour explorer ses réactions.",
-        "Comparer les régions exploite les enregistrements. Tester le modèle lui-même pourrait réduire le recours aux animaux."
+        "Choisir des situations expérimentales fait du modèle un assistant de conception. Chez Sejnowski, le modèle affiné est plutôt interrogé lui-même comme un cerveau de substitution soumis aux épreuves, ce qui réduit le recours aux animaux.",
+        "Regrouper des conduites observées sert à classer les données naturelles du préentraînement. Sejnowski propose d’aller plus loin avec les versions affinées en les interrogeant comme un cerveau de substitution face à de nouvelles épreuves.",
+        "Repérer les régions les plus variables vise une localisation anatomique, sur des mesures ou des simulations. Chez Sejnowski, l’usage central consiste plutôt à soumettre directement de nouvelles épreuves au modèle affiné comme cerveau de substitution."
       ],
       "refs": [
         "Sejnowski (2023), section 3, p. 312 et section 9, p. 331",
@@ -8073,7 +8108,7 @@
       ],
       "key": "C",
       "feedback": [
-        "Prédire des mots dans un corpus développe le modèle de base. La spécialisation supervisée associe une demande à la réponse souhaitée.",
+        "En masquant des mots, on entraîne le modèle à retrouver les passages manquants. Pour lui apprendre un refus par affinement supervisé, on associe chaque demande à la réponse qu’il doit reproduire.",
         "Le classement indique des préférences au modèle de récompense. En affinement supervisé, la réponse choisie sert directement de cible.",
         "Exact. Le modèle apprend à produire une réponse souhaitée à partir de la demande associée. Les exemples guident l’ajustement des poids.",
         "L’exemple ajouté à la demande guide la réponse en cours. L’affinement utilise les exemples pour entraîner le modèle."
@@ -8132,9 +8167,9 @@
       "key": "A",
       "feedback": [
         "Exact. La validation guide les ajustements. Le test évalue la version retenue sur des exemples encore jamais utilisés.",
-        "Choisir la version sur ces vidéos leur donne un rôle de validation. Ce choix peut gonfler le résultat rapporté.",
+        "Choisir la version qui réussit le mieux sur le troisième lot fait de ces vidéos des exemples de validation. Le test final exige des vidéos qui n’ont pas influencé ce choix.",
         "Le réglage adapte le système aux vidéos du troisième lot. Un test indépendant exige ensuite des exemples encore inutilisés.",
-        "Ajouter des vidéos ne sépare pas la sélection de l’évaluation. Les mêmes exemples servent encore aux deux opérations."
+        "Une fois les lots réunis, toutes les vidéos servent à sélectionner la version gagnante. Un test final indépendant exige de mesurer sa performance sur des vidéos réservées à cette évaluation."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e116, tableau et explication des étapes 3 et 4",
@@ -8277,9 +8312,9 @@
       "key": "A",
       "feedback": [
         "Exact. La cible choisie oriente les données à recueillir. De nombreux passages peuvent coïncider avec très peu de soutien.",
-        "La représentation des quarts concerne le choix des exemples. Un échantillon diversifié peut servir à mesurer une cible mal choisie.",
+        "Vérifier la place des passages de nuit dans les vidéos concerne la représentativité des exemples. Le cadrage demande d’abord si des passages plus fréquents traduisent un meilleur soutien aux résidents.",
         "La concordance vérifie les annotations. Deux personnes peuvent dénombrer les mêmes passages sans mesurer la qualité du soutien.",
-        "Changer l’aménagement éprouve le transfert à d’autres chambres. Un décompte fiable peut encore refléter une mauvaise cible."
+        "Changer de chambre teste la capacité du modèle à reconnaître les passages dans un autre aménagement. Même avec un décompte fiable, il reste à vérifier si ces passages reflètent le soutien reçu."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e116, étape 1, p. e117 et e120, objectifs et indicateurs",
@@ -8305,8 +8340,8 @@
       ],
       "key": "C",
       "feedback": [
-        "Des annotations inédites ne rendent pas la collecte primaire. Les images ont été enregistrées pour un autre modèle.",
-        "La validation sert à régler un modèle sur un lot annoté distinct. Reconnaître les visites constitue ici le nouveau projet.",
+        "Une collecte primaire aurait été faite pour repérer les visites. Ici, même si les annotations sont nouvelles, les chercheurs réutilisent des vidéos enregistrées pour détecter les chutes.",
+        "Voir les proches sur les vidéos permet de réutiliser ces images pour apprendre à repérer les visites. La validation consisterait à évaluer et à ajuster ce modèle sur un lot annoté distinct.",
         "Exact. L’équipe réutilise des images provenant d’un autre projet. Elle peut les annoter à nouveau pour repérer les visites.",
         "En déploiement, le modèle validé analyse généralement seul les images en milieu de soins. Ici, il reste à le développer."
       ],
@@ -8334,7 +8369,7 @@
       ],
       "key": "D",
       "feedback": [
-        "Une cadence élevée aide à suivre un mouvement rapide. Ici, la main reste immobile assez longtemps pour observer la prise.",
+        "La prise reste immobile plusieurs secondes. Enregistrer plus d’images par seconde répète la même vue sans rendre plus nette la position du pouce qui distingue les prises.",
         "Une séquence plus longue répète la même position. Elle ne fournit pas nécessairement une image plus détaillée du pouce.",
         "Un cadre large montre davantage du corps. La position des épaules ne départage pas les prises décrites.",
         "Exact. Les annotateurs doivent voir le détail qui distingue les prises. La résolution spatiale détermine la finesse des détails visibles."
@@ -8365,8 +8400,8 @@
       "feedback": [
         "Exact. Modifier la détection grâce aux corrections appuie l’hypothèse d’un apprentissage. Sa fréquence exacte reste à vérifier.",
         "La répartition du travail peut changer alors que le détecteur reconnaît toujours les situations de la même manière.",
-        "Le suivi mesure les erreurs du système. Les mesurer ne signifie pas que le modèle apprend à les corriger.",
-        "Une enquête peut expliquer une erreur. Elle ne démontre pas que le système utilise les corrections pour apprendre."
+        "Estimer la proportion d’alertes justifiées renseigne sur le fonctionnement actuel du détecteur. Un apprentissage supposerait que les corrections modifient sa façon de reconnaître les situations.",
+        "Les responsables peuvent examiner les séquences pour comprendre les erreurs. Il faudrait aussi montrer que les corrections de l’infirmière modifient la façon dont le modèle déclenche ses alertes."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e116 et e117, apprentissage actif",
@@ -8392,8 +8427,8 @@
       ],
       "key": "C",
       "feedback": [
-        "Un volume comparable peut cacher des effets différents. Allumer une chambre et interrompre une tâche ont des conséquences distinctes.",
-        "Réduire les interruptions inutiles a un avantage. Un réglage très sélectif peut toutefois laisser passer des sorties préoccupantes.",
+        "Un même nombre de signaux peut cacher des sorties manquées et des alertes inutiles. Il faut peser leurs effets selon que le système allume la lumière ou sollicite une personne.",
+        "Limiter les fausses alertes peut éviter des éclairages inutiles ou des avis superflus au personnel. Il faut aussi peser les conséquences des sorties que ce réglage risque de manquer dans chaque unité.",
         "Exact. Les conséquences des deux types d’erreurs dépendent de la suite donnée au signal, automatique ou décidée par une personne.",
         "Repérer davantage de sorties peut aussi multiplier les interventions inutiles. Leurs effets varient selon la façon de traiter le signal."
       ],
@@ -8423,8 +8458,8 @@
       "feedback": [
         "La résolution détermine les détails visibles. Même avec des réglages identiques, la finalité du projet détermine le cadre applicable.",
         "Exact. La finalité détermine les règles. Une recherche peut exiger un consentement distinct de celui des soins, sauf dispense justifiée.",
-        "Consulter les images soulève des enjeux de confidentialité. Le nombre de consultations ne distingue pas la recherche de l’amélioration interne.",
-        "La durée de conservation concerne la gestion des images. Il faut d’abord déterminer quel cadre régit le consentement."
+        "Les équipes peuvent consulter les images aussi souvent et devoir suivre des procédures différentes. Selon les auteurs, les exigences de consentement dépendent de la finalité, recherche ou amélioration interne de la qualité.",
+        "La durée de conservation relève de la gestion des images. Pour établir les exigences de consentement, les auteurs distinguent la recherche avec des participants de l’amélioration interne de la qualité des soins."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e116 à e118, résolution, cadre du projet et vie privée",
@@ -8453,7 +8488,7 @@
         "Limiter la communication relève de la confidentialité. Des tiers peuvent néanmoins avoir observé des gestes intimes pendant les soins.",
         "La liberté de poursuivre les soins touche l’autonomie décisionnelle. Elle ne précise pas ce qui peut être filmé.",
         "Exact. Interrompre la captation empêche l’observation de certains soins par caméra. L’intimité corporelle se protège aussi au moment du geste.",
-        "Une suppression rapide réduit la conservation. Elle n’empêche pas une personne de voir les images avant leur suppression."
+        "Effacer les images après le bilan limite leur conservation, mais les soins intimes auront déjà été filmés. La résidente veut pouvoir protéger son intimité au moment des soins."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e117 et e118, vie privée",
@@ -8480,9 +8515,9 @@
       "key": "A",
       "feedback": [
         "Exact. Le rapprochement peut révéler un risque de santé que les participants ne soupçonnaient pas à partir des mesures séparées.",
-        "La conservation doit être encadrée pour chaque source. Le projet décrit un changement dans la façon d’interpréter les mesures.",
+        "La consultation après l’échéance concerne le devenir des données. Même avant cette échéance, combiner la température, la respiration et la voix peut révéler des renseignements sur la santé que les participants n’avaient pas anticipés.",
         "La voix seule peut permettre de reconnaître une personne. La combinaison des signaux permet aussi des prédictions sur sa santé.",
-        "Une captation oubliée touche l’intimité sur place. Des renseignements nouveaux peuvent aussi être déduits de données recueillies avec accord."
+        "Oublier de suspendre la captation expose une activité privée. Même lorsque les participants acceptent les enregistrements, le croisement des signaux peut révéler des informations inattendues sur leur santé."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e117, prédictions et inférences",
@@ -8511,7 +8546,7 @@
         "Le nombre de personnes exposées compte pour la confidentialité. Il ne dit pas si le mouvement reste observable.",
         "Exact. L’imagerie thermique peut rendre les personnes moins reconnaissables. Il faut vérifier si les gestes demeurent assez visibles pour être annotés.",
         "Le comportement peut changer sous observation. La fréquence des interventions ne renseigne pas directement sur les détails visibles.",
-        "La conservation influence les risques associés aux images. Elle ne permet pas de savoir si le signal reste assez précis."
+        "Les règles de conservation influencent le risque lié aux images. Pour juger du compromis, il faut aussi vérifier si les images thermiques permettent encore de distinguer les gestes précis de la tâche."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e117 et e118, personnes exposées et qualité du signal",
@@ -8567,9 +8602,9 @@
       "key": "A",
       "feedback": [
         "Exact. La loi américaine protégeant les dossiers scolaires pourrait s’appliquer aux activités filmées des stagiaires ayant le statut d’étudiant.",
-        "Visionner les explications données aux patients ne justifie pas la protection. Ce sont les activités étudiantes enregistrées qui comptent.",
-        "Cette démonstration concerne les gestes du personnel. Elle ne précise pas ce que les vidéos documentent sur les stagiaires.",
-        "Les étudiants du prochain trimestre visionneront un cours. La vérification concerne ceux dont les activités figurent dans les images."
+        "Revoir les explications situe les stagiaires parmi les spectateurs. Pour les dossiers de formation, les auteurs invitent à vérifier si les vidéos documentent les activités des stagiaires eux-mêmes.",
+        "La vidéo montre les gestes du personnel aux stagiaires. Ce qui justifierait de vérifier les règles sur les dossiers de formation, ce serait de filmer les gestes des stagiaires eux-mêmes.",
+        "Préparer du matériel pour un cours indique un usage pédagogique. La vérification porte sur les activités des étudiants filmés pendant leur formation, quel que soit le public du futur cours."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e118, Family Educational Rights and Privacy Act",
@@ -8595,7 +8630,7 @@
       ],
       "key": "C",
       "feedback": [
-        "La reconnaissance d’une activité est le but de l’analyse. Elle ne démontre pas la présence d’un identifiant visé.",
+        "La méthode exige de retirer les identifiants énumérés, dont les images du visage entier. Reconnaître un type de mouvement ne démontre pas qu’un de ces identifiants subsiste.",
         "Le contrôle des accès peut réduire le risque. Il ne montre pas quels identifiants restent visibles dans les images.",
         "Exact. Le retrait vise aussi les images du visage entier. Remplacer les noms par des numéros ne suffit donc pas.",
         "Les mêmes images peuvent servir à reconnaître différentes activités. Leur réutilisation ne révèle pas quels identifiants demeurent."
@@ -8655,7 +8690,7 @@
       "feedback": [
         "Soigner les personnes filmées ne suffit pas à justifier l’accès aux données du projet. L’autorisation dépend des fonctions de recherche.",
         "Exact. L’accès suppose un rôle dans la recherche, un besoin précis, une formation et un engagement de confidentialité.",
-        "La formation et une entente pour une autre étude ne donnent pas accès aux images de ce projet.",
+        "Ces chercheurs sont formés, mais leur entente couvre une autre étude. Les auteurs réservent la consultation des vidéos aux membres autorisés de l’équipe qui mène cette recherche.",
         "Diriger une unité ne suffit pas. La consultation doit être nécessaire aux fonctions exercées dans l’équipe de recherche."
       ],
       "refs": [
@@ -8712,9 +8747,9 @@
       "key": "A",
       "feedback": [
         "Exact. Le droit local guide la politique de l’établissement. La collecte continue peut rendre la conservation des images difficile.",
-        "Les besoins du protocole guident la conservation en recherche. Ils ne déterminent pas les règles du service régulier.",
-        "La compression et la fréquence modifient le volume. La capacité de stockage ne fixe pas la durée justifiée de conservation.",
-        "Le délai du fournisseur reflète une tâche ponctuelle. Une politique de conservation doit couvrir les usages de l’établissement."
+        "Le délai d’annotation répondait aux besoins de la recherche. En service régulier, la politique de conservation doit tenir compte des exigences locales et du volume que produisent les caméras en continu.",
+        "La compression et la fréquence de capture influencent le volume à stocker. Pour fixer la durée de conservation, l’établissement doit aussi tenir compte des règles locales.",
+        "Le délai du fournisseur correspond à une tâche de recherche ponctuelle. En service régulier, les auteurs proposent une politique de conservation adaptée au droit local et au volume des enregistrements continus."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e119, conservation des données",
@@ -8740,10 +8775,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Une vidéo de soins peut être pertinente en justice. Son contenu médical ne suffit pas à établir l’admissibilité au certificat.",
-        "Un geste peut être visible sans être reconnu automatiquement. La présence d’annotations ne justifie pas une protection.",
-        "Exact. Le certificat peut protéger les images contre la divulgation en justice. Une démarche d’amélioration de la qualité pourrait être inadmissible.",
-        "Une vidéo peut montrer la cause d’une blessure sans alerte. La validation du modèle ne donne pas droit au certificat."
+        "Même sans alerte, les images peuvent montrer comment le patient s’est blessé. Le certificat vise la recherche et pourrait exclure ce projet, puisque les auteurs ne considèrent pas l’amélioration de la qualité comme une recherche.",
+        "Les images brutes peuvent montrer ce que le détecteur a manqué. Même avec des annotations, ce projet d’amélioration de la qualité pourrait être inadmissible au certificat, car celui-ci vise la recherche.",
+        "Exact. Les images peuvent révéler la cause de la blessure malgré l’absence d’alerte. Le certificat vise les activités de recherche, ce qui pourrait exclure ce projet d’amélioration de la qualité.",
+        "La vidéo peut montrer la cause de la blessure sans alerte. Même après validation du détecteur, le certificat vise la recherche et pourrait donc exclure cette démarche d’amélioration de la qualité."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e119, gestion des données et responsabilité",
@@ -8769,9 +8804,9 @@
       ],
       "key": "D",
       "feedback": [
-        "Ajouter une catégorie peut modifier une prochaine version. Ce choix ne règle pas la conduite à tenir devant le geste découvert.",
-        "Revoir les images rapidement ne change pas ce que le modèle a appris à détecter. Une observation humaine reste possible.",
-        "Une partie des images peut rester sans examen. Une absence de signalement ne garantit pas une absence de gestes préoccupants.",
+        "Décrire le geste pour le prochain entraînement pourrait aider le futur détecteur. Pour la découverte actuelle, l’équipe doit déjà avoir prévu dans quels cas signaler le geste, quand et à qui.",
+        "Accélérer le visionnement ne permet pas au modèle de reconnaître un geste qu’il n’a pas appris. Si une personne le remarque, il faut avoir prévu comment décider d’un éventuel signalement.",
+        "Un échantillon ne garantit pas que les séquences restantes sont exemptes de gestes semblables. La décision à préparer concerne le geste effectivement observé et les conditions de son signalement.",
         "Exact. Une observation imprévue appelle une procédure de signalement. Le modèle peut ignorer un geste absent de son entraînement."
       ],
       "refs": [
@@ -8801,7 +8836,7 @@
         "Attendre la signature des ententes prive la personne d’une information pertinente au moment de consentir. Les soins continuent.",
         "Exact. Les collaborations possibles doivent être expliquées avant le consentement. Se retirer de la recherche ne compromet pas les soins.",
         "Les collaborations doivent être expliquées. Se retirer d’une étude d’observation ne remet pas en cause l’accès aux soins.",
-        "Attendre les ententes retarde une information pertinente. Quitter la recherche ne devrait pas modifier les soins reçus."
+        "La patiente doit connaître les collaborations envisagées avant de consentir, même si les ententes restent à signer. Son retrait de cette étude ne devrait pas modifier son accès aux soins."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e119, consentement",
@@ -8827,10 +8862,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Protéger les données réduit certains risques. Cela ne suffit pas à établir que les droits des personnes seront respectés.",
-        "L’utilité perçue et la présence des appareils ne permettent pas de conclure que la dispense préserve les droits des participants.",
-        "Exact. Le comité doit aussi protéger les droits et le bien-être des personnes et prévoir une information complémentaire lorsque nécessaire.",
-        "Les soins habituels peuvent être filmés dans des circonstances vulnérables. Une procédure de plainte ne remplace pas les conditions préalables."
+        "Le retrait des identifiants et la conservation sur place peuvent réduire un risque déjà jugé minime. Le comité doit encore vérifier la protection des droits et du bien-être et prévoir un complément d’information au besoin.",
+        "L’utilité perçue et la disponibilité des appareils ne sont pas des critères de dispense. Le comité doit encore vérifier la protection des droits et du bien-être et prévoir un complément d’information au besoin.",
+        "Exact. Le comité a établi le risque minimal et l’impraticabilité de l’étude sans dispense. Il reste à vérifier que la dispense préserve les droits et le bien-être et à prévoir un complément d’information au besoin.",
+        "Des soins habituels et une suspension possible après une plainte ne suffisent pas. Le comité doit vérifier que la dispense préserve les droits et le bien-être et prévoir un complément d’information au besoin."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e118 à e120, désidentification et dispense",
@@ -8859,7 +8894,7 @@
         "Exact. L’avis général peut être insuffisant. Un rappel sur place maintient la transparence indépendamment des exigences de consentement.",
         "Le formulaire général ne couvre pas nécessairement ce projet. Une mise à jour en ligne peut échapper aux personnes présentes.",
         "Un avis rend la collecte visible. Il ne détermine pas si le projet demande un consentement supplémentaire.",
-        "Une autorisation ne dispense pas de rendre le dispositif visible. Des personnes peuvent ignorer qu’elles sont filmées."
+        "Vérifier les autorisations répond à la question du consentement. Pour assurer la transparence, les auteurs recommandent un avis continu sur place, y compris pour les personnes qui ignorent que la reconnaissance faciale est utilisée."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e120, information des participants",
@@ -8886,9 +8921,9 @@
       "key": "C",
       "feedback": [
         "Augmenter le nombre de résidences proches peut conserver un biais géographique. Des milieux éloignés peuvent présenter des caractéristiques différentes.",
-        "Varier les années et les événements améliore certaines comparaisons. Les conditions propres à une seule ville peuvent rester surreprésentées.",
+        "Les groupes d’âge sont déjà représentés dans les proportions du réseau. Même en équilibrant les chutes sur plusieurs années, les vidéos des deux quartiers peuvent laisser de côté les autres régions du Québec.",
         "Exact. Une répartition fidèle des âges peut masquer des différences régionales. Diversifier les milieux aide à les représenter.",
-        "Varier les heures couvre des activités différentes. Les habitudes propres à des établissements d’autres régions peuvent rester absentes."
+        "Varier les équipes et les quarts de travail peut diversifier les scènes filmées dans les deux mêmes quartiers. Les résidences des autres régions risquent encore de ne pas être représentées."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e120, équité et biais",
@@ -8916,7 +8951,7 @@
       "feedback": [
         "Exact. Le sens d’un comportement varie selon le contexte culturel. Diversifier les regards peut révéler une norme implicite.",
         "Un accord élevé peut reconduire une convention partagée. La majorité peut appliquer fidèlement un critère culturellement biaisé.",
-        "La stabilité mesure la constance du jugement. Une interprétation inadéquate peut rester stable au fil des observations.",
+        "Changer l’ordre des scènes vérifie la stabilité du jugement. La même équipe pourrait encore confondre respect et malaise si elle ne revoit pas le sens du silence selon le contexte culturel.",
         "Changer la fréquence des scènes laisse intacte la règle utilisée pour interpréter le silence dans chaque situation."
       ],
       "refs": [
@@ -8944,8 +8979,8 @@
       "key": "D",
       "feedback": [
         "Modifier le délai change le moment de l’alerte. Il manque toujours une information sur l’existence même d’une demande.",
-        "Des annotations divergentes peuvent nuire au repérage des entrées. La détection décrite fonctionne pourtant bien.",
-        "Un changement de milieu peut perturber la détection. Ici, les entrées sont reconnues fidèlement dans les chambres surveillées.",
+        "Le dispositif repère fidèlement les entrées, donc rien ici ne signale un désaccord sur le franchissement du seuil. Même une détection parfaite ne dit pas si quelqu’un a demandé de l’aide.",
+        "Un changement de milieu pourrait perturber la détection, mais les entrées sont ici bien repérées. Une chambre peut rester sans visite alors que personne n’a demandé d’aide.",
         "Exact. Détecter une absence de passage ne révèle ni une demande ni sa suite. L’interprétation ajoute une information absente."
       ],
       "refs": [
@@ -9001,9 +9036,9 @@
       ],
       "key": "D",
       "feedback": [
-        "Les réglages du détecteur influencent les alertes. Les deux cliniques diffèrent ici par la suite donnée au même signal.",
-        "Une recommandation peut alimenter un échange. Son affichage ne garantit aucune participation supplémentaire du patient.",
-        "Les annotations guident l’apprentissage de la détection. Les cliniques se distinguent ici par la présentation des interventions possibles.",
+        "La sensibilité du détecteur influence la fréquence des alertes. Ici, les cliniques se distinguent par la présentation des choix après l’alerte, qui peut orienter le médecin vers l’intervention préférée de la direction.",
+        "Une recommandation peut ouvrir la discussion, mais c’est la direction qui choisit l’intervention affichée en premier. Cette priorité peut accroître son influence sans donner plus de poids au patient.",
+        "Les annotateurs aident à définir les comportements détectés dans les deux cliniques. Ce qui change ici, c’est la mise en avant d’une intervention choisie par la direction, qui peut ainsi influencer le médecin.",
         "Exact. Une option proposée par défaut peut orienter la consultation selon les priorités de l’établissement, même si elle reste facultative."
       ],
       "refs": [
@@ -9031,7 +9066,7 @@
       "key": "C",
       "feedback": [
         "Consulter les relevés permet de superviser le travail. Cela ne montre aucun transfert de responsabilité clinique à la direction.",
-        "Remplacer une tâche peut modifier les obligations perçues. Le contenu des relevés ne détermine pas la répartition des rôles.",
+        "Le remplacement des notes ne dit pas qui reste chargé de repérer les situations préoccupantes. Même si leurs obligations restent les mêmes, les préposés peuvent revoir ce qu’ils croient devoir surveiller eux-mêmes.",
         "Exact. L’automatisation peut alléger la tâche et modifier les responsabilités perçues. La surveillance du personnel peut aussi fragiliser la confiance.",
         "Les relevés peuvent rendre les décisions plus faciles à contester, même si le personnel a moins de notes à rédiger."
       ],
@@ -9060,7 +9095,7 @@
       "key": "A",
       "feedback": [
         "Exact. Une méthode publiée peut servir ailleurs. Contrôler l’accès aux fichiers originaux ne suffit pas à prévenir son détournement.",
-        "Protéger les données limite leur circulation. Une autre organisation peut suivre des personnes à partir de ses propres images.",
+        "Garder les images protège les enregistrements initiaux. La méthode publiée peut toutefois permettre à une entreprise de reconstruire le dispositif et de suivre des personnes à partir de ses propres images.",
         "Un tiers peut programmer sa propre version à partir de la méthode. Le logiciel initial peut rester au laboratoire.",
         "Une collecte indépendante peut servir une surveillance abusive. La finalité du suivi mérite aussi un examen dès la conception."
       ],
@@ -9088,9 +9123,9 @@
       ],
       "key": "D",
       "feedback": [
-        "Une détection comparable laisse ouverte la possibilité que certaines personnes puissent rarement donner suite aux alertes.",
+        "Une détection aussi fiable dans tous les logements peut profiter davantage aux familles capables de payer les interventions. Comparer les alertes selon la taille du logement laisse cette inégalité invisible.",
         "Un bilan favorable pour l’ensemble des familles peut cacher une concentration des gains chez celles qui peuvent payer.",
-        "Les préférences des familles clientes éclairent l’acceptabilité. Les personnes qui renoncent au service peuvent avoir des besoins différents.",
+        "Les préférences des familles clientes renseignent sur l’acceptabilité de la surveillance. Elles ne montrent pas si les familles qui peinent à payer les interventions supportent les mêmes contraintes pour moins de gains.",
         "Exact. Des personnes également surveillées peuvent profiter inégalement des interventions. Il faut relier les charges aux bénéfices de chaque groupe."
       ],
       "refs": [
@@ -9149,7 +9184,7 @@
         "Exact. Les personnes concernées peuvent repérer des risques peu visibles aux spécialistes. Leur contribution initiale peut modifier la conception.",
         "Approuver une solution présélectionnée laisse peu de place pour faire reconnaître un risque qui changerait le choix du dispositif.",
         "Exprimer une préférence de service ne permet pas encore de contribuer à définir les risques et les moyens de les réduire.",
-        "Une consultation après installation peut guider des corrections. Des décisions difficiles à inverser ont toutefois déjà été prises."
+        "Après l’installation, les résidents peuvent encore proposer des protections. Ils n’ont toutefois pas pu signaler les risques assez tôt pour influencer le choix initial du dispositif."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e121 et e122, participation et évaluation des risques",
@@ -9175,16 +9210,16 @@
       ],
       "key": "B",
       "feedback": [
-        "Le circuit de décision précise qui agit après une alerte. Il ne détermine pas la nature du projet.",
+        "Le destinataire indique qui reçoit l’alerte, sans établir si le projet relève de la recherche. Selon l’article, c’est le couplage des capteurs à l’algorithme qui pourrait faire du système un dispositif médical.",
         "Exact. Aux États-Unis, cette intégration peut soumettre le système aux règles sur les dispositifs médicaux. La classification reste à vérifier.",
-        "Le certificat concerne certaines données de recherche. La présence d’annotations ne suffit pas à établir le statut du projet.",
-        "Un système automatisé peut traiter des images identifiantes. L’absence de regard humain ne rend pas les personnes méconnaissables."
+        "Annoter des images ne suffit pas à établir qu’il s’agit d’une recherche admissible au certificat. L’article invite ici à vérifier si le couplage des capteurs et de l’algorithme en fait un dispositif médical.",
+        "Des images peuvent encore permettre d’identifier les patients même quand leur traitement est automatique. Selon l’article, le couplage des capteurs à l’algorithme pourrait entraîner un classement comme dispositif médical."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e117, mise en service aux États-Unis, alertes et nature du projet",
         "Martinez-Martin et coll. (2021), p. e117, mise en service aux États-Unis, classification possible",
-        "Martinez-Martin et coll. (2021), p. e119, certificat de confidentialité",
-        "Martinez-Martin et coll. (2021), p. e118 et e119, données identifiantes"
+        "Martinez-Martin et coll. (2021), p. e117, classification possible comme dispositif médical, et p. e119, certificat de confidentialité.",
+        "Martinez-Martin et coll. (2021), p. e117, classification possible comme dispositif médical, et p. e118 et e119, données identifiantes."
       ]
     },
     {
@@ -9204,7 +9239,7 @@
       ],
       "key": "C",
       "feedback": [
-        "Sa réaction hypothétique au rapport ne permet pas de décider s’il avait le devoir de se renseigner.",
+        "Imaginer sa réaction à la lecture du rapport suppose qu’il connaît le risque. Puisque l’évaluation lui était offerte, Poirier invite à se demander s’il devait s’informer avant de choisir.",
         "Une conséquence peut être involontaire. L’absence d’intention discriminatoire laisse ouverte la responsabilité de s’informer.",
         "Exact. L’ignorance des conséquences peut compter dans le jugement moral. Il faut aussi se demander si cette ignorance était fautive.",
         "La responsabilité de s’informer peut porter sur des risques documentés sans exiger la compréhension technique de tout le modèle."
@@ -9235,7 +9270,7 @@
       "feedback": [
         "Un accès direct aux événements peut justifier un écart de crédibilité. Il ne révèle pas en soi un préjugé social.",
         "Une contradiction documentée peut justifier le doute. L’injustice visée suppose une perte de crédit liée à un préjugé.",
-        "Des confirmations indépendantes peuvent accroître la crédibilité. Le cours ne prescrit pas une confiance égale envers tous les récits.",
+        "Plusieurs témoins interrogés séparément confirment le récit, ce qui peut lui donner du poids. Rien ici n’indique qu’un préjugé social prive une personne de la crédibilité qui lui revient.",
         "Exact. L’accent sert ici d’indice d’identité sociale. À contenu égal, il entraîne une perte de crédibilité injustifiée."
       ],
       "refs": [
@@ -9263,9 +9298,9 @@
       "key": "A",
       "feedback": [
         "Exact. Faute de catégorie adéquate, le système ramène une expérience de domination à un ennui technique et la rend inintelligible.",
-        "Dévaluer un témoignage selon l’accent relève de l’injustice testimoniale. Un système peut comprendre une expérience et discréditer la personne.",
-        "Une demande de précisions peut aider à qualifier une situation. Elle ne signale pas nécessairement une lacune conceptuelle.",
-        "Une erreur d’acheminement peut avoir des conséquences graves même si le système comprend la nature du problème."
+        "Le système sait ici reconnaître l’intimidation, mais dévalue le récit selon l’accent, ce qui relève de l’injustice testimoniale. Une injustice herméneutique supposerait qu’il manque de catégories pour comprendre l’expérience.",
+        "Ici, les catégories permettent déjà de reconnaître l’intimidation. Demander sa fréquence vise à préciser les faits, tandis que l’injustice herméneutique tiendrait au manque de catégories pour interpréter ce vécu.",
+        "Reconnaître une commande à distance ne suffit pas pour comprendre son usage intimidant. Une erreur d’acheminement, à elle seule, ne montre pas que le système manque de catégories pour interpréter ce vécu."
       ],
       "refs": [
         "Cours 10, Pierre Poirier, D10 à D12, 01:05:22 à 01:12:26",
@@ -9321,7 +9356,7 @@
       "key": "C",
       "feedback": [
         "Un règlement commun ne crée pas les mêmes occasions de détection. La fréquence des patrouilles influence ce qui est consigné.",
-        "Le quartier peut porter la trace des pratiques antérieures. Retirer les noms laisse cette régularité disponible au modèle.",
+        "Même sans les noms, le quartier garde la trace des patrouilles antérieures. Faute de comparer les prédictions avec et sans les noms, on ne peut conclure à un gain de neutralité.",
         "Exact. Une surveillance accrue produit plus d’occasions de constater des infractions. Prédire ces constats peut reconduire la surveillance inégale.",
         "Les nouvelles observations dépendent des lieux choisis. Confirmer une prédiction sur place ne révèle pas les infractions manquées ailleurs."
       ],
@@ -9350,7 +9385,7 @@
       "key": "A",
       "feedback": [
         "Exact. Les traces permettent une analyse après coup. Les erreurs reconnues doivent aussi pouvoir conduire à une correction du système.",
-        "La publication décrit la répartition des demandes. Elle ne crée aucun mécanisme pour que les erreurs modifient le système.",
+        "Conserver les traces aide à comprendre les refus passés. Publier la répartition des demandes par quartier ne prévoit toutefois aucun moyen d’utiliser les erreurs confirmées pour corriger le modèle.",
         "Réviser les données peut réduire un biais. Un taux de satisfaction ne reconstitue pas la décision rendue dans un dossier.",
         "Documenter les facteurs peut faciliter l’explication. On peut expliquer une décision erronée sans que le modèle en tienne compte."
       ],
@@ -9378,9 +9413,9 @@
       ],
       "key": "D",
       "feedback": [
-        "La longueur des textes et la fréquence des métiers ne révèlent ni les associations apprises ni les effets du renforcement.",
-        "Comparer des langues mesure la portée du biais. La comparaison ne précise pas comment le système a acquis cette association.",
-        "Les équipes peuvent partager les mêmes préjugés. Leur accord ne permet pas de retracer l’origine des associations du modèle.",
+        "La longueur des textes selon le genre des auteurs et la fréquence des métiers ne révèlent pas les associations entre métier et genre. Il faut les examiner dans les textes, les consignes et les réponses récompensées.",
+        "Retrouver le stéréotype dans plusieurs langues indique où il se manifeste. Pour savoir comment le modèle l’a appris, il faut examiner les textes, les consignes et les réponses récompensées pendant sa formation.",
+        "L’accord des équipes peut confirmer qu’elles repèrent le même stéréotype dans les réponses. Pour en chercher l’origine, il faut examiner les associations présentes dans les textes, les consignes et les réponses récompensées.",
         "Exact. Des textes équilibrés par signature peuvent véhiculer des préjugés. Les instructions et le renforcement peuvent aussi les favoriser."
       ],
       "refs": [
@@ -9407,10 +9442,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Les plaintes signalent des problèmes vécus. Elles ne donnent pas aux organismes un rôle dans le choix des sources.",
-        "Comparer les sorties aide à décrire les écarts. La piste étudiée donne aussi prise sur ce qui façonne ces sorties.",
+        "Les plaintes renseignent sur les problèmes après utilisation. Poirier propose de faire participer les organismes au choix des textes d’entraînement et à l’évaluation des consignes dès la conception.",
+        "Comparer les réponses révèle des écarts entre assistants. La réglementation envisagée donnerait aux organismes un rôle dans le choix des textes de formation et dans l’évaluation des consignes qui orientent ces réponses.",
         "Exact. Des communautés peuvent relever des exclusions dans les textes et les consignes. Leur participation intervient alors dès la conception.",
-        "Former les usagers peut faciliter la détection des préjugés. Les sources d’apprentissage et les instructions demeurent inchangées."
+        "La formation et son évaluation portent sur la capacité des usagers à repérer les préjugés. La réglementation proposée associerait les organismes au choix des textes et à l’évaluation des consignes."
       ],
       "refs": [
         "Cours 10, Pierre Poirier, D20 et D21, 01:25:11 à 01:28:10",
@@ -9438,7 +9473,7 @@
       "feedback": [
         "Une représentation peut contribuer à prédire un mot dans différents contextes sans reproduire le sens humain de ce mot.",
         "Exact. Les blocs captent des relations statistiques à diverses échelles. Ces régularités ne correspondent pas forcément à nos concepts.",
-        "Des représentations plus abstraites peuvent rester difficiles à interpréter. La profondeur ne garantit pas une correspondance avec nos catégories.",
+        "Certaines représentations pourraient correspondre à nos concepts. Cette contribution à la prédiction ne montre ni qu’un tel concept existe ici ni que les valeurs des blocs plus profonds permettraient de le retrouver.",
         "Une régularité peut être prédictive même si nous ne savons pas la nommer. Son utilité se distingue de son intelligibilité."
       ],
       "refs": [
@@ -9465,10 +9500,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Comprendre le mécanisme de classement ne suffit pas à établir qui doit répondre de cette décision précise.",
-        "Identifier les personnes responsables ne reconstitue pas les régularités que le système a apprises pour effectuer ses classements.",
+        "Même si le classement est stable, comprendre la règle générale ne suffit pas à déterminer qui répond du refus. Il faut encore pouvoir expliquer pourquoi cette candidature précise a été rejetée.",
+        "Le motif du refus et l’identité des responsables éclairent ce dossier. Ces renseignements seuls ne disent pas comment le système combine ses critères pour classer l’ensemble des candidatures.",
         "Exact. L’intelligibilité concerne le mécanisme. Justifier ce refus demande des raisons qui permettent de déterminer qui en répond.",
-        "Les deux exigences sont distinctes. Le cours ne fait pas de la transparence complète un préalable à toute attribution."
+        "Attribuer la responsabilité demande de pouvoir justifier ce refus précis. Poirier distingue cette exigence de la compréhension du mécanisme et ne fait pas de la connaissance de chaque composante un préalable."
       ],
       "refs": [
         "Cours 10, Pierre Poirier, D26, D28 et D29, 01:31:05 à 01:36:06.",
@@ -9495,9 +9530,9 @@
       "key": "A",
       "feedback": [
         "Exact. La boîte grise laisse espérer une compréhension scientifique. La boîte noire concerne la difficulté d’attribuer une responsabilité.",
-        "L’accès au logiciel peut varier entre les personnes. Les deux couleurs distinguent ici des exigences d’explication.",
-        "La mise en service ne définit pas les deux boîtes. Comprendre le mécanisme ne suffit pas à attribuer une responsabilité.",
-        "Prévoir une erreur et expliquer une décision sont deux tâches différentes. Une décision fréquente peut rester difficile à justifier."
+        "La distinction porte sur ce qu’on cherche à expliquer, indépendamment du droit d’accès. La boîte grise concerne la compréhension du mécanisme et la boîte noire, la difficulté d’attribuer la responsabilité d’une réponse.",
+        "Les deux couleurs peuvent décrire le système au même moment. La boîte grise concerne la possibilité de comprendre son fonctionnement et la boîte noire, la difficulté d’établir qui répond d’une décision.",
+        "Même une décision fréquente peut rester difficile à justifier pour en attribuer la responsabilité, d’où la boîte noire. La boîte grise désigne la possibilité de comprendre le mécanisme général."
       ],
       "refs": [
         "Cours 10, Pierre Poirier, D26, D28 et D29, 01:31:05 à 01:36:06.",
@@ -9524,8 +9559,8 @@
       "key": "D",
       "feedback": [
         "Le projet vise à rendre les systèmes opaques compréhensibles. Il ne prescrit pas de les remplacer par des règles.",
-        "La précision indique dans quelle mesure un système réussit. Elle ne fournit pas les raisons du refus d’un prêt particulier.",
-        "Une perte de puissance est envisagée. En chercher la valeur nécessaire suppose déjà que le compromis est inévitable.",
+        "L’IA explicable cherche à rendre compréhensible la décision prise sur un prêt. Même si le réseau conserve sa puissance, ses mesures de précision ne justifient pas un refus particulier.",
+        "L’IA explicable cherche à rendre les décisions compréhensibles. Chiffrer la perte de puissance nécessaire dans chaque domaine suppose qu’elle est inévitable, ce que Poirier laisse en suspens.",
         "Exact. L’IA explicable cherche à rendre les décisions compréhensibles. La nécessité de sacrifier de la puissance demeure en question."
       ],
       "refs": [
@@ -9582,9 +9617,9 @@
       "key": "C",
       "feedback": [
         "Transmettre un choix déjà arrêté relève de son exécution. Consulter ses motifs ne donne pas le pouvoir de le modifier.",
-        "Signaler une contrainte alimente la décision. Ici, le système tranche ensuite la question des affectations.",
+        "La répartitrice fournit une contrainte en signalant les routes fermées, mais l’IA fixe les affectations. Une décision assistée laisse le choix final à la répartitrice.",
         "Exact. La personne garde le dernier mot sur la proposition de l’IA, même si le système exécute ensuite son choix.",
-        "Contrôler l’affichage ou accuser réception laisse à l’IA le pouvoir de trancher l’affectation."
+        "En décision assistée, la répartitrice garde le dernier mot sur les affectations. Ici, elle choisit comment voir les trajets et accuse réception des décisions prises par l’IA."
       ],
       "refs": [
         "Steyvers et Kumar (2024), p. 722 et 729. Cours 12, Passalacqua, D64 et D69, 01:54:48 à 01:57:16 et 02:02:11 à 02:03:15.",
@@ -9611,9 +9646,9 @@
       "key": "C",
       "feedback": [
         "La contrôleuse évalue bien son inspection. Localiser une alerte ne précise pas à quel point l’IA est certaine.",
-        "Le zoom facilite la vérification. La contrôleuse évalue sa propre vigilance, sans juger les forces et les limites de l’IA.",
+        "Le zoom facilite bien la vérification de la fissure. En se demandant si elle a parcouru tout le bord, la contrôleuse évalue sa propre inspection, sans juger les capacités de l’IA.",
         "Exact. Elle réévalue son inspection par métacognition, puis peut vérifier la fissure avant de suivre ou de rejeter l’avis.",
-        "Elle ne questionne pas la fiabilité de l’IA. Le zoom situe la fissure possible sans quantifier la confiance du système."
+        "La contrôleuse revient sur sa propre inspection, ce qui relève de la métacognition. Le zoom aide à vérifier la présence d’une fissure sans indiquer le degré de certitude de l’IA."
       ],
       "refs": [
         "Passalacqua, D61 et D62, 01:51:50 à 01:54:09",
@@ -9639,8 +9674,8 @@
       ],
       "key": "D",
       "feedback": [
-        "Les erreurs de l’IA et les choix des collègues ne révèlent pas les erreurs que l’agent aurait commises seul.",
-        "La fréquence des vérifications des avis de l’IA ne dit pas si elles ont amélioré le classement.",
+        "Les erreurs vérifiées montrent où l’IA se trompe. Les réactions des collègues à ces seules erreurs ne montrent pas dans quelles catégories l’IA aurait corrigé un mauvais classement de l’agent.",
+        "Ces fréquences décrivent les dossiers rencontrés et les vérifications effectuées. Comparer les classements de l’agent et de l’IA au résultat vérifié montre plus directement qui réussit le mieux selon la catégorie.",
         "Deux degrés de confiance permettent de comparer des estimations. Il manque le résultat pour en apprécier la justesse.",
         "Exact. Comparer les deux jugements au classement vérifié révèle les catégories où suivre l’IA corrige les erreurs de l’agent."
       ],
@@ -9668,15 +9703,15 @@
       ],
       "key": "B",
       "feedback": [
-        "La comparaison par catégorie est utile. Le gain sur le travail manuel ne suffit pas puisque l’IA seule fait mieux.",
+        "Les taux par type de défaut révèlent l’écart entre rayures et fissures. La complémentarité exige que le duo dépasse chaque partenaire, alors qu’ici il dépasse seulement les inspecteurs sans aide.",
         "Exact. Le duo doit dépasser chaque partenaire. Les résultats par catégorie précisent le modèle mental des capacités de l’IA.",
-        "Le bilan est juste. L’incertitude du cas présent aide à juger cet avis sans décrire la fiabilité habituelle par catégorie.",
-        "Le duo reste derrière l’IA. La confiance indiquée pour cette pièce ne résume pas la fiabilité habituelle par type de défaut."
+        "Pour atteindre la complémentarité, le duo devrait aussi dépasser l’IA seule. La confiance affichée pour une pièce ne permet pas de comparer les taux de réussite habituels pour les rayures et les fissures.",
+        "Le duo doit dépasser chaque partenaire pour atteindre la complémentarité, alors que l’IA seule fait mieux ici. La confiance indiquée pour cette pièce ne résume pas la fiabilité habituelle par type de défaut."
       ],
       "refs": [
         "Passalacqua, D57 et D58, 01:46:14 à 01:46:42. Steyvers et Kumar, p. 723 et 724",
         "Passalacqua, D57, D58, D61 et D62, 01:46:14 et 01:52:18 à 01:54:09. Steyvers et Kumar, p. 724",
-        "Passalacqua, D61 et D62, 01:52:18 à 01:54:09",
+        "Steyvers et Kumar (2024), p. 723 et 724. Passalacqua, D57 et D58, 01:44:20 à 01:47:14, D61 et D62, 01:52:18 à 01:54:09.",
         "Passalacqua, D57, D58, D61 et D62. Steyvers et Kumar, p. 724"
       ]
     },
@@ -9698,13 +9733,13 @@
       "key": "C",
       "feedback": [
         "Elle peut devoir justifier son choix dans les deux versions. Cette exigence ne découle pas du mode de consultation.",
-        "Sa propre difficulté ne suffit pas à conclure que l’IA aura autant de mal. Leurs forces peuvent différer.",
+        "Même à difficulté égale, l’IA pourrait repérer une nuance que la traductrice a manquée. Avant de la consulter, la traductrice doit estimer ce que l’IA pourrait ajouter à son propre jugement.",
         "Exact. Avant de voir l’avis, elle doit juger si les forces de l’IA complètent les siennes pour ce terme.",
         "Prévoir le mot le plus fréquent ne dit pas si l’IA saura mieux traduire ce terme dans son contexte."
       ],
       "refs": [
         "Steyvers et Kumar (2024), p. 727, présentation de l’avis. Passalacqua, D60, 01:49:19 à 01:50:05.",
-        "Steyvers et Kumar (2024), p. 724 et 726. Passalacqua, D59 et D61, 01:47:19 à 01:48:06 et 01:51:50 à 01:52:23.",
+        "Steyvers et Kumar (2024), p. 724, 726 et 727. Passalacqua, D59 et D61, 01:47:19 à 01:48:06 et 01:51:50 à 01:52:23.",
         "Steyvers et Kumar (2024), p. 726 et 727, aide sur demande. Passalacqua, D60 à D62, 01:49:19 à 01:54:09, évaluation des capacités relatives.",
         "Steyvers et Kumar (2024), p. 724 et 727. Passalacqua, D59, 01:47:19 à 01:48:06, limites de l’accord."
       ]
@@ -9784,9 +9819,9 @@
       ],
       "key": "A",
       "feedback": [
-        "Exact. L’objectivité perçue peut façonner le modèle mental. Les limites observées aident ensuite à choisir quand consulter l’IA.",
-        "Constater les erreurs du système ne mesure pas sa propre performance. Il faudrait aussi vérifier ses jugements personnels.",
-        "Prévoir une bonne performance ne veut pas dire déléguer. Une limite précise ne démontre pas une confiance insuffisante.",
+        "Exact. Vérifier des dates peut sembler plus objectif que juger la créativité, ce qui peut expliquer son attente initiale. Les erreurs sur les périodes qui se chevauchent précisent ensuite son modèle mental de l’IA.",
+        "La recruteuse compare la fiabilité attendue de l’IA pour deux tâches. Les erreurs sur les dates révèlent une limite de l’outil et laissent la compétence de la recruteuse à vérifier.",
+        "Croire l’IA plus fiable pour les dates que pour la créativité ne révèle aucune préférence pour déléguer. Les erreurs sur les dates montrent une limite de l’outil sans établir que la recruteuse le sous-estimait.",
         "La croyance initiale concerne la fiabilité. Des erreurs sur les dates ne montrent pas que l’IA juge mieux la créativité."
       ],
       "refs": [
@@ -9843,9 +9878,9 @@
       "key": "A",
       "feedback": [
         "Exact. On peut garder le contrôle des règles de délégation sans trancher chaque cas confié au système.",
-        "Le système exécute les choix. Si chaque retour exige un accord humain, la décision ordinaire demeure humaine.",
+        "Réviser les critères préserve le contrôle de la délégation. En autorisant chaque retour, la bibliothécaire doit encore trancher les cas ordinaires alors que seules les exceptions devraient lui revenir.",
         "Le traitement des exceptions convient. La bibliothécaire ne détermine toutefois pas les critères qui délimitent les cas délégués.",
-        "Examiner un cas ne donne pas le dernier mot. Ici, l’IA tranche aussi les exceptions."
+        "La bibliothécaire garde le contrôle des critères de tri, mais elle doit aussi pouvoir trancher les exceptions. Ici, elle les examine et l’IA décide."
       ],
       "refs": [
         "Steyvers et Kumar (2024), p. 730. Cours 12, Passalacqua, D43 et D44, 01:24:39 à 01:27:48, D64, 01:54:48 à 01:57:16.",
@@ -9871,9 +9906,9 @@
       ],
       "key": "D",
       "feedback": [
-        "Les alertes manquées concernent la performance des responsables. Elles ne mesurent pas à elles seules la fiabilité des prédictions.",
-        "Se sentir en contrôle ne mesure pas la confiance envers l’IA. Une erreur ne retire pas le pouvoir de décider.",
-        "Des informations supplémentaires risquent de surcharger une personne déjà pressée. Les erreurs ne prouvent pas un manque de données.",
+        "Le sentiment de maîtrise appuie bien l’hypothèse d’une autonomie perçue accrue. Les alertes que les responsables laissent passer renseignent sur leur performance, sans établir que le système détecte moins bien les anomalies.",
+        "Se sentir davantage en contrôle ne mesure pas la confiance envers l’IA. Les réglages modifient la présentation des explications et les responsables décident toujours des interventions.",
+        "Mieux contrôler l’affichage ne signifie pas nécessairement mieux comprendre les alertes. Les alertes manquées peuvent aussi tenir au temps consacré aux réglages, sans qu’il manque de données.",
         "Exact. Personnaliser une explication peut soutenir l’autonomie, mais gérer ces choix peut surcharger la personne quand le temps presse."
       ],
       "refs": [
@@ -9901,9 +9936,9 @@
       "key": "C",
       "feedback": [
         "La proximité facilite la comparaison. Une alerte incertaine peut néanmoins signaler un danger qui exige une intervention immédiate.",
-        "Hiérarchiser les signaux aide à repérer l’urgence. Séparer les images des alertes maintient les déplacements du regard.",
+        "Faire ressortir les alertes urgentes aide à établir la priorité. Sur un écran distinct, l’opératrice doit toutefois retrouver l’image correspondant à l’alerte avant de vérifier l’anomalie.",
         "Exact. La saillance oriente l’attention vers les urgences. Rapprocher les indices à comparer réduit l’effort nécessaire pour les consulter.",
-        "La certitude du système ne mesure pas l’urgence. Réunir les images entre elles laisse les alertes à distance."
+        "Une alerte incertaine peut être urgente, donc le contraste devrait refléter la priorité d’intervention. Séparer les alertes des images complique la recherche de la scène à vérifier."
       ],
       "refs": [
         "Passalacqua, D16 à D18, 00:41:26 à 00:43:54 et D62, 01:53:01 à 01:54:26. Steyvers et Kumar (2024), p. 727, incertitude.",
@@ -9932,13 +9967,13 @@
         "Un signal saillant attire le regard. L’action que la personne peut réaliser constitue une affordance. L’affichage confirme son effet.",
         "Exact. Le crayon signale une affordance, la possibilité de corriger. La rétroaction confirme que le système a enregistré la modification.",
         "La correction est une possibilité d’action. Son enregistrement ne dit pas à quel point l’IA estimait sa proposition fiable.",
-        "La saillance aide à repérer les commandes. L’affichage du résultat confirme une action sans révéler la confiance du système."
+        "La saillance attire le regard, tandis que la possibilité de modifier le texte constitue une affordance. La version affichée confirme l’enregistrement sans indiquer la confiance de l’IA."
       ],
       "refs": [
         "Passalacqua, D16, 00:41:26 à 00:42:09 et D23 et D24, 00:48:18 à 00:51:57.",
         "Passalacqua, D23 et D24, 00:48:18 à 00:51:57, et D62, 01:54:09 à 01:54:26.",
         "Passalacqua, D23 et D24, 00:48:18 à 00:51:57 et D62, 01:53:31 à 01:54:09. Steyvers et Kumar (2024), p. 727, confiance.",
-        "Passalacqua, D16, 00:41:26 à 00:42:09 et D24, 00:51:11 à 00:51:57. Steyvers et Kumar (2024), p. 727, confiance."
+        "Passalacqua, D16, 00:41:26 à 00:42:09, D23, 00:48:18 à 00:51:11 et D24, 00:51:11 à 00:51:57. Steyvers et Kumar (2024), p. 727."
       ]
     },
     {
@@ -9958,10 +9993,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Les pointes méritent examen. Les omissions après une longue accalmie invitent d’abord à examiner le maintien de l’attention.",
-        "La vigilance mérite examen. La fiabilité moyenne du détecteur ne décrit pas les exigences des interventions simultanées.",
-        "Exact. Les événements rares sollicitent la vigilance. Une charge moyenne stable peut masquer des pointes difficiles à gérer.",
-        "Des omissions humaines restent possibles malgré des signaux adéquats. Des demandes concomitantes peuvent surcharger la personne."
+        "Les demandes simultanées peuvent créer des pointes de charge. Après une longue accalmie, le signal manqué invite à examiner la vigilance, car rien n’indique que plusieurs alertes rivalisaient alors pour capter l’attention.",
+        "La longue période sans intervention peut fragiliser la vigilance. Le système a émis les alertes et les délais augmentent quand les demandes se cumulent, ce qui invite à examiner les pointes de charge.",
+        "Exact. Le signal manqué après une longue accalmie invite à examiner la vigilance, soit le maintien de l’attention dans le temps. Les demandes simultanées peuvent créer des pointes de charge et allonger les délais.",
+        "Après l’accalmie, le signal manqué suggère une difficulté de vigilance sans indice de concurrence entre alertes. Le système a signalé les incidents, mais les demandes simultanées peuvent surcharger l’opératrice et ralentir ses interventions."
       ],
       "refs": [
         "Passalacqua, D17, 00:42:09 à 00:42:45, D47 et D48, 01:31:59 à 01:32:50.",
@@ -9987,9 +10022,9 @@
       ],
       "key": "C",
       "feedback": [
-        "L’employé se dit plus distrait, mais se juge toujours aussi habile. Sa compétence perçue semble stable.",
+        "Une inspection plus distraite suggère une baisse de l’engagement cognitif. L’employé se juge toutefois toujours aussi habile, ce qui indique une compétence perçue stable.",
         "Il se juge aussi habile et la prime le motive encore. Aucune baisse de ces deux dimensions n’est établie.",
-        "Exact. Douter de l’utilité de son travail touche au sens. Un investissement mental moindre suggère une baisse de l’engagement cognitif.",
+        "Exact. Se demander à quoi sert son travail suggère une perte de sens. Se dire plus distrait pendant l’inspection indique que l’employé semble y consacrer moins d’attention, signe d’un engagement cognitif moindre.",
         "L’utilité perçue diminue, mais la prime reste motivante. La distraction concerne plus directement l’investissement mental dans la tâche."
       ],
       "refs": [
@@ -10016,9 +10051,9 @@
       ],
       "key": "D",
       "feedback": [
-        "Repérer où se trouve le second chariot par rapport au signal enrichit la perception de la situation actuelle.",
-        "Relier l’arrêt au dispositif de sécurité approfondit la compréhension de ce qui vient de se produire.",
-        "Vérifier la position des deux chariots renseigne sur la situation présente sans projeter son évolution.",
+        "L’opérateur perçoit déjà l’arrêt et comprend le rôle possible de la palette. Situer le second chariot précise la perception actuelle, alors qu’il reste à anticiper la suite.",
+        "L’opérateur perçoit déjà l’arrêt et comprend que la palette pourrait l’expliquer. Évoquer le dispositif de sécurité précise cette explication, mais il reste à anticiper ce qui pourrait arriver ensuite.",
+        "L’opérateur perçoit déjà l’arrêt et comprend le rôle possible de la palette. La caméra confirme ce qu’il perçoit, alors qu’il reste à anticiper l’évolution de la situation.",
         "Exact. Après avoir perçu les indices et compris leur lien, anticiper les conséquences d’une manœuvre complète la conscience de la situation."
       ],
       "refs": [
@@ -10047,8 +10082,8 @@
       "feedback": [
         "Le transfert réduit le maintien temporaire. Sélectionner un nom parmi ceux qui sont affichés relève de la reconnaissance.",
         "Exact. Reconnaître un nom affiché évite son rappel spontané. Le transfert allège la mémoire de travail entre deux écrans.",
-        "La liste permet la reconnaissance. Le transfert évite de retenir le code entre deux écrans sans exiger un souvenir durable.",
-        "Trouver le nom dans une liste relève de la reconnaissance. Transférer le code évite de le maintenir temporairement en mémoire."
+        "L’agente reconnaît bien le nom affiché. Le transfert lui évite de retenir le code entre les écrans sans lui fournir d’indice pour retrouver un code déjà mémorisé.",
+        "Le nom figure dans la liste, ce qui sollicite la reconnaissance. L’application transmet elle-même le code et évite de le retenir entre les écrans, sans aider à récupérer un souvenir ancien."
       ],
       "refs": [
         "Passalacqua, D27 et D28, 00:54:20 à 00:55:55 et D31, 01:03:52 à 01:05:50. Steyvers et Kumar (2024), p. 728, adaptation aux ressources cognitives.",
@@ -10103,9 +10138,9 @@
       ],
       "key": "D",
       "feedback": [
-        "L’échange facilite la vérification, mais les voyageurs doivent encore retenir de nombreux renseignements dès la première écoute.",
+        "Le dialogue permet de vérifier les raisons du choix. Un premier exposé détaillé risque toutefois de mobiliser le peu de temps disponible et de compliquer la mémorisation du trajet.",
         "La réécoute facilite la mémorisation. Elle ne permet pas de demander une justification absente du résumé.",
-        "La réécoute partielle aide à retrouver un renseignement donné. Elle ne réduit pas le détail initial et reste limitée au message.",
+        "Un long exposé risque de surcharger la mémoire des voyageurs pressés. La réécoute permet de retrouver un horaire sans offrir la possibilité de demander pourquoi une correspondance a été écartée.",
         "Exact. Un résumé ménage la mémoire de travail. Une explication interactive permet ensuite d’approfondir la raison qui importe au voyageur."
       ],
       "refs": [
@@ -10134,8 +10169,8 @@
       "feedback": [
         "Les désaccords offrent des occasions de choisir. Leur fréquence ne dit pas à qui l’équipe donne raison.",
         "La confiance personnelle peut orienter le choix, sans révéler ce que l’équipe retient en cas de désaccord.",
-        "L’incertitude affichée est un indice disponible. Elle ne renseigne pas directement sur l’usage que les spécialistes en font.",
-        "Exact. Une même adhésion globale peut masquer des choix opposés. Le recours devrait favoriser le partenaire le plus fiable selon le contexte."
+        "La certitude affichée renseigne sur l’avis de l’IA. Pour juger de son utilisation, il faut savoir si les spécialistes suivent davantage cet avis sur les tissus unis, où l’IA est plus précise.",
+        "Exact. Une même confiance déclarée peut mener à des choix différents. Les fréquences par tissu permettent de vérifier si les équipes suivent davantage l’IA sur les tissus unis et les spécialistes sur les imprimés."
       ],
       "refs": [
         "Steyvers et Kumar (2024), p. 724 à 726 et 728. Cours 12, Passalacqua, D59 à D62, 01:47:19 à 01:54:09.",
@@ -10161,10 +10196,10 @@
       ],
       "key": "B",
       "feedback": [
-        "La confiance affichée par l’IA peut orienter le recours au moment de trancher, mais elle ne fournit pas le repère personnel indépendant utilisé pour évaluer la justesse de l’outil en l’absence de corrigé.",
+        "Prendre les prédictions de l’IA comme référence inverse les rôles. Pour juger l’outil sans corrigé, la personne compare ses réponses initiales aux suggestions de l’IA dans les cas où elle se sent très sûre d’elle.",
         "Exact. En l’absence de rétroaction officielle sur l’exactitude, les cas où la personne a une forte confiance dans son propre jugement lui servent de repère provisoire pour évaluer l’IA, même si une assurance mal placée peut biaiser cette estimation.",
-        "La décision finale après consultation peut simplement reprendre le conseil de l’IA ; elle ne constitue donc pas un point de comparaison indépendant pour estimer sa justesse.",
-        "La fréquence de consultation décrit un comportement d’usage, mais lorsque les deux partenaires manquent d’assurance, elle ne fournit aucun repère fiable sur la compétence réelle de l’IA."
+        "La décision finale après consultation peut simplement reprendre le conseil de l’IA. Elle ne constitue donc pas un point de comparaison indépendant pour estimer sa justesse.",
+        "La fréquence des consultations mesure l’usage de l’outil. Quand les deux hésitent, il manque le repère proposé pour juger l’IA sans corrigé, soit une réponse initiale dont la personne est très sûre."
       ],
       "refs": [
         "Steyvers et Kumar (2024), p. 726. Cours 12, Passalacqua, D61 et D62, 01:51:50 à 01:54:09.",
@@ -12891,7 +12926,7 @@
         const diagText = (q.feedback && q.feedback[activeIdx]) ? q.feedback[activeIdx] : '';
         const diagRef = (q.refs && q.refs[activeIdx]) ? q.refs[activeIdx] : q.slides;
         const advanceBtnHTML = isLast
-          ? `<button class="btn-advance" id="nextAutoBtn" disabled><span><img src="mario_coin.png" class="tv-coin-icon" alt="Score" style="height: 1.1em; vertical-align: middle; margin-right: 6px;"> Série terminée !</span></button>`
+          ? `<button class="btn-advance" id="nextAutoBtn" disabled><span><img src="mario_coin.png" class="tv-coin-icon" alt="Score" style="height: 1.1em; vertical-align: middle; margin-right: 4px;"><span class="advance-end-full">Série terminée !</span><span class="advance-end-short">Fin !</span></span></button>`
           : `<button class="btn-advance" id="nextAutoBtn" onclick="nextQuestion()" title="Question suivante [→]"><span>▶</span> <span class="key-pill" style="color: #fff; background: rgba(0,0,0,0.25);">[→]</span></button>`;
 
         feedbackHTML = `
@@ -12938,7 +12973,7 @@
               <div class="tv-question-meta-left" title="${esc(COURSE_META[q.course] || ('Cours ' + q.course))} · ${esc(q.slides)}">
                 <img src="mario_star.png" class="tv-star-inline" alt="">
                 <span id="questionCounter">Q. ${currentIndex + 1}/${filteredQuestions.length}</span>
-                <span id="courseFullTitle">· ${esc(COURSE_META[q.course] || ('Cours ' + q.course))} · ${esc(q.slides)}</span>
+                <span id="courseFullTitle"><span class="meta-course-name">· ${esc(COURSE_META[q.course] || ('Cours ' + q.course))} </span>· <span class="meta-slides-ref">${esc(q.slides)}</span></span>
               </div>
               ${(qAudio && qAudio.q) ? `
                 <div class="tv-question-audio-row">
@@ -14017,7 +14052,7 @@
       const hardMaxH = availH - 2;
 
       stage.classList.add('measuring-fit');
-      let low = isMobile ? 0.48 : 0.60;
+      let low = isMobile ? (isAnswered ? 0.78 : 0.48) : 0.60;
       let high = isMobile ? (isAnswered ? 1.45 : 1.35) : (isAnswered ? 1.42 : 1.36);
       let best = low;
 
@@ -14039,6 +14074,13 @@
       }
       stage.style.setProperty('--p-scale', best.toFixed(4));
       stage.classList.remove('measuring-fit');
+      if (isMobile && isAnswered) {
+        const sRect = stage.getBoundingClientRect();
+        const lRect = lastEl.getBoundingClientRect();
+        stage.style.overflowY = (lRect.bottom > sRect.bottom - 1) ? 'auto' : '';
+      } else {
+        stage.style.overflowY = '';
+      }
       stage.scrollTop = 0;
     }
 
