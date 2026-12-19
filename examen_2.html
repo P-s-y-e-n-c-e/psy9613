@@ -3293,6 +3293,56 @@
       color: var(--warning);
       font-size: clamp(0.95rem, 1.05vw, 1.28rem);
       user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .source-explain-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .source-explain-summary-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .source-explain-summary-title::before {
+      content: '▸';
+      display: inline-block;
+      font-size: 0.9em;
+      transition: transform 0.15s ease;
+    }
+
+    .source-explain-details[open] .source-explain-summary-title::before {
+      transform: rotate(90deg);
+    }
+
+    .source-expl-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--warning);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .source-expl-audio-btn:hover,
+    .source-expl-audio-btn.playing {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #020617;
     }
 
     .source-explain-body {
@@ -3486,12 +3536,87 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .source-audio-range {
+    .source-audio-range-wrap {
+      position: relative;
       flex: 1 1 160px;
       min-width: 120px;
+      display: flex;
+      align-items: center;
+    }
+    .source-audio-range {
+      width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
       height: 6px;
+      margin: 0;
+    }
+    .source-chapter-tick {
+      position: absolute;
+      top: 50%;
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--warning);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(2, 6, 23, 0.55);
+    }
+    .source-chapter-prompt {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.14);
+      max-width: 100%;
+    }
+    .source-chapter-prompt.show {
+      display: flex;
+    }
+    .source-chapter-prompt-text {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .source-chapter-prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+    .source-chapter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
+      line-height: 1.25;
+      transition: background 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+    }
+    .source-chapter-btn:hover {
+      border-color: var(--accent);
+    }
+    .source-chapter-btn.primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #f59e0b;
+      color: #020617;
+    }
+    .source-chapter-btn.primary:hover {
+      filter: brightness(1.06);
     }
     .source-audio-time {
       font-size: 0.82rem;
@@ -12303,6 +12428,68 @@
       updateAudioButtonsUI();
     }
 
+    function getSourceChapterInfo(entry) {
+      if (!entry || !entry.s || !Array.isArray(entry.s.blocks)) return null;
+      const blks = entry.s.blocks;
+      const explIdx = blks.findIndex(b => b && b.sec === 'explanation');
+      if (explIdx <= 0) return null;
+      const prev = blks[explIdx - 1];
+      const expl = blks[explIdx];
+      const prevEnd = Number(prev && prev.end);
+      const explStart = Number(expl && expl.start);
+      const totalDur = Number(entry.s.dur) || Number(expl && expl.end) || 0;
+      if (!Number.isFinite(prevEnd) || !Number.isFinite(explStart) || explStart <= prevEnd) return null;
+      const stopAt = Math.min(explStart - 0.10, prevEnd + 0.22);
+      return { prevEnd, stopAt, explStart, totalDur };
+    }
+
+    function updateSourceChapterPromptUI() {
+      const promptEl = document.getElementById('sourceChapterPrompt');
+      if (!promptEl) return;
+      const showPrompt = Boolean(ttsActive && ttsActive.kind === 's' && ttsActive.pausedAtChapter);
+      promptEl.classList.toggle('show', showPrompt);
+    }
+
+    function pauseSourceAtChapterBoundary() {
+      if (!ttsActive || ttsActive.kind !== 's') return;
+      if (ttsRafId !== null) {
+        cancelAnimationFrame(ttsRafId);
+        ttsRafId = null;
+      }
+      try { ttsAudio.pause(); } catch (e) {}
+      if (ttsActive.chapterStopAt != null) {
+        try { ttsAudio.currentTime = ttsActive.chapterStopAt; } catch (e) {}
+      }
+      ttsActive.pausedAtChapter = true;
+      lastHighlightedSentIdx = -1;
+      clearSourceSentenceHighlights();
+      const cur = ttsActive.chapterStopAt != null ? ttsActive.chapterStopAt : (ttsAudio.currentTime || 0);
+      const dur = (Number.isFinite(ttsAudio.duration) && ttsAudio.duration > 0) ? ttsAudio.duration : (ttsActive.end || 0);
+      const range = document.getElementById('sourceAudioRange');
+      const timeEl = document.getElementById('sourceAudioTime');
+      if (range && dur > 0) {
+        range.max = String(dur);
+        range.value = String(Math.min(dur, cur));
+      }
+      if (timeEl) timeEl.textContent = `${formatMMSS(cur)} / ${formatMMSS(dur)}`;
+      updateAudioButtonsUI();
+      updateSourceChapterPromptUI();
+      const promptEl = document.getElementById('sourceChapterPrompt');
+      if (promptEl) {
+        try { promptEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+    }
+
+    function checkSourceChapterStop() {
+      if (!ttsActive || ttsActive.kind !== 's') return false;
+      if (ttsActive.allowExplanation || ttsActive.chapterStopAt == null) return false;
+      if (ttsAudio.currentTime >= ttsActive.chapterStopAt) {
+        pauseSourceAtChapterBoundary();
+        return true;
+      }
+      return false;
+    }
+
     function clearSourceSentenceHighlights() {
       document.querySelectorAll('#modalReadingSection .tts-sent.active').forEach(el => {
         el.classList.remove('active');
@@ -12320,6 +12507,7 @@
       if (keepUiClean) {
         clearSourceSentenceHighlights();
         updateAudioButtonsUI();
+        updateSourceChapterPromptUI();
       }
     }
 
@@ -12346,13 +12534,24 @@
       const srcBtn = document.getElementById('sourceAudioPlayBtn');
       if (srcBtn) {
         const activeSrc = Boolean(isPlaying && ttsActive.kind === 's' && ttsActive.id === srcBtn.dataset.qid);
+        const pausedChapter = Boolean(ttsActive && ttsActive.kind === 's' && ttsActive.id === srcBtn.dataset.qid && ttsActive.pausedAtChapter);
         srcBtn.classList.toggle('playing', activeSrc);
-        srcBtn.innerHTML = activeSrc ? '<span>⏸</span><span>Pause</span>' : '<span>▶</span><span>Écouter la source</span>';
+        srcBtn.innerHTML = activeSrc
+          ? '<span>⏸</span><span>Pause</span>'
+          : (pausedChapter ? '<span>↺</span><span>Réécouter l\'extrait</span>' : '<span>▶</span><span>Écouter la source</span>');
+      }
+      const explBtn = document.getElementById('sourceExplPlayBtn');
+      if (explBtn) {
+        const activeExpl = Boolean(isPlaying && ttsActive.kind === 's' && ttsActive.id === explBtn.dataset.qid && ttsActive.allowExplanation);
+        explBtn.classList.toggle('playing', activeExpl);
+        const durLbl = explBtn.dataset.dur || '';
+        explBtn.textContent = activeExpl ? '⏸ Pause' : (durLbl ? `▶ Écouter (${durLbl})` : '▶ Écouter');
       }
     }
 
     function updateSourcePlaybackUI() {
       if (!ttsActive || ttsActive.kind !== 's') return;
+      if (checkSourceChapterStop()) return;
       const cur = ttsAudio.currentTime || 0;
       const dur = (Number.isFinite(ttsAudio.duration) && ttsAudio.duration > 0) ? ttsAudio.duration : (ttsActive.end || 0);
       const range = document.getElementById('sourceAudioRange');
@@ -12367,6 +12566,7 @@
       const sents = document.querySelectorAll('#modalReadingSection .tts-sent');
       let foundIdx = -1;
       for (let i = 0; i < sents.length; i++) {
+        if (!ttsActive.allowExplanation && sents[i].closest('details.source-explain-details')) continue;
         const t0 = parseFloat(sents[i].dataset.t0);
         const t1 = parseFloat(sents[i].dataset.t1);
         if (cur >= t0 - 0.05 && cur <= t1 + 0.05) {
@@ -12380,7 +12580,7 @@
         if (foundIdx >= 0) {
           const activeEl = sents[foundIdx];
           const parentDetails = activeEl.closest('details');
-          if (parentDetails && !parentDetails.open) parentDetails.open = true;
+          if (parentDetails && !parentDetails.open && ttsActive.allowExplanation) parentDetails.open = true;
           try { activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
         }
       }
@@ -12396,6 +12596,7 @@
         return;
       }
       if (ttsActive.kind === 's') {
+        if (checkSourceChapterStop()) return;
         updateSourcePlaybackUI();
       }
       if (!ttsAudio.paused && !ttsAudio.ended) {
@@ -12447,6 +12648,11 @@
 
     ttsAudio.addEventListener('ended', () => { stopTtsAudio(true); });
     ttsAudio.addEventListener('pause', () => { updateAudioButtonsUI(); });
+    ttsAudio.addEventListener('timeupdate', () => {
+      if (ttsActive && ttsActive.kind === 's') {
+        checkSourceChapterStop();
+      }
+    });
 
     function toggleStemAudio(qid) {
       const entry = getAudioEntry(qid);
@@ -12478,10 +12684,90 @@
       startTtsSegment({ kind: 'o', id: qid, optIdx, start: t0, end: t1, file: entry.o.file });
     }
 
+    function buildSourceTtsDesc(qid, entry, startSec, allowExplanation) {
+      const ch = getSourceChapterInfo(entry);
+      return {
+        kind: 's',
+        id: qid,
+        optIdx: null,
+        start: startSec,
+        end: entry.s.dur,
+        file: entry.s.file,
+        chapterStopAt: ch ? ch.stopAt : null,
+        explStart: ch ? ch.explStart : null,
+        allowExplanation: Boolean(allowExplanation),
+        pausedAtChapter: false,
+      };
+    }
+
+    function replaySourceExtract(qid) {
+      const entry = getAudioEntry(qid);
+      if (!entry || !entry.s) return;
+      startTtsSegment(buildSourceTtsDesc(qid, entry, 0, false));
+      updateSourceChapterPromptUI();
+    }
+
+    function playSourceExplanation(qid) {
+      const entry = getAudioEntry(qid);
+      if (!entry || !entry.s) return;
+      const ch = getSourceChapterInfo(entry);
+      const startSec = ch ? ch.explStart : 0;
+      const detailsEl = document.getElementById('sourceExplainDetails');
+      if (detailsEl && !detailsEl.open) detailsEl.open = true;
+      if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid && ttsAudio.dataset.file === entry.s.file) {
+        ttsActive.allowExplanation = true;
+        ttsActive.pausedAtChapter = false;
+        ttsAudio.currentTime = startSec;
+        applyAudioRate(ttsAudio);
+        updateSourceChapterPromptUI();
+        ttsAudio.play().then(() => {
+          updateAudioButtonsUI();
+          updateSourcePlaybackUI();
+          if (ttsRafId === null) ttsRafId = requestAnimationFrame(ttsTick);
+        }).catch(() => {
+          updateAudioButtonsUI();
+        });
+      } else {
+        startTtsSegment(buildSourceTtsDesc(qid, entry, startSec, true));
+        updateSourceChapterPromptUI();
+      }
+    }
+
+    function toggleSourceExplanationAudio(qid) {
+      const entry = getAudioEntry(qid);
+      if (!entry || !entry.s) return;
+      const ch = getSourceChapterInfo(entry);
+      if (!ch) return;
+      if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid && ttsActive.allowExplanation) {
+        if (!ttsAudio.paused && !ttsAudio.ended) {
+          ttsAudio.pause();
+          updateAudioButtonsUI();
+          return;
+        }
+        if (ttsAudio.currentTime >= ch.explStart - 0.15 && ttsAudio.currentTime < (entry.s.dur - 0.2)) {
+          const detailsEl = document.getElementById('sourceExplainDetails');
+          if (detailsEl && !detailsEl.open) detailsEl.open = true;
+          ttsActive.pausedAtChapter = false;
+          updateSourceChapterPromptUI();
+          applyAudioRate(ttsAudio);
+          ttsAudio.play().then(() => {
+            updateAudioButtonsUI();
+            if (ttsRafId === null) ttsRafId = requestAnimationFrame(ttsTick);
+          }).catch(() => {});
+          return;
+        }
+      }
+      playSourceExplanation(qid);
+    }
+
     function toggleSourceAudio(qid) {
       const entry = getAudioEntry(qid);
       if (!entry || !entry.s) return;
       if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid) {
+        if (ttsActive.pausedAtChapter) {
+          replaySourceExtract(qid);
+          return;
+        }
         if (!ttsAudio.paused && !ttsAudio.ended) {
           ttsAudio.pause();
           updateAudioButtonsUI();
@@ -12494,14 +12780,26 @@
         }
         return;
       }
-      startTtsSegment({ kind: 's', id: qid, optIdx: null, start: 0, end: entry.s.dur, file: entry.s.file });
+      startTtsSegment(buildSourceTtsDesc(qid, entry, 0, false));
+      updateSourceChapterPromptUI();
     }
 
     function seekSourceAudio(qid, sec) {
       const entry = getAudioEntry(qid);
       if (!entry || !entry.s) return;
       const targetSec = Math.max(0, Math.min(entry.s.dur || 9999, parseFloat(sec) || 0));
+      const ch = getSourceChapterInfo(entry);
+      const inExpl = Boolean(ch && targetSec >= ch.explStart - 0.05);
+      if (inExpl) {
+        const detailsEl = document.getElementById('sourceExplainDetails');
+        if (detailsEl && !detailsEl.open) detailsEl.open = true;
+      }
       if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid && ttsAudio.dataset.file === entry.s.file) {
+        ttsActive.allowExplanation = inExpl;
+        ttsActive.pausedAtChapter = false;
+        ttsActive.chapterStopAt = ch ? ch.stopAt : null;
+        ttsActive.explStart = ch ? ch.explStart : null;
+        updateSourceChapterPromptUI();
         ttsAudio.currentTime = targetSec;
         applyAudioRate(ttsAudio);
         ttsAudio.play().then(() => {
@@ -12510,7 +12808,8 @@
           if (ttsRafId === null) ttsRafId = requestAnimationFrame(ttsTick);
         }).catch(() => {});
       } else {
-        startTtsSegment({ kind: 's', id: qid, optIdx: null, start: targetSec, end: entry.s.dur, file: entry.s.file });
+        startTtsSegment(buildSourceTtsDesc(qid, entry, targetSec, inExpl));
+        updateSourceChapterPromptUI();
       }
     }
 
@@ -12518,7 +12817,16 @@
       const entry = getAudioEntry(qid);
       if (!entry || !entry.s) return;
       const sec = parseFloat(val) || 0;
+      const ch = getSourceChapterInfo(entry);
+      const inExpl = Boolean(ch && sec >= ch.explStart - 0.05);
+      if (inExpl) {
+        const detailsEl = document.getElementById('sourceExplainDetails');
+        if (detailsEl && !detailsEl.open) detailsEl.open = true;
+      }
       if (ttsActive && ttsActive.kind === 's' && ttsActive.id === qid && ttsAudio.dataset.file === entry.s.file) {
+        ttsActive.allowExplanation = inExpl;
+        ttsActive.pausedAtChapter = false;
+        updateSourceChapterPromptUI();
         ttsAudio.currentTime = sec;
         updateSourcePlaybackUI();
       } else {
@@ -14313,6 +14621,8 @@
       const paragraphs = Array.isArray(src.passage)
         ? src.passage.map((p, idx) => `<p>${renderAlignedParagraph(item.id, p, blocksBySec['p' + idx])}</p>`).join('')
         : `<p>${renderAlignedParagraph(item.id, src.passage || '', blocksBySec['p0'])}</p>`;
+      const ch = getSourceChapterInfo(entry);
+      const explDurLabel = ch ? formatMMSS(Math.max(0, ch.totalDur - ch.explStart)) : '';
       return `
         <div>
           <div class="source-section-label">Mise en contexte</div>
@@ -14323,8 +14633,20 @@
           <div class="source-passage-box">${paragraphs}</div>
         </div>
         ${src.explanation ? `
-          <details class="source-explain-details">
-            <summary>💡 Voir l'explication en clair (optionnel)</summary>
+          ${ch ? `
+            <div class="source-chapter-prompt" id="sourceChapterPrompt" role="status" aria-live="polite">
+              <span class="source-chapter-prompt-text">⏸ Fin de l'extrait source.</span>
+              <div class="source-chapter-prompt-actions">
+                <button type="button" class="source-chapter-btn primary" id="sourceContinueExplBtn" onclick="playSourceExplanation('${esc(item.id)}')">💡 Ouvrir et écouter l'explication en clair</button>
+                <button type="button" class="source-chapter-btn" id="sourceReplayExtractBtn" onclick="replaySourceExtract('${esc(item.id)}')">↺ Réécouter l'extrait</button>
+              </div>
+            </div>
+          ` : ''}
+          <details class="source-explain-details" id="sourceExplainDetails">
+            <summary>
+              <span class="source-explain-summary-title">💡 Voir l'explication en clair (optionnel)</span>
+              ${ch ? `<button type="button" class="source-expl-audio-btn" id="sourceExplPlayBtn" data-qid="${esc(item.id)}" data-dur="${esc(explDurLabel)}" onclick="event.preventDefault(); event.stopPropagation(); toggleSourceExplanationAudio('${esc(item.id)}')" title="Ouvrir et écouter l'explication en clair">▶ Écouter (${esc(explDurLabel)})</button>` : ''}
+            </summary>
             <div class="source-explain-body">${renderAlignedParagraph(item.id, src.explanation, blocksBySec['explanation'])}</div>
           </details>
         ` : ''}
@@ -14354,16 +14676,21 @@
       if (audioBarEl) {
         if (audioEntry && audioEntry.s) {
           const totalDur = audioEntry.s.dur || 0;
+          const ch = getSourceChapterInfo(audioEntry);
+          const tickPct = (ch && totalDur > 0) ? Math.max(5, Math.min(95, (ch.explStart / totalDur) * 100)) : null;
           audioBarEl.style.display = 'block';
           audioBarEl.innerHTML = `
             <div class="source-audio-bar">
               <div class="source-audio-row">
                 <button type="button" class="tts-btn" id="sourceAudioPlayBtn" data-qid="${esc(item.id)}" onclick="toggleSourceAudio('${esc(item.id)}')"><span>▶</span><span>Écouter la source</span></button>
-                <input type="range" class="source-audio-range" id="sourceAudioRange" min="0" max="${totalDur}" step="0.1" value="0" oninput="scrubSourceAudio('${esc(item.id)}', this.value)" aria-label="Position audio de la source">
+                <div class="source-audio-range-wrap">
+                  <input type="range" class="source-audio-range" id="sourceAudioRange" min="0" max="${totalDur}" step="0.1" value="0" oninput="scrubSourceAudio('${esc(item.id)}', this.value)" aria-label="Position audio de la source">
+                  ${tickPct !== null ? `<span class="source-chapter-tick" style="left: ${tickPct.toFixed(2)}%;" title="Pause automatique avant l'explication en clair (${formatMMSS(ch.prevEnd)})"></span>` : ''}
+                </div>
                 <span class="source-audio-time" id="sourceAudioTime">0:00 / ${formatMMSS(totalDur)}</span>
                 ${buildRateSelectHTML()}
               </div>
-              <div class="source-audio-hint">Lecture manuelle · Clique sur n'importe quelle phrase pour démarrer à cet endroit.</div>
+              <div class="source-audio-hint">${ch ? `Pause automatique à ${formatMMSS(ch.prevEnd)} avant l'explication en clair (optionnelle) · Clique sur une phrase pour démarrer à cet endroit.` : 'Lecture manuelle · Clique sur n\'importe quelle phrase pour démarrer à cet endroit.'}</div>
             </div>
           `;
         } else {
@@ -14431,6 +14758,7 @@
       document.getElementById('modalReturnBtn').textContent = isQuiz ? '← Revenir à la question [Échap]' : '← Revenir à la carte [Échap]';
       document.getElementById('sourceModal').style.display = 'flex';
       updateAudioButtonsUI();
+      updateSourceChapterPromptUI();
     }
 
     function handleModalBackdropClick(e) {
