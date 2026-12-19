@@ -409,6 +409,7 @@
     }
 
     .tv-question-meta-left {
+      flex: 1 1 0;
       display: flex;
       align-items: center;
       gap: clamp(8px, 0.8vw, 16px);
@@ -2365,9 +2366,22 @@
       .tv-stage.answered .feedback-header-row {
         flex-wrap: wrap;
       }
+      .fc-stage {
+        justify-content: center;
+        gap: 8px;
+        padding: 6px 0;
+      }
       .fc-card-shell {
+        flex: 0 1 auto;
+        max-height: 100%;
+        justify-content: flex-start;
         padding: 12px 14px;
         gap: 8px;
+        border-radius: 14px;
+      }
+      .fc-card-shell.front-btn {
+        padding: 16px 16px;
+        gap: 14px;
       }
       .fc-card-shell .tv-question-meta {
         font-size: 0.75rem;
@@ -2375,11 +2389,46 @@
       }
       .fc-prompt-text {
         font-size: 1.12rem;
-        line-height: 1.3;
+        line-height: 1.32;
+        margin: 6px 0;
         text-align: center;
+      }
+      .fc-back-title {
+        font-size: 0.8rem;
+        line-height: 1.24;
+        margin-bottom: 2px;
+        padding-bottom: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .fc-points {
+        gap: 6px;
+        margin: 0;
+        padding-top: 6px;
+        border-top: 1px solid var(--border-color);
+      }
+      .fc-points li {
+        font-size: 0.82rem;
+        line-height: 1.3;
+        gap: 7px;
+      }
+      .fc-num {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        font-size: 0.72rem;
+        margin-top: 1px;
+      }
+      .fc-card-shell .feedback-source-cite {
+        font-size: 0.72rem;
+        line-height: 1.24;
+        margin-top: 2px;
       }
       .fc-flip-cue {
         font-size: 0.78rem;
+        margin-top: 4px;
         justify-content: center;
         text-align: center;
         flex-shrink: 0;
@@ -2390,13 +2439,16 @@
       .fc-flip-cue .fc-cue-mobile {
         display: inline;
       }
+      .fc-rate-row {
+        gap: 8px;
+      }
       .fc-rate-btn .key-pill {
         display: none !important;
       }
       .fc-rate-btn {
         white-space: nowrap;
-        min-height: 44px;
-        font-size: 0.92rem;
+        min-height: 42px;
+        font-size: 0.9rem;
         padding: 6px 10px;
       }
       .fc-bottombar {
@@ -2416,23 +2468,6 @@
         padding: 5px 4px;
         font-size: 0.78rem;
         min-height: 34px;
-      }
-      .fc-back-title {
-        font-size: 1.05rem;
-      }
-      .fc-points li {
-        font-size: 0.96rem;
-      }
-      .fc-num {
-        width: 26px;
-        height: 26px;
-        min-width: 26px;
-        font-size: 0.85rem;
-      }
-      .fc-rate-btn {
-        min-height: 48px;
-        font-size: 0.95rem;
-        padding: 8px 12px;
       }
     }
 
@@ -3425,29 +3460,43 @@
     }
     @media (orientation: portrait) and (max-width: 699px) {
       .tv-question-meta {
+        display: flex;
         flex-wrap: wrap;
-        row-gap: 5px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 8px;
       }
       .tv-question-meta-left {
-        display: block;
-        white-space: normal;
-        overflow: visible;
-        text-overflow: clip;
-        line-height: 1.3;
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.25;
+      }
+      .tv-question-meta-left > span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       .tv-question-meta-right {
-        flex-wrap: wrap;
-        flex-shrink: 1;
-        width: 100%;
-        justify-content: flex-end;
-        gap: 4px;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
       }
       .tv-question-meta-right:empty {
         display: none;
       }
-      .tv-question-meta-right .tts-controls-group {
-        margin-right: auto;
-        gap: 4px;
+      .tv-question-audio-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 5px;
       }
       .tts-btn {
         font-size: 0.7rem;
@@ -3750,6 +3799,10 @@
         justify-content: center;
       }
     }
+    .tv-question-audio-row {
+      display: contents;
+    }
+
     .tv-actions-icons {
       display: contents;
     }
@@ -3930,6 +3983,21 @@
     @media (max-width: 720px) {
       .guide-grid {
         grid-template-columns: 1fr;
+      }
+      .tv-question-meta-left {
+        order: 1;
+      }
+      .tv-question-meta-right {
+        order: 2;
+      }
+      .tv-question-audio-row {
+        order: 3;
+        display: flex;
+        flex: 0 0 100%;
+        width: 100%;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 5px;
       }
       .tv-actions-icons {
         display: inline-flex;
@@ -11808,18 +11876,21 @@
         <main class="tv-stage ${hasAnswered ? 'answered' : ''}" id="tvStage">
           <div class="tv-question-box" id="questionBox">
             <div class="tv-question-meta">
-              <div class="tv-question-meta-left">
+              <div class="tv-question-meta-left" title="${esc(COURSE_META[q.course] || ('Cours ' + q.course))} · ${esc(q.slides)}">
                 <img src="mario_star.png" class="tv-star-inline" alt="">
-                <span id="questionCounter">Question ${currentIndex + 1} sur ${filteredQuestions.length}</span> · <span id="courseFullTitle">${esc(COURSE_META[q.course] || ('Cours ' + q.course))} · ${esc(q.slides)}</span>
+                <span id="questionCounter">Q. ${currentIndex + 1}/${filteredQuestions.length}</span>
+                <span id="courseFullTitle">· ${esc(COURSE_META[q.course] || ('Cours ' + q.course))} · ${esc(q.slides)}</span>
               </div>
-              <div class="tv-question-meta-right">
-                ${(qAudio && qAudio.q) ? `
+              ${(qAudio && qAudio.q) ? `
+                <div class="tv-question-audio-row">
                   <div class="tts-controls-group">
                     <button type="button" class="tts-btn" id="stemAudioBtn" data-qid="${esc(q.id)}" onclick="toggleStemAudio('${esc(q.id)}')" title="Écouter l'énoncé de la question"><span>▶</span><span>Écouter</span></button>
                     ${buildRateSelectHTML()}
                     <button type="button" class="tts-btn tts-auto-btn ${audioAutoStem ? 'active' : ''}" id="autoStemAudioBtn" onclick="toggleAudioAutoStem()" title="Lire automatiquement l'énoncé seul sur chaque nouvelle question (jamais les choix A, B, C, D)">${audioAutoStem ? 'Auto : ON' : 'Auto : OFF'}</button>
                   </div>
-                ` : ''}
+                </div>
+              ` : ''}
+              <div class="tv-question-meta-right">
                 <button class="source-reader-btn ${(!hasAnswered && consultedDraft[q.id]) || (hasAnswered && ansInfo.consultedSource) ? 'consulted' : ''}" id="readSourceInlineBtn" onclick="openSourceModal()" title="Lire l'extrait pertinent de l'article ou du cours [T]">
                   <span>📖</span> <span>${hasAnswered ? 'Source' : (consultedDraft[q.id] ? 'Relire source' : 'Source')}<span class="nav-key-hint"> [T]</span></span>
                 </button>
@@ -13596,7 +13667,8 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
     });
 
     function syncAppViewportHeight() {
-      const vh = Math.floor((window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight);
+      const vvH = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+      const vh = Math.floor(Math.min(window.innerHeight || vvH, vvH));
       if (vh > 200) {
         document.documentElement.style.setProperty('--app-h', vh + 'px');
       }
@@ -13604,13 +13676,19 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
     }
 
     window.addEventListener('resize', syncAppViewportHeight);
-    window.addEventListener('orientationchange', () => setTimeout(syncAppViewportHeight, 120));
+    window.addEventListener('pageshow', () => {
+      syncAppViewportHeight();
+      setTimeout(syncAppViewportHeight, 250);
+    });
+    window.addEventListener('orientationchange', () => setTimeout(syncAppViewportHeight, 150));
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', syncAppViewportHeight);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       syncAppViewportHeight();
+      setTimeout(syncAppViewportHeight, 180);
+      setTimeout(syncAppViewportHeight, 450);
       initTheme();
       rebuildQuestionList(true);
       const params = new URLSearchParams(window.location.search);
