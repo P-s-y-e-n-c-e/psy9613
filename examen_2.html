@@ -1897,27 +1897,28 @@
       font-style: italic;
     }
 
-    /* Accueil Examen 2 : occupation totale 100vw x 100vh */
+    /* Accueil Examen 2 : disposition équilibrée (Hero + Modes compacts + Podcasts) */
     .home-stage {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: clamp(14px, 2.2vh, 32px);
+      justify-content: flex-start;
+      gap: clamp(10px, 1.4vh, 20px);
       flex: 1;
       min-height: 0;
-      padding: clamp(10px, 1.8vh, 28px) 0;
-      overflow: hidden;
+      padding: clamp(8px, 1.2vh, 18px) 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
     }
 
     .home-hero {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: clamp(16px, 2vw, 36px);
+      gap: clamp(14px, 1.8vw, 30px);
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: clamp(14px, 1.6vh, 24px);
-      padding: clamp(16px, 2.4vh, 36px) clamp(20px, 2.6vw, 44px);
+      border-radius: clamp(14px, 1.5vh, 22px);
+      padding: clamp(12px, 1.6vh, 22px) clamp(18px, 2vw, 32px);
       box-shadow: var(--shadow-card);
       flex-shrink: 0;
     }
@@ -1941,22 +1942,22 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: clamp(0.95rem, 1.1vw, 1.45rem);
+      font-size: clamp(0.86rem, 0.96vw, 1.22rem);
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .home-title {
-      font-size: clamp(1.9rem, 3.2vw, 3.8rem);
+      font-size: clamp(1.55rem, 2.3vw, 2.85rem);
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.12;
       color: var(--text-main);
     }
 
     .home-sub {
-      margin-top: 6px;
-      font-size: clamp(0.95rem, 1.15vw, 1.5rem);
+      margin-top: 4px;
+      font-size: clamp(0.86rem, 0.98vw, 1.22rem);
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -1965,8 +1966,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: clamp(8px, 1vh, 14px);
-      min-width: clamp(220px, 24vw, 420px);
+      gap: clamp(6px, 0.75vh, 10px);
+      min-width: clamp(220px, 24vw, 400px);
     }
 
     .home-stat-row {
@@ -1975,13 +1976,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: clamp(0.95rem, 1.1vw, 1.5rem);
+      font-size: clamp(0.86rem, 0.96vw, 1.24rem);
       font-weight: 700;
     }
 
     .home-bar-track {
       width: 100%;
-      height: clamp(8px, 1vh, 14px);
+      height: clamp(7px, 0.8vh, 11px);
       background: rgba(255, 255, 255, 0.1);
       border-radius: 999px;
       overflow: hidden;
@@ -2005,9 +2006,8 @@
     .home-modes {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(14px, 2vw, 34px);
-      flex: 1;
-      min-height: 0;
+      gap: clamp(12px, 1.5vw, 24px);
+      flex: 0 0 auto;
     }
 
     .home-mode-card {
@@ -2016,8 +2016,8 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
-      padding: clamp(22px, 3.2vh, 48px) clamp(24px, 3vw, 48px);
-      border-radius: clamp(16px, 2vh, 28px);
+      padding: clamp(14px, 1.8vh, 24px) clamp(18px, 2vw, 28px);
+      border-radius: clamp(14px, 1.5vh, 22px);
       border: 2px solid var(--border-color);
       background: var(--bg-card);
       color: var(--text-main);
@@ -2029,9 +2029,9 @@
 
     .home-mode-card:hover:not(:disabled),
     .home-mode-card:focus-visible:not(:disabled) {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: var(--accent);
-      box-shadow: 0 0 32px var(--accent-glow);
+      box-shadow: 0 0 28px var(--accent-glow);
       outline: none;
     }
 
@@ -2054,14 +2054,14 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .home-mode-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: clamp(0.9rem, 1.05vw, 1.4rem);
+      gap: 7px;
+      font-size: clamp(0.76rem, 0.86vw, 1.08rem);
       font-weight: 800;
       color: var(--accent);
       text-transform: uppercase;
@@ -2069,50 +2069,50 @@
     }
 
     .home-mode-card h2 {
-      margin-top: clamp(8px, 1vh, 16px);
-      font-size: clamp(1.7rem, 2.7vw, 3.2rem);
+      margin-top: 4px;
+      font-size: clamp(1.3rem, 1.8vw, 2.2rem);
       font-weight: 900;
       line-height: 1.15;
     }
 
     .home-mode-desc {
-      margin-top: clamp(8px, 1.2vh, 16px);
-      font-size: clamp(1rem, 1.25vw, 1.65rem);
-      line-height: 1.4;
+      margin-top: 6px;
+      font-size: clamp(0.84rem, 0.96vw, 1.15rem);
+      line-height: 1.38;
       color: var(--text-muted);
       font-weight: 600;
-      max-width: 48ch;
+      max-width: 52ch;
     }
 
     .home-mode-sprite {
-      width: clamp(68px, 9.5vh, 140px);
-      height: clamp(68px, 9.5vh, 140px);
+      width: clamp(50px, 6.2vh, 84px);
+      height: clamp(50px, 6.2vh, 84px);
       object-fit: contain;
       flex-shrink: 0;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
       transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .home-mode-card:hover .home-mode-sprite {
-      transform: scale(1.1) rotate(-6deg);
+      transform: scale(1.08) rotate(-5deg);
     }
 
     .home-mode-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-top: clamp(16px, 2vh, 30px);
-      padding-top: clamp(12px, 1.6vh, 22px);
+      gap: 12px;
+      margin-top: clamp(10px, 1.2vh, 16px);
+      padding-top: clamp(8px, 1vh, 14px);
       border-top: 1px solid var(--border-color);
     }
 
     .home-mode-meta {
       display: flex;
       align-items: center;
-      gap: clamp(10px, 1vw, 20px);
+      gap: clamp(8px, 0.8vw, 14px);
       flex-wrap: wrap;
-      font-size: clamp(0.95rem, 1.15vw, 1.55rem);
+      font-size: clamp(0.84rem, 0.96vw, 1.2rem);
       font-weight: 700;
       color: var(--text-main);
     }
@@ -2120,14 +2120,14 @@
     .home-mode-cta {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: clamp(10px, 1.2vh, 18px) clamp(18px, 2vw, 34px);
-      border-radius: clamp(10px, 1.2vh, 16px);
+      gap: 8px;
+      padding: clamp(7px, 0.85vh, 12px) clamp(14px, 1.4vw, 24px);
+      border-radius: clamp(9px, 1vh, 14px);
       background: var(--primary);
       color: #ffffff;
-      font-size: clamp(1rem, 1.2vw, 1.65rem);
+      font-size: clamp(0.88rem, 0.98vw, 1.22rem);
       font-weight: 800;
-      box-shadow: 0 0 20px var(--primary-glow);
+      box-shadow: 0 0 18px var(--primary-glow);
       white-space: nowrap;
     }
 
@@ -4115,6 +4115,477 @@
       }
       .tv-home-label {
         display: none;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       SECTION PODCASTS DE RÉVISION (ACCUEIL · 1 ÉPISODE PAR COURS)
+       ------------------------------------------------------------- */
+    .home-podcasts {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.2vh, 16px);
+      padding: clamp(13px, 1.6vh, 20px) clamp(16px, 1.8vw, 26px);
+      border-radius: clamp(14px, 1.5vh, 22px);
+      border: 1.5px solid rgba(245, 158, 11, 0.36);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.11), var(--bg-card) 58%);
+      box-shadow: var(--shadow-card);
+    }
+
+    html[data-theme="light"] .home-podcasts {
+      border-color: rgba(217, 119, 6, 0.34);
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.72), var(--bg-card) 58%);
+    }
+
+    .home-podcasts-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-podcasts-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .podcasts-title {
+      font-size: clamp(1.02rem, 1.22vw, 1.48rem);
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .podcasts-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: clamp(0.72rem, 0.78vw, 0.88rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    html[data-theme="light"] .podcasts-badge {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(217, 119, 6, 0.42);
+      color: #b45309;
+    }
+
+    .podcasts-sub {
+      font-size: clamp(0.8rem, 0.88vw, 1.02rem);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .podcast-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(9px, 1vw, 16px);
+    }
+
+    .podcast-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      padding: clamp(11px, 1.3vh, 16px) clamp(12px, 1.15vw, 16px);
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      background: rgba(15, 23, 42, 0.52);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    html[data-theme="light"] .podcast-card {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .podcast-card:hover,
+    .podcast-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.72);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.16);
+      outline: none;
+    }
+
+    .podcast-card.active {
+      border-color: #f59e0b;
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.18), rgba(15, 23, 42, 0.68) 70%);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.28), 0 8px 22px rgba(245, 158, 11, 0.18);
+    }
+
+    html[data-theme="light"] .podcast-card.active {
+      border-color: #d97706;
+      background: linear-gradient(155deg, rgba(254, 243, 199, 0.92), #ffffff 74%);
+      box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.25), 0 6px 18px rgba(217, 119, 6, 0.14);
+    }
+
+    .podcast-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .podcast-card-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .podcast-course-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.36);
+    }
+
+    html[data-theme="light"] .podcast-course-pill {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+      border-color: rgba(217, 119, 6, 0.38);
+    }
+
+    .podcast-card.active .podcast-course-pill {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+
+    .podcast-dur-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .podcast-card-play {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    html[data-theme="light"] .podcast-card-play {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .podcast-card.playing .podcast-card-play,
+    .podcast-card.active .podcast-card-play {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #0f172a;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.42);
+    }
+
+    .podcast-card-title {
+      font-size: clamp(0.88rem, 0.96vw, 1.06rem);
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--text-main);
+    }
+
+    .podcast-card-sub {
+      font-size: clamp(0.76rem, 0.82vw, 0.9rem);
+      line-height: 1.35;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .podcast-card-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .podcast-mini-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    html[data-theme="light"] .podcast-mini-track {
+      background: rgba(15, 23, 42, 0.1);
+    }
+
+    .podcast-mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      transition: width 0.2s ease;
+    }
+
+    .podcast-card-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .podcast-card.playing .podcast-card-status {
+      color: #fbbf24;
+    }
+
+    html[data-theme="light"] .podcast-card.playing .podcast-card-status {
+      color: #b45309;
+    }
+
+    .podcast-player-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      background: rgba(15, 23, 42, 0.62);
+    }
+
+    html[data-theme="light"] .podcast-player-bar {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(217, 119, 6, 0.32);
+    }
+
+    .podcast-player-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .podcast-now-title {
+      font-size: clamp(0.84rem, 0.94vw, 1.04rem);
+      font-weight: 800;
+      color: var(--text-main);
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .podcast-traps-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    html[data-theme="light"] .podcast-traps-toggle {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(217, 119, 6, 0.42);
+    }
+
+    .podcast-traps-toggle:hover {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: #f59e0b;
+    }
+
+    .podcast-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .podcast-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .podcast-ctrl-btn:hover,
+    .podcast-ctrl-btn:focus-visible {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.16);
+      outline: none;
+    }
+
+    .podcast-ctrl-btn.primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #f59e0b;
+      color: #0f172a;
+      min-width: 112px;
+      padding: 0 16px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.34);
+    }
+
+    .podcast-ctrl-btn.primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .podcast-seek-wrap {
+      flex: 1 1 200px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 160px;
+    }
+
+    .podcast-time-lbl {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .podcast-seek-slider {
+      flex: 1;
+      height: 8px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+
+    .podcast-traps-panel {
+      display: none;
+      margin-top: 4px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .podcast-traps-panel.open {
+      display: block;
+    }
+
+    .podcast-traps-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .podcast-traps-panel li {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 1199px) and (min-width: 721px) {
+      .podcast-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .home-podcasts {
+        padding: 10px 10px;
+        gap: 8px;
+      }
+      .home-podcasts-head-left {
+        gap: 6px;
+      }
+      .podcasts-title {
+        font-size: 0.94rem;
+      }
+      .podcasts-badge {
+        font-size: 0.66rem;
+        padding: 2px 7px;
+      }
+      .podcasts-sub {
+        display: none;
+      }
+      .podcast-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .podcast-card {
+        padding: 10px 11px;
+        gap: 5px;
+      }
+      .podcast-card-play {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .podcast-player-bar {
+        padding: 9px;
+        gap: 8px;
+      }
+      .podcast-traps-toggle {
+        min-height: 44px;
+        width: 100%;
+        justify-content: center;
+      }
+      .podcast-controls-row {
+        display: grid;
+        grid-template-columns: auto minmax(92px, 1fr) auto auto;
+        gap: 5px;
+      }
+      .podcast-ctrl-btn {
+        padding: 0 7px;
+        font-size: 0.76rem;
+        gap: 4px;
+      }
+      .podcast-seek-wrap {
+        grid-column: 1 / -1;
+        order: -1;
+        min-width: 0;
+      }
+      .podcast-ctrl-btn.primary {
+        min-width: 92px;
+        width: 100%;
+        padding: 0 8px;
+        font-size: 0.8rem;
       }
     }
   </style>
@@ -11109,6 +11580,416 @@
     let lastAutoPlayedKey = '';
     let lastHighlightedSentIdx = -1;
 
+    // -------------------------------------------------------------
+    // LECTEUR DES 4 BALADOS BONUS (1 PAR COURS · PERSISTANCE + EXCLUSION TTS)
+    // -------------------------------------------------------------
+    const PODCAST_STORAGE_KEY = 'psy9613_e2_podcasts_v1';
+    const PODCAST_SPEEDS = [1, 1.25, 1.5, 1.75, 2];
+    const PODCAST_EPISODES = [
+      {
+        id: 'c8',
+        course: 8,
+        courseLabel: 'Cours 8',
+        shortTitle: 'Du cygne à quatre pattes aux transformeurs',
+        shortSub: 'Représentations distribuées, rétropropagation et interférence',
+        displayTitle: 'Cours 8 · Du cygne à quatre pattes aux transformeurs : représentations distribuées, rétropropagation et interférence',
+        durationSec: 1009.77,
+        durationLabel: '16:50',
+        file: 'podcasts_examen_2/PSY9613_E2_Balado_C08_Reseaux_Interference_Transformeurs.m4a',
+        traps: [
+          'Hiérarchie taxonomique de Quillian contre typicalité (« la poule est un animal » vérifié avant « oiseau »), problème des exceptions (aiguilles du pin) et reconstruction dynamique dans les représentations distribuées PDP.',
+          'Rétropropagation dans les unités cachées sans cible directe (trois pièges : annulation de contributions opposées, saturation au plafond de la courbe en S, unité émettrice inactive) et avantage de la covariation cohérente (ailes + plumes + vol) sur la simple fréquence (jaune).',
+          'Opposition entre dégradation sous bruit à poids fixes (retour des feuilles du pin et cygne à quatre pattes en démence sémantique) et interférence catastrophique liée à un apprentissage rapide sur représentations chevauchantes, puis passage de Word2Vec aux têtes d\'attention, au perceptron commun et à la profondeur par blocs des transformeurs.'
+        ]
+      },
+      {
+        id: 'c9',
+        course: 9,
+        courseLabel: 'Cours 9',
+        shortTitle: 'Test de Turing inversé, lois d\'échelle et chaîne de pensée',
+        shortSub: 'Vient-on de changer l\'amorce, les poids ou le calcul ?',
+        displayTitle: 'Cours 9 · Test de Turing inversé, lois d\'échelle et chaîne de pensée : vient-on de changer l\'amorce, les poids ou le calcul ?',
+        durationSec: 911.24,
+        durationLabel: '15:11',
+        file: 'podcasts_examen_2/PSY9613_E2_Balado_C09_LLM_Turing_Inverse_Echelle_Raisonnement.m4a',
+        traps: [
+          'Effet de l\'amorce en contexte et test de Turing inversé (dialogues du pont du Golden Gate avec contrôle factuel sur les Jeux olympiques, effet miroir avec LaMDA et démenti final de GPT-3) contre généralisation dans l\'espace latent au-delà du perroquet (go, DALL-E).',
+          'Traitement parallèle dans les couches contre boucle externe autorégressive héritée de NETtalk (parallèle prudent avec les boucles cortico-striatales) et limites d\'autonomie biologique (absence de buts propres, d\'allostasie et de mémoire épisodique durable hors session).',
+          'Distinction des trois lois d\'échelle (préentraînement, postentraînement SFT/RLHF/RLAIF/PPO avec modèle de référence fixe et risque de flatterie par loi de Goodhart, et calcul à l\'inférence par chaîne de pensée visible ou cachée sans modification des poids ; renforcement des processus contre renforcement des sorties).'
+        ]
+      },
+      {
+        id: 'c10',
+        course: 10,
+        courseLabel: 'Cours 10',
+        shortTitle: 'Caméra en chambre d\'hôpital, biais et opacité',
+        shortSub: 'Où la justification éthique et épistémique se brise-t-elle ?',
+        displayTitle: 'Cours 10 · Caméra en chambre d\'hôpital, biais et opacité : où la justification éthique et épistémique se brise-t-elle ?',
+        durationSec: 1003.73,
+        durationLabel: '16:44',
+        file: 'podcasts_examen_2/PSY9613_E2_Balado_C10_Intelligence_Ambiante_Biais_Opacite.m4a',
+        traps: [
+          'Ruptures entre performance technique en test inédit et bénéfice clinique réel (chute ou lever du lit sans circuit d\'alerte effectif, décalage temporel entre captation de recherche et visionnement différé).',
+          'Survie de la réidentification au retrait des noms (compromis entre image thermique floue et lisibilité d\'annotation, évaluation du risque selon le destinataire et le poste isolé sans effacement du visage) et échec de toute dispense de consentement dès que le recueil demeure praticable malgré un risque minime.',
+          'Biais culturels d\'annotation et boucle auto-réalisatrice de la police prédictive (données produites par l\'observation), puis distinction de Pierre Poirier entre injustice testimoniale (crédibilité rabotée par préjugé ou variable proxy), injustice herméneutique (absence de catégorie, ex. harcèlement par domotique) et double sens de l\'opacité face à un refus hypothécaire (intelligibilité/explainability contre explicabilité/accountability).'
+        ]
+      },
+      {
+        id: 'c12',
+        course: 12,
+        courseLabel: 'Cours 12',
+        shortTitle: 'Interfaces cognitives et collaboration humain-IA',
+        shortSub: 'Vraie complémentarité, calibrage sans corrigé et autorité décisionnelle',
+        displayTitle: 'Cours 12 · Interfaces cognitives et collaboration humain-IA : vraie complémentarité, calibrage sans corrigé et autorité décisionnelle',
+        durationSec: 992.68,
+        durationLabel: '16:33',
+        file: 'podcasts_examen_2/PSY9613_E2_Balado_C12_Interfaces_Complementarite_Autorite_IA.m4a',
+        traps: [
+          'Double condition stricte de la complémentarité chez Steyvers et Kumar (battre l\'humain seul ET battre l\'IA seule ; plafond imposé par les erreurs partagées) et calibrage du modèle mental sans corrigé à partir des cas de forte confiance personnelle (piège des erreurs humaines commises avec assurance).',
+          'Effets distincts du moment d\'affichage (simultané, prise de position préalable obligatoire, aide sur demande au faible recours ambigu, délai avant l\'avis contre temps pour inspecter l\'erreur) et supervision à distance (conscience de la situation en trois niveaux sur le camion arrêté, concurrence de saillance, baisse de vigilance entre les pointes de charge).',
+          'Piège des explications persuasives qui augmentent l\'adhésion aux avis faux autant qu\'aux avis justes (distinction saillance, affordance perceptible et rétroaction ; forces par défaut, incertitude du cas et localisation sur la pièce), et dissociation de Mario Passalacqua entre autorité décisionnelle, sentiment vécu d\'agentivité et apprentissage réel selon l\'opération cognitive déléguée.'
+        ]
+      }
+    ];
+
+    const podcastAudio = new Audio();
+    podcastAudio.preload = 'metadata';
+    let podcastState = { activeId: 'c8', speed: 1, positions: {} };
+    let podcastTrapsOpen = false;
+    let podcastLoadedId = null;
+    let podcastLastSavedAt = 0;
+
+    try {
+      const rawPod = localStorage.getItem(PODCAST_STORAGE_KEY);
+      if (rawPod) {
+        const parsed = JSON.parse(rawPod);
+        if (parsed && typeof parsed === 'object') {
+          if (PODCAST_EPISODES.some(e => e.id === parsed.activeId)) podcastState.activeId = parsed.activeId;
+          if (PODCAST_SPEEDS.includes(Number(parsed.speed))) podcastState.speed = Number(parsed.speed);
+          if (parsed.positions && typeof parsed.positions === 'object') podcastState.positions = parsed.positions;
+        }
+      }
+    } catch (e) {}
+
+    function getPodcastById(id) {
+      return PODCAST_EPISODES.find(e => e.id === id) || PODCAST_EPISODES[0];
+    }
+
+    function savePodcastState(force = false) {
+      const now = Date.now();
+      if (!force && now - podcastLastSavedAt < 1200) return;
+      podcastLastSavedAt = now;
+      try { localStorage.setItem(PODCAST_STORAGE_KEY, JSON.stringify(podcastState)); } catch (e) {}
+    }
+
+    function applyPodcastSpeed() {
+      try {
+        podcastAudio.playbackRate = podcastState.speed;
+        if ('preservesPitch' in podcastAudio) podcastAudio.preservesPitch = true;
+        if ('mozPreservesPitch' in podcastAudio) podcastAudio.mozPreservesPitch = true;
+        if ('webkitPreservesPitch' in podcastAudio) podcastAudio.webkitPreservesPitch = true;
+      } catch (e) {}
+    }
+
+    function pausePodcastAudio() {
+      if (!podcastAudio.paused) {
+        try { podcastAudio.pause(); } catch (e) {}
+      }
+      if (podcastLoadedId && Number.isFinite(podcastAudio.currentTime)) {
+        podcastState.positions[podcastLoadedId] = Math.floor(podcastAudio.currentTime);
+        savePodcastState(true);
+      }
+      syncPodcastUI();
+    }
+
+    ttsAudio.addEventListener('play', () => pausePodcastAudio());
+    podcastAudio.addEventListener('play', () => {
+      stopTtsAudio(true);
+      applyPodcastSpeed();
+      syncPodcastUI();
+    });
+    podcastAudio.addEventListener('pause', () => {
+      if (podcastLoadedId && Number.isFinite(podcastAudio.currentTime)) {
+        podcastState.positions[podcastLoadedId] = Math.floor(podcastAudio.currentTime);
+        savePodcastState(true);
+      }
+      syncPodcastUI();
+    });
+    podcastAudio.addEventListener('ended', () => {
+      if (podcastLoadedId) {
+        const ep = getPodcastById(podcastLoadedId);
+        podcastState.positions[podcastLoadedId] = Math.floor(ep.durationSec);
+        savePodcastState(true);
+      }
+      syncPodcastUI();
+    });
+    podcastAudio.addEventListener('timeupdate', () => {
+      if (podcastLoadedId && Number.isFinite(podcastAudio.currentTime)) {
+        podcastState.positions[podcastLoadedId] = podcastAudio.currentTime;
+        savePodcastState(false);
+      }
+      syncPodcastUI();
+    });
+    podcastAudio.addEventListener('loadedmetadata', () => {
+      applyPodcastSpeed();
+      syncPodcastUI();
+    });
+    window.addEventListener('pagehide', () => savePodcastState(true));
+
+    function ensurePodcastLoaded(epId) {
+      const ep = getPodcastById(epId);
+      if (podcastLoadedId === ep.id && podcastAudio.dataset.file === ep.file) {
+        applyPodcastSpeed();
+        return;
+      }
+      if (podcastLoadedId && Number.isFinite(podcastAudio.currentTime)) {
+        podcastState.positions[podcastLoadedId] = podcastAudio.currentTime;
+      }
+      podcastLoadedId = ep.id;
+      podcastAudio.dataset.file = ep.file;
+      podcastAudio.src = ep.file;
+      podcastAudio.load();
+      const savedSec = Number(podcastState.positions[ep.id] || 0);
+      const resumeAt = (savedSec > 0 && savedSec < ep.durationSec - 5) ? savedSec : 0;
+      const seekResume = () => {
+        applyPodcastSpeed();
+        if (resumeAt > 0) {
+          try { podcastAudio.currentTime = resumeAt; } catch (e) {}
+        }
+        syncPodcastUI();
+      };
+      if (podcastAudio.readyState >= 1) seekResume();
+      else podcastAudio.addEventListener('loadedmetadata', seekResume, { once: true });
+    }
+
+    function selectPodcastEpisode(epId, autoTogglePlay = true) {
+      const ep = getPodcastById(epId);
+      const wasActive = podcastState.activeId === ep.id;
+      podcastState.activeId = ep.id;
+      savePodcastState(true);
+
+      if (wasActive && autoTogglePlay) {
+        togglePodcastPlay();
+        return;
+      }
+      ensurePodcastLoaded(ep.id);
+      if (autoTogglePlay) {
+        stopTtsAudio(true);
+        const savedSec = Number(podcastState.positions[ep.id] || 0);
+        if (savedSec >= ep.durationSec - 5) {
+          podcastState.positions[ep.id] = 0;
+          try { podcastAudio.currentTime = 0; } catch (e) {}
+        }
+        applyPodcastSpeed();
+        podcastAudio.play().then(() => syncPodcastUI()).catch(() => syncPodcastUI());
+      }
+      updatePodcastPlayerHeaderDOM();
+      syncPodcastUI();
+    }
+
+    function togglePodcastPlay() {
+      const ep = getPodcastById(podcastState.activeId);
+      ensurePodcastLoaded(ep.id);
+      if (!podcastAudio.paused && !podcastAudio.ended) {
+        podcastAudio.pause();
+        return;
+      }
+      stopTtsAudio(true);
+      if (podcastAudio.ended || (Number.isFinite(podcastAudio.currentTime) && podcastAudio.currentTime >= ep.durationSec - 2)) {
+        try { podcastAudio.currentTime = 0; } catch (e) {}
+        podcastState.positions[ep.id] = 0;
+      }
+      applyPodcastSpeed();
+      podcastAudio.play().then(() => syncPodcastUI()).catch(() => syncPodcastUI());
+    }
+
+    function skipPodcastSeconds(delta) {
+      const ep = getPodcastById(podcastState.activeId);
+      ensurePodcastLoaded(ep.id);
+      const dur = (Number.isFinite(podcastAudio.duration) && podcastAudio.duration > 0) ? podcastAudio.duration : ep.durationSec;
+      const cur = (podcastLoadedId === ep.id && Number.isFinite(podcastAudio.currentTime))
+        ? podcastAudio.currentTime
+        : Number(podcastState.positions[ep.id] || 0);
+      const next = Math.max(0, Math.min(dur, cur + delta));
+      podcastState.positions[ep.id] = next;
+      try { podcastAudio.currentTime = next; } catch (e) {}
+      savePodcastState(true);
+      syncPodcastUI();
+    }
+
+    function seekPodcastSlider(val) {
+      const ep = getPodcastById(podcastState.activeId);
+      ensurePodcastLoaded(ep.id);
+      const dur = (Number.isFinite(podcastAudio.duration) && podcastAudio.duration > 0) ? podcastAudio.duration : ep.durationSec;
+      const pct = Math.max(0, Math.min(1000, Number(val) || 0)) / 1000;
+      const next = pct * dur;
+      podcastState.positions[ep.id] = next;
+      try { podcastAudio.currentTime = next; } catch (e) {}
+      savePodcastState(true);
+      syncPodcastUI();
+    }
+
+    function cyclePodcastSpeed() {
+      const idx = PODCAST_SPEEDS.indexOf(podcastState.speed);
+      podcastState.speed = PODCAST_SPEEDS[(idx + 1) % PODCAST_SPEEDS.length];
+      applyPodcastSpeed();
+      savePodcastState(true);
+      syncPodcastUI();
+    }
+
+    function togglePodcastTraps() {
+      podcastTrapsOpen = !podcastTrapsOpen;
+      updatePodcastPlayerHeaderDOM();
+    }
+
+    function updatePodcastPlayerHeaderDOM() {
+      const ep = getPodcastById(podcastState.activeId);
+      const titleEl = document.getElementById('podcastNowTitle');
+      if (titleEl) titleEl.textContent = `🎧 ${ep.displayTitle}`;
+      const trapsBtn = document.getElementById('podcastTrapsBtn');
+      if (trapsBtn) {
+        trapsBtn.textContent = podcastTrapsOpen ? '📌 Masquer les points clés ▴' : '📌 Points clés (3) ▾';
+        trapsBtn.setAttribute('aria-expanded', String(podcastTrapsOpen));
+      }
+      const panel = document.getElementById('podcastTrapsPanel');
+      if (panel) {
+        panel.classList.toggle('open', podcastTrapsOpen);
+        panel.innerHTML = `<ul>${ep.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+      }
+    }
+
+    function syncPodcastUI() {
+      if (screen !== 'home') return;
+      const activeEp = getPodcastById(podcastState.activeId);
+      const isPlaying = Boolean(podcastLoadedId === activeEp.id && !podcastAudio.paused && !podcastAudio.ended);
+
+      PODCAST_EPISODES.forEach(ep => {
+        const card = document.getElementById(`podcastCard_${ep.id}`);
+        if (!card) return;
+        const isAct = ep.id === activeEp.id;
+        const isCardPlaying = Boolean(isAct && isPlaying);
+        card.classList.toggle('active', isAct);
+        card.classList.toggle('playing', isCardPlaying);
+        const playIco = card.querySelector('.podcast-card-play');
+        if (playIco) playIco.textContent = isCardPlaying ? '⏸' : '▶';
+
+        const pos = (podcastLoadedId === ep.id && Number.isFinite(podcastAudio.currentTime))
+          ? podcastAudio.currentTime
+          : Number(podcastState.positions[ep.id] || 0);
+        const dur = (podcastLoadedId === ep.id && Number.isFinite(podcastAudio.duration) && podcastAudio.duration > 0)
+          ? podcastAudio.duration
+          : ep.durationSec;
+        const pct = dur > 0 ? Math.max(0, Math.min(100, (pos / dur) * 100)) : 0;
+        const fill = card.querySelector('.podcast-mini-fill');
+        if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+        const st = card.querySelector('.podcast-card-status');
+        if (st) {
+          if (isCardPlaying) st.textContent = `En lecture · ${formatMMSS(pos)} / ${ep.durationLabel}`;
+          else if (pos >= dur - 5 && dur > 0) st.textContent = `Écouté · ${ep.durationLabel}`;
+          else if (pos >= 3) st.textContent = `Reprise à ${formatMMSS(pos)} · ${ep.durationLabel}`;
+          else st.textContent = `Prêt · ${ep.durationLabel}`;
+        }
+      });
+
+      const dur = (podcastLoadedId === activeEp.id && Number.isFinite(podcastAudio.duration) && podcastAudio.duration > 0)
+        ? podcastAudio.duration
+        : activeEp.durationSec;
+      const cur = (podcastLoadedId === activeEp.id && Number.isFinite(podcastAudio.currentTime))
+        ? podcastAudio.currentTime
+        : Number(podcastState.positions[activeEp.id] || 0);
+
+      const playBtn = document.getElementById('podcastPlayBtn');
+      if (playBtn) playBtn.innerHTML = isPlaying ? '<span>⏸</span><span>Pause</span>' : '<span>▶</span><span>Écouter</span>';
+      const curEl = document.getElementById('podcastCurTime');
+      if (curEl) curEl.textContent = formatMMSS(cur);
+      const durEl = document.getElementById('podcastDurTime');
+      if (durEl) durEl.textContent = formatMMSS(dur);
+      const slider = document.getElementById('podcastSeekSlider');
+      if (slider && document.activeElement !== slider) {
+        slider.value = dur > 0 ? String(Math.round((cur / dur) * 1000)) : '0';
+      }
+      const speedBtn = document.getElementById('podcastSpeedBtn');
+      if (speedBtn) speedBtn.textContent = `${String(podcastState.speed).replace('.', ',')}×`;
+    }
+
+    function buildHomePodcastsHTML() {
+      const activeEp = getPodcastById(podcastState.activeId);
+      const isPlaying = Boolean(podcastLoadedId === activeEp.id && !podcastAudio.paused && !podcastAudio.ended);
+
+      const cardsHTML = PODCAST_EPISODES.map(ep => {
+        const isAct = ep.id === activeEp.id;
+        const isCardPlaying = Boolean(isAct && isPlaying);
+        const pos = (podcastLoadedId === ep.id && Number.isFinite(podcastAudio.currentTime))
+          ? podcastAudio.currentTime
+          : Number(podcastState.positions[ep.id] || 0);
+        const pct = ep.durationSec > 0 ? Math.max(0, Math.min(100, (pos / ep.durationSec) * 100)) : 0;
+        let statusTxt = `Prêt · ${ep.durationLabel}`;
+        if (isCardPlaying) statusTxt = `En lecture · ${formatMMSS(pos)} / ${ep.durationLabel}`;
+        else if (pos >= ep.durationSec - 5) statusTxt = `Écouté · ${ep.durationLabel}`;
+        else if (pos >= 3) statusTxt = `Reprise à ${formatMMSS(pos)} · ${ep.durationLabel}`;
+
+        return `
+          <button type="button" class="podcast-card ${isAct ? 'active' : ''} ${isCardPlaying ? 'playing' : ''}" id="podcastCard_${ep.id}" onclick="selectPodcastEpisode('${ep.id}', true)" aria-label="${esc(ep.displayTitle)}">
+            <div class="podcast-card-top">
+              <div class="podcast-card-pills">
+                <span class="podcast-course-pill">${esc(ep.courseLabel)}</span>
+                <span class="podcast-dur-pill">${esc(ep.durationLabel)}</span>
+              </div>
+              <span class="podcast-card-play" aria-hidden="true">${isCardPlaying ? '⏸' : '▶'}</span>
+            </div>
+            <div>
+              <div class="podcast-card-title">${esc(ep.shortTitle)}</div>
+              <div class="podcast-card-sub">${esc(ep.shortSub)}</div>
+            </div>
+            <div class="podcast-card-foot">
+              <div class="podcast-mini-track"><div class="podcast-mini-fill" style="width: ${pct.toFixed(1)}%"></div></div>
+              <div class="podcast-card-status">${esc(statusTxt)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const cur = (podcastLoadedId === activeEp.id && Number.isFinite(podcastAudio.currentTime))
+        ? podcastAudio.currentTime
+        : Number(podcastState.positions[activeEp.id] || 0);
+      const seekVal = activeEp.durationSec > 0 ? Math.round((cur / activeEp.durationSec) * 1000) : 0;
+
+      return `
+        <section class="home-podcasts" aria-label="Podcasts de révision par cours">
+          <div class="home-podcasts-head">
+            <div class="home-podcasts-head-left">
+              <span class="podcasts-title">🎧 Podcasts de révision</span>
+              <span class="podcasts-badge">Bonus · 4 cours</span>
+            </div>
+            <span class="podcasts-sub">1 épisode approfondi par cours (15 à 17 min)</span>
+          </div>
+
+          <div class="podcast-cards-grid">${cardsHTML}</div>
+
+          <div class="podcast-player-bar">
+            <div class="podcast-player-meta">
+              <div class="podcast-now-title" id="podcastNowTitle">🎧 ${esc(activeEp.displayTitle)}</div>
+              <button type="button" class="podcast-traps-toggle" id="podcastTrapsBtn" onclick="togglePodcastTraps()" aria-expanded="${String(podcastTrapsOpen)}">${podcastTrapsOpen ? '📌 Masquer les points clés ▴' : '📌 Points clés (3) ▾'}</button>
+            </div>
+            <div class="podcast-controls-row">
+              <button type="button" class="podcast-ctrl-btn" onclick="skipPodcastSeconds(-15)" title="Reculer de 15 secondes" aria-label="Reculer de 15 secondes">⏪ -15 s</button>
+              <button type="button" class="podcast-ctrl-btn primary" id="podcastPlayBtn" onclick="togglePodcastPlay()">${isPlaying ? '<span>⏸</span><span>Pause</span>' : '<span>▶</span><span>Écouter</span>'}</button>
+              <button type="button" class="podcast-ctrl-btn" onclick="skipPodcastSeconds(15)" title="Avancer de 15 secondes" aria-label="Avancer de 15 secondes">+15 s ⏩</button>
+              <div class="podcast-seek-wrap">
+                <span class="podcast-time-lbl" id="podcastCurTime">${formatMMSS(cur)}</span>
+                <input type="range" class="podcast-seek-slider" id="podcastSeekSlider" min="0" max="1000" value="${seekVal}" oninput="seekPodcastSlider(this.value)" aria-label="Progression du podcast">
+                <span class="podcast-time-lbl" id="podcastDurTime">${esc(activeEp.durationLabel)}</span>
+              </div>
+              <button type="button" class="podcast-ctrl-btn" id="podcastSpeedBtn" onclick="cyclePodcastSpeed()" title="Changer la vitesse de lecture" aria-label="Vitesse de lecture">${String(podcastState.speed).replace('.', ',')}×</button>
+            </div>
+            <div class="podcast-traps-panel ${podcastTrapsOpen ? 'open' : ''}" id="podcastTrapsPanel">
+              <ul>${activeEp.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
     function getAudioEntry(itemId) {
       if (!audioManifest || !audioManifest.items) return null;
       return audioManifest.items[itemId] || null;
@@ -11628,6 +12509,7 @@
     }
 
     function openMode(mode) {
+      pausePodcastAudio();
       stopTtsAudio(false);
       lastAutoPlayedKey = '';
       screen = mode;
@@ -11811,6 +12693,7 @@
             </div>
           </section>
           ${stageHTML}
+          ${buildHomePodcastsHTML()}
         </main>
 
         <footer class="tv-bottombar home-bottombar">

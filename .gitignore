@@ -13,6 +13,9 @@ PSY9613*.mp4
 !02_Lectures_et_Articles/**/Podcast/*.m4a
 !02_Lectures_et_Articles/Semaine_02_IA_Perspectives_historiques/Podcast/*.m4a
 !02_Lectures_et_Articles/Semaine_03_Traitement_information/Podcast/*.m4a
+!podcasts_examen_2/*.m4a
+podcasts_examen_2/*.md
+podcasts_examen_2/*.json
 
 # OS / Temporaires
 Thumbs.db
@@ -20,3 +23,31 @@ Thumbs.db
 *.tmp
 *.zip
 scratch/
+
+# Protection stricte vie privée & archives locales hors GitHub Pages public
+04_Examens_et_Syntheses/Examen_2/
+DÉBAT/
+05_Coordination_Inter-Cours/
+Hien/
+A_Transmettre_GOLD_AGY/
+Preparation_AI_Studio_*/
+revision_examen_1_c1_c5/
+00_RELAIS_EVERFREE_SCARS.md
+00_Plan_du_cours/*EVALUATION*
+00_Plan_du_cours/*COURRIELS*
+00_Plan_du_cours/Entente_evaluation*
+01_Diapositives_et_Notes/notes_seance_*
+01_Diapositives_et_Notes/*Transitions_RAW*
+01_Diapositives_et_Notes/CONSIGNE_POUR_SCARS*
+01_Diapositives_et_Notes/MANDAT_QG_*
+01_Diapositives_et_Notes/FEU_VERT_QG_*
+01_Diapositives_et_Notes/RAPPORT_PREPARATION_*
+01_Diapositives_et_Notes/LIVRAISON_CERTIFIEE_*
+03_Debats_et_Presentations/
+*Transitions_RAW.md
+PSY9613-*_GOLD*.md
+PSY9613-*_PREP_GOLD*.json
+PSY9613-*_TIMELESS_GOLD*.txt
+Feuille_Michel_*.pdf
+PROMPT_POUR_QG_PSY7010_*.md
+
