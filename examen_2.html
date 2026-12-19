@@ -495,10 +495,12 @@
     }
 
     /* Survol Souris */
-    .option-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--accent);
-      transform: translateX(4px);
+    @media (hover: hover) and (pointer: fine) {
+      .option-card:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--accent);
+        transform: translateX(4px);
+      }
     }
 
     /* Focus Air Mouse (Touches Fléchées Haut / Bas) */
@@ -12571,6 +12573,7 @@
     let filteredQuestions = [];
     let currentIndex = 0;
     let focusedOptionIndex = -1;
+    let focusedOptionSource = null;
     let inspectedOptionIdx = null;
     let showAllOptions = false;
     let fcFlipped = false;
@@ -12736,6 +12739,8 @@
       } catch (e) {
         currentIndex = 0;
       }
+      focusedOptionIndex = -1;
+      focusedOptionSource = null;
       inspectedOptionIdx = null;
       showAllOptions = false;
     }
@@ -12776,6 +12781,8 @@
       stopTtsAudio(false);
       lastAutoPlayedKey = '';
       screen = 'home';
+      focusedOptionIndex = -1;
+      focusedOptionSource = null;
       fcFlipped = false;
       closeSourceModal();
       render();
@@ -13039,7 +13046,7 @@
           : '❌';
         const onclickAttr = hasAnswered
           ? `onclick="inspectOption(${idx})"`
-          : `onclick="selectOption(${idx})" onmouseenter="hoverOption(${idx})"`;
+          : `onclick="selectOption(${idx})" onmouseenter="hoverOption(${idx})" onmouseleave="leaveOption(${idx})"`;
         const optAudioBtnHTML = (qAudio && qAudio.o && Array.isArray(qAudio.o.ranges) && qAudio.o.ranges[idx])
           ? `<button type="button" class="opt-audio-btn" data-qid="${esc(q.id)}" data-opt-idx="${idx}" onclick="event.stopPropagation(); toggleOptionAudio('${esc(q.id)}', ${idx})" title="Écouter uniquement l'option ${LETTERS[idx]} (sans la sélectionner)" aria-label="Écouter l'option ${LETTERS[idx]}">▶</button>`
           : '';
@@ -13140,7 +13147,7 @@
             <h1 class="tv-question-text" id="questionText">${esc(q.stem)}</h1>
           </div>
 
-          <div class="tv-options" id="optionsContainer">${optionsHTML}</div>
+          <div class="tv-options" id="optionsContainer" onmouseleave="clearFocusedOption(true)">${optionsHTML}</div>
 
           ${feedbackHTML}
         </main>
@@ -13328,9 +13335,31 @@
       }
     }
 
-    function hoverOption(idx) {
-      focusedOptionIndex = idx;
+    function canHoverFinePointer() {
+      return Boolean(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    }
+
+    function clearFocusedOption(onlyMouse = false) {
+      if (onlyMouse && focusedOptionSource !== 'mouse') return;
+      if (focusedOptionIndex === -1 && focusedOptionSource === null) return;
+      focusedOptionIndex = -1;
+      focusedOptionSource = null;
       updateFocusedOptionUI();
+    }
+
+    function hoverOption(idx) {
+      if (!canHoverFinePointer()) return;
+      focusedOptionIndex = idx;
+      focusedOptionSource = 'mouse';
+      updateFocusedOptionUI();
+    }
+
+    function leaveOption(idx) {
+      if (focusedOptionSource === 'mouse' && focusedOptionIndex === idx) {
+        focusedOptionIndex = -1;
+        focusedOptionSource = null;
+        updateFocusedOptionUI();
+      }
     }
 
     function updateFocusedOptionUI() {
@@ -13378,6 +13407,8 @@
         timestamp: now
       });
       if (activityLog.length > 5000) activityLog.length = 5000;
+      focusedOptionIndex = -1;
+      focusedOptionSource = null;
       inspectedOptionIdx = idx;
       if (isCorr) playCoinSound();
       persistAllState();
@@ -13406,6 +13437,7 @@
         lastAutoPlayedKey = '';
         currentIndex--;
         focusedOptionIndex = -1;
+        focusedOptionSource = null;
         inspectedOptionIdx = null;
         showAllOptions = false;
         saveCurrentIndex();
@@ -13419,6 +13451,7 @@
         lastAutoPlayedKey = '';
         currentIndex++;
         focusedOptionIndex = -1;
+        focusedOptionSource = null;
         inspectedOptionIdx = null;
         showAllOptions = false;
         saveCurrentIndex();
@@ -14880,6 +14913,15 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (guideOpen) { closeGuideModal(); return; }
         if (statsOpen) { closeStatsModal(); return; }
         if (modalOpen) { closeSourceModal(); return; }
+        if (screen === 'quiz') {
+          const curQ = filteredQuestions[currentIndex];
+          const curAnswered = Boolean(curQ && userProgress[curQ.id]);
+          if (curQ && !curAnswered && focusedOptionIndex !== -1) {
+            e.preventDefault();
+            clearFocusedOption(false);
+            return;
+          }
+        }
         if (!document.fullscreenElement && screen !== 'home') { goHome(); return; }
       }
       if (reportOpen) return;
@@ -14914,12 +14956,14 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         if (e.key === 'ArrowUp' && !answered) {
           e.preventDefault();
           focusedOptionIndex = focusedOptionIndex <= 0 ? 3 : focusedOptionIndex - 1;
+          focusedOptionSource = 'keyboard';
           updateFocusedOptionUI();
           return;
         }
         if (e.key === 'ArrowDown' && !answered) {
           e.preventDefault();
           focusedOptionIndex = (focusedOptionIndex < 0 || focusedOptionIndex >= 3) ? 0 : focusedOptionIndex + 1;
+          focusedOptionSource = 'keyboard';
           updateFocusedOptionUI();
           return;
         }
