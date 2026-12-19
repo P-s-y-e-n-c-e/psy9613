@@ -11834,72 +11834,7 @@
     // -------------------------------------------------------------
     const PODCAST_STORAGE_KEY = 'psy9613_e2_podcasts_v1';
     const PODCAST_SPEEDS = [1, 1.25, 1.5, 1.75, 2];
-    const PODCAST_EPISODES = [
-      {
-        id: 'c8',
-        course: 8,
-        courseLabel: 'Cours 8',
-        shortTitle: 'Du cygne à quatre pattes aux transformeurs',
-        shortSub: 'Représentations distribuées, rétropropagation et interférence',
-        displayTitle: 'Cours 8 · Du cygne à quatre pattes aux transformeurs : représentations distribuées, rétropropagation et interférence',
-        durationSec: 1009.77,
-        durationLabel: '16:50',
-        file: 'podcasts_examen_2/PSY9613_E2_Balado_C08_Reseaux_Interference_Transformeurs.m4a',
-        traps: [
-          'Hiérarchie taxonomique de Quillian contre typicalité (« la poule est un animal » vérifié avant « oiseau »), problème des exceptions (aiguilles du pin) et reconstruction dynamique dans les représentations distribuées PDP.',
-          'Rétropropagation dans les unités cachées sans cible directe (trois pièges : annulation de contributions opposées, saturation au plafond de la courbe en S, unité émettrice inactive) et avantage de la covariation cohérente (ailes + plumes + vol) sur la simple fréquence (jaune).',
-          'Opposition entre dégradation sous bruit à poids fixes (retour des feuilles du pin et cygne à quatre pattes en démence sémantique) et interférence catastrophique liée à un apprentissage rapide sur représentations chevauchantes, puis passage de Word2Vec aux têtes d\'attention, au perceptron commun et à la profondeur par blocs des transformeurs.'
-        ]
-      },
-      {
-        id: 'c9',
-        course: 9,
-        courseLabel: 'Cours 9',
-        shortTitle: 'Test de Turing inversé, lois d\'échelle et chaîne de pensée',
-        shortSub: 'Vient-on de changer l\'amorce, les poids ou le calcul ?',
-        displayTitle: 'Cours 9 · Test de Turing inversé, lois d\'échelle et chaîne de pensée : vient-on de changer l\'amorce, les poids ou le calcul ?',
-        durationSec: 911.24,
-        durationLabel: '15:11',
-        file: 'podcasts_examen_2/PSY9613_E2_Balado_C09_LLM_Turing_Inverse_Echelle_Raisonnement.m4a',
-        traps: [
-          'Effet de l\'amorce en contexte et test de Turing inversé (dialogues du pont du Golden Gate avec contrôle factuel sur les Jeux olympiques, effet miroir avec LaMDA et démenti final de GPT-3) contre généralisation dans l\'espace latent au-delà du perroquet (go, DALL-E).',
-          'Traitement parallèle dans les couches contre boucle externe autorégressive héritée de NETtalk (parallèle prudent avec les boucles cortico-striatales) et limites d\'autonomie biologique (absence de buts propres, d\'allostasie et de mémoire épisodique durable hors session).',
-          'Distinction des trois lois d\'échelle (préentraînement, postentraînement SFT/RLHF/RLAIF/PPO avec modèle de référence fixe et risque de flatterie par loi de Goodhart, et calcul à l\'inférence par chaîne de pensée visible ou cachée sans modification des poids ; renforcement des processus contre renforcement des sorties).'
-        ]
-      },
-      {
-        id: 'c10',
-        course: 10,
-        courseLabel: 'Cours 10',
-        shortTitle: 'Caméra en chambre d\'hôpital, biais et opacité',
-        shortSub: 'Où la justification éthique et épistémique se brise-t-elle ?',
-        displayTitle: 'Cours 10 · Caméra en chambre d\'hôpital, biais et opacité : où la justification éthique et épistémique se brise-t-elle ?',
-        durationSec: 1003.73,
-        durationLabel: '16:44',
-        file: 'podcasts_examen_2/PSY9613_E2_Balado_C10_Intelligence_Ambiante_Biais_Opacite.m4a',
-        traps: [
-          'Ruptures entre performance technique en test inédit et bénéfice clinique réel (chute ou lever du lit sans circuit d\'alerte effectif, décalage temporel entre captation de recherche et visionnement différé).',
-          'Survie de la réidentification au retrait des noms (compromis entre image thermique floue et lisibilité d\'annotation, évaluation du risque selon le destinataire et le poste isolé sans effacement du visage) et échec de toute dispense de consentement dès que le recueil demeure praticable malgré un risque minime.',
-          'Biais culturels d\'annotation et boucle auto-réalisatrice de la police prédictive (données produites par l\'observation), puis distinction de Pierre Poirier entre injustice testimoniale (crédibilité rabotée par préjugé ou variable proxy), injustice herméneutique (absence de catégorie, ex. harcèlement par domotique) et double sens de l\'opacité face à un refus hypothécaire (intelligibilité/explainability contre explicabilité/accountability).'
-        ]
-      },
-      {
-        id: 'c12',
-        course: 12,
-        courseLabel: 'Cours 12',
-        shortTitle: 'Interfaces cognitives et collaboration humain-IA',
-        shortSub: 'Vraie complémentarité, calibrage sans corrigé et autorité décisionnelle',
-        displayTitle: 'Cours 12 · Interfaces cognitives et collaboration humain-IA : vraie complémentarité, calibrage sans corrigé et autorité décisionnelle',
-        durationSec: 992.68,
-        durationLabel: '16:33',
-        file: 'podcasts_examen_2/PSY9613_E2_Balado_C12_Interfaces_Complementarite_Autorite_IA.m4a',
-        traps: [
-          'Double condition stricte de la complémentarité chez Steyvers et Kumar (battre l\'humain seul ET battre l\'IA seule ; plafond imposé par les erreurs partagées) et calibrage du modèle mental sans corrigé à partir des cas de forte confiance personnelle (piège des erreurs humaines commises avec assurance).',
-          'Effets distincts du moment d\'affichage (simultané, prise de position préalable obligatoire, aide sur demande au faible recours ambigu, délai avant l\'avis contre temps pour inspecter l\'erreur) et supervision à distance (conscience de la situation en trois niveaux sur le camion arrêté, concurrence de saillance, baisse de vigilance entre les pointes de charge).',
-          'Piège des explications persuasives qui augmentent l\'adhésion aux avis faux autant qu\'aux avis justes (distinction saillance, affordance perceptible et rétroaction ; forces par défaut, incertitude du cas et localisation sur la pièce), et dissociation de Mario Passalacqua entre autorité décisionnelle, sentiment vécu d\'agentivité et apprentissage réel selon l\'opération cognitive déléguée.'
-        ]
-      }
-    ];
+    const PODCAST_EPISODES = [];
 
     const podcastAudio = new Audio();
     podcastAudio.preload = 'metadata';
@@ -11931,6 +11866,7 @@
     }
 
     function savePodcastState(force = false) {
+      if (!PODCAST_EPISODES.length) return;
       const now = Date.now();
       if (!force && now - podcastLastSavedAt < 1200) return;
       podcastLastSavedAt = now;
@@ -12014,6 +11950,7 @@
     window.addEventListener('pagehide', () => savePodcastState(true));
 
     function ensurePodcastLoaded(epId) {
+      if (!PODCAST_EPISODES.length) return;
       const ep = getPodcastById(epId);
       if (podcastLoadedId === ep.id && podcastAudio.dataset.file === ep.file) {
         applyPodcastSpeed();
@@ -12042,6 +11979,7 @@
     }
 
     function selectPodcastEpisode(epId, autoTogglePlay = true) {
+      if (!PODCAST_EPISODES.length) return;
       const ep = getPodcastById(epId);
       const wasActive = podcastState.activeId === ep.id;
       podcastState.activeId = ep.id;
@@ -12067,6 +12005,7 @@
     }
 
     function togglePodcastPlay() {
+      if (!PODCAST_EPISODES.length) return;
       const ep = getPodcastById(podcastState.activeId);
       ensurePodcastLoaded(ep.id);
       if (!podcastAudio.paused && !podcastAudio.ended) {
@@ -12083,6 +12022,7 @@
     }
 
     function skipPodcastSeconds(delta) {
+      if (!PODCAST_EPISODES.length) return;
       const ep = getPodcastById(podcastState.activeId);
       ensurePodcastLoaded(ep.id);
       const dur = (Number.isFinite(podcastAudio.duration) && podcastAudio.duration > 0) ? podcastAudio.duration : ep.durationSec;
@@ -12097,6 +12037,7 @@
     }
 
     function seekPodcastSlider(val) {
+      if (!PODCAST_EPISODES.length) return;
       const ep = getPodcastById(podcastState.activeId);
       ensurePodcastLoaded(ep.id);
       const dur = (Number.isFinite(podcastAudio.duration) && podcastAudio.duration > 0) ? podcastAudio.duration : ep.durationSec;
@@ -12154,6 +12095,7 @@
     }
 
     function updatePodcastPlayerHeaderDOM() {
+      if (!PODCAST_EPISODES.length) return;
       const ep = getPodcastById(podcastState.activeId);
       const titleEl = document.getElementById('podcastNowTitle');
       if (titleEl) titleEl.textContent = `🎧 ${ep.displayTitle}`;
@@ -12170,6 +12112,7 @@
     }
 
     function syncPodcastUI() {
+      if (!PODCAST_EPISODES.length) return;
       if (screen !== 'home') return;
       const activeEp = getPodcastById(podcastState.activeId);
       const isPlaying = Boolean(podcastLoadedId === activeEp.id && !podcastAudio.paused && !podcastAudio.ended);
@@ -12237,6 +12180,7 @@
     }
 
     function buildHomePodcastsHTML() {
+      if (!PODCAST_EPISODES.length) return '';
       const activeEp = getPodcastById(podcastState.activeId);
       const isPlaying = Boolean(podcastLoadedId === activeEp.id && !podcastAudio.paused && !podcastAudio.ended);
 
