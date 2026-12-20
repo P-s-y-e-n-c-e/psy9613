@@ -13671,10 +13671,10 @@
 }
   </script>
 
-  <script src="sources_c8.js?v=20261220011003"></script>
-  <script src="sources_c9.js?v=20261220011003"></script>
-  <script src="sources_c10.js?v=20261220011003"></script>
-  <script src="sources_c12.js?v=20261220011003"></script>
+  <script src="sources_c8.js?v=20261220011816"></script>
+  <script src="sources_c9.js?v=20261220011816"></script>
+  <script src="sources_c10.js?v=20261220011816"></script>
+  <script src="sources_c12.js?v=20261220011816"></script>
   <script>
     "use strict";
 
@@ -13978,8 +13978,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T01:10:03-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 1 h 10';
+    const SITE_UPDATED_ISO = '2026-12-20T01:18:16-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 1 h 18';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -13999,6 +13999,7 @@
     const INDEX_KEY = 'psy9613_exam2_v2_current_idx';
     const NAV_SESSION_KEY = 'psy9613_exam2_v2_nav_state';
     const FILTER_KEY = 'psy9613_exam2_v2_filter';
+    const RETRY_FOCUS_KEY = 'psy9613_e2_retry_focus_v1';
     const RANDOM_KEY = 'psy9613_exam2_v2_random';
     const SHUFFLE_ORDER_KEY = 'psy9613_exam2_v2_shuffle_ids';
     const SOUND_KEY = 'psy9613_exam2_v2_sound';
@@ -14607,6 +14608,16 @@
     });
 
     let retryFocusIds = null;
+
+    function saveRetryFocusIds() {
+      try {
+        if (retryFocusIds && retryFocusIds.size > 0) {
+          localStorage.setItem(RETRY_FOCUS_KEY, JSON.stringify([...retryFocusIds]));
+        } else {
+          localStorage.removeItem(RETRY_FOCUS_KEY);
+        }
+      } catch (e) {}
+    }
 
     function openStateDB() {
       return new Promise((resolve, reject) => {
@@ -16406,12 +16417,7 @@
     function rebuildQuestionList(keepExistingOrder = false) {
       let list = RAW_QUESTIONS.filter(matchesFilters);
       if (retryFocusIds && retryFocusIds.size > 0) {
-        const subset = list.filter(q => retryFocusIds.has(q.id));
-        if (subset.length > 0) {
-          list = subset;
-        } else {
-          retryFocusIds = null;
-        }
+        list = list.filter(q => retryFocusIds.has(q.id));
       }
 
       if (isRandomMode) {
@@ -16470,7 +16476,6 @@
       stopTtsAudio(false);
       lastAutoPlayedKey = '';
       activeFilter = next;
-      retryFocusIds = null;
       try { localStorage.setItem(FILTER_KEY, activeFilter); } catch (e) {}
       currentIndex = 0;
       saveCurrentIndex();
@@ -16481,6 +16486,7 @@
 
     function exitRetryFocus() {
       retryFocusIds = null;
+      saveRetryFocusIds();
       currentIndex = 0;
       saveCurrentIndex();
       rebuildQuestionList(true);
@@ -16535,7 +16541,11 @@
       if (!forCards) {
         html += `<button class="tv-btn tv-btn-shuffle ${isRandomMode ? 'active' : ''}" id="shuffleToggleBtn" onclick="toggleRandomMode()" aria-pressed="${isRandomMode ? 'true' : 'false'}" title="${isRandomMode ? 'Ordre actuel : Mélangé (cliquer pour suivre en ordre fixe) [R]' : 'Ordre actuel : En ordre fixe (cliquer pour mélanger) [R]'}"><span>${isRandomMode ? '🔀' : '🔢'}</span> <span id="shuffleText">${isRandomMode ? 'Mélangé' : 'En ordre'}</span></button>`;
         if (retryFocusIds && retryFocusIds.size > 0) {
-          html += `<button class="retry-focus-chip" onclick="exitRetryFocus()" title="Quitter la série ciblée sans aide">🎯 À maîtriser (${retryFocusIds.size}) ✕</button>`;
+          const scopedRetryCount = RAW_QUESTIONS.filter(q => matchesFilters(q) && retryFocusIds.has(q.id)).length;
+          const retryLabel = (activeFilter !== 'all' && scopedRetryCount !== retryFocusIds.size)
+            ? `🎯 À maîtriser (${scopedRetryCount}/${retryFocusIds.size}) ✕`
+            : `🎯 À maîtriser (${retryFocusIds.size}) ✕`;
+          html += `<button class="retry-focus-chip" onclick="exitRetryFocus()" title="Quitter la série ciblée sans aide">${retryLabel}</button>`;
         }
       }
       return html;
@@ -16727,6 +16737,22 @@
 
     function renderQuiz() {
       if (filteredQuestions.length === 0) {
+        const hasRetryTarget = Boolean(retryFocusIds && retryFocusIds.size > 0);
+        const remainingInOtherCourses = hasRetryTarget
+          ? RAW_QUESTIONS.filter(q => retryFocusIds.has(q.id)).length
+          : 0;
+        const emptyTitle = hasRetryTarget
+          ? 'Aucune question de la cible dans ce cours'
+          : 'Aucune question pour ce filtre';
+        const emptyDesc = hasRetryTarget
+          ? `${remainingInOtherCourses} question${remainingInOtherCourses > 1 ? 's' : ''} « À maîtriser » reste${remainingInOtherCourses > 1 ? 'nt' : ''} dans ${activeFilter === 'all' ? 'la cible' : 'un autre cours'}.`
+          : 'Choisis un autre cours ou affiche toutes les questions.';
+        const emptyActions = hasRetryTarget
+          ? `<div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+               <button class="btn-advance" onclick="setCourseFilter('all');">Voir toute la cible</button>
+               <button class="nav-arrow-btn" onclick="exitRetryFocus();">Quitter la cible</button>
+             </div>`
+          : `<button class="btn-advance" onclick="setCourseFilter('all');">Afficher toutes les questions</button>`;
         return `
           <header class="tv-topbar">
             <div class="tv-brand">
@@ -16742,9 +16768,9 @@
           <main class="home-stage">
             <div class="home-empty">
               <img src="toadette.png" alt="Toadette" class="home-hero-mascot">
-              <h2>Aucune question pour ce filtre</h2>
-              <p>Choisis un autre cours ou affiche toutes les questions.</p>
-              <button class="btn-advance" onclick="setCourseFilter('all');">Afficher toutes les questions</button>
+              <h2>${emptyTitle}</h2>
+              <p>${emptyDesc}</p>
+              ${emptyActions}
             </div>
           </main>
           <footer class="tv-bottombar">
@@ -17415,6 +17441,7 @@
         userProgress = {};
         consultedDraft = {};
         retryFocusIds = null;
+        saveRetryFocusIds();
         currentIndex = 0;
         inspectedOptionIdx = null;
         showAllOptions = false;
@@ -17595,6 +17622,7 @@
       const targetQ = QUESTIONS_BY_ID.get(qId);
       if (!targetQ) return;
       retryFocusIds = null;
+      saveRetryFocusIds();
       if (activeFilter !== 'all' && parseInt(activeFilter, 10) !== targetQ.course) {
         activeFilter = 'all';
         try { localStorage.setItem(FILTER_KEY, 'all'); } catch (e) {}
@@ -17620,9 +17648,11 @@
       jumpToQuestion(qId);
     }
 
-    function retryNeedsPractice() {
+    function retryNeedsPractice(scope = 'current') {
+      const useCurrentFilter = (scope !== 'all' && activeFilter !== 'all');
       const targetIds = RAW_QUESTIONS
         .filter(q => {
+          if (useCurrentFilter && !matchesFilters(q)) return false;
           const p = userProgress[q.id];
           return p && (!p.isCorrect || p.consultedSource);
         })
@@ -17635,12 +17665,15 @@
         syncMeta.deleted_quiz[id] = now;
       });
       retryFocusIds = new Set(targetIds);
+      saveRetryFocusIds();
       persistAllState();
       closeStatsModal();
       stopTtsAudio(false);
       lastAutoPlayedKey = '';
-      activeFilter = 'all';
-      try { localStorage.setItem(FILTER_KEY, 'all'); } catch (e) {}
+      if (!useCurrentFilter) {
+        activeFilter = 'all';
+        try { localStorage.setItem(FILTER_KEY, 'all'); } catch (e) {}
+      }
       screen = 'quiz';
       currentIndex = 0;
       rebuildQuestionList(false);
@@ -17833,6 +17866,9 @@
       const qAnsweredCount = qSoloList.length + qAidList.length + qWrongList.length;
       const qRemaining = qTotal - qAnsweredCount;
       const qPracticeCount = qWrongList.length + qAidList.length;
+      const qScopedPracticeCount = activeFilter !== 'all'
+        ? RAW_QUESTIONS.filter(q => matchesFilters(q) && userProgress[q.id] && (!userProgress[q.id].isCorrect || userProgress[q.id].consultedSource)).length
+        : qPracticeCount;
 
       const fTotal = RAW_CARDS.length;
       const fKnownCount = fcState.known.length;
@@ -17937,7 +17973,15 @@
               <button class="stats-pill ${statsQuizFilter === 'solo' ? 'active' : ''}" onclick="setStatsQuizFilter('solo')">✅ Sans aide (${qSoloList.length})</button>
               <button class="stats-pill ${statsQuizFilter === 'unanswered' ? 'active' : ''}" onclick="setStatsQuizFilter('unanswered')">⏳ Non répondues (${qRemaining})</button>
             </div>
-            ${qPracticeCount > 0 ? `<button class="stats-retry-btn" onclick="retryNeedsPractice()" title="Retenter uniquement les questions manquées ou réussies avec lecture (l'historique daté est conservé)">🎯 Retenter sans aide (${qPracticeCount})</button>` : ''}
+            ${qPracticeCount > 0
+              ? (activeFilter !== 'all'
+                ? `<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    ${qScopedPracticeCount > 0 ? `<button class="stats-retry-btn" onclick="retryNeedsPractice('current')" title="Retenter uniquement les questions manquées ou réussies avec lecture du cours C${esc(activeFilter)} (l'historique daté est conservé)">🎯 Retenter C${esc(activeFilter)} (${qScopedPracticeCount})</button>` : ''}
+                    ${qPracticeCount > qScopedPracticeCount ? `<button class="stats-retry-btn" onclick="retryNeedsPractice('all')" title="Retenter toutes les questions manquées ou réussies avec lecture (tous cours confondus)">🎯 Tous (${qPracticeCount})</button>` : ''}
+                   </div>`
+                : `<button class="stats-retry-btn" onclick="retryNeedsPractice('all')" title="Retenter uniquement les questions manquées ou réussies avec lecture (l'historique daté est conservé)">🎯 Retenter sans aide (${qPracticeCount})</button>`)
+              : ''
+            }
           </div>
           <div class="stats-list">${rowsHTML}</div>
         `;
@@ -19193,9 +19237,20 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
         params.get('mode') === 'quiz' ||
         params.get('mode') === 'cards'
       );
-      if (!hasExplicitUrlTarget && savedNav && Array.isArray(savedNav.retryFocusIds) && savedNav.retryFocusIds.length > 0) {
-        const validRetry = savedNav.retryFocusIds.filter(id => QUESTIONS_BY_ID.has(id));
-        retryFocusIds = validRetry.length > 0 ? new Set(validRetry) : null;
+      if (!hasExplicitUrlTarget) {
+        let rawRetry = null;
+        if (savedNav && Array.isArray(savedNav.retryFocusIds) && savedNav.retryFocusIds.length > 0) {
+          rawRetry = savedNav.retryFocusIds;
+        } else {
+          try {
+            const lsRetry = JSON.parse(localStorage.getItem(RETRY_FOCUS_KEY) || 'null');
+            if (Array.isArray(lsRetry) && lsRetry.length > 0) rawRetry = lsRetry;
+          } catch (e) {}
+        }
+        if (rawRetry) {
+          const validRetry = rawRetry.filter(id => QUESTIONS_BY_ID.has(id));
+          retryFocusIds = validRetry.length > 0 ? new Set(validRetry) : null;
+        }
       }
       rebuildQuestionList(true);
       if (hasExplicitUrlTarget) {
