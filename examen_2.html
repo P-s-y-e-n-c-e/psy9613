@@ -7777,10 +7777,10 @@
       ],
       "key": "C",
       "feedback": [
-        "Le risque d’ajustement excessif est bien réel avec trop peu de données. Pour répondre à une demande inédite, le modèle exploite les régularités apprises sans devoir retrouver une phrase en mémoire.",
-        "Le modèle peut répondre à une demande inédite grâce aux régularités apprises, sans consulter un répertoire de phrases. Avec trop peu de données pour le nombre de poids, il risque de trop s’ajuster aux exemples.",
+        "Le risque est bien le surapprentissage. Avec trop peu de données, le modèle s’ajuste trop aux exemples. Pour répondre à une demande nouvelle, il exploite les régularités apprises sans devoir retrouver une phrase en mémoire.",
+        "Le modèle généralise à partir des régularités apprises. Avec trop peu de données pour le nombre de poids, il risque de trop retenir les particularités des exemples. C’est le surapprentissage.",
         "Exact. Les régularités apprises permettent de généraliser. Le surapprentissage fixe des particularités des exemples qui se transfèrent mal aux demandes nouvelles.",
-        "Les régularités apprises permettent bien de généraliser. Avec un corpus trop petit pour le nombre de poids, le modèle risque de devenir trop dépendant des particularités des exemples au lieu de les perdre."
+        "Les régularités apprises permettent bien de généraliser. Avec trop peu de données pour le nombre de poids, le modèle risque le surapprentissage. Il dépend alors trop des particularités des exemples."
       ],
       "refs": [
         "Sejnowski (2023), section 3, p. 312, deux premiers paragraphes",
@@ -7954,7 +7954,7 @@
         "Reprendre des mots chargés d’émotion peut rendre un récit convaincant. Sejnowski relève surtout que Lemoine suppose déjà le modèle sensible dans ses questions et peut ainsi orienter ses réponses, même si le vocabulaire change.",
         "Un ordre commun rend les entretiens comparables. La réserve de Sejnowski concerne la formulation des questions de Lemoine, qui présentait déjà la sensibilité du modèle comme acquise et pouvait orienter ses réponses.",
         "Demander des exemples peut enrichir le récit. Chez Lemoine, les questions présupposent déjà la sensibilité du modèle, si bien que les détails obtenus peuvent refléter cette attente sans fournir de preuve indépendante.",
-        "Exact. Lemoine présuppose la sentience de LaMDA. Refléter cette attente ne prouve pas que le modèle éprouve des sensations."
+        "Exact. Les questions de Lemoine supposent déjà que LaMDA éprouve des sensations. Le modèle peut reprendre cette idée dans ses réponses sans que ses propos démontrent qu’il ressent quelque chose."
       ],
       "refs": [
         "Sejnowski (2023), section 3, p. 312, et section 4, p. 316 et 317",
@@ -7971,19 +7971,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D45",
-      "stem": "Une bibliothécaire montre à un assistant la description d’un livre et la section où il est rangé. Elle lui soumet ensuite la description d’un autre livre à classer. Elle veut passer d’une amorce standard à une amorce en chaîne de pensée en montrant la démarche à l’aide d’un exemple résolu. Quel ajout devrait-elle faire ?",
+      "stem": "Une bibliothécaire présente à un assistant la description d’un livre déjà classé et la section où il est rangé. Elle lui soumet ensuite la description d’un livre à classer. Quel ajout ferait passer de l’amorce standard à l’amorce en chaîne de pensée présentée au cours ?",
       "options": [
-        "Décrire comment les indices du second livre permettent de dégager son thème puis de choisir la section qui lui convient.",
-        "Décrire comment les indices du premier livre permettent de dégager son thème puis de choisir la section qui lui convient.",
-        "Demander à l’assistant de dégager le thème du second livre puis de justifier la section retenue à partir des indices.",
-        "Demander à l’assistant de justifier la section du premier livre puis de classer le second en suivant la même démarche."
+        "La bibliothécaire explique comment les indices du livre à classer permettent d’en dégager le thème et de choisir sa section.",
+        "La bibliothécaire explique comment les indices du livre déjà classé ont permis d’en dégager le thème et de choisir sa section.",
+        "La bibliothécaire demande à l’assistant de dégager le thème du livre à classer et de justifier le choix de sa section.",
+        "La bibliothécaire demande à l’assistant de justifier la section du livre déjà classé, puis d’appliquer la même démarche au livre à classer."
       ],
       "key": "B",
       "feedback": [
-        "Donner la démarche du cas à résoudre aide directement à le classer. La démonstration du cours porte sur le cas résolu.",
-        "Exact. La bibliothécaire fournit les étapes reliant les indices à la réponse dans l’exemple. Ce contexte peut guider le nouveau classement.",
-        "Une consigne peut inciter le modèle à procéder par étapes. Ici, on cherche à lui montrer comment procéder dans un exemple.",
-        "Le modèle devrait ici construire la justification du premier classement. Dans la démonstration, la personne fournit elle-même cette démarche."
+        "Expliquer comment classer le nouveau livre aide directement à résoudre le problème. Dans la démonstration, la bibliothécaire explique le classement de l’exemple.",
+        "Exact. La bibliothécaire montre comment elle est passée des indices du livre déjà classé à sa section. L’assistant peut ensuite appliquer la démarche au nouveau livre.",
+        "Cette consigne invite l’assistant à expliquer sa réponse. Dans la démonstration du cours, la personne fournit elle-même le raisonnement dans l’exemple.",
+        "Ici, l’assistant devrait construire la justification du classement déjà connu. Pour reproduire la démonstration du cours, la bibliothécaire doit fournir elle-même cette justification."
       ],
       "refs": [
         "Cours 9, D45, 02:29:59 à 02:31:29",
@@ -8029,7 +8029,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Sejnowski (2023), section 3, p. 315 et 316",
-      "stem": "Une chercheuse demande à un modèle de langage d’expliquer le même résultat scientifique d’abord à des spécialistes, puis à des élèves du primaire. Quelle hypothèse Sejnowski propose-t-il pour expliquer comment le modèle peut adopter un rôle adapté à chaque demande ?",
+      "stem": "Une chercheuse fournit à un modèle de langage le résumé technique d’une étude. Elle lui demande d’expliquer le même résultat scientifique d’abord à des spécialistes, puis à des élèves du primaire. Selon Sejnowski, comment le modèle pourrait-il adapter son explication à chacun de ces publics ?",
       "options": [
         "Le modèle pourrait assembler des extraits de textes de vulgarisation en fonction des termes techniques qu’il repère dans le résumé.",
         "Le modèle pourrait mobiliser ses têtes d’attention pour orienter son activité vers un registre appris et y produire une explication.",
@@ -8145,19 +8145,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D23 à D25",
-      "stem": "Une équipe entraîne un assistant avec le PPO présenté au cours. Elle décide de synchroniser régulièrement le modèle de référence avec l’acteur. Selon la fonction des composantes du PPO, quel risque découle le plus directement de cette décision ?",
+      "stem": "Une équipe entraîne un assistant avec le PPO présenté au cours. À intervalles réguliers, elle remplace le modèle de référence par une copie de l’acteur tel qu’il est à ce moment de l’entraînement. Quel risque découle le plus directement de cette décision ?",
       "options": [
-        "Des changements successifs pourraient rapprocher les réponses du critère récompensé tout en laissant le modèle perdre des habiletés de départ.",
-        "Les préférences attribuées aux juges par le modèle de récompense pourraient évoluer au fil des nouvelles réponses produites par l’acteur.",
-        "Les estimations des récompenses futures pourraient rester attachées aux conduites initiales plutôt que suivre les progrès réalisés par le modèle.",
-        "Les nouvelles réponses pourraient se limiter à reproduire les exemples fournis pendant l’affinement supervisé plutôt que refléter les récompenses reçues."
+        "L’acteur pourrait produire des réponses de mieux en mieux récompensées tout en perdant certaines de ses habiletés initiales.",
+        "Le modèle de récompense pourrait modifier son estimation des préférences des juges à chaque nouvelle série de réponses de l’acteur.",
+        "Les estimations des récompenses futures pourraient rester fondées sur les comportements initiaux de l’acteur malgré ses progrès.",
+        "L’acteur pourrait se limiter à reproduire les exemples de l’affinement supervisé au lieu de tenir compte des récompenses reçues."
       ],
       "key": "A",
       "feedback": [
-        "Exact. La copie fixe protège les acquis initiaux. Si elle suit l’acteur, de petits écarts successifs peuvent s’accumuler.",
-        "La référence sert à mesurer l’écart de l’acteur par rapport au modèle initial. La synchroniser déplace ce point de comparaison sans réentraîner le modèle de récompense qui représente les préférences des juges.",
-        "Le critique estime les récompenses futures de l’acteur. Synchroniser la référence déplace le repère qui limite les écarts de l’acteur, sans faire des conduites initiales la base des prévisions du critique.",
-        "La référence sert à limiter l’écart entre l’acteur et le modèle initial. La synchroniser déplace le point de comparaison, mais l’acteur continue d’apprendre par récompenses sans revenir à l’imitation des exemples supervisés."
+        "Exact. À chaque remplacement, la comparaison repart de la nouvelle copie. Les écarts successifs peuvent être petits, mais ils peuvent s’accumuler au point que l’acteur perde certains acquis de départ.",
+        "Remplacer la référence change le point de comparaison de l’acteur. Cette opération ne réentraîne pas le modèle de récompense qui estime les préférences des juges.",
+        "Le critique estime les récompenses futures de l’acteur. Remplacer la référence déplace le point de comparaison, sans figer les prévisions du critique sur les comportements initiaux.",
+        "L’acteur continue d’apprendre à partir des récompenses. Changer la référence ne rétablit pas l’apprentissage par imitation des exemples supervisés."
       ],
       "refs": [
         "Cours 9, D24, 01:17:29 à 01:19:06",
@@ -8232,12 +8232,12 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Sejnowski (2023), section 5, p. 317 et 318",
-      "stem": "Un laboratoire obtient des jugements d’intelligence qui divergent des performances mesurées en résolution de problèmes. Quelle tendance chez les personnes qui évaluent les animaux et les systèmes artificiels correspond au double biais décrit par Sejnowski ?",
+      "stem": "Les jugements sur l’intelligence d’animaux ou de systèmes artificiels divergent parfois de leurs performances en résolution de problèmes. En quoi consiste le double biais décrit par Sejnowski ?",
       "options": [
-        "Elles avantagent les sujets dont elles connaissent bien les habitudes et sous-estiment ceux qui emploient des stratégies inattendues.",
-        "Elles avantagent les sujets qui répondent vite et sous-estiment ceux qui prennent le temps de vérifier leur première réponse.",
-        "Elles avantagent les sujets qui réussissent les tâches familières et sous-estiment ceux qui apprennent surtout dans un contexte nouveau.",
-        "Elles avantagent les sujets avec lesquels elles peuvent converser et sous-estiment ceux avec lesquels elles ne partagent aucune langue."
+        "On surestime l’intelligence des sujets dont on connaît bien les habitudes et on sous-estime celle des sujets aux stratégies inattendues.",
+        "On surestime l’intelligence des sujets qui répondent vite et on sous-estime celle des sujets qui vérifient leur première réponse.",
+        "On surestime l’intelligence des sujets qui réussissent les tâches familières et on sous-estime celle des sujets qui apprennent surtout en contexte nouveau.",
+        "On surestime l’intelligence des sujets avec qui on peut converser et on sous-estime celle des sujets sans langage commun avec nous."
       ],
       "key": "D",
       "feedback": [
@@ -8261,12 +8261,12 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Sejnowski (2023), section 5, p. 318",
-      "stem": "Un laboratoire croit que ses nouveaux outils vont transformer la façon d’étudier l’intelligence. Sejnowski évoque plusieurs précédents scientifiques. Quelle distinction fait-il entre le sort du phlogistique et celui de la force en physique ?",
+      "stem": "Selon Sejnowski, qu’est-il advenu du phlogistique dans l’étude de la combustion et de la notion de force en physique ?",
       "options": [
-        "La première notion a reçu une définition plus précise, tandis que la seconde a été remplacée par une nouvelle explication.",
-        "La première notion a été délaissée au profit d’une explication des mécanismes, tandis que la seconde est devenue mesurable.",
-        "La première notion a inspiré une méthode de représentation, tandis que la seconde a ouvert un domaine de recherche autonome.",
-        "La première notion a inspiré une théorie contraire à l’intuition, tandis que la seconde est devenue un cas particulier."
+        "Les scientifiques ont précisé la définition du phlogistique. Ils ont remplacé la notion de force par une autre explication.",
+        "Les scientifiques ont abandonné la notion de phlogistique. Ils ont défini la force de façon à pouvoir la mesurer.",
+        "Le phlogistique a inspiré une méthode de représentation. La notion de force a ouvert un domaine de recherche autonome.",
+        "Le phlogistique a inspiré une théorie contraire à l’intuition. La force est devenue un cas particulier d’une théorie plus générale."
       ],
       "key": "B",
       "feedback": [
@@ -8290,19 +8290,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D55 et D59",
-      "stem": "Une équipe entraîne un modèle à proposer des itinéraires. Elle utilise soit la méthode ORM, soit la méthode PRM. Un premier trajet est entièrement correct. Le deuxième est correct jusqu’au dernier virage, qui mène à la mauvaise adresse. Quelle observation permet à elle seule de conclure que l’équipe utilise la méthode PRM ?",
+      "stem": "Une équipe entraîne un modèle à proposer des itinéraires avec l’une des deux méthodes du cours, ORM ou PRM. Un trajet mène à la bonne adresse sans erreur. L’autre mène à la mauvaise adresse à cause d’une seule erreur au dernier virage. D’après les deux méthodes présentées en classe, quel résultat permet à lui seul d’identifier la méthode PRM ?",
       "options": [
-        "Les premières décisions du premier trajet sont renforcées au même titre que le dernier virage de ce trajet.",
-        "Le dernier virage du premier trajet est renforcé alors que celui du deuxième trajet ne reçoit aucun renforcement.",
-        "Les premières décisions du deuxième trajet sont renforcées au même titre que les premières décisions du premier trajet.",
-        "Les premières décisions du premier trajet sont renforcées alors que celles du deuxième trajet ne reçoivent aucun renforcement."
+        "Les premiers virages et le dernier virage du trajet sans erreur sont tous renforcés.",
+        "Le dernier virage est renforcé sur le trajet sans erreur, mais pas sur le trajet avec erreur.",
+        "Les premiers virages sont renforcés sur le trajet sans erreur et sur le trajet avec erreur.",
+        "Les premiers virages sont renforcés sur le trajet sans erreur, mais pas sur le trajet avec erreur."
       ],
       "key": "C",
       "feedback": [
-        "Le premier trajet réunit des étapes correctes (PRM) et une arrivée réussie (ORM). Les deux méthodes le renforcent.",
-        "L’ORM renforce toutes les étapes du trajet réussi et le PRM renforce chaque étape correcte. Les deux renforcent donc le dernier virage du premier trajet et aucun ne renforce celui du deuxième.",
-        "Exact. Seul le PRM renforce les premières décisions correctes du deuxième trajet malgré l’erreur finale. Avec l’ORM, la mauvaise adresse prive tout ce trajet de renforcement.",
-        "Ce résultat correspond à l’ORM, qui ne renforce que les trajets réussis. Le PRM renforcerait aussi les premières décisions correctes du deuxième trajet malgré l’erreur au dernier virage."
+        "L’ORM renforce tous les virages du trajet qui aboutit à la bonne adresse. Le PRM les renforce aussi, puisque chaque virage est correct.",
+        "L’ORM et le PRM renforcent le dernier virage du trajet réussi. Aucune de ces méthodes ne renforce le virage qui mène à la mauvaise adresse.",
+        "Exact. Le PRM renforce les virages corrects même si le dernier mène à la mauvaise adresse. Avec l’ORM, l’erreur finale prive tout ce trajet de renforcement.",
+        "Ce résultat correspond à l’ORM. Le PRM renforcerait aussi les premiers virages corrects du trajet qui finit à la mauvaise adresse."
       ],
       "refs": [
         "Cours 9, D59, 02:58:16 à 02:59:56",
@@ -8319,7 +8319,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Sejnowski (2023), section 7, p. 325 et 326",
-      "stem": "En présentant les circuits entre le cortex et les noyaux gris centraux, Sejnowski distingue implicitement des fonctions attribuées à ces derniers et une possibilité qui reste à vérifier. Quelle proposition avance-t-il à titre d’hypothèse ?",
+      "stem": "En décrivant les circuits qui relient le cortex aux noyaux gris centraux, Sejnowski décrit plusieurs fonctions. Laquelle attribue-t-il aux noyaux gris centraux à titre d’hypothèse encore à vérifier ?",
       "options": [
         "Ces structures pourraient employer plusieurs têtes d’attention pour privilégier en parallèle des relations différentes entre les signaux reçus.",
         "Ces structures pourraient donner plus de poids aux actions dont les résultats appris sont favorables à la réalisation de buts futurs.",
@@ -8467,14 +8467,14 @@
       "stem": "Une équipe reproduit le principe de NETtalk présenté par Sejnowski. Elle fait avancer une fenêtre de lecture dans un texte anglais. À chaque position, quelle tâche donne-t-elle au réseau pendant l’entraînement ?",
       "options": [
         "Prédire le son de la prochaine lettre à partir des lettres déjà lues et des sons produits aux étapes précédentes.",
-        "Prédire le son associé au groupe de lettres le plus fréquent de la fenêtre en comparant les groupes voisins.",
+        "Prédire le son de la lettre située au bord droit de la fenêtre en utilisant les lettres qui la précèdent.",
         "Prédire le son correspondant au début du mot en utilisant la partie du mot qui entre dans la fenêtre.",
         "Prédire le son de la lettre au centre de la fenêtre en utilisant les lettres situées de part et d’autre."
       ],
       "key": "D",
       "feedback": [
         "La fenêtre avance, mais les sons déjà produits ne sont pas réinjectés. Les lettres voisines renseignent sur le son central.",
-        "Les lettres voisines servent de contexte. Le but est de prononcer la lettre centrale, pas le groupe le plus fréquent.",
+        "Cette stratégie viserait la dernière lettre visible. NETtalk utilise aussi les lettres à droite de la lettre centrale pour en prédire le son.",
         "À chaque déplacement, NETtalk doit prédire le son de la lettre au centre de la fenêtre. Le début du mot quitte cette position à mesure que le texte défile.",
         "Exact. Les lettres voisines guident la prononciation de la lettre centrale. La rétropropagation ajuste les poids selon l’erreur."
       ],
@@ -8618,10 +8618,10 @@
       ],
       "key": "D",
       "feedback": [
-        "Les appréciations indiquent quels types de réponses privilégier. Reproduire la formulation préférée comme sortie attendue relèverait de l’affinement supervisé.",
+        "Ici, les jugements servent à entraîner le modèle de récompense. L’assistant reçoit ensuite un signal de ce modèle. Lui faire reproduire mot pour mot une réponse choisie comme cible relèverait de l’affinement supervisé.",
         "Des exemples joints à une demande peuvent orienter la réponse du moment. Ici, les appréciations des juges servent à entraîner un modèle de récompense qui guide ensuite l’ajustement des poids.",
         "Le tri des textes changerait les associations apprises au préentraînement. Ici, les appréciations servent à construire le modèle de récompense qui guide ensuite l’ajustement des poids de l’assistant.",
-        "Exact. Les jugements alimentent le modèle de récompense. Ajuster les poids en conséquence rend les comportements valorisés plus probables."
+        "Exact. Les jugements servent à entraîner le modèle de récompense. Celui-ci évalue ensuite les réponses de l’assistant. Ces évaluations guident l’ajustement des poids et rendent les réponses valorisées plus probables."
       ],
       "refs": [
         "Cours 9, D19, 00:59:42 à 01:00:24. D23, 01:11:47 à 01:12:38 et 01:15:37 à 01:16:14",
@@ -8638,7 +8638,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D22 à D25",
-      "stem": "Une équipe veut que son assistant réponde avec tact. Elle utilise la cote de courtoisie accordée par des juges en anglais seulement pour guider le renforcement. Elle compare les réponses en anglais et en français avant et après cet entraînement. Quelle observation appuierait à la fois un effet de la loi de Goodhart et un transfert entre langues ?",
+      "stem": "Une équipe veut que son assistant corrige les erreurs des usagers avec tact. Pour guider le renforcement, les juges évaluent la courtoisie et se limitent aux réponses rédigées en anglais. L’équipe compare les réponses en anglais et en français avant et après cet entraînement. Quelle observation appuierait à la fois un effet de la loi de Goodhart et le transfert du même comportement de l’anglais au français ?",
       "options": [
         "La courtoisie est moins bien notée en anglais. Les réponses sont pourtant devenues plus précises en anglais comme en français.",
         "La courtoisie est mieux notée en anglais. Les réponses sont devenues plus précises et plus nuancées dans les deux langues.",
@@ -8649,8 +8649,8 @@
       "feedback": [
         "La précision progresse dans les deux langues tandis que la cote anglaise baisse. Ces deux constats ne montrent pas que la cote de courtoisie, devenue cible, mesure mal le tact recherché.",
         "Selon la loi de Goodhart, une cote devenue cible peut mal refléter le tact recherché. Ici, la meilleure cote accompagne des réponses plus précises et nuancées dans les deux langues, sans indice de complaisance.",
-        "Exact. Une cote devenue cible peut récompenser la complaisance aux dépens de la justesse. Cette habitude semble se transférer au français.",
-        "La note peut masquer la complaisance en anglais. Le progrès observé en français va toutefois dans le sens opposé."
+        "Exact. La cote de courtoisie augmente, mais l’assistant approuve plus souvent des affirmations fausses. La même complaisance apparaît en français, alors que seules les réponses en anglais ont servi au renforcement.",
+        "La hausse de la cote peut masquer une plus grande complaisance en anglais. En français, l’assistant corrige mieux les erreurs. On ne retrouve donc pas le même comportement dans les deux langues."
       ],
       "refs": [
         "Cours 9, D23, 01:11:47 à 01:12:38. D25, 01:19:38 à 01:20:39 et 01:22:07 à 01:22:45",
@@ -8669,10 +8669,10 @@
       "slides": "Sejnowski (2023), section 10, p. 331 et 332",
       "stem": "Une équipe prépare une application à partir d’un modèle de langage préentraîné. Selon Sejnowski, quelle étape pourrait-elle accélérer par rapport à un projet classique d’apprentissage automatique ?",
       "options": [
-        "La rédaction des consignes, en réduisant le nombre de personnes nécessaires pour choisir les objectifs de la nouvelle application.",
-        "La vérification des sorties, en réduisant les évaluations humaines grâce aux réponses de référence proposées par le modèle.",
-        "La mise au point du système, en réduisant le travail de constitution de données sur mesure et de recherche de réglages.",
-        "La correction des erreurs, en réduisant les reprises grâce aux souvenirs que le système conserverait des conversations précédentes."
+        "La rédaction des consignes, car il faudrait moins de personnes pour choisir les objectifs de la nouvelle application.",
+        "La vérification des réponses, car les réponses de référence proposées par le modèle réduiraient le besoin d’évaluations humaines.",
+        "L’adaptation du modèle à la tâche, car il faudrait moins de travail pour préparer les données et trouver les réglages.",
+        "La correction des erreurs, car le modèle se souviendrait des conversations précédentes et éviterait de répéter les mêmes erreurs."
       ],
       "key": "C",
       "feedback": [
@@ -8725,19 +8725,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D12 à D17, D19 à D21, D23, D28 et D51",
-      "stem": "Selon la loi d’échelle du préentraînement présentée au cours, quelles dimensions fait-on croître ensemble pour améliorer les capacités du système ?",
+      "stem": "Quel exemple illustre les deux dimensions qu’on fait croître ensemble selon la loi d’échelle du préentraînement présentée au cours ?",
       "options": [
         "Le nombre de blocs du transformeur et la quantité de consignes associées à des réponses souhaitées pour une tâche précise.",
         "Le volume des textes servant à apprendre les régularités du langage et le temps consacré à traiter chaque demande.",
         "Le nombre de têtes d’attention et la quantité de jugements humains recueillis pour évaluer les réponses du modèle.",
-        "Le nombre d’experts que comporte le modèle et la taille du corpus où il apprend les relations entre les mots."
+        "Le nombre d’experts intégrés à l’architecture du modèle et la taille du corpus de textes utilisé pour l’entraîner."
       ],
       "key": "D",
       "feedback": [
         "Ajouter des blocs agrandit le modèle et la loi prévoit d’augmenter aussi le corpus de préentraînement. Les consignes assorties de réponses souhaitées servent à l’affinement.",
         "La loi associe un corpus de préentraînement plus vaste à un modèle plus grand. Le temps consacré à chaque demande relève de l’inférence.",
         "Les têtes d’attention contribuent à la taille du modèle, que la loi associe à celle du corpus de préentraînement. Les jugements humains servent à l’affinement par renforcement.",
-        "Exact. Dans un mélange d’experts, leur nombre contribue à la taille du modèle. Le corpus grandit aussi. Les gains peuvent plafonner."
+        "Exact. Dans une architecture à mélange d’experts, le nombre d’experts contribue à la taille du modèle. La loi d’échelle du préentraînement associe l’augmentation de la taille du modèle à celle du corpus. Les gains peuvent plafonner."
       ],
       "refs": [
         "Cours 9, D16, 00:54:21 à 00:54:43. D19 à D21, 00:59:11 à 01:00:00 et 01:06:34",
@@ -8757,14 +8757,14 @@
       "stem": "Une équipe applique aux modèles de langage des méthodes utilisées en neurosciences. Quelle analyse Sejnowski propose-t-il pour chercher les principes qui sous-tendent l’intelligence ?",
       "options": [
         "Comparer les variations du nombre d’unités actives pendant la production de mots fréquents et de mots plus rares.",
-        "Suivre les trajectoires des configurations d’activité des unités cachées dans leur espace de représentation pendant un échange.",
+        "Suivre, dans l’espace de représentation du réseau, la trajectoire que décrit l’activité des unités cachées au fil d’un échange.",
         "Mesurer les délais entre les changements d’activité dans chaque couche du réseau et les comparer aux délais du cortex visuel.",
         "Suivre les fluctuations de l’activité moyenne des unités qui répondent à un même mot dans une tâche de décision contrôlée."
       ],
       "key": "B",
       "feedback": [
         "Un même nombre d’unités actives peut correspondre à des configurations différentes. La piste concerne les changements de ces configurations.",
-        "Exact. Suivre les états internes du réseau au fil du temps pourrait révéler des régularités invisibles dans les seules réponses.",
+        "Exact. Chaque configuration d’activité correspond à un point dans cet espace. Suivre la trajectoire de ces points pourrait révéler des régularités invisibles dans les seules réponses du modèle.",
         "Les délais indiquent quand chaque couche change d’activité. Pour suivre la trajectoire proposée par Sejnowski, il faut aussi savoir quelles configurations d’activité des unités cachées se succèdent.",
         "Une moyenne peut masquer les différences entre unités. Le projet porte sur les configurations de leur activité collective."
       ],
@@ -8812,19 +8812,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D19 à D21 et D45",
-      "stem": "Une équipe a limité l’affinement d’un modèle à trois tâches sur des documents, soit le résumé, la traduction et le classement. Elle lui soumet maintenant des textes inédits. Quel succès illustre le mieux la généralisation décrite au cours à propos des modèles FLAN ?",
+      "stem": "Une équipe a limité l’affinement d’un modèle au résumé, à la traduction et au classement de documents. Elle lui soumet des textes inédits. Quel résultat illustre le mieux la généralisation observée chez les modèles FLAN dans le cours ?",
       "options": [
-        "Il condense un article de climatologie en quelques lignes à la demande d’une personne qui lui soumettait des textes politiques.",
-        "Il rend un reportage en français à partir d’une consigne de traduction formulée autrement que pendant son affinement.",
-        "Il suit la consigne de remplacer les noms de personnages par des pseudonymes distincts et constants tout au long du récit.",
-        "Il suit la consigne de rétablir la chronologie des événements en reprenant les étapes de l’exemple fourni avec la demande."
+        "Avec la seule consigne, il résume pour une lectrice un article de climatologie après lui avoir résumé des articles politiques.",
+        "Avec la seule consigne, il traduit un reportage en français même si la demande de traduction est formulée autrement que durant l’affinement.",
+        "Avec la seule consigne, il remplace les noms des personnages par des pseudonymes distincts qu’il garde tout au long du récit.",
+        "Avec la consigne et un exemple résolu, il rétablit la chronologie du récit en reprenant les étapes de l’exemple."
       ],
       "key": "C",
       "feedback": [
         "Le domaine change, mais la consigne est connue. Le transfert recherché porte sur la capacité à suivre une instruction nouvelle.",
         "La formulation change, mais le modèle a déjà appris à traduire. Une tâche nouvelle éprouverait davantage sa capacité à généraliser.",
-        "Exact. Remplacer les noms par des pseudonymes constants est une tâche distincte du résumé, de la traduction et du classement. Le modèle suit cette nouvelle consigne sans que le cas mentionne de démonstration à reproduire.",
-        "La tâche est bien nouvelle, mais l’exemple donne déjà les étapes pour rétablir la chronologie. Il empêche de vérifier si le modèle généralise à partir de la seule consigne, comme dans la généralisation « zero-shot »."
+        "Exact. Remplacer des noms par des pseudonymes est une tâche absente de l’affinement décrit. Le modèle réussit cette tâche à partir de la consigne, sans exemple de la démarche.",
+        "Rétablir la chronologie est une tâche nouvelle. L’exemple résolu empêche toutefois de savoir si la consigne aurait suffi, comme dans la généralisation sans exemple (« zero-shot »)."
       ],
       "refs": [
         "Cours 9, D20 et D21, 01:04:22 à 01:04:42 et 01:06:12 à 01:07:33",
@@ -8986,12 +8986,12 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Sejnowski (2023), section 8, p. 328",
-      "stem": "Des véhicules autonomes réussissent de nombreux trajets en simulation, mais réagissent mal à des gestes imprévus de piétons. Quelle utilisation des modèles de langage Sejnowski propose-t-il d’explorer dans sa discussion de l’adaptation à un milieu incertain ?",
+      "stem": "Dans une simulation, des agents logiciels conduisent des véhicules autonomes. Ils réussissent de nombreux trajets, mais réagissent mal aux gestes imprévus des piétons. Quelle utilisation des modèles de langage Sejnowski propose-t-il d’explorer pour favoriser l’adaptation à un milieu incertain ?",
       "options": [
         "Relier des modèles aux règles routières pour que les agents puissent expliquer leurs erreurs aux personnes qui supervisent les essais.",
         "Relier des modèles aux capteurs pour que les agents puissent décrire à leurs concepteurs les gestes observés pendant chaque trajet.",
         "Relier des modèles aux commandes des véhicules pour que les agents traduisent leurs intentions en instructions destinées aux moteurs.",
-        "Relier des modèles aux agents pour que ces derniers puissent communiquer entre eux pendant leurs interactions dans le milieu simulé."
+        "Relier des modèles aux agents pour que les agents puissent communiquer entre eux pendant les déplacements des véhicules."
       ],
       "key": "D",
       "feedback": [
@@ -9015,11 +9015,11 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Sejnowski (2023), section 9, p. 329 et 330",
-      "stem": "Un enfant apprend à atteindre un jouet. Il entend son nom, ajuste son geste et obtient parfois le jouet. Dans la comparaison que propose Sejnowski entre plusieurs systèmes prédictifs, que le cervelet anticiperait-il plus particulièrement ?",
+      "stem": "Un enfant apprend à saisir un jouet. Un adulte lui dit « Prends le camion ». L’enfant tend la main, ajuste son geste et réussit parfois à attraper le jouet. Parmi les prédictions que compare Sejnowski, laquelle attribue-t-il plus particulièrement au cervelet ?",
       "options": [
         "Les conséquences sensorielles et cognitives auxquelles l’enfant devrait s’attendre compte tenu de la commande motrice envoyée.",
         "La valeur des récompenses qui devraient découler du geste et de la suite des actions entreprises pour atteindre le jouet.",
-        "Le mot qui compléterait le plus vraisemblablement la phrase adressée à l’enfant au moment où le jouet est présenté.",
+        "Le mot que l’enfant a le plus de chances d’entendre après « Prends le » dans la phrase de l’adulte.",
         "La suite des actions qui devrait être privilégiée en fonction des buts poursuivis et de la valeur des gestes déjà appris."
       ],
       "key": "A",
@@ -9189,7 +9189,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Sejnowski (2023), section 7, p. 323 et 324",
-      "stem": "Pour illustrer la croissance exponentielle de la puissance de calcul, Sejnowski compare les ressources consacrées à NETtalk et à GPT-3. Quelle mesure permet de comparer la quantité de calcul utilisée pour entraîner ces deux réseaux ?",
+      "stem": "Sejnowski compare les ressources utilisées pour entraîner NETtalk et GPT-3. Quelle mesure permet de comparer la quantité de calcul effectuée pendant l’entraînement de ces deux réseaux ?",
       "options": [
         "Le nombre total d’opérations qu’un réseau doit effectuer pour répondre à une requête après avoir appris sa tâche.",
         "Le nombre total d’opérations consacrées à l’apprentissage du réseau à partir des exemples fournis pendant sa formation.",
@@ -9367,7 +9367,7 @@
       "options": [
         "Les caméras transmettent les images des aires communes aux préposés qui y repèrent les changements de démarche.",
         "Un modèle entraîné sur les bilans de visite des ergothérapeutes en dégage les signes de mobilité réduite.",
-        "Une montre suit les mouvements du poignet dont un modèle entraîné déduit les périodes de marche de chaque résident.",
+        "Un modèle entraîné repère les périodes de marche de chaque résident grâce aux mouvements enregistrés par sa montre.",
         "Les tapis sensibles à la pression archivent les tracés de pas que les ergothérapeutes interprètent chaque semaine."
       ],
       "key": "C",
@@ -9624,7 +9624,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e116 et e117, étapes 5 et 6",
-      "stem": "Après l’installation d’un détecteur, une infirmière indique chaque jour quelles alertes lui semblent erronées. La direction affirme que le système apprend désormais en continu. Quelle observation appuierait cette interprétation ?",
+      "stem": "Depuis l’installation d’un détecteur, une infirmière indique chaque jour quelles alertes lui semblent erronées. La direction affirme que le détecteur continue d’apprendre après sa mise en service. Quelle observation appuierait cette interprétation ?",
       "options": [
         "Les corrections servent à mettre à jour la façon dont le modèle reconnaît les situations qui justifient une alerte.",
         "Les corrections servent à déterminer à quels membres du personnel le service doit acheminer les prochaines alertes.",
@@ -9633,7 +9633,7 @@
       ],
       "key": "A",
       "feedback": [
-        "Exact. Modifier la détection grâce aux corrections appuie l’hypothèse d’un apprentissage. Sa fréquence exacte reste à vérifier.",
+        "Exact. Les corrections de l’infirmière modifient la façon dont le détecteur reconnaît les situations à signaler. C’est un indice d’apprentissage, quelle que soit la fréquence des mises à jour.",
         "La répartition du travail peut changer alors que le détecteur reconnaît toujours les situations de la même manière.",
         "Estimer la proportion d’alertes justifiées renseigne sur le fonctionnement actuel du détecteur. Un apprentissage supposerait que les corrections modifient sa façon de reconnaître les situations.",
         "Les responsables peuvent examiner les séquences pour comprendre les erreurs. Il faudrait aussi montrer que les corrections de l’infirmière modifient la façon dont le modèle déclenche ses alertes."
@@ -9653,19 +9653,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e117, décisions et alertes au déploiement",
-      "stem": "Deux unités règlent un détecteur de sorties du lit. Dans l’une, le signal allume automatiquement la lumière de la chambre. Dans l’autre, une personne reçoit un avis et décide de l’intervention. Selon l’article, comment choisir entre un réglage très sensible et un réglage plus sélectif dans chacune des unités ?",
+      "stem": "Deux unités règlent un détecteur de sorties du lit. Dans une unité, chaque alerte allume la lumière de la chambre. Dans l’autre, un membre du personnel reçoit l’alerte et décide d’intervenir ou non. Selon l’article, que devrait faire chaque unité pour choisir entre un réglage très sensible et un réglage plus sélectif ?",
       "options": [
-        "Comparer les réglages selon le nombre de signaux produits pour atteindre un volume semblable dans les deux unités.",
-        "Comparer les réglages selon la proportion de signaux justifiés pour réduire les interventions inutiles dans chaque unité.",
-        "Comparer les réglages selon les effets des signaux superflus et des sorties manquées dans le fonctionnement de chaque unité.",
-        "Comparer les réglages selon la proportion de sorties signalées pour réduire les situations inaperçues dans les deux unités."
+        "Comparer le nombre total d’alertes déclenchées par chaque réglage pour obtenir un volume semblable dans les deux unités.",
+        "Comparer, parmi les alertes déclenchées, la proportion qui correspond à une sortie du lit pour limiter les interventions inutiles.",
+        "Comparer les conséquences des fausses alertes et des sorties du lit non détectées compte tenu du fonctionnement de chaque unité.",
+        "Comparer, parmi les sorties du lit, la proportion qui déclenche une alerte pour limiter les sorties qui passent inaperçues."
       ],
       "key": "C",
       "feedback": [
-        "Un même nombre de signaux peut cacher des sorties manquées et des alertes inutiles. Il faut peser leurs effets selon que le système allume la lumière ou sollicite une personne.",
-        "Limiter les fausses alertes peut éviter des éclairages inutiles ou des avis superflus au personnel. Il faut aussi peser les conséquences des sorties que ce réglage risque de manquer dans chaque unité.",
-        "Exact. Les conséquences des deux types d’erreurs dépendent de la suite donnée au signal, automatique ou décidée par une personne.",
-        "Repérer davantage de sorties peut aussi multiplier les interventions inutiles. Leurs effets varient selon la façon de traiter le signal."
+        "Un même nombre d’alertes peut cacher des sorties manquées et des alertes inutiles. Il faut peser leurs effets selon que le système allume la lumière ou sollicite une personne.",
+        "Cette proportion indique quelle part des alertes est justifiée. Elle laisse de côté les sorties du lit que le détecteur manque et les conséquences de ces omissions.",
+        "Exact. Une fausse alerte peut allumer la lumière ou mobiliser un membre du personnel. Pour choisir un réglage, chaque unité doit aussi peser les conséquences d’une sortie du lit non détectée.",
+        "Cette proportion indique quelle part des sorties est détectée. Il faut aussi tenir compte des fausses alertes et de leurs conséquences dans chaque unité."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e117, décisions et alertes au déploiement",
@@ -9711,7 +9711,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e117 et e118, vie privée",
-      "stem": "Une résidente souhaite que sa physiothérapeute puisse suivre ses progrès en mobilité. Elle demande toutefois une protection particulière de son intimité corporelle pendant les soins d’hygiène. Selon l’article, quelle mesure répond le plus directement à cette préoccupation ?",
+      "stem": "Une résidente souhaite que sa physiothérapeute puisse suivre ses progrès en mobilité grâce à une caméra installée dans sa chambre. Elle tient à préserver son intimité corporelle pendant les soins d’hygiène. Selon l’article, quelle mesure répond le plus directement à cette préoccupation ?",
       "options": [
         "Permettre à la résidente de choisir à qui les images des soins seront communiquées après leur enregistrement.",
         "Permettre à la résidente de décider sans pression de ses proches si elle souhaite poursuivre ses soins de mobilité.",
@@ -9885,19 +9885,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e118 et e119, détermination par un expert",
-      "stem": "Deux annotateurs consultent des images identiques. Le premier travaille à un poste qui empêche la copie et le croisement avec des sources externes. Le second peut consulter des répertoires publics. Selon la méthode de détermination par un expert décrite dans l’article, que change cette différence ?",
+      "stem": "Deux personnes annotent les mêmes images cliniques. L’une utilise un poste isolé qui empêche la copie des images et leur croisement avec des sources externes. L’autre peut consulter des répertoires publics. Selon la méthode de détermination par un expert décrite dans l’article, comment évaluer le risque de réidentifier les personnes filmées dans ces deux situations ?",
       "options": [
-        "Le risque reste comparable puisque les images consultées par chaque destinataire contiennent les mêmes indices visuels sur les personnes.",
-        "Le premier poste permet de conclure au retrait des identifiants puisque les annotations demeurent dans un environnement fermé.",
-        "Le second poste présente un risque comparable tant que les répertoires publics ne contiennent pas les images originales du projet.",
-        "Le risque peut différer puisque les renseignements accessibles à chaque destinataire modifient les possibilités de recoupement."
+        "Le risque est comparable sur les deux postes puisque les images présentent les mêmes indices visuels.",
+        "Sur le poste isolé, les restrictions de consultation permettent de conclure que les identifiants ont été retirés des images.",
+        "Le risque est comparable sur les deux postes si les répertoires publics ne contiennent pas les images originales du projet.",
+        "Le risque peut varier selon les renseignements que chaque destinataire peut recouper avec les images sur son poste."
       ],
       "key": "D",
       "feedback": [
         "Les images restent identiques. Un destinataire peut pourtant disposer de renseignements complémentaires qui permettent de reconnaître une personne.",
         "Restreindre les accès ne retire aucun trait des images. L’expert évalue le risque résiduel dans les conditions prévues.",
         "Un répertoire peut fournir une identité à partir de traits communs sans reproduire exactement la photo examinée.",
-        "Exact. L’expert doit juger le risque de réidentification très faible en tenant compte des recoupements raisonnablement accessibles au destinataire."
+        "Exact. Un répertoire peut permettre de relier un visage à un nom. Pour juger si le risque reste très faible, l’expert tient compte des recoupements raisonnablement accessibles à chaque destinataire."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e118 et e119, détermination par un expert",
@@ -10030,18 +10030,18 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e119, observations fortuites",
-      "stem": "En révisant des images pour annoter les soins d’hygiène, une personne remarque un geste préoccupant qui ne fait pas partie des comportements visés. Quelle décision l’équipe aurait-elle dû préparer avant cette éventualité ?",
+      "stem": "Une personne doit annoter les soins d’hygiène sur des vidéos. Elle y remarque un geste préoccupant qui ne fait pas partie des comportements étudiés. Selon les auteurs, quelle décision l’équipe aurait-elle dû prévoir pour réagir à une telle découverte ?",
       "options": [
         "Déterminer la manière de décrire ce geste dans les consignes qui serviront à entraîner la prochaine version du détecteur.",
-        "Déterminer le délai de consultation des images qui permettrait au modèle en service de repérer spontanément les gestes préoccupants.",
-        "Déterminer la proportion de séquences à examiner pour conclure que les autres enregistrements ne contiennent aucun geste comparable.",
+        "Déterminer qui devra examiner les autres enregistrements et dans quel délai pour repérer des gestes semblables.",
+        "Déterminer quelle proportion des autres enregistrements l’équipe devra examiner pour estimer la fréquence de gestes comparables.",
         "Déterminer dans quelles circonstances le geste observé justifierait un signalement, à quel moment le faire et à qui le transmettre."
       ],
       "key": "D",
       "feedback": [
         "Décrire le geste pour le prochain entraînement pourrait aider le futur détecteur. Pour la découverte actuelle, l’équipe doit déjà avoir prévu dans quels cas signaler le geste, quand et à qui.",
-        "Accélérer le visionnement ne permet pas au modèle de reconnaître un geste qu’il n’a pas appris. Si une personne le remarque, il faut avoir prévu comment décider d’un éventuel signalement.",
-        "Un échantillon ne garantit pas que les séquences restantes sont exemptes de gestes semblables. La décision à préparer concerne le geste effectivement observé et les conditions de son signalement.",
+        "Revoir les autres vidéos peut révéler des gestes semblables. Pour le geste déjà observé, il reste à déterminer si la personne doit le signaler, quand et à qui.",
+        "Estimer la fréquence de ces gestes répond à une question de recherche. Il reste à décider comment réagir au geste déjà observé.",
         "Exact. Une observation imprévue appelle une procédure de signalement. Le modèle peut ignorer un geste absent de son entraînement."
       ],
       "refs": [
@@ -10059,17 +10059,17 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e119, consentement",
-      "stem": "Une équipe propose à une patiente une étude filmée de la marche. Des collaborations avec un autre hôpital et une entreprise sont envisagées. Les ententes ne seraient signées qu’après le recrutement. Que devrait savoir la patiente au sujet du partage prévu et des conséquences d’un éventuel retrait ?",
+      "stem": "Une équipe propose à une patiente de filmer sa marche dans une étude d’observation sans intervention clinique. L’équipe envisage de partager les images avec un autre hôpital et une entreprise. Les ententes ne seraient signées qu’après le recrutement. Selon les auteurs, quand faut-il expliquer ce partage éventuel à la patiente et quel effet aurait son retrait de l’étude sur son accès aux soins ?",
       "options": [
-        "Le partage éventuel sera expliqué à la signature des ententes. Le retrait laissera les soins de la patiente inchangés.",
-        "Le partage éventuel sera expliqué avant la décision de participer. Le retrait laissera les soins de la patiente inchangés.",
-        "Le partage éventuel sera expliqué avant la décision de participer. Le retrait entraînera une révision de son accès aux soins.",
-        "Le partage éventuel sera expliqué à la signature des ententes. Le retrait entraînera une révision de son accès aux soins."
+        "Expliquer le partage à la signature des ententes. Un retrait ne changerait pas son accès aux soins.",
+        "Expliquer le partage avant qu’elle décide de participer. Un retrait ne changerait pas son accès aux soins.",
+        "Expliquer le partage avant qu’elle décide de participer. Un retrait entraînerait une révision de son accès aux soins.",
+        "Expliquer le partage à la signature des ententes. Un retrait entraînerait une révision de son accès aux soins."
       ],
       "key": "B",
       "feedback": [
-        "Attendre la signature des ententes prive la personne d’une information pertinente au moment de consentir. Les soins continuent.",
-        "Exact. Les collaborations possibles doivent être expliquées avant le consentement. Se retirer de la recherche ne compromet pas les soins.",
+        "Attendre la signature des ententes priverait la patiente d’une information utile à sa décision. Son retrait de l’étude ne changerait effectivement pas son accès aux soins.",
+        "Exact. Les collaborations possibles doivent être expliquées avant le consentement. La patiente peut se retirer de cette étude d’observation sans perdre son accès aux soins.",
         "Les collaborations doivent être expliquées. Se retirer d’une étude d’observation ne remet pas en cause l’accès aux soins.",
         "La patiente doit connaître les collaborations envisagées avant de consentir, même si les ententes restent à signer. Son retrait de cette étude ne devrait pas modifier son accès aux soins."
       ],
@@ -10088,7 +10088,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e119 et e120, dispense de consentement",
-      "stem": "Dans le cadre de recherche décrit par les auteurs, un comité juge que les risques sont minimes et que l’étude serait impraticable sans dispense de consentement. Que doit-il encore établir pour justifier cette dispense ?",
+      "stem": "Un comité examine un projet de recherche qui prévoit de filmer des soins à l’hôpital. Il juge que les risques sont minimes et que l’étude serait impraticable sans dispense de consentement. Selon les auteurs, que doit-il encore établir pour justifier cette dispense ?",
       "options": [
         "Que les chercheurs pourront retirer les identifiants après la collecte et que les images resteront dans leur établissement.",
         "Que le personnel juge le projet utile aux patients et que les dispositifs sont déjà installés dans les unités visées.",
@@ -10175,7 +10175,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e120 et e121, annotation des comportements",
-      "stem": "Des annotateurs classent des échanges filmés entre proches et résidents. Ils s’entendent presque toujours pour traiter un long silence comme un signe de malaise. Des familles expliquent que ce silence marque parfois le respect. Quelle démarche permet de revoir la référence que le modèle apprendra ?",
+      "stem": "Des annotateurs classent des échanges filmés entre proches et résidents. Ils s’entendent presque toujours pour interpréter un long silence comme un signe de malaise. Des familles expliquent qu’un silence peut aussi marquer le respect. Quelle démarche permet de réexaminer la façon d’annoter les silences dans les vidéos qui serviront à entraîner le modèle ?",
       "options": [
         "Réunir des personnes de différents horizons pour préciser dans quelles circonstances un silence indique un malaise.",
         "Accroître le nombre de personnes formées à la même consigne et retenir le jugement qui recueille la majorité.",
@@ -10233,19 +10233,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e120 et e121, suivi des biais",
-      "stem": "Un établissement veut autoriser un outil à orienter l’accès à un service. Il dispose d’un bilan initial satisfaisant pour l’ensemble des usagers. Quel plan permet le mieux d’appliquer les recommandations d’évaluation rapportées par les auteurs ?",
+      "stem": "Un réseau de cliniques veut utiliser un outil pour orienter l’accès à un service. Le taux d’erreur initial est faible pour l’ensemble des usagers. Quel plan de suivi correspond le mieux aux recommandations d’évaluation rapportées par les auteurs ?",
       "options": [
-        "Confier à une équipe externe le suivi mensuel du résultat global et détailler les erreurs lorsque ce résultat baisse.",
-        "Permettre un examen externe des erreurs par groupe et par contexte dès le départ et à intervalles réguliers.",
-        "Relever les erreurs par groupe lors du lancement et confier le suivi mensuel de la moyenne à une équipe externe.",
-        "Fournir à une équipe externe les résultats mensuels par installation et comparer les établissements de taille semblable."
+        "Confier à une équipe externe le suivi mensuel du taux d’erreur global et examiner les écarts entre groupes si ce taux augmente.",
+        "Confier à une équipe externe l’examen des taux d’erreur par groupe et par contexte dès le départ, puis à intervalles réguliers.",
+        "Examiner les taux d’erreur par groupe au lancement, puis confier à une équipe externe le suivi mensuel du taux d’erreur global.",
+        "Confier à une équipe externe le suivi mensuel du taux d’erreur de chaque clinique et comparer les cliniques de taille semblable."
       ],
       "key": "B",
       "feedback": [
-        "Une moyenne stable peut masquer une hausse des erreurs dans un groupe. Attendre sa baisse peut retarder la détection.",
+        "Le taux d’erreur peut monter dans un groupe et baisser dans un autre. Attendre une hausse du taux global peut donc retarder la détection d’un écart.",
         "Exact. Les écarts peuvent évoluer. Un tiers doit pouvoir examiner les erreurs en tenant compte des groupes et des circonstances.",
-        "Un portrait initial détaillé laisse échapper les écarts apparus ensuite si le suivi regroupe tous les usagers.",
-        "Comparer les installations renseigne sur les lieux. Des écarts entre groupes peuvent subsister dans un même établissement."
+        "L’analyse initiale distingue les groupes, mais le suivi du seul taux global peut masquer les écarts qui apparaissent ensuite.",
+        "Comparer les taux d’erreur des cliniques renseigne sur les lieux. Des écarts entre groupes d’usagers peuvent subsister dans une même clinique."
       ],
       "refs": [
         "Martinez-Martin et coll. (2021), p. e120 et e121, suivi des biais",
@@ -10407,7 +10407,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Martinez-Martin et coll. (2021), p. e121 et e122, participation et évaluation des risques",
-      "stem": "Une résidence envisage des capteurs dans les chambres. Son comité doit choisir entre plusieurs dispositifs qui diffèrent par les gestes enregistrés et les services rendus. Quelle démarche suit le mieux la conception de l’évaluation des risques défendue dans l’article ?",
+      "stem": "Une résidence envisage d’installer des capteurs dans les chambres. Les dispositifs diffèrent par les gestes qu’ils enregistrent et les services qu’ils permettent d’offrir. Selon les auteurs, comment la résidence devrait-elle organiser l’évaluation des risques liés à ce projet ?",
       "options": [
         "Réunir résidents, intervenants et spécialistes pour cerner les risques et chercher des solutions avant de choisir le dispositif.",
         "Demander aux spécialistes de classer les dispositifs puis inviter les résidents à approuver les protections associées au premier choix.",
@@ -10496,14 +10496,14 @@
       "slides": "Cours 10, Pierre Poirier, D7 à D9, 00:58:42 à 01:05:22",
       "stem": "Un service reçoit des témoignages téléphoniques. Quelle observation appuie le plus directement l’hypothèse d’une injustice testimoniale au sens du cours ?",
       "options": [
-        "Le service accorde plus de poids au récit d’une personne présente sur place qu’au récit transmis par un voisin.",
+        "Le service accorde plus de poids à un témoignage direct qu’à un récit rapporté de seconde main.",
         "Le service accorde moins de poids à un récit dont plusieurs éléments contredisent des documents jugés fiables.",
         "Le service accorde plus de poids au récit confirmé par plusieurs témoins qui ont été interrogés séparément.",
         "Le service accorde moins de poids au même récit quand la personne qui le livre a un accent régional."
       ],
       "key": "D",
       "feedback": [
-        "Un accès direct aux événements peut justifier un écart de crédibilité. Il ne révèle pas en soi un préjugé social.",
+        "Avoir vu la scène donne un accès plus direct aux faits. Cela peut justifier l’écart de crédibilité sans qu’un préjugé social intervienne.",
         "Une contradiction documentée peut justifier le doute. L’injustice visée suppose une perte de crédit liée à un préjugé.",
         "Plusieurs témoins interrogés séparément confirment le récit, ce qui peut lui donner du poids. Rien ici n’indique qu’un préjugé social prive une personne de la crédibilité qui lui revient.",
         "Exact. L’accent sert ici d’indice d’identité sociale. À contenu égal, il entraîne une perte de crédibilité injustifiée."
@@ -10523,19 +10523,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 10, Pierre Poirier, D10 à D12, 01:05:22 à 01:12:26",
-      "stem": "Une locataire explique à un système de soutien que son ancien partenaire déclenche à distance le chauffage de son logement pour l’intimider. Le système accepte son récit, mais classe chaque épisode comme une panne. Quelle observation appuierait le mieux l’hypothèse d’une injustice herméneutique ?",
+      "stem": "Une locataire explique à un système de soutien que son ancien partenaire déclenche à distance le chauffage de son logement pour l’intimider. Le système l’oriente vers un service de réparation. Une équipe étudie des signalements semblables. Quelle observation appuierait le mieux l’hypothèse d’une injustice herméneutique ?",
       "options": [
-        "Les catégories apprises permettent de signaler une défectuosité ou une intrusion physique et laissent échapper cette forme de contrôle.",
-        "Les catégories apprises permettent de reconnaître une intimidation mais le système juge les signalements moins fiables selon l’accent.",
-        "Les catégories apprises permettent de qualifier ce comportement et le système demande des précisions sur la fréquence des épisodes.",
-        "Les catégories apprises permettent de reconnaître le contrôle à distance mais le système transmet le dossier au mauvais service."
+        "Les catégories disponibles couvrent les pannes et les intrusions physiques sans permettre de décrire cette forme d’intimidation.",
+        "À récit égal, le système reconnaît l’intimidation mais accorde moins de crédit aux personnes qui ont certains accents.",
+        "Avant de classer une situation reconnue comme intimidante, le système demande à quelle fréquence les épisodes se produisent.",
+        "La fiche mentionne bien une intimidation, mais une erreur d’acheminement envoie le dossier au service de réparation."
       ],
       "key": "A",
       "feedback": [
         "Exact. Faute de catégorie adéquate, le système ramène une expérience de domination à un ennui technique et la rend inintelligible.",
         "Le système sait ici reconnaître l’intimidation, mais dévalue le récit selon l’accent, ce qui relève de l’injustice testimoniale. Une injustice herméneutique supposerait qu’il manque de catégories pour comprendre l’expérience.",
         "Ici, les catégories permettent déjà de reconnaître l’intimidation. Demander sa fréquence vise à préciser les faits, tandis que l’injustice herméneutique tiendrait au manque de catégories pour interpréter ce vécu.",
-        "Reconnaître une commande à distance ne suffit pas pour comprendre son usage intimidant. Une erreur d’acheminement, à elle seule, ne montre pas que le système manque de catégories pour interpréter ce vécu."
+        "L’intimidation a été reconnue. L’erreur survient ensuite, au moment de transmettre le signalement. L’injustice herméneutique tiendrait ici à l’absence de catégories permettant de comprendre ce que vit la personne."
       ],
       "refs": [
         "Cours 10, Pierre Poirier, D10 à D12, 01:05:22 à 01:12:26",
@@ -10552,18 +10552,18 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 10, Pierre Poirier, D11 et D12, 01:07:35 à 01:12:26",
-      "stem": "Un système classe chaque visage dans l’une de deux catégories de genre. Après réentraînement, les erreurs deviennent aussi rares dans chaque groupe étudié. Quelle conclusion respecte la distinction illustrée par Poirier ?",
+      "stem": "Un système classe chaque visage dans l’une de deux catégories de genre. Après réentraînement, le taux d’erreur est aussi faible dans chacun des groupes étudiés. Quelle conclusion respecte la distinction illustrée par Poirier ?",
       "options": [
-        "Les catégories conviennent désormais aux personnes classées puisque les erreurs se répartissent également entre les groupes étudiés.",
+        "Des taux d’erreur comparables montrent que les deux catégories conviennent aux personnes de chaque groupe.",
         "Certaines expériences peuvent rester invisibles puisque le modèle doit choisir entre les deux catégories proposées.",
-        "Les catégories ont cessé de contraindre les résultats puisque le modèle reconnaît mieux les visages auparavant mal classés.",
+        "Le faible taux d’erreur indique que les catégories de genre ne contraignent plus les résultats du système.",
         "Les groupes étudiés couvrent désormais les expériences pertinentes puisque chaque groupe présente un faible taux d’erreur."
       ],
       "key": "B",
       "feedback": [
         "On peut appliquer deux catégories avec une précision comparable sans que chaque personne se reconnaisse dans ces catégories.",
         "Exact. Les erreurs se mesurent dans les catégories prévues. Une classification binaire peut encore écarter des identités qu’elle ne prévoit pas.",
-        "Mieux reconnaître les visages améliore le classement disponible. Cela ne crée aucune possibilité de réponse supplémentaire.",
+        "Un système plus précis doit encore choisir entre les deux mêmes catégories. Il ne dispose d’aucune réponse supplémentaire.",
         "Un faible taux d’erreur dans les groupes retenus ne renseigne pas sur les expériences exclues de l’évaluation."
       ],
       "refs": [
@@ -10581,7 +10581,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 10, Pierre Poirier, D14 à D17, 01:13:14 à 01:18:07",
-      "stem": "Une ville entraîne un modèle à prédire les infractions à partir des constats dressés par ses agents. Certains quartiers ont toujours été davantage patrouillés. Le modèle y prévoit davantage de constats et la ville y concentre ses nouvelles patrouilles. Que permet de comprendre cet exemple ?",
+      "stem": "Une ville veut prévoir où surviendront les infractions. Elle entraîne un modèle à partir des constats dressés par ses agents dans chaque quartier. Certains quartiers ont toujours été davantage patrouillés. Le modèle y prévoit davantage de constats et la ville y concentre ses nouvelles patrouilles. Que permet de comprendre cet exemple ?",
       "options": [
         "Les constats rendent les quartiers comparables puisque les agents appliquent le même règlement dans l’ensemble de la ville.",
         "Les constats indiquent les infractions futures avec davantage de neutralité lorsque le modèle ignore le nom des personnes.",
@@ -10592,7 +10592,7 @@
       "feedback": [
         "Un règlement commun ne crée pas les mêmes occasions de détection. La fréquence des patrouilles influence ce qui est consigné.",
         "Même sans les noms, le quartier garde la trace des patrouilles antérieures. Faute de comparer les prédictions avec et sans les noms, on ne peut conclure à un gain de neutralité.",
-        "Exact. Une surveillance accrue produit plus d’occasions de constater des infractions. Prédire ces constats peut reconduire la surveillance inégale.",
+        "Exact. Plus les agents patrouillent dans un quartier, plus ils ont l’occasion d’y constater des infractions. Si ces nouveaux constats alimentent à leur tour le modèle, ils peuvent renforcer la concentration des patrouilles dans les mêmes quartiers.",
         "Les nouvelles observations dépendent des lieux choisis. Confirmer une prédiction sur place ne révèle pas les infractions manquées ailleurs."
       ],
       "refs": [
@@ -10644,14 +10644,14 @@
         "Comparer la longueur des textes selon le genre des auteurs et vérifier la proportion de chaque métier dans le corpus.",
         "Comparer les réponses produites dans plusieurs langues et vérifier la présence des mêmes associations dans les traductions du système.",
         "Comparer les décisions de plusieurs équipes qui évaluent les réponses et vérifier leur accord sur les stéréotypes observés.",
-        "Comparer les associations des textes avec celles que favorisent les instructions et les réponses récompensées durant la formation."
+        "Comparer les associations entre métiers et genres dans les textes, les consignes et les réponses récompensées pendant l’entraînement."
       ],
       "key": "D",
       "feedback": [
         "La longueur des textes selon le genre des auteurs et la fréquence des métiers ne révèlent pas les associations entre métier et genre. Il faut les examiner dans les textes, les consignes et les réponses récompensées.",
-        "Retrouver le stéréotype dans plusieurs langues indique où il se manifeste. Pour savoir comment le modèle l’a appris, il faut examiner les textes, les consignes et les réponses récompensées pendant sa formation.",
+        "Retrouver le stéréotype dans plusieurs langues indique où il se manifeste. Pour savoir comment le modèle l’a appris, il faut examiner les textes, les consignes et les réponses récompensées pendant l’entraînement.",
         "L’accord des équipes peut confirmer qu’elles repèrent le même stéréotype dans les réponses. Pour en chercher l’origine, il faut examiner les associations présentes dans les textes, les consignes et les réponses récompensées.",
-        "Exact. Des textes équilibrés par signature peuvent véhiculer des préjugés. Les instructions et le renforcement peuvent aussi les favoriser."
+        "Exact. Même avec autant de textes signés par des femmes que par des hommes, le corpus peut associer certains métiers à un genre. Les consignes et les réponses récompensées pendant l’entraînement peuvent aussi renforcer ces associations."
       ],
       "refs": [
         "Cours 10, Pierre Poirier, D19, 01:21:33 à 01:25:11.",
@@ -10672,13 +10672,13 @@
       "options": [
         "Demander aux organismes de noter la satisfaction des usagers et de transmettre les plaintes à une équipe de soutien.",
         "Demander aux organismes de comparer les réponses fournies par plusieurs assistants et de publier les écarts de rendement.",
-        "Demander aux organismes de participer au choix des textes de formation et d’examiner les consignes données au système.",
+        "Demander aux organismes de participer au choix des textes d’entraînement et d’examiner les consignes données au système.",
         "Demander aux organismes de proposer des activités de formation aux usagers et de mesurer leur capacité à déceler les préjugés."
       ],
       "key": "C",
       "feedback": [
         "Les plaintes renseignent sur les problèmes après utilisation. Poirier propose de faire participer les organismes au choix des textes d’entraînement et à l’évaluation des consignes dès la conception.",
-        "Comparer les réponses révèle des écarts entre assistants. La réglementation envisagée donnerait aux organismes un rôle dans le choix des textes de formation et dans l’évaluation des consignes qui orientent ces réponses.",
+        "Comparer les réponses révèle des écarts entre assistants. La réglementation envisagée donnerait aux organismes un rôle dans le choix des textes d’entraînement et dans l’évaluation des consignes qui orientent les réponses.",
         "Exact. Des communautés peuvent relever des exclusions dans les textes et les consignes. Leur participation intervient alors dès la conception.",
         "La formation et son évaluation portent sur la capacité des usagers à repérer les préjugés. La réglementation proposée associerait les organismes au choix des textes et à l’évaluation des consignes."
       ],
@@ -10726,12 +10726,12 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 10, Pierre Poirier, D26 et D27, 01:31:05 à 01:33:14",
-      "stem": "Une équipe comprend comment un système classe les candidatures. Une personne veut savoir pourquoi sa propre demande a été rejetée et qui doit en répondre. Quelle distinction de Poirier éclaire le rapport entre les deux demandes ?",
+      "stem": "Une équipe comprend comment un système classe les candidatures. Une personne veut savoir pourquoi sa candidature a été rejetée et qui doit en répondre. Selon Poirier, quel lien peut-on établir entre ce que comprend l’équipe et ce que demande cette personne ?",
       "options": [
-        "Une explication du fonctionnement général suffit à établir qui répond du refus lorsque les décisions suivent un mécanisme stable.",
-        "Une justification du refus permet de retrouver le fonctionnement général dès que les personnes responsables de la décision sont identifiées.",
-        "Une explication du fonctionnement général peut laisser ouverte la question de la responsabilité dans le cas précis du refus.",
-        "Une justification du refus exige de connaître le fonctionnement de chaque composante avant de pouvoir attribuer une responsabilité."
+        "Quand le classement est stable, l’équipe peut déduire qui est responsable du refus à partir du mécanisme général de classement.",
+        "Une fois le refus justifié et le responsable identifié, l’équipe peut en déduire comment le système classe les candidatures en général.",
+        "L’équipe peut comprendre le mécanisme général sans pour autant savoir justifier ce refus et déterminer qui en répond.",
+        "L’équipe ne peut justifier ce refus et en attribuer la responsabilité que si elle connaît le fonctionnement de chaque composante du système."
       ],
       "key": "C",
       "feedback": [
@@ -10757,10 +10757,10 @@
       "slides": "Cours 10, Pierre Poirier, D28 et D29, 01:33:14 à 01:34:14 et 01:36:06",
       "stem": "Poirier évoque une boîte grise et une boîte noire à propos des réseaux profonds. Comment interpréter ces deux expressions lorsqu’elles désignent le même système ?",
       "options": [
-        "Le mécanisme pourrait devenir intelligible alors que la responsabilité d’une réponse particulière reste difficile à établir.",
-        "Le mécanisme devient intelligible pour les concepteurs alors que le public reste privé du droit de consulter le logiciel.",
-        "Le mécanisme reste intelligible pendant la formation alors que le déploiement empêche de reconstituer les étapes du calcul.",
-        "Le mécanisme devient intelligible sur les cas fréquents alors que les cas inhabituels produisent des erreurs difficiles à prévoir."
+        "La boîte grise évoque la possibilité de comprendre le mécanisme. La boîte noire évoque la difficulté d’établir qui répond d’une décision précise.",
+        "La boîte grise évoque la compréhension du mécanisme par les concepteurs. La boîte noire évoque les restrictions d’accès du public au logiciel.",
+        "La boîte grise évoque la compréhension du mécanisme pendant l’entraînement. La boîte noire évoque l’impossibilité de retracer les calculs une fois le système déployé.",
+        "La boîte grise évoque la compréhension du mécanisme dans les cas fréquents. La boîte noire évoque la difficulté de prévoir les erreurs dans les cas rares."
       ],
       "key": "A",
       "feedback": [
@@ -10813,19 +10813,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Passalacqua, D57 à D60",
-      "stem": "Une inspectrice et deux IA classent les mêmes pièces comme conformes ou défectueuses avec la même précision globale. Les erreurs de la première IA coïncident avec celles de l’inspectrice. Celles de la seconde portent sur d’autres pièces. Pour chaque pièce, l’inspectrice peut retenir son verdict initial ou celui de l’IA choisie. Quelle conclusion est justifiée ?",
+      "stem": "Une inspectrice et deux IA classent les mêmes pièces comme conformes ou défectueuses. Toutes trois ont le même taux de réussite. Une IA se trompe sur les mêmes pièces que l’inspectrice. L’autre se trompe sur des pièces différentes. L’inspectrice travaille avec une seule IA à la fois et peut retenir, pour chaque pièce, son propre verdict ou celui de cette IA. Quelle conclusion est justifiée ?",
       "options": [
-        "La seconde IA relève le plafond de précision en classant correctement des pièces que l’inspectrice a mal classées.",
-        "Les deux IA offrent le même plafond de précision, puisque leurs taux de réussite individuels sont identiques sur ces pièces.",
-        "Avec la première IA, le plafond de précision augmente grâce à la confirmation des verdicts sur les pièces difficiles.",
-        "La seconde IA améliore la précision finale si l’inspectrice lui cède la décision pour les pièces où leurs verdicts divergent."
+        "Avec l’IA qui se trompe sur d’autres pièces, le maximum théorique du duo dépasse le taux de réussite de chaque partenaire.",
+        "Les deux duos ont le même maximum théorique puisque les deux IA ont le même taux de réussite individuel.",
+        "Avec l’IA qui se trompe sur les mêmes pièces, la confirmation des verdicts sur les cas difficiles augmente le maximum théorique du duo.",
+        "Avec l’IA qui se trompe sur d’autres pièces, l’inspectrice améliore son taux de réussite en suivant l’IA à chaque désaccord."
       ],
       "key": "A",
       "feedback": [
-        "Exact. Les erreurs distinctes permettent de dépasser les deux performances individuelles si on sait quel avis retenir en cas de désaccord.",
-        "À précision individuelle égale, le plafond dépend des erreurs communes. Si les deux avis sont faux, aucun choix ne suffit.",
-        "Un accord peut confirmer une erreur commune. La première IA ne corrige aucune pièce mal classée par l’inspectrice.",
-        "Suivre l’IA à chaque désaccord reproduit ses décisions. Les erreurs corrigées se trouvent compensées par celles qu’elle introduit."
+        "Exact. Si les erreurs portent sur des pièces différentes, le duo pourrait dépasser chacun de ses membres. Pour y arriver, l’inspectrice doit encore savoir quel verdict retenir en cas de désaccord.",
+        "Le taux de réussite de chaque IA est le même, mais le maximum théorique dépend des erreurs communes. Si les deux partenaires se trompent sur une pièce, aucun de leurs verdicts n’est correct.",
+        "L’IA qui se trompe sur les mêmes pièces confirme aussi les erreurs de l’inspectrice. Le duo ne dispose alors d’aucun verdict correct pour ces pièces.",
+        "En suivant l’IA à chaque désaccord, l’inspectrice reproduit toutes ses décisions. Son taux de réussite est alors celui de l’IA, qui était déjà égal au sien."
       ],
       "refs": [
         "Passalacqua, D59 et D60, 01:47:19 à 01:50:05. Steyvers et Kumar, p. 724",
@@ -10873,17 +10873,17 @@
       "slides": "Passalacqua, D60 à D62",
       "stem": "Une contrôleuse a déclaré une pièce conforme. L’IA signale une fissure. En fin de quart, la contrôleuse se demande si elle a parcouru tout le bord de la pièce. L’écran agrandit la zone signalée. Quelles fonctions remplissent respectivement cette réflexion et cet affichage ?",
       "options": [
-        "La réflexion mobilise la métacognition de la contrôleuse. L’affichage traduit le degré de certitude associé à la recommandation.",
-        "La réflexion affine sa représentation des capacités de l’IA. L’affichage facilite la vérification du défaut soupçonné sur la pièce.",
-        "La réflexion mobilise la métacognition de la contrôleuse. L’affichage facilite la vérification du défaut soupçonné sur la pièce.",
-        "La réflexion affine sa représentation des capacités de l’IA. L’affichage traduit le degré de certitude associé à la recommandation."
+        "La contrôleuse fait appel à la métacognition. Le zoom indique le degré de confiance de l’IA dans sa recommandation.",
+        "La contrôleuse révise son modèle mental de l’IA. Le zoom facilite la vérification de la fissure signalée.",
+        "La contrôleuse fait appel à la métacognition. Le zoom facilite la vérification de la fissure signalée.",
+        "La contrôleuse révise son modèle mental de l’IA. Le zoom indique le degré de confiance de l’IA dans sa recommandation."
       ],
       "key": "C",
       "feedback": [
         "La contrôleuse évalue bien son inspection. Localiser une alerte ne précise pas à quel point l’IA est certaine.",
-        "Le zoom facilite bien la vérification de la fissure. En se demandant si elle a parcouru tout le bord, la contrôleuse évalue sa propre inspection, sans juger les capacités de l’IA.",
+        "Le zoom facilite bien la vérification. En se demandant si elle a examiné tout le bord, la contrôleuse évalue sa propre inspection. Elle ne révise pas son modèle mental de l’IA.",
         "Exact. Elle réévalue son inspection par métacognition, puis peut vérifier la fissure avant de suivre ou de rejeter l’avis.",
-        "La contrôleuse revient sur sa propre inspection, ce qui relève de la métacognition. Le zoom aide à vérifier la présence d’une fissure sans indiquer le degré de certitude de l’IA."
+        "La contrôleuse fait appel à la métacognition pour juger sa propre inspection. Le zoom aide à vérifier la présence d’une fissure sans indiquer le degré de confiance de l’IA."
       ],
       "refs": [
         "Passalacqua, D61 et D62, 01:51:50 à 01:54:09",
@@ -10900,12 +10900,12 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 12, Passalacqua, D20, 00:45:20 à 00:46:04 et D59 à D62, 01:47:19 à 01:54:09",
-      "stem": "Après quelques erreurs d’une IA chargée d’orienter des dossiers, un agent écarte désormais toutes ses recommandations. Quel retour après chaque décision l’aiderait le mieux à savoir quand s’appuyer sur l’IA ?",
+      "stem": "Après quelques erreurs d’une IA qui recommande où classer les dossiers, un agent écarte désormais tous ses avis. Quel bilan mis à jour après chaque décision l’aiderait le mieux à savoir quand suivre la recommandation de l’IA ?",
       "options": [
-        "Afficher les erreurs vérifiées de l’IA par catégorie et les décisions des collègues devant les avis en cause.",
+        "Afficher, par catégorie de dossiers, les erreurs vérifiées de l’IA et les décisions prises par les collègues dans ces cas.",
         "Afficher les catégories de dossiers les plus fréquentes et celles où l’agent vérifie le plus souvent les avis de l’IA.",
         "Afficher le degré de certitude de l’IA et celui de l’agent pour les dossiers ayant donné lieu à un désaccord.",
-        "Afficher le classement initial de l’agent, l’avis de l’IA et le classement vérifié, regroupés par catégorie de dossiers."
+        "Afficher, par catégorie de dossiers, le classement initial de l’agent, celui que propose l’IA et le classement vérifié."
       ],
       "key": "D",
       "feedback": [
@@ -10958,17 +10958,17 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 12, Passalacqua, D60 à D62, 01:49:19 à 01:54:27",
-      "stem": "Dans deux versions d’un logiciel, une traductrice propose d’abord son propre terme. Dans la première, la suggestion de l’IA apparaît ensuite. Dans la seconde, la traductrice doit décider si elle souhaite la consulter. Quelle exigence cognitive particulière s’ajoute dans la seconde version ?",
+      "stem": "Dans les deux versions d’un logiciel, une traductrice propose d’abord sa traduction d’un terme. Une version affiche ensuite automatiquement la suggestion de l’IA. L’autre l’affiche seulement si la traductrice la demande. Selon Steyvers et Kumar, quelle évaluation supplémentaire la traductrice doit-elle faire pour décider si elle va demander la suggestion ?",
       "options": [
         "Évaluer si elle saurait justifier le choix de ce terme à ses collègues en cas de désaccord avec l’IA.",
-        "Évaluer si la difficulté de ce terme pour elle indique que l’IA aura autant de mal à le traduire.",
-        "Évaluer ce que la compétence de l’IA pourrait ajouter à la sienne pour résoudre ce problème de terminologie.",
+        "Comparer les résultats habituels de l’IA pour ce terme et pour les autres termes du même domaine.",
+        "Comparer sa propre compétence à celle de l’IA pour traduire ce terme dans son contexte.",
         "Évaluer si sa première traduction correspond au terme que l’IA emploie le plus souvent dans ce domaine."
       ],
       "key": "C",
       "feedback": [
         "Elle peut devoir justifier son choix dans les deux versions. Cette exigence ne découle pas du mode de consultation.",
-        "Même à difficulté égale, l’IA pourrait repérer une nuance que la traductrice a manquée. Avant de la consulter, la traductrice doit estimer ce que l’IA pourrait ajouter à son propre jugement.",
+        "Ce choix compare les performances de l’IA entre des termes. Pour décider de demander de l’aide, la traductrice doit estimer ce que l’IA peut apporter par rapport à sa propre compétence sur ce terme.",
         "Exact. Avant de voir l’avis, elle doit juger si les forces de l’IA complètent les siennes pour ce terme.",
         "Prévoir le mot le plus fréquent ne dit pas si l’IA saura mieux traduire ce terme dans son contexte."
       ],
@@ -11045,19 +11045,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 12, Passalacqua, D20 et D21, 00:45:04 à 00:47:18 et D61 et D62, 01:51:41 à 01:54:27",
-      "stem": "Une recruteuse essaie une IA pour la première fois. Elle s’attend à ce que l’outil soit plus fiable pour vérifier des dates d’emploi que pour évaluer la créativité. À l’usage, elle remarque que l’outil confond souvent les périodes qui se chevauchent. Quelle interprétation est la mieux étayée ?",
+      "stem": "Avant d’essayer une IA, une recruteuse s’attend à ce que l’outil soit plus fiable pour vérifier des dates d’emploi que pour évaluer la créativité. À l’usage, elle remarque que l’IA confond souvent les périodes qui se chevauchent. Comment interpréter son attente initiale, puis ce que lui apprennent ces erreurs ?",
       "options": [
-        "Une croyance préalable sur le type de tâche peut guider ses attentes. L’expérience précise son modèle mental de l’IA.",
-        "Une estimation de sa compétence guide ses attentes. Les erreurs de l’IA permettent de mieux évaluer sa propre performance.",
-        "Une préférence pour déléguer guide ses attentes. Les erreurs de l’IA montrent ensuite que la recruteuse lui fait trop peu confiance.",
-        "Une croyance sur la fiabilité de l’IA guide ses attentes. Les erreurs confirment sa supériorité pour les tâches subjectives."
+        "La recruteuse fonde ses attentes sur le type de tâche. Les erreurs observées précisent ensuite son modèle mental des capacités de l’IA.",
+        "La recruteuse fonde ses attentes sur sa propre compétence. Les erreurs de l’IA lui permettent ensuite de mieux évaluer sa performance personnelle.",
+        "La recruteuse fonde ses attentes sur sa préférence pour la délégation. Les erreurs lui montrent ensuite qu’elle fait trop peu confiance à l’IA.",
+        "La recruteuse fonde ses attentes sur le type de tâche. Les erreurs montrent ensuite que l’IA juge mieux la créativité qu’elle ne vérifie les dates."
       ],
       "key": "A",
       "feedback": [
         "Exact. Vérifier des dates peut sembler plus objectif que juger la créativité, ce qui peut expliquer son attente initiale. Les erreurs sur les périodes qui se chevauchent précisent ensuite son modèle mental de l’IA.",
         "La recruteuse compare la fiabilité attendue de l’IA pour deux tâches. Les erreurs sur les dates révèlent une limite de l’outil et laissent la compétence de la recruteuse à vérifier.",
         "Croire l’IA plus fiable pour les dates que pour la créativité ne révèle aucune préférence pour déléguer. Les erreurs sur les dates montrent une limite de l’outil sans établir que la recruteuse le sous-estimait.",
-        "La croyance initiale concerne la fiabilité. Des erreurs sur les dates ne montrent pas que l’IA juge mieux la créativité."
+        "Le type de tâche peut bien guider les attentes initiales. Les erreurs montrent une difficulté avec les périodes qui se chevauchent. On ignore encore comment l’IA évalue la créativité."
       ],
       "refs": [
         "Steyvers et Kumar (2024), p. 725 et 726, attentes liées à la tâche. Passalacqua, D20 et D21, 00:45:04 à 00:47:18, D61, 01:52:19 à 01:52:30.",
@@ -11282,7 +11282,7 @@
         "« Le second chariot avance du côté où le capteur du premier signale la présence d’un obstacle. »",
         "« L’arrêt du premier chariot pourrait correspondre au déclenchement du dispositif de sécurité devant la palette. »",
         "« La caméra confirme que le premier chariot est immobilisé et montre le second chariot qui approche. »",
-        "« En contournant la palette par la droite, le chariot risque de couper la trajectoire du second chariot. »"
+        "« En contournant la palette par la droite, le premier chariot risque de couper la trajectoire du second. »"
       ],
       "key": "D",
       "feedback": [
@@ -11306,7 +11306,7 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 12, Passalacqua, D27 et D28, 00:54:20 à 00:55:55 et D31, 01:03:52 à 01:05:50",
-      "stem": "Une agente doit reprendre un itinéraire suggéré hier par l’IA. Elle peut maintenant sélectionner son nom dans une liste de trajets récents. L’application transmet le code du trajet au prochain écran sans que l’agente ait à le saisir. Quelles opérations de mémoire expliquent les effets de ces deux fonctions ?",
+      "stem": "Une agente doit reprendre un itinéraire suggéré hier par l’IA. Elle peut sélectionner le nom de cet itinéraire dans une liste de trajets récents. L’application transmet le code du trajet à l’écran suivant sans que l’agente ait à le saisir. Quelles opérations de mémoire expliquent les effets de ces deux fonctions ?",
       "options": [
         "La liste sollicite le rappel du nom. Le transfert réduit la nécessité de maintenir le code en mémoire de travail.",
         "La liste sollicite la reconnaissance du nom. Le transfert réduit la nécessité de maintenir le code en mémoire de travail.",
@@ -11335,19 +11335,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 12, Passalacqua, D32, 01:05:50 à 01:07:09, D83 à D85, 02:20:03 à 02:23:54, D88, 02:27:58 à 02:28:15 et D90, 02:30:42 à 02:31:58",
-      "stem": "Deux élèves préparent un débat. La première demande à l’IA de lui opposer des objections, puis élabore seule ses réponses. La seconde reformule les réponses que l’IA a préparées pour elle. Les deux textes remis sont aussi convaincants. Quel bilan est le mieux étayé si le but est d’apprendre à réfuter ?",
+      "stem": "Deux élèves préparent un débat. L’une demande à l’IA de lui opposer des objections et construit elle-même ses réponses. L’autre reformule les réponses que l’IA lui propose. Les deux textes remis sont aussi convaincants l’un que l’autre. Qui s’exerce davantage à réfuter et que peut-on conclure sur les acquis des deux élèves ?",
       "options": [
-        "Le premier usage préserve davantage la pratique du raisonnement visé. Il reste à vérifier les acquis des deux élèves.",
-        "Le second usage préserve davantage la pratique du raisonnement visé. Il reste à vérifier les acquis des deux élèves.",
-        "Le premier usage préserve davantage la pratique du raisonnement visé. Les deux textes indiquent des acquis comparables.",
-        "Le second usage préserve davantage la pratique du raisonnement visé. Les deux textes indiquent des acquis comparables."
+        "L’élève qui répond aux objections de l’IA s’exerce davantage à réfuter. Il reste à vérifier les acquis des deux élèves.",
+        "L’élève qui reformule les réponses de l’IA s’exerce davantage à réfuter. Il reste à vérifier les acquis des deux élèves.",
+        "L’élève qui répond aux objections de l’IA s’exerce davantage à réfuter. Les deux textes indiquent des acquis comparables.",
+        "L’élève qui reformule les réponses de l’IA s’exerce davantage à réfuter. Les deux textes indiquent des acquis comparables."
       ],
       "key": "A",
       "feedback": [
-        "Exact. Déléguer la recherche d’objections préserve la pratique des réfutations. Il faut vérifier ce que chaque élève sait refaire sans aide.",
-        "Reformuler une réfutation mobilise des compétences, mais l’IA en a déjà construit le raisonnement dans la seconde démarche.",
-        "Le premier usage préserve davantage la pratique visée. La qualité du texte remis ne suffit pas à établir les acquis.",
-        "Reformuler et construire une réfutation sollicitent des opérations différentes. Des textes comparables peuvent masquer des apprentissages différents."
+        "Exact. L’élève qui répond aux objections de l’IA construit ses propres réfutations. Il faut encore vérifier ce que chaque élève sait refaire sans aide.",
+        "Il reste bien à vérifier les acquis. Reformuler une réponse mobilise des compétences, mais l’IA a déjà construit la réfutation que l’élève reformule.",
+        "L’élève qui répond aux objections construit bien ses propres réfutations. La qualité comparable des deux textes ne suffit toutefois pas à établir ce que chaque élève a appris.",
+        "L’IA a déjà construit les réfutations que l’élève reformule. Des textes aussi convaincants peuvent masquer des apprentissages différents."
       ],
       "refs": [
         "Cours 12, Passalacqua, D32, 01:05:50 à 01:07:09, D83 à D85, 02:20:03 à 02:23:54, D88, 02:27:58 à 02:28:15 et D90, 02:30:42 à 02:31:58. Steyvers et Kumar (2024), p. 728 et 730, parallèle sur l’effort et les limites de la performance immédiate.",
@@ -11422,19 +11422,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Steyvers et Kumar (2024), p. 726 ; Cours 12, Passalacqua, D61 et D62, 01:51:50 à 01:54:09",
-      "stem": "Une équipe veut étudier comment ses réviseurs ajustent leur recours à une IA avant de recevoir les corrections officielles. Chacun fournit une première réponse et son degré de confiance avant de voir la suggestion. Quelle démarche illustre le mécanisme décrit par Steyvers et Kumar pour apprendre à juger l’outil durant cette période ?",
+      "stem": "Avant de recevoir les corrigés officiels, des réviseurs apprennent à juger la fiabilité d’une IA. Pour chaque dossier, ils indiquent leur réponse et leur degré de confiance avant de voir la suggestion de l’IA. Le logiciel consigne les consultations et affiche le degré de confiance de l’IA avec sa suggestion. Quelle démarche illustre le mécanisme décrit par Steyvers et Kumar ?",
       "options": [
-        "Repérer les cas où le système se dit très sûr et utiliser ses prédictions comme référence pour évaluer la personne.",
-        "Repérer les cas où la personne se fie fortement à son propre jugement et le confronter aux avis reçus.",
-        "Repérer les cas où la personne a changé d’avis et utiliser ses décisions finales pour estimer la justesse de l’IA.",
-        "Repérer les cas où les deux manquent d’assurance et estimer la compétence de l’IA selon la fréquence de consultation."
+        "Quand l’IA affiche une confiance élevée, prendre sa suggestion comme référence pour évaluer la réponse initiale du réviseur.",
+        "Quand le réviseur est très sûr de sa réponse initiale, la prendre comme référence pour évaluer la suggestion de l’IA.",
+        "Quand le réviseur change d’avis, prendre sa réponse finale comme référence pour évaluer la suggestion de l’IA.",
+        "Quand le réviseur et l’IA indiquent une faible confiance, estimer la compétence de l’IA d’après la fréquence des consultations."
       ],
       "key": "B",
       "feedback": [
-        "Prendre les prédictions de l’IA comme référence inverse les rôles. Pour juger l’outil sans corrigé, la personne compare ses réponses initiales aux suggestions de l’IA dans les cas où elle se sent très sûre d’elle.",
-        "Exact. En l’absence de rétroaction officielle sur l’exactitude, les cas où la personne a une forte confiance dans son propre jugement lui servent de repère provisoire pour évaluer l’IA, même si une assurance mal placée peut biaiser cette estimation.",
+        "Prendre les prédictions de l’IA comme référence inverse les rôles. Pour juger l’outil sans corrigé, le réviseur compare ses réponses initiales aux suggestions de l’IA dans les cas où il se sent très sûr de lui.",
+        "Exact. Avant le corrigé, le réviseur peut prendre les réponses initiales dont il est très sûr comme repères provisoires pour juger les suggestions de l’IA. Sa confiance peut aussi être mal placée.",
         "La décision finale après consultation peut simplement reprendre le conseil de l’IA. Elle ne constitue donc pas un point de comparaison indépendant pour estimer sa justesse.",
-        "La fréquence des consultations mesure l’usage de l’outil. Quand les deux hésitent, il manque le repère proposé pour juger l’IA sans corrigé, soit une réponse initiale dont la personne est très sûre."
+        "La fréquence des consultations mesure l’usage de l’outil. Quand les deux hésitent, il manque le repère proposé pour juger l’IA sans corrigé, soit une réponse initiale dont le réviseur est très sûr."
       ],
       "refs": [
         "Steyvers et Kumar (2024), p. 726. Cours 12, Passalacqua, D61 et D62, 01:51:50 à 01:54:09.",
@@ -12314,8 +12314,8 @@
   <script id="lexicalGlossary" type="application/json">
 {
   "schema": "psy9613_exam2_lexical_help_v1",
-  "bank_sha256": "8da983d2ab3ecf9db1f1c9070d32fa6c678624b91e1be75f64d4ddff6202952c",
-  "generated_at": "2026-12-19T13:01:44-05:00",
+  "bank_sha256": "b4764b27e981309be21919d65ab3c777dfed68df0fced73f92d0c5cbd814f39e",
+  "generated_at": "2026-12-20T12:27:13-05:00",
   "entries": [
     {
       "term": "GPT",
@@ -13638,10 +13638,10 @@
 }
   </script>
 
-  <script src="sources_c8.js?v=20261220121833"></script>
-  <script src="sources_c9.js?v=20261220121833"></script>
-  <script src="sources_c10.js?v=20261220121833"></script>
-  <script src="sources_c12.js?v=20261220121833"></script>
+  <script src="sources_c8.js?v=20261220123429"></script>
+  <script src="sources_c9.js?v=20261220123429"></script>
+  <script src="sources_c10.js?v=20261220123429"></script>
+  <script src="sources_c12.js?v=20261220123429"></script>
   <script>
     "use strict";
 
@@ -13945,8 +13945,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T12:18:33-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 12 h 18';
+    const SITE_UPDATED_ISO = '2026-12-20T12:34:29-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 12 h 34';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -16810,12 +16810,12 @@
           ? `onclick="inspectOption(${idx})"`
           : `onclick="selectOption(${idx})" onmouseenter="hoverOption(${idx})" onmouseleave="leaveOption(${idx})"`;
         const optAudioBtnHTML = (qAudio && qAudio.o && Array.isArray(qAudio.o.ranges) && qAudio.o.ranges[idx])
-          ? `<button type="button" class="opt-audio-btn" data-qid="${esc(q.id)}" data-opt-idx="${idx}" onclick="event.stopPropagation(); toggleOptionAudio('${esc(q.id)}', ${idx})" title="Écouter uniquement l'option ${LETTERS[idx]} (sans la sélectionner)" aria-label="Écouter l'option ${LETTERS[idx]}">▶</button>`
+          ? `<button type="button" class="opt-audio-btn" data-qid="${esc(q.id)}" data-opt-idx="${idx}" onclick="event.stopPropagation(); toggleOptionAudio('${esc(q.id)}', ${idx})" aria-label="Écouter l'option ${LETTERS[idx]}">▶</button>`
           : '';
         return `
           <div class="${cls}" data-index="${idx}" ${onclickAttr}>
             <div class="option-letter">${LETTERS[idx]}</div>
-            <div class="option-text">${!hasAnswered ? annotateLexicalHTML(optText, q.id, 'before') : esc(optText)}</div>
+            <div class="option-text">${esc(optText)}</div>
             ${optAudioBtnHTML}
             <div class="option-status-icon">${statusHTML}</div>
           </div>
