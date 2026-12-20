@@ -13671,10 +13671,10 @@
 }
   </script>
 
-  <script src="sources_c8.js?v=20261220011816"></script>
-  <script src="sources_c9.js?v=20261220011816"></script>
-  <script src="sources_c10.js?v=20261220011816"></script>
-  <script src="sources_c12.js?v=20261220011816"></script>
+  <script src="sources_c8.js?v=20261220012551"></script>
+  <script src="sources_c9.js?v=20261220012551"></script>
+  <script src="sources_c10.js?v=20261220012551"></script>
+  <script src="sources_c12.js?v=20261220012551"></script>
   <script>
     "use strict";
 
@@ -13978,8 +13978,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T01:18:16-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 1 h 18';
+    const SITE_UPDATED_ISO = '2026-12-20T01:25:51-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 1 h 25';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -16493,6 +16493,23 @@
       render();
     }
 
+    function finishQuizSeries() {
+      stopTtsAudio(false);
+      lastAutoPlayedKey = '';
+      if (retryFocusIds && retryFocusIds.size > 0) {
+        const remaining = [...retryFocusIds].filter(id => !userProgress[id]);
+        retryFocusIds = remaining.length > 0 ? new Set(remaining) : null;
+        saveRetryFocusIds();
+        currentIndex = 0;
+        saveCurrentIndex();
+        rebuildQuestionList(true);
+        inspectedOptionIdx = null;
+        showAllOptions = false;
+        render();
+      }
+      openStatsModal('quiz');
+    }
+
     function toggleRandomMode() {
       isRandomMode = !isRandomMode;
       try { localStorage.setItem(RANDOM_KEY, String(isRandomMode)); } catch (e) {}
@@ -16542,10 +16559,17 @@
         html += `<button class="tv-btn tv-btn-shuffle ${isRandomMode ? 'active' : ''}" id="shuffleToggleBtn" onclick="toggleRandomMode()" aria-pressed="${isRandomMode ? 'true' : 'false'}" title="${isRandomMode ? 'Ordre actuel : Mélangé (cliquer pour suivre en ordre fixe) [R]' : 'Ordre actuel : En ordre fixe (cliquer pour mélanger) [R]'}"><span>${isRandomMode ? '🔀' : '🔢'}</span> <span id="shuffleText">${isRandomMode ? 'Mélangé' : 'En ordre'}</span></button>`;
         if (retryFocusIds && retryFocusIds.size > 0) {
           const scopedRetryCount = RAW_QUESTIONS.filter(q => matchesFilters(q) && retryFocusIds.has(q.id)).length;
-          const retryLabel = (activeFilter !== 'all' && scopedRetryCount !== retryFocusIds.size)
-            ? `🎯 À maîtriser (${scopedRetryCount}/${retryFocusIds.size}) ✕`
+          const otherRetryCount = Math.max(0, retryFocusIds.size - scopedRetryCount);
+          const otherCourses = otherRetryCount > 0
+            ? [...new Set(RAW_QUESTIONS.filter(q => !matchesFilters(q) && retryFocusIds.has(q.id)).map(q => q.course))].sort((a, b) => a - b).map(c => `C${c}`)
+            : [];
+          const retryLabel = (activeFilter !== 'all' && otherRetryCount > 0)
+            ? `🎯 À maîtriser : ${scopedRetryCount} (+${otherRetryCount} hors C${activeFilter}) ✕`
             : `🎯 À maîtriser (${retryFocusIds.size}) ✕`;
-          html += `<button class="retry-focus-chip" onclick="exitRetryFocus()" title="Quitter la série ciblée sans aide">${retryLabel}</button>`;
+          const retryTitle = (activeFilter !== 'all' && otherRetryCount > 0)
+            ? `Cible active : ${scopedRetryCount} dans C${activeFilter} et ${otherRetryCount} hors C${activeFilter}${otherCourses.length ? ' (' + otherCourses.join(', ') + ')' : ''}. Cliquer pour quitter la série ciblée.`
+            : 'Quitter la série ciblée sans aide';
+          html += `<button class="retry-focus-chip" onclick="exitRetryFocus()" title="${esc(retryTitle)}">${retryLabel}</button>`;
         }
       }
       return html;
@@ -16741,11 +16765,17 @@
         const remainingInOtherCourses = hasRetryTarget
           ? RAW_QUESTIONS.filter(q => retryFocusIds.has(q.id)).length
           : 0;
+        const remainingCourseLabels = hasRetryTarget
+          ? [...new Set(RAW_QUESTIONS.filter(q => retryFocusIds.has(q.id)).map(q => q.course))].sort((a, b) => a - b).map(c => `C${c}`)
+          : [];
         const emptyTitle = hasRetryTarget
           ? 'Aucune question de la cible dans ce cours'
           : 'Aucune question pour ce filtre';
+        const emptyWhere = activeFilter === 'all'
+          ? 'la cible'
+          : (remainingCourseLabels.length ? remainingCourseLabels.join(', ') : 'un autre cours');
         const emptyDesc = hasRetryTarget
-          ? `${remainingInOtherCourses} question${remainingInOtherCourses > 1 ? 's' : ''} « À maîtriser » reste${remainingInOtherCourses > 1 ? 'nt' : ''} dans ${activeFilter === 'all' ? 'la cible' : 'un autre cours'}.`
+          ? `${remainingInOtherCourses} question${remainingInOtherCourses > 1 ? 's' : ''} « À maîtriser » reste${remainingInOtherCourses > 1 ? 'nt' : ''} dans ${emptyWhere}.`
           : 'Choisis un autre cours ou affiche toutes les questions.';
         const emptyActions = hasRetryTarget
           ? `<div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
@@ -16845,7 +16875,7 @@
         const diagText = (q.feedback && q.feedback[activeIdx]) ? q.feedback[activeIdx] : '';
         const diagRef = (q.refs && q.refs[activeIdx]) ? q.refs[activeIdx] : q.slides;
         const advanceBtnHTML = isLast
-          ? `<button class="btn-advance" id="nextAutoBtn" disabled><span><img src="mario_coin.png" class="tv-coin-icon" alt="Score" style="height: 1.1em; vertical-align: middle; margin-right: 4px;"><span class="advance-end-full">Série terminée !</span><span class="advance-end-short">Fin !</span></span></button>`
+          ? `<button class="btn-advance" id="nextAutoBtn" onclick="finishQuizSeries()" title="Ouvrir le bilan et les statistiques de la série [Entrée]"><span><img src="mario_coin.png" class="tv-coin-icon" alt="Score" style="height: 1.1em; vertical-align: middle; margin-right: 4px;"><span class="advance-end-full">Série terminée · Bilan</span><span class="advance-end-short">Bilan</span></span></button>`
           : `<button class="btn-advance" id="nextAutoBtn" onclick="nextQuestion()" title="Question suivante [→]"><span>▶</span> <span class="key-pill" style="color: #fff; background: rgba(0,0,0,0.25);">[→]</span></button>`;
 
         feedbackHTML = `
@@ -18969,7 +18999,8 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
             selectOption(focusedOptionIndex);
           } else if (answered) {
             e.preventDefault();
-            nextQuestion();
+            if (currentIndex >= filteredQuestions.length - 1) finishQuizSeries();
+            else nextQuestion();
           }
           return;
         }
