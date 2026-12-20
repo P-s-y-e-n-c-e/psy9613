@@ -13638,19 +13638,34 @@
 }
   </script>
 
-  <script src="sources_c8.js?v=20261220134944"></script>
-  <script src="sources_c9.js?v=20261220134944"></script>
-  <script src="sources_c10.js?v=20261220134944"></script>
-  <script src="sources_c12.js?v=20261220134944"></script>
+  <script src="sources_c8.js?v=20261220141440"></script>
+  <script src="sources_c9.js?v=20261220141440"></script>
+  <script src="sources_c10.js?v=20261220141440"></script>
+  <script src="sources_c12.js?v=20261220141440"></script>
   <script>
     "use strict";
 
     // Données Examen 2 chargées depuis le bloc JSON dédié (préservé entre vagues)
+    const SITE_ISO_CONST_RE = new RegExp('const SITE_UPDATED_' + "ISO = '([^']*)';");
+    const SITE_LABEL_CONST_RE = new RegExp('const SITE_UPDATED_' + "LABEL = '([^']*)';");
+    function normalizeMainScriptForSig(rawText) {
+      return String(rawText || '')
+        .replace(SITE_ISO_CONST_RE, '')
+        .replace(SITE_LABEL_CONST_RE, '');
+    }
+    const INITIAL_MAIN_SCRIPT_SIG = (() => {
+      try {
+        return normalizeMainScriptForSig(document.currentScript && document.currentScript.textContent);
+      } catch (e) {
+        return '';
+      }
+    })();
+
     const BANK = JSON.parse(document.getElementById('bank').textContent);
     const LEX_HELP_KEY = 'psy9613_e2_lex_help_v1';
     const LEX_GLOSSARY_EL = document.getElementById('lexicalGlossary');
     const LEX_GLOSSARY = LEX_GLOSSARY_EL ? JSON.parse(LEX_GLOSSARY_EL.textContent) : { entries: [] };
-    const LEX_ENTRIES = Array.isArray(LEX_GLOSSARY.entries) ? LEX_GLOSSARY.entries : [];
+    const LEX_ENTRIES = [];
     const LEX_BY_ITEM = new Map();
     const LEX_WORD_CHAR_RE = /[\p{L}\p{N}_]/u;
 
@@ -13658,24 +13673,31 @@
       return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "['’]");
     }
 
-    LEX_ENTRIES.forEach((entry, entryIdx) => {
-      entry._idx = entryIdx;
-      entry._excludeSet = new Set(Array.isArray(entry.excludeIds) ? entry.excludeIds : []);
-      entry._hideBeforeSet = new Set(Array.isArray(entry.hideBeforeAnswerIds) ? entry.hideBeforeAnswerIds : []);
-      entry._compiledAliases = (Array.isArray(entry.aliases) ? entry.aliases : []).map(a => {
-        const norm = String(a || '').normalize('NFC');
-        return {
-          raw: norm,
-          len: norm.length,
-          re: new RegExp(escapeLexRegex(norm), entry.caseSensitive ? 'gu' : 'giu')
-        };
-      }).filter(a => a.len > 0);
-      const ids = Array.isArray(entry.itemIds) ? entry.itemIds : [];
-      ids.forEach(id => {
-        if (!LEX_BY_ITEM.has(id)) LEX_BY_ITEM.set(id, []);
-        LEX_BY_ITEM.get(id).push(entry);
+    function compileLexicalGlossary(rawGlossary) {
+      const srcEntries = (rawGlossary && Array.isArray(rawGlossary.entries)) ? rawGlossary.entries : [];
+      LEX_ENTRIES.length = 0;
+      LEX_BY_ITEM.clear();
+      srcEntries.forEach((entry, entryIdx) => {
+        entry._idx = entryIdx;
+        entry._excludeSet = new Set(Array.isArray(entry.excludeIds) ? entry.excludeIds : []);
+        entry._hideBeforeSet = new Set(Array.isArray(entry.hideBeforeAnswerIds) ? entry.hideBeforeAnswerIds : []);
+        entry._compiledAliases = (Array.isArray(entry.aliases) ? entry.aliases : []).map(a => {
+          const norm = String(a || '').normalize('NFC');
+          return {
+            raw: norm,
+            len: norm.length,
+            re: new RegExp(escapeLexRegex(norm), entry.caseSensitive ? 'gu' : 'giu')
+          };
+        }).filter(a => a.len > 0);
+        LEX_ENTRIES.push(entry);
+        const ids = Array.isArray(entry.itemIds) ? entry.itemIds : [];
+        ids.forEach(id => {
+          if (!LEX_BY_ITEM.has(id)) LEX_BY_ITEM.set(id, []);
+          LEX_BY_ITEM.get(id).push(entry);
+        });
       });
-    });
+    }
+    compileLexicalGlossary(LEX_GLOSSARY);
 
     let lexHelpEnabled = true;
     try {
@@ -13945,8 +13967,10 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T13:49:44-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 13 h 49';
+    const SITE_UPDATED_ISO = '2026-12-20T14:14:40-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 14 h 14';
+    let activeSiteUpdatedIso = SITE_UPDATED_ISO;
+    let activeSiteUpdatedLabel = SITE_UPDATED_LABEL;
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
@@ -15652,7 +15676,8 @@
     }
 
     function startTtsSegment(desc) {
-      const sameFile = ttsAudio.dataset.file === desc.file;
+      const targetSrc = desc.url || desc.file;
+      const sameFile = ttsAudio.dataset.file === targetSrc;
       const token = ++ttsPlayToken;
       clearTtsPreroll();
       if (ttsRafId !== null) {
@@ -15677,8 +15702,8 @@
 
       if (!sameFile) {
         ttsAudio.pause();
-        ttsAudio.dataset.file = desc.file;
-        ttsAudio.src = desc.url || desc.file;
+        ttsAudio.dataset.file = targetSrc;
+        ttsAudio.src = targetSrc;
         ttsAudio.load();
         if (desc.start && desc.start > 0) {
           const onMeta = () => {
@@ -15906,7 +15931,7 @@
     }
 
     function loadAudioManifest() {
-      fetch(`audio/manifest.json?v=${encodeURIComponent(SITE_UPDATED_ISO)}`, { cache: 'no-store' })
+      fetch(`audio/manifest.json?v=${encodeURIComponent(activeSiteUpdatedIso)}`, { cache: 'no-store' })
         .then(r => (r.ok ? r.json() : null))
         .then(data => {
           if (data && data.items && typeof data.items === 'object') {
@@ -16678,8 +16703,8 @@
                   <h1 class="home-title">Station d'étude · Examen 2</h1>
                   <p class="home-sub">4 cours évalués : Cours 8, 9, 10 et 12 · Tous les cours disponibles maintenant</p>
                   <div class="home-update-row" id="homeUpdateRow">
-                    <span class="home-update-badge" title="Dernière mise à jour du site (heure de Montréal)">🕒 Mise à jour : ${esc(SITE_UPDATED_LABEL)}</span>
-                    <button type="button" class="home-refresh-btn ${pendingSiteUpdate ? 'has-update' : ''}" id="homeRefreshBtn" onclick="refreshSitePage()" title="${pendingSiteUpdate ? `Nouvelle version du ${esc(pendingSiteUpdate.label)} disponible : cliquer pour rafraîchir` : 'Rafraîchir la page pour charger la dernière version sans perdre ta progression'}">${pendingSiteUpdate ? `✨ Nouvelle mise à jour (${esc(pendingSiteUpdate.label)}) · Rafraîchir` : '🔄 Rafraîchir la page'}</button>
+                    <span class="home-update-badge" title="Dernière mise à jour du site (heure de Montréal)">🕒 Mise à jour : ${esc(activeSiteUpdatedLabel)}</span>
+                    <button type="button" class="home-refresh-btn ${pendingSiteUpdate ? 'has-update' : ''}" id="homeRefreshBtn" onclick="refreshSitePage()" title="${pendingSiteUpdate ? `Nouvelle version du ${esc(pendingSiteUpdate.label)} disponible : cliquer pour rafraîchir` : 'Rafraîchir la page pour charger la dernière version sans perdre ta progression'}">${siteRefreshInFlight ? '⏳ Actualisation…' : (pendingSiteUpdate ? `✨ Nouvelle mise à jour (${esc(pendingSiteUpdate.label)}) · Rafraîchir` : '🔄 Rafraîchir la page')}</button>
                     ${LAN_SYNC_ENABLED ? `<button type="button" class="home-sync-pill ${lanSyncStatus === 'syncing' ? 'syncing' : (lanSyncStatus === 'offline' ? 'offline' : '')}" id="homeSyncPill" onclick="manualLanSyncNow()" title="Synchronisation automatique active sur ${esc(location.host)} · Cliquer pour synchroniser maintenant">${lanSyncStatus === 'syncing' ? '🔵 Synchro LAN…' : (lanSyncStatus === 'offline' ? '🟠 Synchro LAN hors ligne' : '🟢 Synchro LAN')}</button>` : ''}
                   </div>
                 </div>
@@ -17113,15 +17138,25 @@
       const btn = document.getElementById('homeRefreshBtn');
       if (btn) {
         btn.classList.toggle('has-update', Boolean(pendingSiteUpdate));
-        btn.textContent = pendingSiteUpdate
-          ? `✨ Nouvelle mise à jour (${pendingSiteUpdate.label}) · Rafraîchir`
-          : '🔄 Rafraîchir la page';
+        btn.textContent = siteRefreshInFlight
+          ? '⏳ Actualisation…'
+          : (pendingSiteUpdate
+            ? `✨ Nouvelle mise à jour (${pendingSiteUpdate.label}) · Rafraîchir`
+            : '🔄 Rafraîchir la page');
         btn.title = pendingSiteUpdate
           ? `Nouvelle version du ${pendingSiteUpdate.label} disponible : cliquer pour rafraîchir`
           : 'Rafraîchir la page pour charger la dernière version sans perdre ta progression';
       }
+      const badge = document.querySelector('#homeUpdateRow .home-update-badge');
+      if (badge) {
+        badge.textContent = `🕒 Mise à jour : ${activeSiteUpdatedLabel}`;
+      }
       const banner = document.getElementById('siteUpdateBanner');
       const bannerTxt = document.getElementById('siteUpdateBannerText');
+      const bannerBtn = banner ? banner.querySelector('.site-update-banner-btn') : null;
+      if (bannerBtn) {
+        bannerBtn.textContent = siteRefreshInFlight ? '⏳ Actualisation…' : '🔄 Rafraîchir';
+      }
       if (banner && bannerTxt) {
         const showBanner = Boolean(pendingSiteUpdate && !siteUpdateDismissed);
         banner.classList.toggle('show', showBanner);
@@ -17137,65 +17172,342 @@
       saveNavSessionState();
     }
 
-    let siteRefreshFallbackTimer = null;
-    let siteRefreshNoticeTimer = null;
-    let siteRefreshUnloading = false;
+    const SITE_JUST_REFRESHED_KEY = 'psy9613_e2_just_refreshed';
+    let siteRefreshTimers = [];
+    let siteRefreshPageHidden = false;
+    let siteRefreshInFlight = false;
+    let preferInPlaceHotReload = false;
 
-    function clearSiteRefreshFallbacks() {
-      siteRefreshUnloading = true;
-      if (siteRefreshFallbackTimer !== null) {
-        clearTimeout(siteRefreshFallbackTimer);
-        siteRefreshFallbackTimer = null;
-      }
-      if (siteRefreshNoticeTimer !== null) {
-        clearTimeout(siteRefreshNoticeTimer);
-        siteRefreshNoticeTimer = null;
+    function clearSiteRefreshTimers() {
+      while (siteRefreshTimers.length > 0) {
+        clearTimeout(siteRefreshTimers.pop());
       }
     }
 
-    window.addEventListener('pagehide', clearSiteRefreshFallbacks);
-    window.addEventListener('beforeunload', clearSiteRefreshFallbacks);
+    function handleSiteRefreshPageHide() {
+      siteRefreshPageHidden = true;
+      siteRefreshInFlight = false;
+      clearSiteRefreshTimers();
+    }
+
+    // Ne nettoyer que sur pagehide (jamais sur beforeunload, qui peut se déclencher
+    // même quand un navigateur intégré annule ensuite la navigation).
+    window.addEventListener('pagehide', handleSiteRefreshPageHide);
+
+    function loadFreshScriptTag(srcUrl) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = srcUrl;
+        s.async = false;
+        s.onload = () => { s.remove(); resolve(); };
+        s.onerror = () => { s.remove(); reject(new Error('Échec de chargement : ' + srcUrl)); };
+        document.head.appendChild(s);
+      });
+    }
+
+    function triggerAnchorSelfNavigation(targetUrl) {
+      try {
+        const a = document.createElement('a');
+        a.href = targetUrl;
+        a.target = '_self';
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (e) {}
+    }
+
+    async function hotReloadSiteInPlace() {
+      if (siteRefreshPageHidden) return false;
+      clearSiteRefreshTimers();
+      try { sessionStorage.removeItem(SITE_JUST_REFRESHED_KEY); } catch (e) {}
+      const now = Date.now();
+      const prevGlobalSources = window.PSY9613_SOURCES;
+      try {
+        const [htmlResp, verResp, manifestResp] = await Promise.all([
+          fetch(`examen_2.html?_hr=${now}`, { cache: 'no-store' }),
+          fetch(`version.json?_hr=${now}`, { cache: 'no-store' }).catch(() => null),
+          fetch(`audio/manifest.json?_hr=${now}`, { cache: 'no-store' }).catch(() => null)
+        ]);
+        if (!htmlResp || !htmlResp.ok) throw new Error('HTTP ' + (htmlResp ? htmlResp.status : 'offline'));
+        const htmlText = await htmlResp.text();
+        const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+
+        const bankEl = doc.getElementById('bank');
+        const newBank = bankEl ? JSON.parse(bankEl.textContent || '{}') : null;
+        if (!newBank || !Array.isArray(newBank.quiz) || newBank.quiz.length === 0 || !Array.isArray(newBank.cards) || newBank.cards.length === 0) {
+          throw new Error('Bloc #bank invalide');
+        }
+        const lexEl = doc.getElementById('lexicalGlossary');
+        const newGlossary = lexEl ? JSON.parse(lexEl.textContent || '{"entries":[]}') : { entries: [] };
+
+        const fetchedScripts = [...doc.querySelectorAll('script:not([src]):not([type])')];
+        const mainFetchedScript = fetchedScripts.find(s => SITE_ISO_CONST_RE.test(s.textContent || ''));
+        const fetchedMainRaw = mainFetchedScript ? (mainFetchedScript.textContent || '') : '';
+        const isoMatch = fetchedMainRaw.match(SITE_ISO_CONST_RE);
+        const labelMatch = fetchedMainRaw.match(SITE_LABEL_CONST_RE);
+        const htmlIso = isoMatch ? isoMatch[1] : '';
+        const htmlLabel = labelMatch ? labelMatch[1] : '';
+        const fetchedMainSig = normalizeMainScriptForSig(fetchedMainRaw);
+        const jsChanged = Boolean(INITIAL_MAIN_SCRIPT_SIG && fetchedMainSig && fetchedMainSig !== INITIAL_MAIN_SCRIPT_SIG);
+
+        let verJson = null;
+        if (verResp && verResp.ok) {
+          try { verJson = await verResp.json(); } catch (e) {}
+        }
+        let newManifest = null;
+        if (manifestResp && manifestResp.ok) {
+          try {
+            const parsedManifest = await manifestResp.json();
+            if (parsedManifest && parsedManifest.items && typeof parsedManifest.items === 'object') {
+              newManifest = parsedManifest;
+            }
+          } catch (e) {}
+        }
+
+        // Charger les 4 fichiers sources_c*.js dans un objet tampon (rollback atomique si erreur)
+        const stagingSources = {};
+        window.PSY9613_SOURCES = stagingSources;
+        const sourceFiles = ['sources_c8.js', 'sources_c9.js', 'sources_c10.js', 'sources_c12.js'];
+        for (const fName of sourceFiles) {
+          await loadFreshScriptTag(`${fName}?_hr=${now}`);
+        }
+        const mergedSources = (window.PSY9613_SOURCES && typeof window.PSY9613_SOURCES === 'object')
+          ? window.PSY9613_SOURCES
+          : stagingSources;
+        if (Object.keys(mergedSources).length === 0) {
+          throw new Error('Sources vides après rechargement');
+        }
+
+        if (siteRefreshPageHidden) {
+          window.PSY9613_SOURCES = prevGlobalSources || SOURCES_BY_ID;
+          return false;
+        }
+
+        // === Validation complète réussie : application atomique sur place ===
+        const prevQid = (screen === 'quiz' && filteredQuestions[currentIndex]) ? filteredQuestions[currentIndex].id : null;
+        const prevDue = screen === 'cards' ? getDueCardQueue() : [];
+        const prevCardId = prevDue.length > 0 ? prevDue[0] : null;
+        const prevStage = document.querySelector('.home-stage, #tvStage, .fc-stage');
+        const prevStageScroll = prevStage ? (prevStage.scrollTop || 0) : 0;
+        const modalEl = document.getElementById('sourceModal');
+        const wasSourceOpen = Boolean(modalEl && modalEl.style.display === 'flex');
+        const prevDetailsOpen = Boolean(document.getElementById('sourceExplainDetails')?.open);
+        const prevModalBody = document.querySelector('#sourceModal .modal-body');
+        const prevModalScroll = (wasSourceOpen && prevModalBody) ? (prevModalBody.scrollTop || 0) : 0;
+        const wasStatsOpen = isStatsModalOpen();
+
+        stopTtsAudio(true);
+        try {
+          delete ttsAudio.dataset.file;
+          ttsAudio.removeAttribute('src');
+          ttsAudio.load();
+        } catch (e) {}
+
+        // 1. Sources contextualisées
+        for (const k of Object.keys(SOURCES_BY_ID)) delete SOURCES_BY_ID[k];
+        Object.assign(SOURCES_BY_ID, mergedSources);
+        window.PSY9613_SOURCES = SOURCES_BY_ID;
+
+        // 2. Banque QCM & flashcards
+        RAW_QUESTIONS.length = 0;
+        RAW_QUESTIONS.push(...newBank.quiz);
+        RAW_CARDS.length = 0;
+        RAW_CARDS.push(...newBank.cards);
+        BANK.quiz = RAW_QUESTIONS;
+        BANK.cards = RAW_CARDS;
+        QUESTIONS_BY_ID.clear();
+        RAW_QUESTIONS.forEach(q => QUESTIONS_BY_ID.set(q.id, q));
+        CARDS_BY_ID.clear();
+        RAW_CARDS.forEach(c => CARDS_BY_ID.set(c.id, c));
+        const liveBankEl = document.getElementById('bank');
+        if (liveBankEl && bankEl.textContent) liveBankEl.textContent = bankEl.textContent;
+
+        // 3. Glossaire lexical
+        closeLexPopover();
+        compileLexicalGlossary(newGlossary);
+        const liveLexEl = document.getElementById('lexicalGlossary');
+        if (liveLexEl && lexEl && lexEl.textContent) liveLexEl.textContent = lexEl.textContent;
+
+        // 4. Manifeste audio
+        if (newManifest) {
+          audioManifest = newManifest;
+        }
+
+        // 5. CSS de base et modale Guide (sans toucher au style du module LAN)
+        const curStyleEl = document.head ? document.head.querySelector('style:not([id])') : null;
+        const newStyleEl = doc.head ? doc.head.querySelector('style:not([id])') : null;
+        if (curStyleEl && newStyleEl && newStyleEl.textContent && newStyleEl.textContent !== curStyleEl.textContent) {
+          curStyleEl.textContent = newStyleEl.textContent;
+        }
+        const curGuide = document.getElementById('guideModal');
+        const newGuide = doc.getElementById('guideModal');
+        if (curGuide && newGuide && !isGuideModalOpen() && newGuide.innerHTML && newGuide.innerHTML !== curGuide.innerHTML) {
+          curGuide.innerHTML = newGuide.innerHTML;
+        }
+
+        // 6. Réconciliation de l'état utilisateur (retrait propre des IDs supprimés)
+        userProgress = normalizeUserProgress(userProgress);
+        fcState = normalizeFcState(fcState);
+        const nextCd = {};
+        Object.keys(consultedDraft || {}).forEach(id => {
+          if (QUESTIONS_BY_ID.has(id) && consultedDraft[id]) nextCd[id] = consultedDraft[id];
+        });
+        consultedDraft = nextCd;
+        if (retryFocusIds) {
+          const validRetry = [...retryFocusIds].filter(id => QUESTIONS_BY_ID.has(id));
+          retryFocusIds = validRetry.length > 0 ? new Set(validRetry) : null;
+          saveRetryFocusIds();
+        }
+
+        rebuildQuestionList(true);
+        if (screen === 'quiz') {
+          if (prevQid) {
+            const nextIdx = filteredQuestions.findIndex(q => q.id === prevQid);
+            if (nextIdx >= 0) {
+              currentIndex = nextIdx;
+            } else {
+              currentIndex = filteredQuestions.length > 0 ? Math.min(currentIndex, filteredQuestions.length - 1) : 0;
+              inspectedOptionIdx = null;
+              showAllOptions = false;
+            }
+          } else if (filteredQuestions.length > 0) {
+            currentIndex = Math.max(0, Math.min(currentIndex, filteredQuestions.length - 1));
+          } else {
+            currentIndex = 0;
+          }
+        } else if (screen === 'cards') {
+          const nextDue = getDueCardQueue();
+          if (!prevCardId || nextDue.length === 0 || nextDue[0] !== prevCardId) {
+            fcFlipped = false;
+          }
+        }
+
+        // 7. Mise à jour des horodatages actifs et de la bannière
+        const appliedIso = htmlIso || (verJson && typeof verJson.updated_iso === 'string' ? verJson.updated_iso : '') || activeSiteUpdatedIso;
+        const appliedLabel = htmlLabel || (verJson && typeof verJson.updated_label === 'string' ? verJson.updated_label : '') || activeSiteUpdatedLabel;
+        activeSiteUpdatedIso = appliedIso;
+        activeSiteUpdatedLabel = appliedLabel;
+        lastUpdateCheckAt = Date.now();
+        if (verJson && typeof verJson.updated_iso === 'string' && isNewerSiteIso(verJson.updated_iso, activeSiteUpdatedIso)) {
+          pendingSiteUpdate = {
+            iso: verJson.updated_iso,
+            label: String(verJson.updated_label || verJson.updated_iso)
+          };
+        } else {
+          pendingSiteUpdate = null;
+          siteUpdateDismissed = false;
+        }
+        preferInPlaceHotReload = true;
+        siteRefreshInFlight = false;
+
+        render();
+        if (prevStageScroll > 0) {
+          const curStage = document.querySelector('.home-stage, #tvStage, .fc-stage');
+          if (curStage) curStage.scrollTop = prevStageScroll;
+        }
+
+        const curQuizId = (screen === 'quiz' && filteredQuestions[currentIndex]) ? filteredQuestions[currentIndex].id : null;
+        const curCardId = (screen === 'cards' && getDueCardQueue().length > 0) ? getDueCardQueue()[0] : null;
+        const sameItemStillOpen = (screen === 'quiz' && prevQid && curQuizId === prevQid)
+          || (screen === 'cards' && prevCardId && curCardId === prevCardId);
+        if (wasSourceOpen && sameItemStillOpen) {
+          openSourceModal();
+          const nextDetails = document.getElementById('sourceExplainDetails');
+          if (nextDetails) nextDetails.open = prevDetailsOpen;
+          if (prevModalScroll > 0) {
+            const curModalBody = document.querySelector('#sourceModal .modal-body');
+            if (curModalBody) curModalBody.scrollTop = prevModalScroll;
+          }
+        }
+        if (wasStatsOpen) renderStatsModal();
+        if (LAN_SYNC_ENABLED) pullAndMergeLanSync(false);
+
+        if (pendingSiteUpdate) {
+          showPsyToast(`⏳ Cache CDN encore en propagation · Réessaie dans un instant`);
+        } else if (jsChanged) {
+          showPsyToast(`✅ Données et audio mis à jour (${activeSiteUpdatedLabel}) · Clique sur ↻ si l'interface a changé`);
+        } else {
+          showPsyToast(`✅ Page actualisée (${activeSiteUpdatedLabel})`);
+        }
+        return true;
+      } catch (err) {
+        window.PSY9613_SOURCES = prevGlobalSources || SOURCES_BY_ID;
+        siteRefreshInFlight = false;
+        syncSiteUpdateUI();
+        showPsyToast('⚠️ Actualisation impossible pour l’instant · Clique sur ↻ dans la barre d’adresse');
+        return false;
+      }
+    }
 
     function refreshSitePage() {
+      if (siteRefreshInFlight) return;
       try { flushLanSyncKeepalive(); } catch (e) {}
       try { persistAllState({ skipRemote: true }); } catch (e) {}
       try { saveCurrentIndex(); } catch (e) {}
       try { saveNavSessionState(); } catch (e) {}
       try { savePodcastState(true); } catch (e) {}
-      siteRefreshUnloading = false;
-      if (siteRefreshFallbackTimer !== null) { clearTimeout(siteRefreshFallbackTimer); siteRefreshFallbackTimer = null; }
-      if (siteRefreshNoticeTimer !== null) { clearTimeout(siteRefreshNoticeTimer); siteRefreshNoticeTimer = null; }
+      siteRefreshPageHidden = false;
+      siteRefreshInFlight = true;
+      clearSiteRefreshTimers();
+      syncSiteUpdateUI();
 
-      const bannerBtn = document.querySelector('#siteUpdateBanner .site-update-banner-btn');
-      const homeBtn = document.getElementById('homeRefreshBtn');
-      const prevBannerTxt = bannerBtn ? bannerBtn.textContent : '';
-      const prevHomeTxt = homeBtn ? homeBtn.textContent : '';
-      if (bannerBtn) bannerBtn.textContent = '⏳ Actualisation…';
-      if (homeBtn) homeBtn.textContent = '⏳ Actualisation…';
+      if (preferInPlaceHotReload) {
+        hotReloadSiteInPlace();
+        return;
+      }
 
-      const reloadDelayMs = LAN_SYNC_ENABLED ? 1200 : 2500;
-      const noticeDelayMs = LAN_SYNC_ENABLED ? 2600 : 4500;
-      siteRefreshFallbackTimer = setTimeout(() => {
-        siteRefreshFallbackTimer = null;
-        if (siteRefreshUnloading) return;
-        try { window.location.reload(); } catch (e) {}
-      }, reloadDelayMs);
-      siteRefreshNoticeTimer = setTimeout(() => {
-        siteRefreshNoticeTimer = null;
-        if (siteRefreshUnloading) return;
-        if (bannerBtn && prevBannerTxt) bannerBtn.textContent = prevBannerTxt;
-        if (homeBtn && prevHomeTxt) homeBtn.textContent = prevHomeTxt;
-        showPsyToast('🔄 Ce navigateur intégré bloque le rechargement · Clique sur ↻ dans la barre d’adresse');
-      }, noticeDelayMs);
+      try { sessionStorage.setItem(SITE_JUST_REFRESHED_KEY, '1'); } catch (e) {}
 
+      let targetUrl = '';
       try {
         const u = new URL(window.location.href);
         u.searchParams.delete('q');
         u.searchParams.delete('mode');
         u.searchParams.set('_r', String(Date.now()));
-        window.location.replace(u.toString());
+        targetUrl = u.toString();
       } catch (e) {
-        try { window.location.reload(); } catch (e2) {}
+        targetUrl = `examen_2.html?_r=${Date.now()}`;
+      }
+
+      const step2Delay = LAN_SYNC_ENABLED ? 550 : 2200;
+      const step3Delay = LAN_SYNC_ENABLED ? 1100 : 3000;
+      const step4Delay = LAN_SYNC_ENABLED ? 1650 : 3800;
+
+      // Étape 2 : tenter la méthode native complémentaire si pagehide ne s'est pas déclenché
+      siteRefreshTimers.push(setTimeout(() => {
+        if (siteRefreshPageHidden) return;
+        try {
+          if (LAN_SYNC_ENABLED) window.location.replace(targetUrl);
+          else window.location.reload();
+        } catch (e) {}
+      }, step2Delay));
+
+      // Étape 3 : navigation via lien <a target="_self"> (certains webviews bloquent location.*)
+      siteRefreshTimers.push(setTimeout(() => {
+        if (siteRefreshPageHidden) return;
+        triggerAnchorSelfNavigation(targetUrl);
+      }, step3Delay));
+
+      // Étape 4 : rechargement complet des données, sources, glossaire, CSS et audio sur place
+      siteRefreshTimers.push(setTimeout(() => {
+        if (siteRefreshPageHidden) return;
+        hotReloadSiteInPlace();
+      }, step4Delay));
+
+      // Étape 1 : rechargement natif principal (sur LAN no-store : reload même URL d'abord)
+      try {
+        if (LAN_SYNC_ENABLED) {
+          window.location.reload();
+        } else {
+          window.location.replace(targetUrl);
+        }
+      } catch (e) {
+        try {
+          if (LAN_SYNC_ENABLED) window.location.replace(targetUrl);
+          else window.location.reload();
+        } catch (e2) {}
       }
     }
 
@@ -17217,7 +17529,7 @@
         .then(r => (r.ok ? r.json() : null))
         .then(data => {
           if (!data || typeof data.updated_iso !== 'string') return;
-          if (isNewerSiteIso(data.updated_iso, SITE_UPDATED_ISO)) {
+          if (isNewerSiteIso(data.updated_iso, activeSiteUpdatedIso)) {
             const changed = !pendingSiteUpdate || pendingSiteUpdate.iso !== data.updated_iso;
             pendingSiteUpdate = {
               iso: data.updated_iso,
@@ -19297,8 +19609,13 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
           screen = 'home';
         }
       }
-      const wasRefreshed = params.has('_r');
-      if (wasRefreshed && window.history && typeof window.history.replaceState === 'function') {
+      let wasSessionRefreshed = false;
+      try {
+        wasSessionRefreshed = sessionStorage.getItem(SITE_JUST_REFRESHED_KEY) === '1';
+        if (wasSessionRefreshed) sessionStorage.removeItem(SITE_JUST_REFRESHED_KEY);
+      } catch (e) {}
+      const wasRefreshed = params.has('_r') || wasSessionRefreshed;
+      if (params.has('_r') && window.history && typeof window.history.replaceState === 'function') {
         try {
           const cleanUrl = new URL(window.location.href);
           cleanUrl.searchParams.delete('_r');
@@ -19331,7 +19648,7 @@ ${comment || '(Joindre le fichier audio téléchargé)'}
       applyMasterVolume();
       updateSoundUI();
       if (wasRefreshed) {
-        setTimeout(() => showPsyToast(`✅ Page actualisée (${SITE_UPDATED_LABEL})`), 180);
+        setTimeout(() => showPsyToast(`✅ Page actualisée (${activeSiteUpdatedLabel})`), 180);
       }
       hydrateFromIndexedDB().then(() => {
         if (LAN_SYNC_ENABLED) pullAndMergeLanSync(false);
