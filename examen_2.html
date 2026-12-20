@@ -7132,17 +7132,17 @@
       "slides": "Cours 8, D20 à D24",
       "stem": "Dans l’exemple du cours, un réseau entraîné à nommer les personnes sur des photos doit maintenant repérer des boucles d’oreilles. Quelle partie conserve-t-on et où faut-il chercher l’information exploitable par la nouvelle sortie ?",
       "options": [
-        "On conserve la base de représentation. Le critère décisif est la présence de l’indice dans les caractéristiques apprises.",
-        "On conserve la base de représentation. Le critère décisif est la présence de l’indice dans les photos de départ.",
-        "On conserve la couche de dénomination. Le critère décisif est la présence de l’indice dans les caractéristiques apprises.",
-        "On conserve la couche de dénomination. Le critère décisif est la présence de l’indice dans les photos de départ."
+        "On conserve le modèle fondationnel. Le critère décisif est la présence de l’indice dans les caractéristiques apprises.",
+        "On conserve le modèle fondationnel. Le critère décisif est la présence de l’indice dans les photos de départ.",
+        "On conserve la dernière couche qui nomme les personnes. Le critère décisif est la présence de l’indice dans les caractéristiques apprises.",
+        "On conserve la dernière couche qui nomme les personnes. Le critère décisif est la présence de l’indice dans les photos de départ."
       ],
       "key": "A",
       "feedback": [
         "Exact. La nouvelle sortie exploite les caractéristiques déjà extraites. Un détail perdu dans la représentation reste inaccessible à cette sortie.",
-        "On conserve bien la base de représentation. Même si le bijou apparaît sur les photos, la nouvelle sortie pourra le repérer seulement si les caractéristiques apprises en gardent une trace.",
+        "On conserve bien le modèle fondationnel. Même si le bijou apparaît sur les photos, la nouvelle sortie pourra le repérer seulement si les caractéristiques apprises en gardent une trace.",
         "L’indice des boucles d’oreilles doit bien figurer dans les caractéristiques apprises. On conserve les couches qui les produisent et on remplace la sortie spécialisée dans les noms.",
-        "On remplace la couche qui produit les noms et on conserve la base de représentation. La nouvelle sortie doit retrouver un indice du bijou dans cette base, même si le bijou est visible sur les photos."
+        "On remplace la couche qui produit les noms et on conserve le modèle fondationnel. La nouvelle sortie doit retrouver un indice du bijou dans ce modèle, même si le bijou est visible sur les photos."
       ],
       "refs": [
         "Cours 8, D20 à D24, 01:18:57 à 01:23:30",
@@ -13671,10 +13671,10 @@
 }
   </script>
 
-  <script src="sources_c8.js?v=20261219231149"></script>
-  <script src="sources_c9.js?v=20261219231149"></script>
-  <script src="sources_c10.js?v=20261219231149"></script>
-  <script src="sources_c12.js?v=20261219231149"></script>
+  <script src="sources_c8.js?v=20261219232554"></script>
+  <script src="sources_c9.js?v=20261219232554"></script>
+  <script src="sources_c10.js?v=20261219232554"></script>
+  <script src="sources_c12.js?v=20261219232554"></script>
   <script>
     "use strict";
 
@@ -13978,8 +13978,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T23:11:49-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 23 h 11';
+    const SITE_UPDATED_ISO = '2026-12-19T23:25:54-05:00';
+    const SITE_UPDATED_LABEL = '19 déc. 2026 à 23 h 25';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
