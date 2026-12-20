@@ -608,17 +608,6 @@ window.PSY9613_SOURCES = Object.assign(window.PSY9613_SOURCES || {}, {
     ],
     "explanation": "Les deux références cinématographiques servent à rendre tangible un scénario situé à très long terme, environ un siècle plus tard, où les humains ne sont plus les seuls êtres à utiliser le langage. L'image des horloges et du service à thé de La Belle et la Bête illustre une généralisation telle que toutes les machines courantes disposent d'une intelligence suffisante pour communiquer par la parole. L'assistante du film Her donne un aperçu de la cohabitation quotidienne avec des assistants personnels et des tuteurs devenus universels, en soulevant la question de leurs échanges futurs."
   },
-  "E2R110c": {
-    "title": "Évolutions déjà amorcées et usages projetés des LLM",
-    "source_type": "Article obligatoire",
-    "location": "Sejnowski (2023), section 10, p. 331 et 332",
-    "context": "Dans la première partie de la section 10 (« Conclusion »), Sejnowski dresse le bilan des transformations attendues autour des grands modèles de langage. Il distingue avec précision les changements qu'il constate déjà à l'œuvre au moment de la publication des usages qu'il situe dans une décennie ou dans un futur plus éloigné.",
-    "passage": [
-      "Que pouvons-nous attendre dans un proche avenir ? Concevoir des requêtes et déboguer des grands modèles de langage préentraînés requiert un partenariat entre les humains et ces modèles. Le cycle d'affinage d'un grand modèle de langage est beaucoup plus rapide que le développement d'une application classique d'apprentissage automatique, qui exige des bases de données sur mesure et des recherches d'hyperparamètres. L'arrivée de produits basés sur les grands modèles de langage s'accélère. Ces modèles pourraient devenir l'appareil d'information ultime. Les recherches par mots-clés sont déjà en train d'être remplacées par des grands modèles de langage capables de chercher des réponses à des questions directes.",
-      "D'ici une dizaine d'années, les assistants personnels basés sur les grands modèles de langage dépasseront Siri et Alexa pour mieux nous aider à organiser nos vies. Des assistants d'enseignement pourraient amplifier ce que les enseignants accomplissent en classe. Un grand modèle de langage ayant accès à toutes les affaires jamais jugées devant les tribunaux serait une aubaine pour la profession juridique. Mais il pourrait exister des applications que personne n'a encore imaginées et dont l'impact serait encore plus grand. Un jour, peut-être dans cent ans, toutes les machines sauront communiquer par le langage, et les assistants personnels comme les tuteurs seront universels."
-    ],
-    "explanation": "La conclusion publiée en 2023 établit une frontière claire entre ce qui se déroule déjà et ce qui relève de la prospective. Sejnowski présente au présent progressif deux mouvements déjà engagés : l'accélération de l'introduction de produits fondés sur ces modèles et le remplacement en cours des recherches par mots-clés par des systèmes répondant à des questions directes. À l'inverse, les assistants dépassant Siri et Alexa dans une dizaine d'années, les assistants de classe, les outils juridiques intégraux et les machines parlantes omniprésentes sont formulés au futur ou au conditionnel."
-  },
   "E2R132b": {
     "title": "Buts, motivation et apprentissage par renforcement inspiré des noyaux gris centraux",
     "source_type": "Article obligatoire",
