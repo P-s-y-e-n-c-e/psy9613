@@ -7971,19 +7971,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D45",
-      "stem": "Une bibliothécaire présente à un assistant la description d’un livre déjà classé et la section où il est rangé. Elle lui soumet ensuite la description d’un livre à classer. Quel ajout ferait passer de l’amorce standard à l’amorce en chaîne de pensée présentée au cours ?",
+      "stem": "Une bibliothécaire fournit à un grand modèle de langage (LLM), dans un prompt, la description d’un livre donné en exemple avec sa section, suivie de la description d’un nouveau livre à classer. Quel ajout fait passer d’un prompt standard à un prompt en chaîne de pensée (chain-of-thought prompting) tel que présenté au cours ?",
       "options": [
-        "La bibliothécaire explique comment les indices du livre à classer permettent d’en dégager le thème et de choisir sa section.",
-        "La bibliothécaire explique comment les indices du livre déjà classé ont permis d’en dégager le thème et de choisir sa section.",
-        "La bibliothécaire demande à l’assistant de dégager le thème du livre à classer et de justifier le choix de sa section.",
-        "La bibliothécaire demande à l’assistant de justifier la section du livre déjà classé, puis d’appliquer la même démarche au livre à classer."
+        "Pour le nouveau livre à classer, la bibliothécaire écrit dans le prompt les étapes intermédiaires menant à sa section.",
+        "Pour le livre donné en exemple, la bibliothécaire détaille dans le prompt les étapes intermédiaires menant à sa section.",
+        "La bibliothécaire demande au modèle d’expliquer son raisonnement au moment de classer le nouveau livre dans sa section.",
+        "La bibliothécaire demande au modèle de reconstituer les étapes intermédiaires de l’exemple avant de classer le nouveau livre."
       ],
       "key": "B",
       "feedback": [
-        "Expliquer comment classer le nouveau livre aide directement à résoudre le problème. Dans la démonstration, la bibliothécaire explique le classement de l’exemple.",
-        "Exact. La bibliothécaire montre comment elle est passée des indices du livre déjà classé à sa section. L’assistant peut ensuite appliquer la démarche au nouveau livre.",
-        "Cette consigne invite l’assistant à expliquer sa réponse. Dans la démonstration du cours, la personne fournit elle-même le raisonnement dans l’exemple.",
-        "Ici, l’assistant devrait construire la justification du classement déjà connu. Pour reproduire la démonstration du cours, la bibliothécaire doit fournir elle-même cette justification."
+        "Fournir les étapes du nouveau livre résout directement la tâche à la place du modèle. Dans la démonstration du cours, la bibliothécaire détaille plutôt les étapes de l’exemple déjà résolu dans le prompt.",
+        "Exact. La bibliothécaire ajoute dans le prompt les étapes intermédiaires du livre donné en exemple, comme pour les balles de tennis dans la démonstration du cours. Le modèle peut ensuite imiter cette décomposition sur le nouveau livre.",
+        "Cette consigne invite seulement le modèle à justifier sa réponse. Dans le chain-of-thought prompting présenté au cours, c’est la bibliothécaire qui fournit les étapes intermédiaires dans l’exemple du prompt.",
+        "Ici, le modèle devrait inventer lui-même les étapes de l’exemple. Dans la démonstration du cours, c’est la bibliothécaire qui écrit ces étapes intermédiaires dans le prompt."
       ],
       "refs": [
         "Cours 9, D45, 02:29:59 à 02:31:29",
@@ -12314,8 +12314,8 @@
   <script id="lexicalGlossary" type="application/json">
 {
   "schema": "psy9613_exam2_lexical_help_v1",
-  "bank_sha256": "f69bb399270a1184b386bb47435a4bba39273e641567450dc332c12c484b8b3b",
-  "generated_at": "2026-12-20T18:12:51-05:00",
+  "bank_sha256": "d9fcb172c9bd09186a9a6986e17e9d1ab7dc3fd996093ee3211974e5f3ab25a0",
+  "generated_at": "2026-12-20T18:39:43-05:00",
   "entries": [
     {
       "term": "GPT",
@@ -13161,7 +13161,6 @@
         9
       ],
       "itemIds": [
-        "E2R131",
         "E2F17c",
         "E2F29c",
         "E2F36b"
@@ -13635,10 +13634,10 @@
 }
 </script>
 
-  <script src="sources_c8.js?v=20261220181553"></script>
-  <script src="sources_c9.js?v=20261220181553"></script>
-  <script src="sources_c10.js?v=20261220181553"></script>
-  <script src="sources_c12.js?v=20261220181553"></script>
+  <script src="sources_c8.js?v=20261220184100"></script>
+  <script src="sources_c9.js?v=20261220184100"></script>
+  <script src="sources_c10.js?v=20261220184100"></script>
+  <script src="sources_c12.js?v=20261220184100"></script>
   <script>
     "use strict";
 
@@ -13964,8 +13963,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T18:15:53-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 18 h 15';
+    const SITE_UPDATED_ISO = '2026-12-20T18:41:00-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 18 h 41';
     let activeSiteUpdatedIso = SITE_UPDATED_ISO;
     let activeSiteUpdatedLabel = SITE_UPDATED_LABEL;
     let pendingSiteUpdate = null;
