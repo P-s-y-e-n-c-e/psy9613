@@ -7226,10 +7226,10 @@
       ],
       "key": "B",
       "feedback": [
-        "La lettre centrale et ses voisines sont bien les entrées. Après l’entraînement, on regroupe les motifs internes par ressemblance pour tracer les branches, qui ne décrivent donc aucune suite de décisions.",
-        "Exact. NETtalk reçoit la lettre centrale et ses voisines. Après entraînement, l’arbre regroupe les motifs internes selon leur ressemblance.",
-        "Les entrées représentent des lettres. Le réseau prédit un son et les branches résument les ressemblances entre représentations internes.",
-        "Les branches regroupent bien les motifs internes semblables. Pour prédire le son de la lettre centrale, NETtalk reçoit cette lettre et les lettres voisines, sans recevoir les sons voisins."
+        "La lettre centrale et ses voisines sont bien les entrées. Après entraînement, l’arbre regroupe les représentations internes selon leur ressemblance, rapprochant d’abord les contextes de même prononciation (comme les deux sons du « i »), sans décrire une suite de décisions.",
+        "Exact. NETtalk reçoit la lettre centrale et ses voisines pour prédire un son. Après entraînement, l’arbre regroupe les représentations internes selon leur ressemblance, rapprochant d’abord les contextes qui produisent la même prononciation (comme les deux sons du « i »).",
+        "Les entrées représentent des lettres, jamais des sons voisins. Le réseau prédit la prononciation de la lettre centrale, et l’arbre regroupe les représentations internes selon leur ressemblance, d’abord selon le son produit, sans retracer de décisions successives.",
+        "Les branches regroupent bien les représentations internes semblables, rapprochant d’abord les contextes de même prononciation. Pour prédire le son de la lettre centrale, NETtalk reçoit cette lettre et les lettres voisines, sans recevoir les sons voisins."
       ],
       "refs": [
         "Cours 8, D37 et D38, 01:37:54 à 01:39:11. Regroupement comparable dans McClelland et Rogers (2003), p. 316, figure 4b",
@@ -13671,10 +13671,10 @@
 }
   </script>
 
-  <script src="sources_c8.js?v=20261220020200"></script>
-  <script src="sources_c9.js?v=20261220020200"></script>
-  <script src="sources_c10.js?v=20261220020200"></script>
-  <script src="sources_c12.js?v=20261220020200"></script>
+  <script src="sources_c8.js?v=20261220023750"></script>
+  <script src="sources_c9.js?v=20261220023750"></script>
+  <script src="sources_c10.js?v=20261220023750"></script>
+  <script src="sources_c12.js?v=20261220023750"></script>
   <script>
     "use strict";
 
@@ -13978,8 +13978,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T02:02:00-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 2 h 02';
+    const SITE_UPDATED_ISO = '2026-12-20T02:37:50-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 2 h 37';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
