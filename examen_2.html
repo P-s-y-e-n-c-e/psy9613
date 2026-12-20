@@ -7161,17 +7161,17 @@
       "slides": "Cours 8, D28 à D30, D32 à D35 et D39",
       "stem": "Après « J’ai besoin d’aller voir un… », le lexique propose « médecin » et « livre ». On compare le modèle symbolique à catégories grammaticales au modèle probabiliste présenté par analogie avec NETtalk. Comment chacun traite-t-il ces deux noms ?",
       "options": [
-        "La règle du premier système classe les deux noms selon leur usage. Le second classe les noms par fréquence globale.",
-        "La règle du premier système classe les deux noms selon leur usage. Le second les classe selon la situation évoquée.",
-        "La règle du premier système admet les deux noms sans les ordonner. Le second les classe selon la situation évoquée.",
-        "La règle du premier système admet les deux noms sans les ordonner. Le second classe les noms par fréquence globale."
+        "Modèle symbolique : il indique lequel des deux noms est le plus vraisemblable. Modèle probabiliste : il estime le plus probable d’après la fréquence globale.",
+        "Modèle symbolique : il indique lequel des deux noms est le plus vraisemblable. Modèle probabiliste : il estime le plus probable selon le contexte de la phrase.",
+        "Modèle symbolique : il admet les deux noms sans notion de vraisemblance. Modèle probabiliste : il estime le plus probable selon le contexte de la phrase.",
+        "Modèle symbolique : il admet les deux noms sans notion de vraisemblance. Modèle probabiliste : il estime le plus probable d’après la fréquence globale."
       ],
       "key": "C",
       "feedback": [
-        "La règle admet « médecin » et « livre » sans les classer, puisque ce sont deux noms. Le modèle probabiliste évalue leur vraisemblance après « aller voir un », au lieu de compter seulement leurs occurrences dans le corpus.",
-        "Le modèle probabiliste tient bien compte de la situation. La règle grammaticale vérifie seulement que « médecin » et « livre » sont des noms, sans les classer selon leur usage.",
-        "Exact. La règle admet « médecin » et « livre » sans les classer puisque ce sont deux noms. Le modèle probabiliste les départage selon leur vraisemblance après les mots de la phrase.",
-        "La règle admet bien les deux noms sans les ordonner. Comme NETtalk exploite les lettres voisines, le modèle probabiliste utilise les mots précédents pour estimer quel nom est ici le plus probable."
+        "Le modèle symbolique admet « médecin » et « livre » sans notion de vraisemblance, puisque ce sont deux noms. Le modèle probabiliste évalue leur probabilité dans le contexte de la phrase, au lieu de se limiter à leur fréquence globale.",
+        "Le modèle probabiliste tient bien compte du contexte de la phrase. En revanche, la règle symbolique vérifie seulement que « médecin » et « livre » sont des noms, sans aucune notion de vraisemblance.",
+        "Exact. La règle symbolique admet « médecin » et « livre » sans notion de vraisemblance puisque ce sont deux noms. Le modèle probabiliste estime le nom le plus probable selon le contexte de la phrase.",
+        "Le modèle symbolique admet bien les deux noms sans notion de vraisemblance. En revanche, comme NETtalk exploite les lettres voisines, le modèle probabiliste utilise le contexte des mots précédents pour estimer quel nom est le plus probable."
       ],
       "refs": [
         "Cours 8, D28 à D30 et D39, 01:28:27 à 01:30:41 et 01:39:12 à 01:39:39",
@@ -13671,10 +13671,10 @@
 }
   </script>
 
-  <script src="sources_c8.js?v=20261219235406"></script>
-  <script src="sources_c9.js?v=20261219235406"></script>
-  <script src="sources_c10.js?v=20261219235406"></script>
-  <script src="sources_c12.js?v=20261219235406"></script>
+  <script src="sources_c8.js?v=20261220005807"></script>
+  <script src="sources_c9.js?v=20261220005807"></script>
+  <script src="sources_c10.js?v=20261220005807"></script>
+  <script src="sources_c12.js?v=20261220005807"></script>
   <script>
     "use strict";
 
@@ -13978,8 +13978,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-19T23:54:06-05:00';
-    const SITE_UPDATED_LABEL = '19 déc. 2026 à 23 h 54';
+    const SITE_UPDATED_ISO = '2026-12-20T00:58:07-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 0 h 58';
     let pendingSiteUpdate = null;
     let siteUpdateDismissed = false;
     let lastUpdateCheckAt = 0;
