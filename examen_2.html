@@ -8812,19 +8812,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D19 à D21 et D45",
-      "stem": "Une équipe a limité l’affinement d’un modèle au résumé, à la traduction et au classement de documents. Elle lui soumet des textes inédits. Quel résultat illustre le mieux la généralisation observée chez les modèles FLAN dans le cours ?",
+      "stem": "Une équipe affine un modèle fondationnel sur un grand ensemble d’instructions variées (dont le résumé, la traduction et le classement de documents), sans jamais l’entraîner à anonymiser des dossiers ni à en extraire des dates. Elle lui soumet des documents inédits. Quel résultat illustre le mieux la généralisation observée chez les modèles FLAN dans le cours ?",
       "options": [
-        "Avec la seule consigne, il résume pour une lectrice un article de climatologie après lui avoir résumé des articles politiques.",
-        "Avec la seule consigne, il traduit un reportage en français même si la demande de traduction est formulée autrement que durant l’affinement.",
-        "Avec la seule consigne, il remplace les noms des personnages par des pseudonymes distincts qu’il garde tout au long du récit.",
-        "Avec la consigne et un exemple résolu, il rétablit la chronologie du récit en reprenant les étapes de l’exemple."
+        "Avec la seule consigne, il résume un rapport de climatologie alors qu’il n’avait résumé que des rapports politiques.",
+        "Avec la seule consigne, il traduit un rapport en français même si la demande est formulée autrement qu’à l’affinement.",
+        "Avec la seule consigne, il anonymise un dossier en remplaçant chaque nom cité par un code cohérent de bout en bout.",
+        "Avec la consigne et un exemple résolu, il extrait les dates clés d’un dossier en reprenant les étapes de l’exemple."
       ],
       "key": "C",
       "feedback": [
         "Le domaine change, mais la consigne est connue. Le transfert recherché porte sur la capacité à suivre une instruction nouvelle.",
         "La formulation change, mais le modèle a déjà appris à traduire. Une tâche nouvelle éprouverait davantage sa capacité à généraliser.",
-        "Exact. Remplacer des noms par des pseudonymes est une tâche absente de l’affinement décrit. Le modèle réussit cette tâche à partir de la consigne, sans exemple de la démarche.",
-        "Rétablir la chronologie est une tâche nouvelle. L’exemple résolu empêche toutefois de savoir si la consigne aurait suffi, comme dans la généralisation sans exemple (« zero-shot »)."
+        "Exact. Anonymiser un dossier est une tâche absente de l’affinement décrit. Le modèle réussit cette tâche à partir de la seule consigne, sans exemple de la démarche.",
+        "Extraire les dates clés est une tâche nouvelle. L’exemple résolu empêche toutefois de savoir si la consigne aurait suffi, comme dans la généralisation sans exemple (« zero-shot »)."
       ],
       "refs": [
         "Cours 9, D20 et D21, 01:04:22 à 01:04:42 et 01:06:12 à 01:07:33",
@@ -12314,8 +12314,8 @@
   <script id="lexicalGlossary" type="application/json">
 {
   "schema": "psy9613_exam2_lexical_help_v1",
-  "bank_sha256": "369120c71ebb4a335c8391afc6c0386143dacdcd0e784f0346a69fb445787073",
-  "generated_at": "2026-12-20T13:48:19-05:00",
+  "bank_sha256": "39edfaed720db1f2bcc128a1048eb2f097ed3de1889682149b70e97cbc933e11",
+  "generated_at": "2026-12-20T17:09:20-05:00",
   "entries": [
     {
       "term": "GPT",
@@ -13207,7 +13207,8 @@
       ],
       "itemIds": [
         "E2R32d",
-        "E2R108e"
+        "E2R108e",
+        "E2R119c"
       ],
       "hideBeforeAnswerIds": [
         "E2R32d"
@@ -13635,10 +13636,10 @@
 }
   </script>
 
-  <script src="sources_c8.js?v=20261220145456"></script>
-  <script src="sources_c9.js?v=20261220145456"></script>
-  <script src="sources_c10.js?v=20261220145456"></script>
-  <script src="sources_c12.js?v=20261220145456"></script>
+  <script src="sources_c8.js?v=20261220171105"></script>
+  <script src="sources_c9.js?v=20261220171105"></script>
+  <script src="sources_c10.js?v=20261220171105"></script>
+  <script src="sources_c12.js?v=20261220171105"></script>
   <script>
     "use strict";
 
@@ -13964,8 +13965,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T14:54:56-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 14 h 54';
+    const SITE_UPDATED_ISO = '2026-12-20T17:11:05-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 17 h 11';
     let activeSiteUpdatedIso = SITE_UPDATED_ISO;
     let activeSiteUpdatedLabel = SITE_UPDATED_LABEL;
     let pendingSiteUpdate = null;
