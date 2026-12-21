@@ -7739,19 +7739,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Sejnowski (2023), section 3, p. 312",
-      "stem": "Un réseau apprend le jeu de go en jouant contre lui-même. Il joue bien à partir de positions inédites tirées de parties réelles, mais ses choix se détériorent quand on lui présente des positions légales créées au hasard. Quelle interprétation de cet écart concorde le mieux avec celle de Sejnowski pour AlphaGo ?",
+      "stem": "Au jeu de go, AlphaGo n’a rencontré durant son entraînement qu’une fraction infinitésimale de toutes les positions théoriquement possibles, et parvient pourtant à bien jouer dans des positions inédites de vraies parties. Quelle explication concorde le mieux avec celle de Sejnowski (2023) ?",
       "options": [
-        "Les parties jouées ont surtout permis au réseau de retenir les suites de coups qui mènent à une victoire.",
-        "Les parties jouées ont surtout appris au réseau à repérer les placements permis par les règles du jeu.",
-        "Les parties jouées ont surtout servi à estimer la fréquence des coups indépendamment de la disposition des pierres.",
-        "Les parties jouées ont surtout révélé au réseau les relations entre les pierres qui reviennent au fil du jeu."
+        "Les parties jouées lui ont permis de mémoriser les suites de coups gagnantes afin de les rejouer dans les nouvelles parties.",
+        "Les parties jouées lui ont appris les règles légales du jeu, ce qui suffit ensuite pour évaluer tout plateau envisageable.",
+        "Les parties jouées lui ont servi à estimer la fréquence globale de chaque coup, peu importe la disposition des autres pierres.",
+        "Les parties jouées lui ont révélé la structure interne de positions non aléatoires regroupées dans un sous-espace restreint."
       ],
       "key": "D",
       "feedback": [
-        "Rejouer des suites connues expliquerait une réussite en terrain familier. Des positions inédites exigent de reconnaître des régularités transférables.",
-        "Les deux ensembles respectent les règles. La légalité ne distingue donc pas les positions réelles des positions composées au hasard.",
-        "La fréquence globale d’un coup ignore sa pertinence dans une position donnée. Le placement des autres pierres change son intérêt.",
-        "Exact. Les parties réelles présentent des structures récurrentes. Les reconnaître aide à jouer dans une position inédite qui leur ressemble."
+        "Retenir des suites de coups par cœur ne suffit pas devant des positions inédites. Sejnowski écarte précisément la simple mémorisation au profit de la généralisation par interpolation.",
+        "Connaître les règles légales ne réduit pas l’immensité des positions possibles. La généralisation tient à la structure particulière des vraies parties.",
+        "La fréquence globale d’un coup ignore la configuration du plateau. Chez Sejnowski, ce sont les structures internes des positions réelles qui doivent être apprises.",
+        "Exact. Les vraies parties ne sont pas aléatoires et occupent un sous-espace de faible dimension doté de structures récurrentes, ce qui permet d’interpoler sur des positions inédites."
       ],
       "refs": [
         "Sejnowski (2023), section 3, p. 312",
@@ -12314,8 +12314,8 @@
   <script id="lexicalGlossary" type="application/json">
 {
   "schema": "psy9613_exam2_lexical_help_v1",
-  "bank_sha256": "d2e6f9ced0289400dcf3794c98c558eb245c00dc607dcb4f8db33d4641aadf99",
-  "generated_at": "2026-12-20T19:30:05-05:00",
+  "bank_sha256": "7f20c213d22eb6f012e1c01ef693690d5a8402e547c3b1c412992ad3b94f168d",
+  "generated_at": "2026-12-20T21:12:24-05:00",
   "entries": [
     {
       "term": "GPT",
@@ -13634,10 +13634,10 @@
 }
 </script>
 
-  <script src="sources_c8.js?v=20261220193055"></script>
-  <script src="sources_c9.js?v=20261220193055"></script>
-  <script src="sources_c10.js?v=20261220193055"></script>
-  <script src="sources_c12.js?v=20261220193055"></script>
+  <script src="sources_c8.js?v=20261220211258"></script>
+  <script src="sources_c9.js?v=20261220211258"></script>
+  <script src="sources_c10.js?v=20261220211258"></script>
+  <script src="sources_c12.js?v=20261220211258"></script>
   <script>
     "use strict";
 
@@ -13963,8 +13963,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T19:30:55-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 19 h 30';
+    const SITE_UPDATED_ISO = '2026-12-20T21:12:58-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 21 h 12';
     let activeSiteUpdatedIso = SITE_UPDATED_ISO;
     let activeSiteUpdatedLabel = SITE_UPDATED_LABEL;
     let pendingSiteUpdate = null;
