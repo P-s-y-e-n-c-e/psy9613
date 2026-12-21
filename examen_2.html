@@ -7975,14 +7975,14 @@
       "options": [
         "Pour le nouveau livre à classer, la bibliothécaire écrit dans le prompt les étapes intermédiaires menant à sa section.",
         "Pour le livre donné en exemple, la bibliothécaire détaille dans le prompt les étapes intermédiaires menant à sa section.",
-        "La bibliothécaire demande au modèle d’expliquer son raisonnement au moment de classer le nouveau livre dans sa section.",
+        "La bibliothécaire demande au modèle de justifier son choix après qu’il a déjà donné la section retenue pour le nouveau livre.",
         "La bibliothécaire demande au modèle de reconstituer les étapes intermédiaires de l’exemple avant de classer le nouveau livre."
       ],
       "key": "B",
       "feedback": [
         "Fournir les étapes du nouveau livre résout directement la tâche à la place du modèle. Dans la démonstration du cours, la bibliothécaire détaille plutôt les étapes de l’exemple déjà résolu dans le prompt.",
         "Exact. La bibliothécaire ajoute dans le prompt les étapes intermédiaires du livre donné en exemple, comme pour les balles de tennis dans la démonstration du cours. Le modèle peut ensuite imiter cette décomposition sur le nouveau livre.",
-        "Cette consigne invite seulement le modèle à justifier sa réponse. Dans le chain-of-thought prompting présenté au cours, c’est la bibliothécaire qui fournit les étapes intermédiaires dans l’exemple du prompt.",
+        "Demander une justification après la réponse finale ne décompose pas la résolution en amont. Dans l’exemple résolu du cours, la bibliothécaire détaille les étapes intermédiaires de l’exemple dans le prompt.",
         "Ici, le modèle devrait inventer lui-même les étapes de l’exemple. Dans la démonstration du cours, c’est la bibliothécaire qui écrit ces étapes intermédiaires dans le prompt."
       ],
       "refs": [
@@ -8290,19 +8290,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D55 et D59",
-      "stem": "Une équipe entraîne un modèle à proposer des itinéraires avec l’une des deux méthodes du cours, ORM ou PRM. Un trajet mène à la bonne adresse sans erreur. L’autre mène à la mauvaise adresse à cause d’une seule erreur au dernier virage. D’après les deux méthodes présentées en classe, quel résultat permet à lui seul d’identifier la méthode PRM ?",
+      "stem": "Une équipe entraîne un grand modèle de langage (LLM) sur deux essais de calcul d’itinéraire en trois étapes, avec le renforcement des sorties (ORM) ou le renforcement des processus (PRM). Dans le premier essai, les trois étapes sont bonnes. Dans le second essai, les étapes 1 et 2 sont bonnes, mais l’étape 3 est fausse. Quel résultat identifie à lui seul le renforcement des processus (PRM) ?",
       "options": [
-        "Les premiers virages et le dernier virage du trajet sans erreur sont tous renforcés.",
-        "Le dernier virage est renforcé sur le trajet sans erreur, mais pas sur le trajet avec erreur.",
-        "Les premiers virages sont renforcés sur le trajet sans erreur et sur le trajet avec erreur.",
-        "Les premiers virages sont renforcés sur le trajet sans erreur, mais pas sur le trajet avec erreur."
+        "Dans le premier essai entièrement réussi, les étapes 1 et 2 ainsi que l’étape 3 finale reçoivent toutes un renforcement.",
+        "Dans les deux essais comparés, l’étape 3 finale est renforcée lorsqu’elle est bonne et ne l’est pas lorsqu’elle échoue.",
+        "Dans le second essai où l’étape 3 échoue, les étapes 1 et 2 justes sont quand même renforcées et seule l’étape 3 ne l’est pas.",
+        "Dans le second essai où l’étape 3 échoue, aucune étape n’est renforcée, pas même les étapes 1 et 2 qui étaient pourtant justes."
       ],
       "key": "C",
       "feedback": [
-        "L’ORM renforce tous les virages du trajet qui aboutit à la bonne adresse. Le PRM les renforce aussi, puisque chaque virage est correct.",
-        "L’ORM et le PRM renforcent le dernier virage du trajet réussi. Aucune de ces méthodes ne renforce le virage qui mène à la mauvaise adresse.",
-        "Exact. Le PRM renforce les virages corrects même si le dernier mène à la mauvaise adresse. Avec l’ORM, l’erreur finale prive tout ce trajet de renforcement.",
-        "Ce résultat correspond à l’ORM. Le PRM renforcerait aussi les premiers virages corrects du trajet qui finit à la mauvaise adresse."
+        "Lorsque la réponse finale est bonne, le renforcement des sorties (ORM) et le renforcement des processus (PRM) récompensent tous deux l’ensemble des étapes exactes.",
+        "Les deux méthodes récompensent l’étape finale du premier essai réussi, et aucune des deux ne récompense l’étape 3 fautive du second essai.",
+        "Exact. Le renforcement des processus (PRM) évalue chaque étape séparément : il récompense malgré tout les étapes 1 et 2 exactes et s’abstient seulement de renforcer l’étape 3 fautive.",
+        "Ce résultat tout-ou-rien décrit le renforcement des sorties (ORM) : dès que la réponse finale échoue, même les étapes 1 et 2 exactes perdent toute récompense."
       ],
       "refs": [
         "Cours 9, D59, 02:58:16 à 02:59:56",
@@ -12314,8 +12314,8 @@
   <script id="lexicalGlossary" type="application/json">
 {
   "schema": "psy9613_exam2_lexical_help_v1",
-  "bank_sha256": "d9fcb172c9bd09186a9a6986e17e9d1ab7dc3fd996093ee3211974e5f3ab25a0",
-  "generated_at": "2026-12-20T18:39:43-05:00",
+  "bank_sha256": "d2e6f9ced0289400dcf3794c98c558eb245c00dc607dcb4f8db33d4641aadf99",
+  "generated_at": "2026-12-20T19:30:05-05:00",
   "entries": [
     {
       "term": "GPT",
@@ -13634,10 +13634,10 @@
 }
 </script>
 
-  <script src="sources_c8.js?v=20261220184100"></script>
-  <script src="sources_c9.js?v=20261220184100"></script>
-  <script src="sources_c10.js?v=20261220184100"></script>
-  <script src="sources_c12.js?v=20261220184100"></script>
+  <script src="sources_c8.js?v=20261220193055"></script>
+  <script src="sources_c9.js?v=20261220193055"></script>
+  <script src="sources_c10.js?v=20261220193055"></script>
+  <script src="sources_c12.js?v=20261220193055"></script>
   <script>
     "use strict";
 
@@ -13963,8 +13963,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T18:41:00-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 18 h 41';
+    const SITE_UPDATED_ISO = '2026-12-20T19:30:55-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 19 h 30';
     let activeSiteUpdatedIso = SITE_UPDATED_ISO;
     let activeSiteUpdatedLabel = SITE_UPDATED_LABEL;
     let pendingSiteUpdate = null;
