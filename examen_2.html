@@ -10610,19 +10610,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 10, Pierre Poirier, D18 et D22, 01:18:07 à 01:21:33 et 01:28:10 à 01:28:15",
-      "stem": "Un service utilise un modèle d’IA prédictif pour traiter les demandes de logements. Des dossiers comparables reçoivent des décisions différentes selon le quartier. Selon les pistes présentées au cours contre les biais prédictifs, quelles mesures permettent à la fois d’auditer les refus passés et d’éviter que les erreurs reconnues se répètent ?",
+      "stem": "Un service utilise un modèle d’IA prédictif pour attribuer des logements, mais refuse l’accès au système au nom du secret industriel et le laisse fonctionner sans rétroaction après son déploiement. Selon les solutions aux biais prédictifs vues au cours, quelles mesures répondent ensemble à ces deux problèmes ?",
       "options": [
-        "Ouvrir les traces à l’analyse en criminalistique numérique et rendre le modèle sensible aux signaux d’erreur confirmés.",
-        "Ouvrir les traces à l’analyse en criminalistique numérique et publier chaque année la répartition des refus par quartier.",
-        "Intégrer les signaux d’erreur confirmés aux données d’entraînement et publier le taux global de satisfaction des ménages.",
-        "Assurer l’explicabilité des facteurs retenus dans chaque dossier et former les agents à justifier ces facteurs aux demandeurs."
+        "Ouvrir le système à l’explicabilité par criminalistique numérique et rendre le modèle sensible aux signaux d’erreur confirmés.",
+        "Ouvrir le système à l’explicabilité par criminalistique numérique et rappeler aux agents les règles de non-discrimination.",
+        "Diffuser chaque année un bilan agrégé des attributions par quartier et rendre le modèle sensible aux signaux d’erreur confirmés.",
+        "Diffuser chaque année un bilan agrégé des attributions par quartier et rappeler aux agents les règles de non-discrimination."
       ],
       "key": "A",
       "feedback": [
-        "Exact. L’analyse en criminalistique numérique permet d’auditer les décisions passées, et la sensibilité aux signaux d’erreur permet au système de se corriger au fil du temps.",
-        "La criminalistique numérique aide à auditer les refus passés, mais publier un bilan annuel par quartier ne fournit aucun signal d’erreur corrigeant le modèle.",
-        "Corriger les données à partir des signaux d’erreur réduit un biais futur, mais un taux de satisfaction global ne permet pas d’auditer un refus passé.",
-        "L’explicabilité éclaire les facteurs d’un refus, mais expliquer une décision erronée ne rend pas le modèle sensible aux signaux d’erreur pour la corriger."
+        "Exact. Sur la diapositive du cours, l’explicabilité inclut l’ouverture à la criminalistique numérique face au secret industriel, et la sensibilité aux signaux d’erreur corrige un modèle autrement laissé à lui-même.",
+        "L’explicabilité par criminalistique numérique lève l’obstacle du secret industriel, mais un rappel adressé aux agents ne fournit aucun signal d’erreur pour corriger le modèle déployé.",
+        "La sensibilité aux signaux d’erreur permet au modèle de se corriger en continu, mais un bilan annuel agrégé ne permet pas de vérifier ni de contester un refus individuel.",
+        "Un bilan annuel agrégé et un rappel au personnel ne permettent ni d’auditer une décision individuelle protégée par le secret industriel ni de corriger le modèle par signaux d’erreur."
       ],
       "refs": [
         "Cours 10, Pierre Poirier, D18 et D22, 01:18:07 à 01:21:33 et 01:28:10 à 01:28:15",
@@ -12314,8 +12314,8 @@
   <script id="lexicalGlossary" type="application/json">
 {
   "schema": "psy9613_exam2_lexical_help_v1",
-  "bank_sha256": "1ff233daaff4a68ec262b0bc01aecbf5af257f130be2785aeae5270ef09333a9",
-  "generated_at": "2026-12-21T00:44:29-05:00",
+  "bank_sha256": "c3fcd697d1d2b6d33b656509328f407d0bab3f066c0e939030549b7b7d369392",
+  "generated_at": "2026-12-21T02:01:45-05:00",
   "entries": [
     {
       "term": "GPT",
@@ -13634,10 +13634,10 @@
 }
 </script>
 
-  <script src="sources_c8.js?v=20261221004517"></script>
-  <script src="sources_c9.js?v=20261221004517"></script>
-  <script src="sources_c10.js?v=20261221004517"></script>
-  <script src="sources_c12.js?v=20261221004517"></script>
+  <script src="sources_c8.js?v=20261221020336"></script>
+  <script src="sources_c9.js?v=20261221020336"></script>
+  <script src="sources_c10.js?v=20261221020336"></script>
+  <script src="sources_c12.js?v=20261221020336"></script>
   <script>
     "use strict";
 
@@ -13963,8 +13963,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-21T00:45:17-05:00';
-    const SITE_UPDATED_LABEL = '21 déc. 2026 à 0 h 45';
+    const SITE_UPDATED_ISO = '2026-12-21T02:03:36-05:00';
+    const SITE_UPDATED_LABEL = '21 déc. 2026 à 2 h 03';
     let activeSiteUpdatedIso = SITE_UPDATED_ISO;
     let activeSiteUpdatedLabel = SITE_UPDATED_LABEL;
     let pendingSiteUpdate = null;
