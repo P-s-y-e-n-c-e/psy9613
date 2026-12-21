@@ -8609,19 +8609,19 @@
       "priority_tier": "haute",
       "exam_star": true,
       "slides": "Cours 9, D19, D22 à D25 et D31",
-      "stem": "Des juges comparent plusieurs réponses à une même demande. Dans la méthode de renforcement avec modèle de récompense décrite au cours, à quoi servent leurs appréciations ?",
+      "stem": "Des juges humains comparent plusieurs réponses d’un grand modèle de langage (LLM) à une même demande. Dans l’apprentissage par renforcement avec rétroaction humaine présenté au cours, à quoi servent directement leurs appréciations ?",
       "options": [
-        "À guider la modification des poids pour rapprocher les formulations produites des phrases préférées utilisées comme sorties cibles.",
-        "À guider le choix des exemples intégrés au contexte des demandes suivantes pour favoriser le style des réponses les mieux jugées.",
-        "À guider la sélection des textes du corpus pour rendre plus probables les associations fréquentes dans les documents retenus.",
-        "À guider la modification des poids selon les préférences apprises pour favoriser certaines conduites dans des situations semblables."
+        "À ajuster directement les poids du LLM pour lui faire reproduire mot pour mot chacune des réponses préférées par les juges.",
+        "À sélectionner des exemples de bonnes réponses ajoutés ensuite au prompt pour orienter le style sans modifier les poids.",
+        "À filtrer les documents du corpus initial afin de renforcer au préentraînement les tournures les plus fréquentes des textes.",
+        "À entraîner un modèle de récompense dont les notes servent ensuite à ajuster les poids du LLM vers les réponses valorisées."
       ],
       "key": "D",
       "feedback": [
-        "Ici, les jugements servent à entraîner le modèle de récompense. L’assistant reçoit ensuite un signal de ce modèle. Lui faire reproduire mot pour mot une réponse choisie comme cible relèverait de l’affinement supervisé.",
-        "Des exemples joints à une demande peuvent orienter la réponse du moment. Ici, les appréciations des juges servent à entraîner un modèle de récompense qui guide ensuite l’ajustement des poids.",
-        "Le tri des textes changerait les associations apprises au préentraînement. Ici, les appréciations servent à construire le modèle de récompense qui guide ensuite l’ajustement des poids de l’assistant.",
-        "Exact. Les jugements servent à entraîner le modèle de récompense. Celui-ci évalue ensuite les réponses de l’assistant. Ces évaluations guident l’ajustement des poids et rendent les réponses valorisées plus probables."
+        "Les jugements n’entraînent pas le LLM à recopier chaque réponse préférée mot pour mot, ce qui relèverait de l’affinement supervisé. Ils servent plutôt à bâtir un modèle de récompense.",
+        "Joindre des exemples au prompt oriente la réponse du moment sans modifier les poids. Ici, les appréciations entraînent un modèle de récompense qui guide ensuite l’ajustement des poids.",
+        "Filtrer le corpus agirait sur le préentraînement initial. Ici, les appréciations des juges servent à entraîner un modèle de récompense qui guide ensuite l’ajustement des poids du LLM.",
+        "Exact. Les appréciations des juges servent à entraîner un modèle de récompense, dont les évaluations guident ensuite l’ajustement des poids du LLM pour rendre les réponses valorisées plus probables."
       ],
       "refs": [
         "Cours 9, D19, 00:59:42 à 01:00:24. D23, 01:11:47 à 01:12:38 et 01:15:37 à 01:16:14",
@@ -12314,8 +12314,8 @@
   <script id="lexicalGlossary" type="application/json">
 {
   "schema": "psy9613_exam2_lexical_help_v1",
-  "bank_sha256": "4d74ac9a80210f1690fe92190d07195a2e0b22802cf3f77c3ac17a9ed58be0c9",
-  "generated_at": "2026-12-20T21:59:29-05:00",
+  "bank_sha256": "0ba88b8252370bd66f95cd71c31c6029872baff9137e791231b8954df9118d86",
+  "generated_at": "2026-12-20T22:05:32-05:00",
   "entries": [
     {
       "term": "GPT",
@@ -13634,10 +13634,10 @@
 }
 </script>
 
-  <script src="sources_c8.js?v=20261220220031"></script>
-  <script src="sources_c9.js?v=20261220220031"></script>
-  <script src="sources_c10.js?v=20261220220031"></script>
-  <script src="sources_c12.js?v=20261220220031"></script>
+  <script src="sources_c8.js?v=20261220220614"></script>
+  <script src="sources_c9.js?v=20261220220614"></script>
+  <script src="sources_c10.js?v=20261220220614"></script>
+  <script src="sources_c12.js?v=20261220220614"></script>
   <script>
     "use strict";
 
@@ -13963,8 +13963,8 @@
       10: 'Cours 10 · Enjeux éthiques et épistémologiques',
       12: 'Cours 12 · Interactions humain-machines'
     };
-    const SITE_UPDATED_ISO = '2026-12-20T22:00:31-05:00';
-    const SITE_UPDATED_LABEL = '20 déc. 2026 à 22 h 00';
+    const SITE_UPDATED_ISO = '2026-12-20T22:06:14-05:00';
+    const SITE_UPDATED_LABEL = '20 déc. 2026 à 22 h 06';
     let activeSiteUpdatedIso = SITE_UPDATED_ISO;
     let activeSiteUpdatedLabel = SITE_UPDATED_LABEL;
     let pendingSiteUpdate = null;
